@@ -365,7 +365,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.2.0  2026-12-08  case studies RQ1-RQ5 (strand A); index grouped by strand with ratings
 #   1.3.0  2026-12-08  case studies RQ7-RQ11 (strand B)
 #   1.4.0  2026-12-08  case studies RQ12-RQ16 (strand C)
-SITE_VERSION = "1.4.0"
+#   1.4.1  2026-12-08  RQ16: author count corrected (28 of 52 boy-company plays)
+SITE_VERSION = "1.4.1"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
