@@ -312,6 +312,17 @@ blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont
 .fig .e-top { stroke: var(--accent); } .fig .e-near { stroke: var(--gold); }
 .fig .e-no { stroke: var(--faint); }
 .fig .node { fill: var(--card); stroke: var(--ink); }
+.fig .l1 { stroke: var(--accent); fill: var(--accent); } .fig .l1f { fill: var(--accent); }
+.fig .l2 { stroke: var(--mark-2); fill: var(--mark-2); } .fig .l2f { fill: var(--mark-2); }
+.fig .l3 { stroke: var(--gold); fill: var(--gold); } .fig .l3f { fill: var(--gold); }
+.fig .l4 { stroke: var(--faint); fill: var(--faint); } .fig .l4f { fill: var(--faint); }
+.fig polyline.l1, .fig polyline.l2, .fig polyline.l3, .fig polyline.l4 { fill: none; }
+.verdict { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 999px;
+  padding: 1px 10px; margin-right: 4px; border: 1px solid var(--rule); }
+.verdict.v-strong { background: var(--accent-soft); color: var(--accent-ink); }
+.verdict.v-prom { background: var(--soft); color: var(--mark-2); }
+.verdict.v-weak { background: var(--soft); color: var(--muted); }
+.cs-group { margin: 26px 0 6px; font-size: 1.05rem; }
 .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
 .fig-pair h4 { margin: .4em 0 .2em; font-size: .8rem; color: var(--muted);
                font-weight: 650; letter-spacing: .03em; text-transform: uppercase; }
@@ -348,13 +359,57 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 # change to the site and record the change in PROVENANCE_LOG.md.
 #   1.0.0  2026-07-10  site as of Entry 010
 #   1.1.0  2026-12-07  case studies, shared design, light/dark theme, map in site shell
-SITE_VERSION = "1.1.0"
-SITE_VERSION_DATE = "2026-12-07"
+#   1.2.0  2026-12-08  case studies RQ1-RQ5 (strand A); index grouped by strand with ratings
+SITE_VERSION = "1.2.0"
+SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
 # code/case_studies/; this list only feeds the index page and the landing card.
+STRANDS = {
+    "A": "A. The shape of character-space",
+    "B": "B. Genealogy and influence",
+    "C": "C. Historical development",
+    "D": "D. Authors, companies, actors",
+    "E": "E. Genre and dramaturgy",
+    "F": "F. The critical tradition on trial",
+    "G": "G. Gender, rank, and social identity",
+    "H": "H. Method",
+    "I": "I. Change within a play",
+    "J": "J. Decorum, labels, and the Wiggins catalogue",
+    "K": "K. Types, humours, and Character-books in comedy",
+    "L": "L. Stage position and self-explanation",
+    "M": "M. Authorship, sequels, and the play as a unit",
+}
+
+# One entry per case study, in register order. verdict: strong | promising |
+# weak | not yet testable | framing (the rating in part 9 of the page).
 CASE_STUDIES = [
-    {"slug": "rq06-landmark-origins", "rq": "RQ6",
+    {"slug": "rq01-types-or-continuum", "rq": "RQ1", "strand": "A", "verdict": "strong",
+     "title": "Discrete archetypes or a continuum?",
+     "summary": "Borders, nearest neighbours and five refits: a continuum with four stable "
+                "regions (messengers and soldiers, clowns, romantic leads, wives).",
+     "script": "code/case_studies/rq01_types_or_continuum.py"},
+    {"slug": "rq02-stage-types", "rq": "RQ2", "strand": "A", "verdict": "strong",
+     "title": "Which stage types can be recovered from speech alone?",
+     "summary": "Type words from the Wiggins catalogue: clowns, Vices, fools, messengers, "
+                "conjurers and pedants speak alike; braggarts, malcontents and parasites do not.",
+     "script": "code/case_studies/rq02_stage_types.py"},
+    {"slug": "rq03-stockness-canonicity", "rq": "RQ3", "strand": "A", "verdict": "promising",
+     "title": "Is stockness measurable, and is it lower in canonical characters?",
+     "summary": "Leading parts are as typical as other parts and editions do not predict "
+                "typicality; Marlowe's characters are the most typical, Jonson's the least.",
+     "script": "code/case_studies/rq03_stockness_canonicity.py"},
+    {"slug": "rq04-organizing-axes", "rq": "RQ4", "strand": "A", "verdict": "promising",
+     "title": "What organizes the space once length and play are removed?",
+     "summary": "Gender, then social rank (both from the Wiggins Roles lines), organize the "
+                "space more than genre, company, decade or author.",
+     "script": "code/case_studies/rq04_organizing_axes.py"},
+    {"slug": "rq05-prototype-model", "rq": "RQ5", "strand": "A", "verdict": "framing",
+     "title": "Is the prototype model the right account of an archetype?",
+     "summary": "Graded membership, family resemblance, and the period's named examples at "
+                "the cluster centres (32 of 47 above the median).",
+     "script": "code/case_studies/rq05_prototype_model.py"},
+    {"slug": "rq06-landmark-origins", "rq": "RQ6", "strand": "B", "verdict": "strong",
      "title": "Where do landmark characters come from?",
      "summary": "Tests thirteen lineages named by scholars (Stoll, Bowers, Berek, Logan) "
                 "against every earlier character in the corpus. Gerontus of The Three "
@@ -1499,12 +1554,25 @@ labels</a>.</p>
 
 
 def render_case_index() -> str:
-    """docs/case-studies/index.html — list of research case studies."""
-    cards = "".join(
-        f'<a class="idx-card" href="{esc(c["slug"])}.html"><h3>{esc(c["rq"])} · '
-        f'{esc(c["title"])}</h3><p>{esc(c["summary"])}</p>'
-        f'<small>Built by <code>{esc(c["script"])}</code></small></a>'
-        for c in CASE_STUDIES)
+    """docs/case-studies/index.html — case studies grouped by register strand."""
+    vcls = {"strong": "v-strong", "promising": "v-prom", "framing": "v-prom",
+            "weak": "v-weak", "not yet testable": "v-weak"}
+    groups = []
+    for key, label in STRANDS.items():
+        items = [c for c in CASE_STUDIES if c.get("strand") == key]
+        if not items:
+            continue
+        groups.append(f'<h2 class="cs-group">{esc(label)}</h2>' + "".join(
+            f'<a class="idx-card" href="{esc(c["slug"])}.html"><h3>{esc(c["rq"])} · '
+            f'{esc(c["title"])}</h3><p><span class="verdict {vcls.get(c.get("verdict"), "v-weak")}">'
+            f'{esc(c.get("verdict", ""))}</span> {esc(c["summary"])}</p>'
+            f'<small>Built by <code>{esc(c["script"])}</code></small></a>'
+            for c in items))
+    cards = "".join(groups)
+    counts = {}
+    for c in CASE_STUDIES:
+        counts[c.get("verdict")] = counts.get(c.get("verdict"), 0) + 1
+    tally = " · ".join(f"{v} {k}" for k, v in counts.items())
     return f"""<!doctype html>
 <html lang="en"><head>
 {page_head("Case studies", "../")}
@@ -1518,6 +1586,10 @@ with this site: the pages to open, the characters and criticism involved, the ev
 from the whole corpus down to single speeches, the other explanations to rule out, and an
 assessment of how strong the case is. Every new number is produced by a script in the
 repository, and no case study changes the data.</p>
+<p>Each case study ends with a rating of how strong the case is for publication:
+<b>strong</b> (ready to cite), <b>promising</b> (a clear result that needs one more check),
+<b>weak</b> (no clear result), <b>not yet testable</b> (the data needed does not exist yet),
+or <b>framing</b> (a conceptual question). Ratings so far: {tally}.</p>
 {cards}
 <p class="footer">Status labels used on these pages: <span class="status s-rec">recorded
 run</span> a number the site already shows · <span class="status s-new">new count</span> a
