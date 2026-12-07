@@ -530,6 +530,38 @@ cleanup).
 
 ---
 
+## Entry 011 — 2026-12-07: case study 1 (RQ6, "Where do landmark characters come from?") added (awaiting Heejin's review; read-only analysis)
+
+Heejin asked for research case studies for this site, written for researchers, with RQ6 as
+the first. This entry adds one new script and one new page; **no data file, metadata value,
+cluster assignment, name, or existing page is changed.**
+
+- `code/case_studies/rq06_landmark_origins.py` — rebuilds the stage-04 space from
+  `data/embeddings.npy` with the stage-04 functions (LOO play centering + 3 length-deflation
+  rounds), checks it against the recorded `centroid_sim` values (max difference 0.0001),
+  then ranks, for selected later characters, every earlier clustered character from other
+  plays by cosine similarity, in that "play-adjusted" space and in the unadjusted L2
+  embeddings. Dating is the site's performance-first `year_gen` rule.
+- `docs/case-studies/rq06-landmark-origins.html` — the case study page (ten parts: question,
+  route through the site, selection rule, results, characters, criticism, evidence at four
+  levels, other explanations, strength checklist, reproduction).
+- `docs/case-studies/rq06_ancestor_ranks.csv` — the ranks shown on the page.
+
+Selection rule: the hand-built lineages listed as validation sets in
+Related_Studies_Bibliography §3 (2026-07-08) plus the RQ6 proof-of-concept pair, fixed before
+any rank was computed. Three further pairs found while reading the ranks (Gerontus→Shylock,
+Macilente→Malevole, Tamburlaine→Goffe's Selimus) are reported separately as found by the data.
+
+Result worth recording against RESEARCH_QUESTIONS.md RQ6: the 2026-07-06 proof-of-concept
+claim "Hamlet's #1 ancestor = Hieronimo in both spaces" does **not** reproduce on the
+2026-07-07 partition data (Hieronimo ranks 22 of 2,111 unadjusted, 115 play-adjusted).
+RESEARCH_QUESTIONS.md is not edited here; that update is Heejin's call.
+
+Not done, needs approval: a "Case studies" link in the site masthead (a change to
+`code/07_generate_site.py` and a regeneration of every page).
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
