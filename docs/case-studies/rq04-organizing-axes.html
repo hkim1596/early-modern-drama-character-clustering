@@ -1,0 +1,104 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ4 · What organizes the space once length and play are removed? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.2.0, 2026-12-08">v1.2.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ4</nav><h1>What organizes the space once length and play are removed?</h1><p class='lede'>Case study · research question RQ4 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq04_organizing_axes.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> Once length and play are removed, the strongest
+organizing facet is gender. Social rank comes next, level with what remains of part
+length. Genre follows, and company, decade and author come last. A character's ten nearest neighbours share
+its gender 67% of the time (chance
+57%), and its social rank
+32% of the time (chance
+21%). The share of women runs from
+8% in <a href='../cluster_14.html'>14 Law &amp; judgment</a> to 66% in <a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a>. Some part
+length remains in the space after the length correction.</div>
+
+<h2>1. Question and claim</h2>
+<p><b>RQ4 (status OPEN):</b> "Dramatic function vs social rank vs register vs genre: which
+is the dominant organizing axis of character-space?"</p>
+<p><b>Claim tested:</b> the space is organized by who the character is (gender, rank) more than
+by what kind of play it is in (genre, date, company, author). Each facet is measured in the
+same way, so the facets can be ranked. Dramatic function has no outside label yet; the
+type words of RQ2 are the nearest substitute.</p>
+
+<h2>2. Route through the site</h2>
+<ol class="route">
+<li><b>Cluster pages</b>: each page lists genre and decade lifts; compare them with the
+gender shares in part 4 of this study.</li>
+<li><b>Interactive map</b>: colour is by cluster; the regions of women's parts
+(<a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a>, <a href='../cluster_04.html'>4 Constant hearts &amp; virtuous ladies</a>) and of kings and statesmen (<a href='../cluster_08.html'>8 Martial kings &amp; Roman gravity</a>,
+<a href='../cluster_18.html'>18 Chronicle statesmen &amp; prelates</a>) lie at opposite sides.</li>
+</ol>
+
+<h2>3. Case selection rule</h2>
+<p>All clustered characters with a known value of each facet are used. Gender and rank come
+from the character's own line in the Wiggins Roles list. The gender rule takes the first
+gendered word in the head of the line, after removing phrases that name another person in
+the possessive ("Duke Senior's daughter" counts as a daughter). The rank rule is in the
+script header. Gender is known for 3,156 characters and rank
+for 2,620. The rule was checked by reading
+random samples of 60 lines. Three earlier versions were corrected after such checks: the
+first made 4 errors in 60 (role lines that ran on into the next entry), the second 1 in 60
+("her" referring to another person), the third matched one character to a namesake's line
+(Mary Bloodhound to her father's). With the final rules, lines shared by two people of the
+same surname are left unmatched rather than guessed. The
+two characters named in part 5 were chosen by rule: the largest female part in the cluster with the
+fewest women, and the largest male part in the cluster with the most.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<table><tr><th>Facet</th><th>Characters with a value</th><th>Categories</th><th>Neighbour agreement</th><th>Chance</th><th>Kappa</th><th>Cramér's V with cluster</th></tr><tr><td>gender</td><td class='num'>3,156</td><td class='num'>2</td><td class='num'>66.8%</td><td class='num'>57.4%</td><td class='num'>0.219</td><td class='num'>0.354</td></tr><tr><td>part length (fifths)</td><td class='num'>6,466</td><td class='num'>5</td><td class='num'>32.0%</td><td class='num'>20.0%</td><td class='num'>0.150</td><td class='num'>0.208</td></tr><tr><td>social rank</td><td class='num'>2,620</td><td class='num'>5</td><td class='num'>32.4%</td><td class='num'>20.5%</td><td class='num'>0.150</td><td class='num'>0.241</td></tr><tr><td>genre</td><td class='num'>5,911</td><td class='num'>38</td><td class='num'>30.4%</td><td class='num'>21.0%</td><td class='num'>0.119</td><td class='num'>0.101</td></tr><tr><td>company</td><td class='num'>4,202</td><td class='num'>50</td><td class='num'>13.7%</td><td class='num'>6.8%</td><td class='num'>0.073</td><td class='num'>0.120</td></tr><tr><td>decade</td><td class='num'>6,040</td><td class='num'>13</td><td class='num'>22.4%</td><td class='num'>16.6%</td><td class='num'>0.069</td><td class='num'>0.084</td></tr><tr><td>author</td><td class='num'>5,709</td><td class='num'>183</td><td class='num'>7.9%</td><td class='num'>2.4%</td><td class='num'>0.057</td><td class='num'>0.196</td></tr><tr><td>play (removed by design)</td><td class='num'>6,466</td><td class='num'>494</td><td class='num'>4.2%</td><td class='num'>0.2%</td><td class='num'>0.040</td><td class='num'>0.292</td></tr></table>
+<p class="muted">Kappa = how far neighbour agreement is above chance, on a scale where 0 is
+chance and 1 is perfect. Cramér's V depends on the number of categories, so compare it only
+between facets with similar numbers. Full table: <a href="rq04_facets.csv">rq04_facets.csv</a>.</p>
+<div class="fig"><svg viewBox='0 0 640 156' class='bars' role='img'><text x='224' y='20' font-size='11' text-anchor='end'>gender (n=3,156)</text><rect x='230' y='10' width='340.0' height='13' class='m1'/><text x='574.0' y='20' font-size='10' class='faint'>0.219</text><text x='224' y='38' font-size='11' text-anchor='end'>part length (fifths) (n=6,466)</text><rect x='230' y='28' width='233.1' height='13' class='bin'/><text x='467.1' y='38' font-size='10' class='faint'>0.150</text><text x='224' y='56' font-size='11' text-anchor='end'>social rank (n=2,620)</text><rect x='230' y='46' width='232.1' height='13' class='m1'/><text x='466.1' y='56' font-size='10' class='faint'>0.150</text><text x='224' y='74' font-size='11' text-anchor='end'>genre (n=5,911)</text><rect x='230' y='64' width='185.1' height='13' class='bin'/><text x='419.1' y='74' font-size='10' class='faint'>0.119</text><text x='224' y='92' font-size='11' text-anchor='end'>company (n=4,202)</text><rect x='230' y='82' width='113.9' height='13' class='bin'/><text x='347.9' y='92' font-size='10' class='faint'>0.073</text><text x='224' y='110' font-size='11' text-anchor='end'>decade (n=6,040)</text><rect x='230' y='100' width='107.7' height='13' class='bin'/><text x='341.7' y='110' font-size='10' class='faint'>0.069</text><text x='224' y='128' font-size='11' text-anchor='end'>author (n=5,709)</text><rect x='230' y='118' width='88.1' height='13' class='bin'/><text x='322.1' y='128' font-size='10' class='faint'>0.057</text></svg></div>
+<h3>Share of women in each cluster (characters with known gender)</h3>
+<div class="fig"><svg viewBox='0 0 640 480' class='bars' role='img'><text x='224' y='20' font-size='11' text-anchor='end'>14 Law &amp; judgment</text><rect x='230' y='10' width='39.3' height='13' class='bin'/><text x='273.3' y='20' font-size='10' class='faint'>8%</text><text x='224' y='38' font-size='11' text-anchor='end'>8 Martial kings &amp; Roman gravity</text><rect x='230' y='28' width='73.3' height='13' class='bin'/><text x='307.3' y='38' font-size='10' class='faint'>14%</text><text x='224' y='56' font-size='11' text-anchor='end'>18 Chronicle statesmen &amp; prelates</text><rect x='230' y='46' width='75.1' height='13' class='bin'/><text x='309.1' y='56' font-size='10' class='faint'>15%</text><text x='224' y='74' font-size='11' text-anchor='end'>0 Clowns, beggars &amp; street sellers</text><rect x='230' y='64' width='77.9' height='13' class='bin'/><text x='311.9' y='74' font-size='10' class='faint'>15%</text><text x='224' y='92' font-size='11' text-anchor='end'>6 Battlefield messengers &amp; soldiers</text><rect x='230' y='82' width='78.0' height='13' class='bin'/><text x='312.0' y='92' font-size='10' class='faint'>15%</text><text x='224' y='110' font-size='11' text-anchor='end'>9 Boon companions &amp; bluff banter</text><rect x='230' y='100' width='80.8' height='13' class='bin'/><text x='314.8' y='110' font-size='10' class='faint'>16%</text><text x='224' y='128' font-size='11' text-anchor='end'>16 Errand servants &amp; brief parts</text><rect x='230' y='118' width='84.3' height='13' class='bin'/><text x='318.3' y='128' font-size='10' class='faint'>16%</text><text x='224' y='146' font-size='11' text-anchor='end'>3 Citizens, tradesfolk &amp; neighbors</text><rect x='230' y='136' width='89.1' height='13' class='bin'/><text x='323.1' y='146' font-size='10' class='faint'>17%</text><text x='224' y='164' font-size='11' text-anchor='end'>11 Tosspots &amp; tavern railers</text><rect x='230' y='154' width='98.4' height='13' class='bin'/><text x='332.4' y='164' font-size='10' class='faint'>19%</text><text x='224' y='182' font-size='11' text-anchor='end'>7 Pedants, satyrs &amp; Latin wit</text><rect x='230' y='172' width='99.7' height='13' class='bin'/><text x='333.7' y='182' font-size='10' class='faint'>19%</text><text x='224' y='200' font-size='11' text-anchor='end'>2 Allegory, Nature &amp; pageant voices</text><rect x='230' y='190' width='108.1' height='13' class='bin'/><text x='342.1' y='200' font-size='10' class='faint'>21%</text><text x='224' y='218' font-size='11' text-anchor='end'>23 Gulls, fops &amp; laughing-stocks</text><rect x='230' y='208' width='108.2' height='13' class='bin'/><text x='342.2' y='218' font-size='10' class='faint'>21%</text><text x='224' y='236' font-size='11' text-anchor='end'>17 Intriguers &amp; schemers</text><rect x='230' y='226' width='120.9' height='13' class='bin'/><text x='354.9' y='236' font-size='10' class='faint'>23%</text><text x='224' y='254' font-size='11' text-anchor='end'>21 Old fathers &amp; plain counsel</text><rect x='230' y='244' width='121.1' height='13' class='bin'/><text x='355.1' y='254' font-size='10' class='faint'>23%</text><text x='224' y='272' font-size='11' text-anchor='end'>13 Attendant courtiers &amp; citizens</text><rect x='230' y='262' width='126.4' height='13' class='bin'/><text x='360.4' y='272' font-size='10' class='faint'>24%</text><text x='224' y='290' font-size='11' text-anchor='end'>15 Devils, vices &amp; grotesques</text><rect x='230' y='280' width='154.4' height='13' class='bin'/><text x='388.4' y='290' font-size='10' class='faint'>30%</text><text x='224' y='308' font-size='11' text-anchor='end'>20 Conjurers, witches &amp; physicians</text><rect x='230' y='298' width='168.5' height='13' class='bin'/><text x='402.5' y='308' font-size='10' class='faint'>33%</text><text x='224' y='326' font-size='11' text-anchor='end'>22 Ghosts, curses &amp; horror voices</text><rect x='230' y='316' width='177.2' height='13' class='bin'/><text x='411.2' y='326' font-size='10' class='faint'>34%</text><text x='224' y='344' font-size='11' text-anchor='end'>24 Gods, cupids &amp; celestial agents</text><rect x='230' y='334' width='180.6' height='13' class='bin'/><text x='414.6' y='344' font-size='10' class='faint'>35%</text><text x='224' y='362' font-size='11' text-anchor='end'>19 Grieving nobles &amp; tragicomic sufferers</text><rect x='230' y='352' width='209.9' height='13' class='bin'/><text x='443.9' y='362' font-size='10' class='faint'>41%</text><text x='224' y='380' font-size='11' text-anchor='end'>5 Romantic leads (high style)</text><rect x='230' y='370' width='224.4' height='13' class='bin'/><text x='458.4' y='380' font-size='10' class='faint'>43%</text><text x='224' y='398' font-size='11' text-anchor='end'>12 Wooers, gallants &amp; courtly love-talk</text><rect x='230' y='388' width='250.4' height='13' class='bin'/><text x='484.4' y='398' font-size='10' class='faint'>48%</text><text x='224' y='416' font-size='11' text-anchor='end'>10 Mourners, mothers &amp; doleful voices</text><rect x='230' y='406' width='258.4' height='13' class='bin'/><text x='492.4' y='416' font-size='10' class='faint'>50%</text><text x='224' y='434' font-size='11' text-anchor='end'>4 Constant hearts &amp; virtuous ladies</text><rect x='230' y='424' width='303.7' height='13' class='bin'/><text x='537.7' y='434' font-size='10' class='faint'>59%</text><text x='224' y='452' font-size='11' text-anchor='end'>1 Wives, widows &amp; intimate counsel</text><rect x='230' y='442' width='340.0' height='13' class='bin'/><text x='574.0' y='452' font-size='10' class='faint'>66%</text><line x1='388.7' x2='388.7' y1='4' y2='462' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='388.7' y='475' font-size='10' text-anchor='middle' class='m2' stroke='none'>all 31%</text></svg></div>
+<h3>Where each rank is most concentrated</h3>
+<table><tr><th>Rank</th><th>Cluster with the highest share</th><th>Share in that cluster</th></tr><tr><td>commoner</td><td><a href='../cluster_11.html'>11 Tosspots &amp; tavern railers</a></td><td class='num'>32%</td></tr><tr><td>gentry</td><td><a href='../cluster_07.html'>7 Pedants, satyrs &amp; Latin wit</a></td><td class='num'>32%</td></tr><tr><td>noble</td><td><a href='../cluster_14.html'>14 Law &amp; judgment</a></td><td class='num'>42%</td></tr><tr><td>royal</td><td><a href='../cluster_24.html'>24 Gods, cupids &amp; celestial agents</a></td><td class='num'>51%</td></tr><tr><td>servant</td><td><a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a></td><td class='num'>40%</td></tr></table>
+
+<h2>5. Characters</h2>
+<p><a href='../characters/A00962_CLORIN.html'>Clorin <span class='muted'>(The Faithful Shepherdess, 1608)</span></a>: <a href='../cluster_14.html'>cluster 14, Law &amp; judgment</a> (typicality 0.34), a woman in the cluster with the fewest women.
+<a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a>: <a href='../cluster_01.html'>cluster 1, Wives, widows &amp; intimate counsel</a> (typicality 0.40), a man in the cluster with the most women.</p>
+<p>Gender is the strongest facet, but it is far from a division into two regions:
+34% of the characters of known gender in <a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a> are men, and every cluster has some women.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>Ambition and lust are "practically the only two" motives admitted in tragedy.
+<cite>M. C. Bradbrook, <i>Themes and Conventions of Elizabethan Tragedy</i>, p. 56</cite></blockquote>
+<p>Lily B. Campbell (<i>Shakespeare's Tragic Heroes</i>, pp. 109, 148, 175, 208) reads
+<i>Hamlet</i>, <i>Othello</i>, <i>King Lear</i> and <i>Macbeth</i> as tragedies of grief,
+jealousy, wrath and fear. Madeleine Doran (<i>Endeavors of Art</i>, p. 219) gives the
+rhetorical attributes of a person, which include nature (sex, nation, age) and fortune
+(rank, wealth).</p>
+<p><b>Predictions.</b> Bradbrook and Campbell point to passion as an axis. Doran's
+attributes point to gender and rank. The facets tested here support Doran's list. Passion
+has no outside label yet, but the clusters named for grief (<a href='../cluster_10.html'>10 Mourners, mothers &amp; doleful voices</a>,
+<a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a>) suggest it is a further axis worth coding.</p>
+
+<h2>7. Evidence</h2>
+<p>The two figures in part 4 show the facets in one scale and the gender gradient across
+clusters.</p>
+
+<h2>8. Result and other explanations</h2>
+<ul>
+<li><b>Supported:</b> person attributes organize the space more than genre, date, company or
+author.</li>
+<li><b>Coverage.</b> Gender and rank are known only where the Wiggins line could be matched
+and is informative, which leaves out most First Folio texts and many minor parts.</li>
+<li><b>Words that name gender.</b> Name masking does not remove words such as "my lord",
+"madam" or "husband" in a character's speech. Part of the gender signal is these words.</li>
+<li><b>Function.</b> Dramatic function is not coded and may explain more than any facet
+here; the stable task types of RQ2 are a first step.</li>
+<li><b>Length</b> still organizes the space a little (kappa
+0.150) after three rounds of
+deflation.</li>
+</ul>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Facets and rules fixed before looking</td><td>Yes</td></tr><tr><td>Result above chance</td><td>Yes for every facet; the ranking is the result</td></tr><tr><td>Outside labels</td><td>Yes: Wiggins Roles for gender and rank; catalogue fields for the rest</td></tr><tr><td>Coding checked by hand</td><td>Gender: four random checks of 60 lines; the errors found were fixed in the matching. Rank: not checked</td></tr><tr><td>Engages named criticism</td><td>Yes: Bradbrook, Campbell, Doran</td></tr><tr><td>Quotations checked against the text analysed</td><td>No quotations; characters linked</td></tr></table><p><b>Verdict:</b> <span class='verdict v-prom'>promising</span> The ranking of facets is clear and useful for the paper's framing. A hand check of the rank coding and a coded function facet would make it strong.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq04_organizing_axes.py</code> (with <code>common.py</code>).</li>
+<li>Criticism: Bradbrook (1935), p. 56; Lily B. Campbell, <i>Shakespeare's Tragic Heroes:
+Slaves of Passion</i> (1930), pp. 109, 148, 175, 208; Doran (1954), p. 219.</li>
+</ul></div></body></html>

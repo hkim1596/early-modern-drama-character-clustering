@@ -614,6 +614,42 @@ Heejin: "I don't see any changes. Show version number on the site."
 
 ---
 
+## Entry 015 — 2026-12-08: case studies RQ1–RQ5 (strand A); site v1.2.0 (Heejin's request; presentation and new analysis only)
+
+Heejin: "Make case studies for all of research questions." Delivered in batches by register
+strand; this is batch 1 (strand A). He also said, after merging PR 1, "From now on you do
+it": the assistant merges its own finished site pull requests.
+
+- New shared module `code/case_studies/common.py`: loads the recorded run and rebuilds the
+  play-adjusted space with the stage-04 functions (reproduction check, max centroid_sim
+  difference 0.0001); finds each character's own line in the Wiggins Roles list already
+  joined to the table (`role_entry`), and codes gender from that line (`gender_of`). The
+  matching and gender rules were checked on random samples of 60 lines; three versions were
+  corrected after checks (run-on lines, "her" referring to another person, namesakes), and
+  same-surname lines are left unmatched. Final coverage among the 6,466 clustered characters:
+  line matched 4,655, gender coded 3,156. These are derived values used only inside the case
+  studies; nothing is written back to `data/`.
+- New scripts and pages (each writes only to `docs/case-studies/`):
+  RQ1 `rq01_types_or_continuum.py` (rating strong): margins, nearest neighbours, five k-means
+  refits (seeds 1–5) with per-cluster stability, `rq01_cluster_stability.csv`.
+  RQ2 `rq02_stage_types.py` (strong): period type words from the Wiggins lines tested for
+  cohesion against 1,000 random sets, `rq02_type_labels.csv`.
+  RQ3 `rq03_stockness_canonicity.py` (promising): length-adjusted typicality by leading part,
+  editions and author, `rq03_author_typicality.csv`.
+  RQ4 `rq04_organizing_axes.py` (promising): facets ranked by neighbour agreement and
+  Cramér's V, `rq04_facets.csv`.
+  RQ5 `rq05_prototype_model.py` (framing).
+- Criticism quoted from the readings verified for the 2026-12-06 document "Research questions
+  from the References folder" (Doran, Bradbrook, Johnson, Bloom, Campbell); page numbers as
+  printed in the files in References.
+- `code/07_generate_site.py`: case-study list grouped by register strand with each study's
+  rating; chart and rating styles added to `site.css`; SITE_VERSION 1.2.0.
+- Regenerated all pages (stages 07 and 06, RQ6 script): other pages change only in the
+  version in the top bar.
+- No data, value or computation of the recorded run changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
