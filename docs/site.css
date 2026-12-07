@@ -271,6 +271,18 @@ blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont
 .fig text.halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px;
                  stroke-linejoin: round; }
 .fig line.lead { stroke-width: 1; opacity: .75; }
+.fig line.ci { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.fig circle.pt { fill: var(--ink); }
+.fig circle.ring { stroke: var(--card); stroke-width: 2; }
+table.simtab { border-collapse: collapse; font-size: .8rem; margin: .6em 0 1em; width: auto; }
+table.simtab th { font-weight: 500; color: var(--muted); padding: 3px 6px; text-align: right;
+                  border: 0; background: none; white-space: nowrap; }
+table.simtab tr:first-child th { text-align: center; vertical-align: bottom; white-space: normal;
+                                 max-width: 5.2em; line-height: 1.15; }
+table.simtab td { text-align: center; padding: 4px 6px; min-width: 3.1em; border: 1px solid var(--card);
+                  font-variant-numeric: tabular-nums; color: var(--ink); }
+table.simtab .brk { border-left: 3px solid var(--rule); }
+table.simtab .brkrow { border-top: 3px solid var(--rule); }
 .verdict { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 999px;
   padding: 1px 10px; margin-right: 4px; border: 1px solid var(--rule); }
 .verdict.v-strong { background: var(--accent-soft); color: var(--accent-ink); }
@@ -280,6 +292,8 @@ blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont
 .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
 .fig-pair h4 { margin: .4em 0 .2em; font-size: .8rem; color: var(--muted);
                font-weight: 650; letter-spacing: .03em; text-transform: uppercase; }
+.figcap { margin: .7em 0 .1em; font-size: .8rem; color: var(--muted); font-weight: 650; }
+.figcap + .fig { margin-top: .2em; }
 ol.route li { margin: .35em 0; max-width: 76ch; }
 .muted { color: var(--muted); }
 

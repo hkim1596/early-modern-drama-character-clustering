@@ -276,6 +276,90 @@ def add_roles(t: pd.DataFrame) -> pd.DataFrame:
 
 
 # ----------------------------------------------------------------------
+# Metadata classes shared by several case studies (rules fixed in advance)
+# ----------------------------------------------------------------------
+def author_names(s) -> list:
+    """Named authors credited to a play in the site's author field. The field is split on
+    ';'. 'Anonymous', entries marked uncertain with '(?)' and empty entries are dropped. The
+    markers 'trans.', 'rev.' and 'Sir' are removed, so a translator or reviser is credited
+    by name. A play with two named authors is credited to both."""
+    out = []
+    if not isinstance(s, str):
+        return out
+    for p in s.split(";"):
+        p = p.strip().rstrip(".").strip()
+        if not p or p.lower().startswith(("anonymous", "unknown")) or "(?)" in p or p == "nan":
+            continue
+        p = re.sub(r",?\s*\b(?:rev|trans|Sir)\b\.?", "", p).strip(" ,.")
+        if p and not p.replace(".", "").isdigit():
+            out.append(p)
+    return out
+
+
+def genre_class(g):
+    """One genre class per play from the site's genre field: the head word of the first term
+    listed. 'Pastoral Tragicomedy' gives Tragicomedy; 'Tragedy; History' gives Tragedy;
+    'Biblical History' and 'Pseudo-History' give History; 'Morality;Masque' gives Moral.
+    An empty field gives None."""
+    if not isinstance(g, str) or not g.strip():
+        return None
+    head = re.split(r"[\s\-]+", g.split(";")[0].strip())[-1]
+    return {"Morality": "Moral"}.get(head, head)
+
+
+# A playing company and its continuation under a new patron are one family. The
+# Chamberlain's Men became the King's Men in 1603, the Admiral's Men became Prince Henry's
+# Men in 1603 and the Palsgrave's Men in 1613, Worcester's Men became Queen Anne's Men in
+# 1603, and the Children of the Chapel became the Children of the Queen's Revels in 1604.
+_COMPANY_FAMILY = [
+    (r"Chamberlain's|^King's Men", "Chamberlain's / King's Men"),
+    (r"Admiral's|Prince Henry's|Palsgrave's", "Admiral's / Prince Henry's / Palsgrave's Men"),
+    (r"Worcester's|Queen Anne's", "Worcester's / Queen Anne's Men"),
+    (r"Children of the Chapel \(second\)|Queen'?s Revels", "Chapel / Queen's Revels Children"),
+    (r"Children of Paul's \(second\)", "Children of Paul's (second)"),
+    (r"Children of Paul's \(first\)", "Children of Paul's (first)"),
+    (r"Children of the Chapel \(first\)", "Children of the Chapel (first)"),
+    (r"Children of the King's Revels", "Children of the King's Revels"),
+    (r"Queen Henrietta", "Queen Henrietta Maria's Men"),
+    (r"Lady Elizabeth's", "Lady Elizabeth's Men"),
+    (r"Derby's|Strange's", "Derby's (Strange's) Men"),
+    (r"Queen Elizabeth's", "Queen Elizabeth's Men"),
+    (r"Pembroke's", "Pembroke's Men"),
+    (r"Prince Charles's Men \(first\)", "Prince Charles's Men (first)"),
+    (r"Prince Charles's Men \(second\)", "Prince Charles's Men (second)"),
+    (r"Red Bull \(Revels\) Company \(first\)", "Red Bull (Revels) Company (first)"),
+    (r"King's Revels Company", "King's Revels Company"),
+    (r"Beeston's Boys", "Beeston's Boys"),
+    (r"Sussex's", "Sussex's Men"),
+    (r"Leicester's", "Leicester's Men"),
+    (r"Ogilby's", "Ogilby's Men"),
+    (r"Red Bull Company \(second\)", "Red Bull Company (second)"),
+]
+
+
+def company_family(c):
+    """The playing company of a play's first performance, with a company and its
+    continuation under a new patron counted as one family (list above). Attributions the
+    catalogue marks '(?)' are kept. A field that names two companies, or 'Unknown',
+    'Unacted' or nothing, gives None."""
+    if not isinstance(c, str):
+        return None
+    s = c.replace("(?)", "").strip()
+    if not s or s.lower().startswith(("unknown", "unacted")) or s.replace(".", "").isdigit():
+        return None
+    if re.search(r";| and | or ", s):
+        return None
+    for pat, fam in _COMPANY_FAMILY:
+        if re.search(pat, s):
+            return fam
+    return s
+
+
+def is_boy_company(family) -> bool:
+    return isinstance(family, str) and "Children" in family
+
+
+# ----------------------------------------------------------------------
 # Small statistics
 # ----------------------------------------------------------------------
 def eta2(values: np.ndarray, groups: np.ndarray) -> float:
@@ -303,7 +387,7 @@ def perm_p(observed: float, null: np.ndarray, greater=True) -> float:
 # ----------------------------------------------------------------------
 def name_of(r) -> str:
     n = r.display_name if isinstance(r.display_name, str) else r.normalized_name
-    return str(n).title()
+    return re.sub(r"'S\b", "'s", str(n).title())      # JAILER'S DAUGHTER -> Jailer's Daughter
 
 
 def who(t, cid, link=True, root="../", year=True):
@@ -344,6 +428,29 @@ def table(header, rows, num=()):
         out.append("<tr>" + "".join(
             f"<td class='num'>{c}</td>" if i in num else f"<td>{c}</td>"
             for i, c in enumerate(row)) + "</tr>")
+    out.append("</table>")
+    return "".join(out)
+
+
+def sim_table(labels, S, cap=0.5, breaks=()):
+    """A square table of similarities with each cell shaded by its value (one hue, from
+    clear at 0 to strongest at cap). breaks: indexes before which a heavier rule is drawn,
+    to separate groups. The diagonal is left empty."""
+    n = len(labels)
+    out = ["<table class='simtab'><tr><th></th>" + "".join(
+        f"<th class='{'brk' if j in breaks else ''}'>{esc(l)}</th>" for j, l in enumerate(labels)) + "</tr>"]
+    for i in range(n):
+        cells = []
+        for j in range(n):
+            cls = ("brk " if j in breaks else "") + ("brkrow" if i in breaks else "")
+            if i == j:
+                cells.append(f"<td class='{cls}'></td>")
+                continue
+            v = float(S[i][j])
+            a = int(round(max(0.0, min(v, cap)) / cap * 42))
+            cells.append(f"<td class='{cls}' style='background:color-mix(in srgb, var(--accent) {a}%, transparent)'>"
+                         f"{v + 0.0:.2f}</td>")
+        out.append(f"<tr><th class='{'brkrow' if i in breaks else ''}'>{esc(labels[i])}</th>" + "".join(cells) + "</tr>")
     out.append("</table>")
     return "".join(out)
 
@@ -408,6 +515,47 @@ def bars_svg(labels, values, w=640, bar_h=18, fmt="{:.2f}", ref=None, ref_label=
                  f"<text x='{lx:.1f}' y='{h - 5}' font-size='10' text-anchor='middle'>"
                  f"{esc(ref_label)}</text>")
     p += texts
+    p.append("</svg>")
+    return "".join(p)
+
+
+def interval_svg(labels, values, lo, hi, w=640, row_h=18, fmt="{:.3f}", ref=None, ref_label="",
+                 marks=None, xlab="", left=150, right=64):
+    """One row per label: a dot at the value on a line from lo to hi (an interval).
+    marks: set of indexes drawn in the accent colour, with the label in bold."""
+    marks = marks or set()
+    n = len(labels)
+    h = row_h * n + 46
+    vmin = min(list(lo) + ([ref] if ref is not None else []))
+    vmax = max(list(hi) + ([ref] if ref is not None else []))
+    ticks, dec = _nice_ticks(vmin, vmax, 5)
+    a, b = float(ticks[0]), float(ticks[-1])
+    sx = lambda v: left + (v - a) / ((b - a) or 1) * (w - left - right)
+    y_axis = 8 + n * row_h
+    p = [f"<svg viewBox='0 0 {w} {h}' class='intervals' role='img'>"]
+    for tv in ticks:
+        p.append(f"<line x1='{sx(tv):.1f}' x2='{sx(tv):.1f}' y1='6' y2='{y_axis}' class='grid'/>"
+                 f"<text x='{sx(tv):.1f}' y='{y_axis + 13}' font-size='10' text-anchor='middle' "
+                 f"class='faint'>{tv + 0.0:.{dec}f}</text>")
+    if ref is not None:
+        half = _tw(ref_label, 10) / 2 + 2
+        lx = min(max(sx(ref), half), w - half)
+        p.append(f"<line x1='{sx(ref):.1f}' x2='{sx(ref):.1f}' y1='4' y2='{y_axis}' class='m2' "
+                 f"stroke-width='1.5' stroke-dasharray='4 3'/>"
+                 f"<text x='{lx:.1f}' y='{h - 5}' font-size='10' text-anchor='middle'>{esc(ref_label)}</text>")
+    elif xlab:
+        p.append(f"<text x='{(left + w - right) / 2:.0f}' y='{h - 5}' font-size='10' "
+                 f"text-anchor='middle' class='faint'>{esc(xlab)}</text>")
+    for i, (lab, v, l_, h_) in enumerate(zip(labels, values, lo, hi)):
+        y = 8 + i * row_h + row_h / 2
+        cls = "m1" if i in marks else "pt"
+        wt = " font-weight='600'" if i in marks else ""
+        p.append(f"<text x='{left - 8}' y='{y + 3.8:.1f}' font-size='11' text-anchor='end'{wt}>{esc(lab)}</text>"
+                 f"<line x1='{sx(l_):.1f}' x2='{sx(h_):.1f}' y1='{y:.1f}' y2='{y:.1f}' class='ci'/>"
+                 f"<circle cx='{sx(v):.1f}' cy='{y:.1f}' r='4' class='{cls} ring'>"
+                 f"<title>{esc(lab)}: {fmt.format(v)} ({fmt.format(l_)} to {fmt.format(h_)})</title></circle>"
+                 f"<text x='{sx(h_) + 6:.1f}' y='{y + 3.5:.1f}' font-size='10' class='faint halo'>"
+                 f"{fmt.format(v)}</text>")
     p.append("</svg>")
     return "".join(p)
 
