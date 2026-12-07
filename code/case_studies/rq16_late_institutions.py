@@ -101,8 +101,15 @@ def main():
     A = pd.DataFrame(arows)
     A["diff"] = A.boys - A.adult
     w = wilcoxon(A["diff"])
-    n_big4 = int(late[late.boys & late.author.fillna("").str.contains("Jonson|Marston|Chapman|Middleton")].TCP.nunique())
-    print(F, "\n", A.round(3).to_string(), "\n", w, n_big4)
+    # authors of the boy-company plays: the display author, or, where that is empty, the
+    # catalogue author column of the same table (read only; the metadata is not changed)
+    big4 = "Jonson|Marston|Chapman|Middleton"
+    bp = late[late.boys].drop_duplicates("TCP")
+    by_display = bp.author.fillna("").str.contains(big4)
+    by_catalogue = (bp.author.fillna("") == "") & bp["Author"].fillna("").astype(str).str.contains(big4)
+    n_big4, n_cat = int((by_display | by_catalogue).sum()), int(by_catalogue.sum())
+    n_noauthor = int((bp.author.fillna("") == "").sum())
+    print(F, "\n", A.round(3).to_string(), "\n", w, n_big4, n_cat, n_noauthor)
     L = pd.DataFrame(lifts)
     L.insert(0, "name", [names[k] for k in L.index])
     C.OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -211,7 +218,9 @@ cluster does not record whether a citizen is shown as virtuous or mocked.</p>
 <li><b>Supported in part:</b> boy-company parts are a little further from earlier drama. The
 difference is small (a fifth to a quarter of a standard deviation).</li>
 <li><b>Authors.</b> {n_big4} of the {len(pb_)} boy-company plays are by Jonson, Marston, Chapman
-or Middleton, alone or with others. The follow-up check within authors points to the companies
+or Middleton, alone or with others. For {n_cat} of these the site's author field is empty, and
+the name is read from the catalogue author column of the same table (an open metadata item,
+PROVENANCE_LOG section 7, item 3). The follow-up check within authors points to the companies
 and not only to the writers: {int((A['diff'] > 0).sum())} of {len(A)} authors have more distant
 parts in their boy-company plays. Jonson is the exception. The rows share plays, so this
 needs a stricter test before it is relied on.</li>

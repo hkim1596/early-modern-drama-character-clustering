@@ -63,7 +63,8 @@ META_COLS = ["character_id", "TCP", "normalized_name", "display_name", "raw_name
              "genre_brit_display", "genre_annals_display", "genre_wiggins",
              "company_first_performance_brit_display",
              "company_first_performance_annals_display", "theater", "theater_type",
-             "total_editions", "date_first_performance", "year"]
+             "total_editions", "date_first_performance", "year",
+             "Author"]          # catalogue author as given in the table (read only)
 
 _CACHE: dict = {}
 

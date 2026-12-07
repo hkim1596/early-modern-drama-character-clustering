@@ -724,6 +724,25 @@ Batch 3 of "Make case studies for all of research questions".
 
 ---
 
+## Entry 018 — 2026-12-08: RQ16 author count corrected; site v1.4.1 (presentation only)
+
+- RQ16 page, part 8: the number of boy-company plays by Jonson, Marston, Chapman or
+  Middleton was given as 20 of 52. The count used the site's author field, which is empty
+  for 8 of these plays (five by Marston, three by Chapman) because `authors_display` holds a
+  number for them (open item 3 in section 7). The page now gives 28 of 52 and says that for
+  8 plays the name is read from the catalogue `Author` column of the same table.
+- `code/case_studies/common.py`: `load()` also returns the table's `Author` column (read
+  only). No metadata value is changed; `authors_display` and the fills file are untouched.
+- Observation for item 3 of section 7: 23 dated plays have a number in `authors_display`
+  (Ford 4, Marston 5, Nabbes 5, Chapman 4, Shirley 2, Middleton 1, Norton and Sackville's
+  Gorboduc in 2 editions). Their catalogue `Author` column names the author in every case.
+  A proposal to add these as display-layer fills has been put to Heejin; nothing is applied
+  without his approval.
+- `code/07_generate_site.py`: SITE_VERSION 1.4.1. All pages regenerated; other pages change
+  only in the version in the top bar.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
