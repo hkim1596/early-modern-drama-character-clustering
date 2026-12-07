@@ -597,6 +597,23 @@ Heejin: "Bring it in line. Build it." (the interactive map, after Entry 012).
 
 ---
 
+## Entry 014 — 2026-12-07: site version number shown on every page (Heejin's direction; presentation-only)
+
+Heejin: "I don't see any changes. Show version number on the site."
+
+- `code/07_generate_site.py`: new `SITE_VERSION = "1.1.0"` and `SITE_VERSION_DATE`, with a
+  short version history in a comment (1.0.0 = site as of Entry 010; 1.1.0 = Entries 011-014).
+  The top bar of every page now shows "v1.1.0" next to the site name; hovering shows the date.
+  Raise the version with each published change to the site and record it in this log.
+- All pages regenerated (stages 07 and 06, and the RQ6 case study script). Checked by diff:
+  each page changes only in its top-bar line, plus the new style rule in `site.css`; the map's
+  traces, colours, hover texts and positions are unchanged.
+- Why the earlier changes were not visible: GitHub Pages publishes the site from `main`, and
+  Entries 011-014 are on the pull-request branch until it is merged.
+- No data, value or computation changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded

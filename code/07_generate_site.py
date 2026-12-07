@@ -106,6 +106,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Ne
 .masthead .brand { font-weight: 700; font-size: .95rem; letter-spacing: -.01em;
                    color: var(--ink); text-decoration: none; white-space: nowrap; }
 .masthead .brand span { color: var(--faint); font-weight: 500; }
+.masthead .ver { font-size: .7rem; font-weight: 600; color: var(--muted);
+                 background: var(--soft); border: 1px solid var(--rule);
+                 border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+                 font-variant-numeric: tabular-nums; }
 .masthead nav { margin-left: auto; display: flex; gap: 4px; font-size: .88rem; }
 .masthead nav a { color: var(--muted); text-decoration: none; padding: 4px 10px;
                   border-radius: 6px; }
@@ -340,6 +344,13 @@ FAMILIAR_AUTHORS = {"Shakespeare", "Jonson", "Marlowe", "Middleton", "Fletcher",
 
 REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 
+# Site version shown in the masthead of every page. Raise it with each published
+# change to the site and record the change in PROVENANCE_LOG.md.
+#   1.0.0  2026-07-10  site as of Entry 010
+#   1.1.0  2026-12-07  case studies, shared design, light/dark theme, map in site shell
+SITE_VERSION = "1.1.0"
+SITE_VERSION_DATE = "2026-12-07"
+
 # Research case studies (docs/case-studies/). Each page is built by its own script in
 # code/case_studies/; this list only feeds the index page and the landing card.
 CASE_STUDIES = [
@@ -368,6 +379,8 @@ def masthead(root: str = "", active: str = "") -> str:
     return (f'<header class="masthead"><div class="in">'
             f'<a class="brand" href="{root}index.html">Early Modern Drama'
             f' <span>· Character Archetypes</span></a>'
+            f'<span class="ver" title="Site version {SITE_VERSION}, {SITE_VERSION_DATE}">'
+            f'v{SITE_VERSION}</span>'
             f'<nav>'
             f'<a{cls("map")} href="{root}interactive_clusters__archetype.html">Map</a>'
             f'<a{cls("clusters")} href="{root}cluster_evidence.html">Clusters</a>'
