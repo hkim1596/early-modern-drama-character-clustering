@@ -530,6 +530,90 @@ cleanup).
 
 ---
 
+## Entry 011 — 2026-12-07: case study 1 (RQ6, "Where do landmark characters come from?") added (awaiting Heejin's review; read-only analysis)
+
+Heejin asked for research case studies for this site, written for researchers, with RQ6 as
+the first. This entry adds one new script and one new page; **no data file, metadata value,
+cluster assignment, name, or existing page is changed.**
+
+- `code/case_studies/rq06_landmark_origins.py` — rebuilds the stage-04 space from
+  `data/embeddings.npy` with the stage-04 functions (LOO play centering + 3 length-deflation
+  rounds), checks it against the recorded `centroid_sim` values (max difference 0.0001),
+  then ranks, for selected later characters, every earlier clustered character from other
+  plays by cosine similarity, in that "play-adjusted" space and in the unadjusted L2
+  embeddings. Dating is the site's performance-first `year_gen` rule.
+- `docs/case-studies/rq06-landmark-origins.html` — the case study page (ten parts: question,
+  route through the site, selection rule, results, characters, criticism, evidence at four
+  levels, other explanations, strength checklist, reproduction).
+- `docs/case-studies/rq06_ancestor_ranks.csv` — the ranks shown on the page.
+
+Selection rule: the hand-built lineages listed as validation sets in
+Related_Studies_Bibliography §3 (2026-07-08) plus the RQ6 proof-of-concept pair, fixed before
+any rank was computed. Three further pairs found while reading the ranks (Gerontus→Shylock,
+Macilente→Malevole, Tamburlaine→Goffe's Selimus) are reported separately as found by the data.
+
+Result worth recording against RESEARCH_QUESTIONS.md RQ6: the 2026-07-06 proof-of-concept
+claim "Hamlet's #1 ancestor = Hieronimo in both spaces" does **not** reproduce on the
+2026-07-07 partition data (Hieronimo ranks 22 of 2,111 unadjusted, 115 play-adjusted).
+RESEARCH_QUESTIONS.md is not edited here; that update is Heejin's call.
+
+The "Case studies" masthead link was approved by Heejin on 2026-12-07 and is recorded in
+Entry 012. Heejin also decided that play quotations in case studies follow the corpus text.
+
+## Entry 012 — 2026-12-07: "Case studies" menu link, case-study index, shared design, system light/dark theme (approved; presentation-only)
+
+Heejin: "Add a 'Case studies' link to the site's top menu. The corpus text. General design
+changes in accordance with new case studies. Also following system light or dark theme."
+
+- `code/07_generate_site.py`: masthead gains "Case studies"; new `CASE_STUDIES` list and
+  `render_case_index()` write `docs/case-studies/index.html`; the landing page gains a
+  "Case studies" card. `SITE_CSS`: every hard-coded colour moved into CSS variables, a
+  `prefers-color-scheme: dark` palette added, and shared case-study components (finding box,
+  status labels, quotation pairs, figure frames) moved into the one stylesheet.
+- `code/case_studies/rq06_landmark_origins.py`: uses the shared styles (no page-local CSS),
+  figures take their colours from the theme, and the quotation note now states the policy:
+  play quotations follow the corpus text.
+- Regenerated with stage 07. Checked by diff: on the 6,466 character pages the only change
+  is the masthead line; on cluster pages the masthead line plus one legend swatch colour
+  (now a variable); `cluster_evidence.html` also loses one blank line, which a regeneration
+  of the unchanged code produced as well. No data, value, name or computation changed.
+- Not changed: the interactive map (`docs/interactive_clusters__archetype.html`) is written
+  by stage 06 with Plotly; it stays light and has no masthead.
+
+## Entry 013 — 2026-12-07: interactive map brought into the site shell, with light/dark theme (approved; presentation-only)
+
+Heejin: "Bring it in line. Build it." (the interactive map, after Entry 012).
+
+- `code/06_visualize.py`: the figure is now written inside the site shell (`wrap_page`):
+  shared stylesheet, top menu with "Map" active, breadcrumb, title and a short how-to-read
+  note (hover, highlight menus, legend clicks; UMAP positions are for browsing only).
+  Plotly backgrounds are transparent and a small script sets text, legend, menu and hover
+  colours from the site's theme variables, following the reader's light/dark setting live.
+  The figure is now full-width and responsive instead of a fixed 1400 px.
+- Regenerated with plotly 6.8.0 (the version that writes plotly.js 3.6.0, as in the
+  previous file). Checked by parsing both files: the 25 traces have identical names,
+  colours, hover texts and x/y positions, and all highlight-menu buttons are identical.
+- No data, value or computation changed.
+
+---
+
+## Entry 014 — 2026-12-07: site version number shown on every page (Heejin's direction; presentation-only)
+
+Heejin: "I don't see any changes. Show version number on the site."
+
+- `code/07_generate_site.py`: new `SITE_VERSION = "1.1.0"` and `SITE_VERSION_DATE`, with a
+  short version history in a comment (1.0.0 = site as of Entry 010; 1.1.0 = Entries 011-014).
+  The top bar of every page now shows "v1.1.0" next to the site name; hovering shows the date.
+  Raise the version with each published change to the site and record it in this log.
+- All pages regenerated (stages 07 and 06, and the RQ6 case study script). Checked by diff:
+  each page changes only in its top-bar line, plus the new style rule in `site.css`; the map's
+  traces, colours, hover texts and positions are unchanged.
+- Why the earlier changes were not visible: GitHub Pages publishes the site from `main`, and
+  Entries 011-014 are on the pull-request branch until it is merged.
+- No data, value or computation changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded

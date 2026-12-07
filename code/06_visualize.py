@@ -190,25 +190,92 @@ def build_figure(df: pd.DataFrame, preset_name: str) -> go.Figure:
             buttons=buttons, direction="down", showactive=True,
             x=i * x_step, xanchor="left",
             y=1.04, yanchor="bottom",
-            bgcolor="white", bordercolor="lightgrey",
+            bgcolor="#ffffff", bordercolor="#e6e6df", font=dict(color="#1b1b22"),
             pad=dict(l=0, r=0, t=0, b=0),
         ))
 
     fig.update_layout(
-        title=dict(text=f"Character Clusters — {preset_name}",
-                   x=0.5, xanchor="center",
-                   y=0.98, yanchor="top",
-                   font=dict(size=18)),
+        # Page title and menu come from the site shell (wrap_page); colours
+        # are switched to the reader's light/dark setting by THEME_JS.
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+                  color="#1b1b22"),
+        hoverlabel=dict(align="left"),
         xaxis=dict(visible=False),
         yaxis=dict(visible=False),
-        legend=dict(title="Cluster<br><span style='font-size:11px;color:#888'>click: hide · double-click: isolate</span>",
+        legend=dict(title="Cluster<br><span style='font-size:11px'>click: hide · double-click: isolate</span>",
                     itemsizing="constant",
                     x=1.02, xanchor="left", y=1.0, yanchor="top"),
         updatemenus=updatemenus,
-        width=1400, height=920,
-        margin=dict(l=40, r=300, t=160, b=40),
+        autosize=True, height=900,
+        margin=dict(l=10, r=300, t=90, b=10),
     )
     return fig
+
+
+THEME_JS = """
+<script>
+(function () {
+  var gd = document.querySelector('.plotly-graph-div');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply() {
+    var css = getComputedStyle(document.documentElement);
+    var v = function (n) { return css.getPropertyValue(n).trim(); };
+    var upd = {'font.color': v('--ink'), 'legend.font.color': v('--ink'),
+               'hoverlabel.bgcolor': v('--card'), 'hoverlabel.bordercolor': v('--rule'),
+               'hoverlabel.font.color': v('--ink')};
+    (gd.layout.updatemenus || []).forEach(function (m, i) {
+      upd['updatemenus[' + i + '].bgcolor'] = v('--card');
+      upd['updatemenus[' + i + '].bordercolor'] = v('--rule');
+      upd['updatemenus[' + i + '].font.color'] = v('--ink');
+    });
+    Plotly.relayout(gd, upd);
+  }
+  function ready() { if (gd && gd.layout) { apply(); } else { setTimeout(ready, 50); } }
+  ready();
+  if (mq.addEventListener) { mq.addEventListener('change', apply); }
+  else if (mq.addListener) { mq.addListener(apply); }
+})();
+</script>
+"""
+
+
+def wrap_page(fig: go.Figure, preset_name: str) -> str:
+    """Put the figure inside the site shell (shared stylesheet + top menu),
+    so the map page matches the rest of the site and follows the reader's
+    light/dark setting (Entry 013)."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "stage07", Path(__file__).with_name("07_generate_site.py"))
+    s7 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s7)
+    plot = fig.to_html(full_html=False, include_plotlyjs="cdn",
+                       config={"responsive": True, "displaylogo": False})
+    return f"""<!doctype html>
+<html lang="en"><head>
+{s7.page_head("Interactive map")}
+<style>
+.mapwrap {{ max-width: none; padding: 22px 28px 40px; }}
+.mapwrap .plotly-graph-div {{ background: var(--card); border: 1px solid var(--rule);
+                              border-radius: 10px; }}
+.mapwrap .modebar-btn path {{ fill: var(--muted) !important; }}
+</style>
+</head><body>
+{s7.masthead("", "map")}
+<div class="wrap mapwrap">
+<nav class="crumbs"><a href="index.html">Home</a> › Interactive map</nav>
+<h1>Interactive map</h1>
+<p class="lede">Every clustered character as one point ({preset_name} partition), coloured by
+cluster. Hover for play, author, date and role. Use the menus above the map to highlight one
+decade, genre, author, title, play type, theatre or company; click a cluster in the legend to
+hide it, double-click to show it alone. Positions come from a 2-D UMAP projection, which is for
+browsing only: distances on the map are approximate.</p>
+{plot}
+</div>
+{THEME_JS}
+</body></html>
+"""
 
 
 def main() -> None:
@@ -234,7 +301,7 @@ def main() -> None:
         df_plot = df[df["cluster"] != -1].copy()
         fig = build_figure(df_plot, name)
         out = config.RESULTS_DIR / f"interactive_clusters__{name}.html"
-        fig.write_html(out, include_plotlyjs="cdn")
+        out.write_text(wrap_page(fig, name), encoding="utf-8")
         print(f"✅ {out}")
 
 
