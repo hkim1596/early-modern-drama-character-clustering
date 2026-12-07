@@ -81,8 +81,8 @@ def main():
     n_low = int((named.pct < .5).sum())
 
     fig = C.bars_svg([f"{r.author} (n={r.n})" for r in A.itertuples()],
-                     [r.mean_adjusted + 0.05 for r in A.itertuples()],
-                     fmt="{:.3f}", ref=0.05, ref_label="corpus mean",
+                     [r.mean_adjusted for r in A.itertuples()],
+                     fmt="{:+.3f}", ref=0.0, ref_label="corpus mean",
                      marks={i for i, r in enumerate(A.itertuples())
                             if r.author in ("Shakespeare", "Marlowe", "Jonson")})
     hist = C.hist_svg(T.centroid_sim.values,
@@ -138,8 +138,7 @@ named characters are those listed in the register before this study.</p>
 <h3>By author: mean length-adjusted typicality</h3>
 {table(["Author", "Characters", "Mean adjusted typicality (95% interval)", "Median rank in own cluster"],
        [(esc(r.author), r.n, ci(r.mean_adjusted, r.ci_low, r.ci_high), f"{r.median_percentile_in_cluster:.0%}") for r in A.itertuples()], num=(1,))}
-<p class="muted">Bars are shifted by +0.05 so that negative values can be drawn; the dashed
-line is the corpus mean. Full table: <a href="rq03_author_typicality.csv">rq03_author_typicality.csv</a>.</p>
+<p class="muted">The dashed line is the corpus mean. Full table: <a href="rq03_author_typicality.csv">rq03_author_typicality.csv</a>.</p>
 <div class="fig">{fig}</div>
 
 <h2>5. Characters</h2>

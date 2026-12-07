@@ -317,6 +317,9 @@ blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont
 .fig .l3 { stroke: var(--gold); fill: var(--gold); } .fig .l3f { fill: var(--gold); }
 .fig .l4 { stroke: var(--faint); fill: var(--faint); } .fig .l4f { fill: var(--faint); }
 .fig polyline.l1, .fig polyline.l2, .fig polyline.l3, .fig polyline.l4 { fill: none; }
+.fig text.halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px;
+                 stroke-linejoin: round; }
+.fig line.lead { stroke-width: 1; opacity: .75; }
 .verdict { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 999px;
   padding: 1px 10px; margin-right: 4px; border: 1px solid var(--rule); }
 .verdict.v-strong { background: var(--accent-soft); color: var(--accent-ink); }
@@ -361,7 +364,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.1.0  2026-12-07  case studies, shared design, light/dark theme, map in site shell
 #   1.2.0  2026-12-08  case studies RQ1-RQ5 (strand A); index grouped by strand with ratings
 #   1.3.0  2026-12-08  case studies RQ7-RQ11 (strand B)
-SITE_VERSION = "1.3.0"
+#   1.4.0  2026-12-08  case studies RQ12-RQ16 (strand C)
+SITE_VERSION = "1.4.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -445,6 +449,32 @@ CASE_STUDIES = [
      "summary": "Edges prefer the same author, company, genre and decade only a little; most "
                 "cross all four. A shared-source control still needs the Wiggins Sources field.",
      "script": "code/case_studies/rq11_what_an_edge_measures.py"},
+    {"slug": "rq12-birthdates-and-extinctions", "rq": "RQ12", "strand": "C", "verdict": "promising",
+     "title": "Do archetypes have birthdates, peaks and extinctions?",
+     "summary": "Clusters have dates, but weak ones. Allegory, Vices and ghosts are early; "
+                "tragicomic sufferers and conjurers are late. No cluster begins or ends inside "
+                "the period.",
+     "script": "code/case_studies/rq12_birthdates_and_extinctions.py"},
+    {"slug": "rq13-inflection-near-1600", "rq": "RQ13", "strand": "C", "verdict": "promising",
+     "title": "Is there a measurable change near 1600?",
+     "summary": "A small break in novelty falls at 1603 (interval 1595 to 1603). The timing fits "
+                "Weimann and Bruster, not Lunney's 1585 to 1595.",
+     "script": "code/case_studies/rq13_inflection_near_1600.py"},
+    {"slug": "rq14-interiority-over-time", "rq": "RQ14", "strand": "C", "verdict": "weak",
+     "title": "Does inward speech increase over time?",
+     "summary": "First-person and inward-word rates do not rise across the period. Women's parts "
+                "use both more than men's. Soliloquies cannot be identified in the corpus text.",
+     "script": "code/case_studies/rq14_interiority_over_time.py"},
+    {"slug": "rq15-kemp-to-armin", "rq": "RQ15", "strand": "C", "verdict": "weak",
+     "title": "Does the clown region change when Armin replaces Kemp?",
+     "summary": "Five Kemp parts and five Armin parts, as listed by van Es, are no further apart "
+                "than a random split. Too few parts to rule out a moderate change.",
+     "script": "code/case_studies/rq15_kemp_to_armin.py"},
+    {"slug": "rq16-late-institutions", "rq": "RQ16", "strand": "C", "verdict": "promising",
+     "title": "Do boy companies, indoor playhouses and tragicomedy create new regions?",
+     "summary": "No. None of them fills a cluster. Boy-company parts are slightly further from "
+                "pre-1600 drama; indoor, tragicomedy and Fletcher parts are not.",
+     "script": "code/case_studies/rq16_late_institutions.py"},
 ]
 
 

@@ -680,6 +680,50 @@ Batch 2 of "Make case studies for all of research questions".
 
 ---
 
+## Entry 017 — 2026-12-08: case studies RQ12–RQ16 (strand C); site v1.4.0 (Heejin's request; presentation and new analysis only)
+
+Batch 3 of "Make case studies for all of research questions".
+
+- New scripts and pages (each writes only to `docs/case-studies/`):
+  RQ12 `rq12_birthdates_and_extinctions.py` (promising): cluster by period under two dating
+  rules (performance-first and catalogued), decade shares, entropy in equal samples;
+  `rq12_cluster_periods.csv`. Notes that the register's late medians came from catalogued
+  dates.
+  RQ13 `rq13_inflection_near_1600.py` (promising): single-break search with bootstrap
+  intervals for novelty and atypicality; `rq13_change_points.csv`.
+  RQ14 `rq14_interiority_over_time.py` (weak): first-person and inward-word rates per 1,000
+  words by decade and by gender; soliloquy share cannot be computed from the corpus text;
+  `rq14_interiority_by_decade.csv`.
+  RQ15 `rq15_kemp_to_armin.py` (weak): five Kemp parts and five Armin parts as listed by
+  van Es, against clown and fool parts of other companies found by a word rule in the
+  Wiggins line; difference in differences and an exact split test; `rq15_clown_parts.csv`.
+  RQ16 `rq16_late_institutions.py` (promising): boy companies, indoor adult playhouses,
+  tragicomedy and Fletcher; distance from pre-1600 drama with decade and length removed,
+  by character and by play; cluster lifts; `rq16_marker_lifts.csv`. Two follow-up checks on
+  the boy companies (against adult playing companies only; within author) were added after
+  the first results and are marked on the page as not fixed in advance.
+- Criticism quoted: Lunney p. 67 and Weimann and Bruster p. 179 (as verified for the
+  2026-12-06 document); Nordlund pp. 11, 162–64 (same); van Es, *Shakespeare in Company*,
+  pp. 163, 167, 205 (read in the References folder on 2026-12-08; printed page = PDF page
+  minus 15).
+- Chart helpers in `code/case_studies/common.py`, changed because labels overlapped or were
+  cut off in the new figures: `bars_svg` now draws values below zero to the left of a zero
+  line; `line_svg` uses round axis values, keeps the axis titles clear of the tick labels,
+  and moves line names apart when they would collide; `hist_svg` chooses the side and row of
+  each marker label so that labels do not run over each other. Labels are now plain text
+  (not in the line colour) with a background outline. These changes redraw the figures on the
+  RQ1–RQ11 pages; no number on those pages changes.
+- RQ3 page: the author chart now shows the true values on both sides of zero (it was shifted
+  by +0.05 before, with a note); the note is removed. RQ12 line chart uses the full cluster
+  names.
+- `code/07_generate_site.py`: five entries added to the case-study list; two CSS rules for
+  the figure labels; SITE_VERSION 1.4.0.
+- All pages regenerated; pages outside `docs/case-studies/` change only in the version in the
+  top bar (and `site.css`).
+- No data, value or computation of the recorded run changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
