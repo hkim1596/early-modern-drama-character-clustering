@@ -1,0 +1,80 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ11 · What does a nearest-ancestor edge measure? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.3.0, 2026-12-08">v1.3.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ11</nav><h1>What does a nearest-ancestor edge measure?</h1><p class='lede'>Case study · research question RQ11 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq11_what_an_edge_measures.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> In the play-adjusted space, a character's nearest earlier
+character shares its author 5% of the time (chance
+3%), its company 9%
+(chance 6%), and its genre
+29% (chance 21%). It lies
+within ten years 44% of the time (chance
+39%). Each preference is real but small. Most edges join
+characters by different authors, in different companies and genres. Shared house style and
+genre convention are therefore not the main thing an edge measures. They cannot be ruled out
+for the rest either, because the controls that would separate borrowing from convention
+(shared sources) are not yet in the data. The unadjusted space leans further toward shared
+author (ratio 4.4).</div>
+
+<h2>1. Question and claim</h2>
+<p><b>RQ11 (status OPEN):</b> "Indebtedness, or Stoll's 'kinship, not indebtedness'? Can
+influence be separated from convergence on shared convention (genre, common sources, company
+style)?"</p>
+<p><b>Claim tested:</b> an edge reflects something beyond shared circumstances. <b>Counts for
+it:</b> edges that mostly cross author, company and genre. <b>Counts against it:</b> edges that
+mostly stay within one author, company or genre, which would point to house style or
+convention.</p>
+
+<h2>2. Route through the site</h2>
+<ol class="route">
+<li><b>Character pages</b> give author, company and genre for both ends of an edge.</li>
+<li>RQ6 and RQ7 list edges for named characters; use this study's ratios to judge how much a
+shared author or company could explain.</li>
+</ol>
+
+<h2>3. Case selection rule</h2>
+<p>Every dated clustered character's top edge is used; characters whose own value is unknown
+are left out of that control only. The expected share is computed from each character's own
+pool of eligible earlier characters, so it allows for the dates and the size of each author's
+and company's output.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<table><tr><th>Control</th><th>Space</th><th>Edges</th><th>Observed</th><th>Expected</th><th>Ratio (95% interval)</th></tr><tr><td>same author</td><td>play-adjusted</td><td class='num'>4,709</td><td class='num'>5.2%</td><td class='num'>3.3%</td><td class='num'>1.59 (1.41 to 1.79)</td></tr><tr><td>same company</td><td>play-adjusted</td><td class='num'>2,713</td><td class='num'>8.5%</td><td class='num'>6.4%</td><td class='num'>1.33 (1.18 to 1.49)</td></tr><tr><td>same genre</td><td>play-adjusted</td><td class='num'>5,683</td><td class='num'>28.7%</td><td class='num'>20.6%</td><td class='num'>1.39 (1.34 to 1.44)</td></tr><tr><td>within 10 years</td><td>play-adjusted</td><td class='num'>6,030</td><td class='num'>44.3%</td><td class='num'>38.8%</td><td class='num'>1.14 (1.11 to 1.17)</td></tr><tr><td>same author</td><td>unadjusted</td><td class='num'>4,895</td><td class='num'>14.2%</td><td class='num'>3.3%</td><td class='num'>4.36 (4.11 to 4.60)</td></tr><tr><td>same company</td><td>unadjusted</td><td class='num'>2,835</td><td class='num'>14.5%</td><td class='num'>6.3%</td><td class='num'>2.31 (2.11 to 2.51)</td></tr><tr><td>same genre</td><td>unadjusted</td><td class='num'>5,304</td><td class='num'>46.6%</td><td class='num'>20.9%</td><td class='num'>2.23 (2.17 to 2.28)</td></tr><tr><td>within 10 years</td><td>unadjusted</td><td class='num'>6,030</td><td class='num'>55.5%</td><td class='num'>38.8%</td><td class='num'>1.43 (1.40 to 1.46)</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 174' class='bars' role='img'><text x='224' y='20' font-size='11' text-anchor='end'>same author, play-adjusted</text><rect x='230' y='10' width='124.3' height='13' class='m1'/><text x='358.3' y='20' font-size='10' class='faint'>1.59</text><text x='224' y='38' font-size='11' text-anchor='end'>same company, play-adjusted</text><rect x='230' y='28' width='103.8' height='13' class='m1'/><text x='337.8' y='38' font-size='10' class='faint'>1.33</text><text x='224' y='56' font-size='11' text-anchor='end'>same genre, play-adjusted</text><rect x='230' y='46' width='108.4' height='13' class='m1'/><text x='342.4' y='56' font-size='10' class='faint'>1.39</text><text x='224' y='74' font-size='11' text-anchor='end'>within 10 years, play-adjusted</text><rect x='230' y='64' width='89.2' height='13' class='m1'/><text x='323.2' y='74' font-size='10' class='faint'>1.14</text><text x='224' y='92' font-size='11' text-anchor='end'>same author, unadjusted</text><rect x='230' y='82' width='340.0' height='13' class='bin'/><text x='574.0' y='92' font-size='10' class='faint'>4.36</text><text x='224' y='110' font-size='11' text-anchor='end'>same company, unadjusted</text><rect x='230' y='100' width='180.3' height='13' class='bin'/><text x='414.3' y='110' font-size='10' class='faint'>2.31</text><text x='224' y='128' font-size='11' text-anchor='end'>same genre, unadjusted</text><rect x='230' y='118' width='173.8' height='13' class='bin'/><text x='407.8' y='128' font-size='10' class='faint'>2.23</text><text x='224' y='146' font-size='11' text-anchor='end'>within 10 years, unadjusted</text><rect x='230' y='136' width='111.6' height='13' class='bin'/><text x='345.6' y='146' font-size='10' class='faint'>1.43</text><line x1='308.0' x2='308.0' y1='4' y2='156' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='308.0' y='169' font-size='10' text-anchor='middle' class='m2' stroke='none'>chance = 1</text></svg></div>
+<p class="muted">Full table: <a href="rq11_edge_controls.csv">rq11_edge_controls.csv</a>.</p>
+
+<h2>5. Characters</h2>
+<p>The two strongest edges in RQ6 cross every control: <a href='../characters/A15519_GERONTUS.html'>Gerontus <span class='muted'>(The Three Ladies of London, 1581)</span></a> to
+<a href='../characters/A68727_SHYLOCK.html'>Shylock <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a> (different authors, companies and decades), and
+<a href='../characters/A04648_MACILENTE.html'>Macilente <span class='muted'>(Every Man Out of His Humor, 1599)</span></a> to <a href='../characters/A07074_MALEVOLE.html'>Malevole <span class='muted'>(The Malcontent, 1604)</span></a> (Jonson to Marston, an adult
+company to a boys' company).</p>
+
+<h2>6. Criticism</h2>
+<blockquote>Stoll seeks "not any indebtedness, but a kinship."<cite>E. E. Stoll, <i>Art and
+Artifice in Shakespeare</i>, p. 56</cite></blockquote>
+<p>Martin Wiggins's catalogue lists each play's verbal sources and the works it mentions
+(Vol. I, p. xxx). That field is an outside record of borrowing which could be used to
+validate edges.</p>
+<p><b>Prediction.</b> If edges measured only kinship in Stoll's sense, they would stay within
+genre and period. They lean that way only a little; most edges cross genre, and over half are
+more than ten years apart.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: one figure, both spaces.</p>
+
+<h2>8. Result and other explanations</h2>
+<ul>
+<li><b>Supported:</b> edges are not mainly shared author, company, genre or date.</li>
+<li><b>Not settled:</b> influence against convention. A shared-source control and a
+date-reversal test are needed.</li>
+<li><b>Company data</b> are missing for about a third of plays.</li>
+</ul>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Controls fixed before looking</td><td>Yes: four controls, both spaces</td></tr><tr><td>Result above chance</td><td>Each preference is small; the main result is that most edges cross all four</td></tr><tr><td>Separates influence from convention</td><td>No: shared sources are not in the data yet</td></tr><tr><td>Engages named criticism</td><td>Yes: Stoll, Wiggins</td></tr><tr><td>Quotations</td><td>None here; see RQ6</td></tr></table><p><b>Verdict:</b> <span class='verdict v-prom'>promising</span> The controls make every edge claim in RQ6 and RQ7 more credible. Joining the Wiggins Sources field would make this strong.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq11_what_an_edge_measures.py</code> (with <code>common.py</code>).</li>
+<li>Criticism: E. E. Stoll, <i>Art and Artifice in Shakespeare</i> (1933), p. 56; Martin
+Wiggins, <i>British Drama 1533–1642</i>, Vol. I, p. xxx.</li>
+</ul></div></body></html>

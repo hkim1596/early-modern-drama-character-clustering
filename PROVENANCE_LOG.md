@@ -650,6 +650,36 @@ it": the assistant merges its own finished site pull requests.
 
 ---
 
+## Entry 016 — 2026-12-08: case studies RQ7–RQ11 (strand B); site v1.3.0 (Heejin's request; presentation and new analysis only)
+
+Batch 2 of "Make case studies for all of research questions".
+
+- `code/case_studies/common.py`: new `ancestor_graph()`: for every dated clustered
+  character, its 10 nearest earlier characters from other plays, with descendant counts
+  and the counts expected if every later character chose at random among its eligible
+  earlier characters.
+- New scripts and pages (each writes only to `docs/case-studies/`):
+  RQ7 `rq07_prototypes_dead_ends.py` (promising): prototype score = descendants / expected;
+  hubness check shows the unadjusted space's "prototypes" are the longest parts;
+  `rq07_prototype_scores.csv`.
+  RQ8 `rq08_style_vs_function.py` (promising): speech lineages against lineages by the
+  Wiggins description (TF-IDF of the character's Roles line); `rq08_facet_overlap.csv`.
+  Notes that the register's Falstaff observation (from the 2026-07-06 proof of concept)
+  does not reproduce in the current run.
+  RQ9 `rq09_tempo_of_imitation.py` (weak): lags against date-based expectation by Wiggins
+  type word; `rq09_lags_by_type.csv`.
+  RQ10 `rq10_transmission_signatures.py` (weak): star, chain and burst measures per cluster
+  against a random graph; Vice descendants by cluster; `rq10_cluster_shapes.csv`.
+  RQ11 `rq11_what_an_edge_measures.py` (promising): same author, company, genre and decade
+  controls for top edges in both spaces; `rq11_edge_controls.csv`.
+- Criticism quoted: Weimann 1978 pp. 224, 230; Lunney p. 75; Bloom p. 281; Deutermann
+  p. 394; Stoll p. 56; Wiggins Vol. I p. xxx (all as verified for the 2026-12-06 document).
+- `code/07_generate_site.py`: five entries added to the case-study list; SITE_VERSION 1.3.0.
+- All pages regenerated; other pages change only in the version in the top bar.
+- No data, value or computation of the recorded run changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded

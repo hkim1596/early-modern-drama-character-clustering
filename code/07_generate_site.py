@@ -360,7 +360,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.0.0  2026-07-10  site as of Entry 010
 #   1.1.0  2026-12-07  case studies, shared design, light/dark theme, map in site shell
 #   1.2.0  2026-12-08  case studies RQ1-RQ5 (strand A); index grouped by strand with ratings
-SITE_VERSION = "1.2.0"
+#   1.3.0  2026-12-08  case studies RQ7-RQ11 (strand B)
+SITE_VERSION = "1.3.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -416,6 +417,34 @@ CASE_STUDIES = [
                 "Ladies of London is Shylock's closest earlier character; the proposed "
                 "Hieronimo-to-Hamlet link ranks 22nd of 2,111.",
      "script": "code/case_studies/rq06_landmark_origins.py"},
+    {"slug": "rq07-prototypes-dead-ends", "rq": "RQ7", "strand": "B", "verdict": "promising",
+     "title": "Which characters were prototypes, and which dead ends?",
+     "summary": "Descendants against what a character's date predicts: Thersites is the "
+                "clearest canonical prototype (80 followers, 9 expected), from Apemantus to "
+                "Caliban. Unadjusted-space prototypes are only the longest parts.",
+     "script": "code/case_studies/rq07_prototypes_dead_ends.py"},
+    {"slug": "rq08-style-vs-function", "rq": "RQ8", "strand": "B", "verdict": "promising",
+     "title": "Do style lineages and function lineages diverge?",
+     "summary": "Speech ancestors against ancestors by the Wiggins description: they share "
+                "almost nothing. Falstaff's speech ancestors are clowns; his description "
+                "ancestors are old knights.",
+     "script": "code/case_studies/rq08_style_vs_function.py"},
+    {"slug": "rq09-tempo-of-imitation", "rq": "RQ9", "strand": "B", "verdict": "weak",
+     "title": "What is the tempo of imitation?",
+     "summary": "Followers arrive only one to two years sooner than dates predict; the "
+                "apparent differences between types come from when each type began.",
+     "script": "code/case_studies/rq09_tempo_of_imitation.py"},
+    {"slug": "rq10-transmission-signatures", "rq": "RQ10", "strand": "B", "verdict": "weak",
+     "title": "Which transmission mechanisms leave measurable signatures?",
+     "summary": "Graph shape is much the same in every region, so it cannot separate "
+                "mechanisms; the Vices' descendants do concentrate among tavern railers "
+                "and clowns.",
+     "script": "code/case_studies/rq10_transmission_signatures.py"},
+    {"slug": "rq11-what-an-edge-measures", "rq": "RQ11", "strand": "B", "verdict": "promising",
+     "title": "What does a nearest-ancestor edge measure?",
+     "summary": "Edges prefer the same author, company, genre and decade only a little; most "
+                "cross all four. A shared-source control still needs the Wiggins Sources field.",
+     "script": "code/case_studies/rq11_what_an_edge_measures.py"},
 ]
 
 

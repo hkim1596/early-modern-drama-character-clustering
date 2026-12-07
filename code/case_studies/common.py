@@ -495,3 +495,45 @@ def speech(t, cid, n_words=60, start=None, contains=None):
         start = len(text[:i].split())
     start = start or 0
     return " ".join(words[start:start + n_words])
+
+
+# ----------------------------------------------------------------------
+# Genealogy graph (RQ7-RQ11)
+# ----------------------------------------------------------------------
+def ancestor_graph(t, sp, space="adj", k=10):
+    """Directed nearest-earlier graph over dated clustered characters.
+    Returns (T, top, ok, S, valid):
+      T      dated clustered characters (reset index), with columns
+             children (times the character is among a later character's k
+             nearest earlier characters from other plays) and expected (the
+             same count if every later character chose its k at random)
+      top    [n, k] indexes into T of each character's k nearest earlier
+      ok     [n, k] mask of real entries (fewer than k earlier candidates)
+      S      [n, n] cosine similarities in the chosen space
+      valid  [n, n] True where column j is an eligible earlier candidate for row i"""
+    key = (space, k)
+    cache = _CACHE.setdefault("graph", {})
+    if key in cache:
+        return cache[key]
+    sel = t.clustered.values & t.yg.notna().values
+    T = t[sel].reset_index(drop=True).copy()
+    M = sp[space][np.where(sel)[0]]
+    S = M @ M.T
+    y = T.yg.values
+    tcp = T.TCP.values
+    valid = (y[None, :] < y[:, None]) & (tcp[None, :] != tcp[:, None])
+    S2 = np.where(valid, S, -9)
+    top = np.argsort(-S2, 1)[:, :k]
+    ok = np.take_along_axis(S2, top, 1) > -9
+    nE = valid.sum(1)
+    ch = np.zeros(len(T))
+    ex = np.zeros(len(T))
+    for i in range(len(T)):
+        ch[top[i][ok[i]]] += 1
+        if nE[i]:
+            ex[valid[i]] += min(k, nE[i]) / nE[i]
+    T["children"] = ch
+    T["expected"] = ex
+    T["n_earlier"] = nE
+    cache[key] = (T, top, ok, S, valid)
+    return cache[key]
