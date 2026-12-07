@@ -580,6 +580,21 @@ changes in accordance with new case studies. Also following system light or dark
 - Not changed: the interactive map (`docs/interactive_clusters__archetype.html`) is written
   by stage 06 with Plotly; it stays light and has no masthead.
 
+## Entry 013 — 2026-12-07: interactive map brought into the site shell, with light/dark theme (approved; presentation-only)
+
+Heejin: "Bring it in line. Build it." (the interactive map, after Entry 012).
+
+- `code/06_visualize.py`: the figure is now written inside the site shell (`wrap_page`):
+  shared stylesheet, top menu with "Map" active, breadcrumb, title and a short how-to-read
+  note (hover, highlight menus, legend clicks; UMAP positions are for browsing only).
+  Plotly backgrounds are transparent and a small script sets text, legend, menu and hover
+  colours from the site's theme variables, following the reader's light/dark setting live.
+  The figure is now full-width and responsive instead of a fixed 1400 px.
+- Regenerated with plotly 6.8.0 (the version that writes plotly.js 3.6.0, as in the
+  previous file). Checked by parsing both files: the 25 traces have identical names,
+  colours, hover texts and x/y positions, and all highlight-menu buttons are identical.
+- No data, value or computation changed.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
