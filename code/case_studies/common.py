@@ -347,41 +347,112 @@ def table(header, rows, num=()):
     return "".join(out)
 
 
+def _tw(text, size=11) -> float:
+    """Approximate width of a label in SVG units for the site's sans-serif font."""
+    return len(str(text)) * size * 0.56
+
+
+def _nice_ticks(lo: float, hi: float, n: int = 5):
+    """Round tick values that cover lo..hi, and the decimals needed to print them."""
+    span = (hi - lo) or 1.0
+    mag = 10 ** np.floor(np.log10(span / (n - 1)))
+    for m in (1, 2, 2.5, 5, 10):
+        step = m * mag
+        if span / step <= n + 1:
+            break
+    t0, t1 = np.floor(lo / step + 1e-9) * step, np.ceil(hi / step - 1e-9) * step
+    dec = max(0, int(-np.floor(np.log10(step) + 1e-9))) + (1 if m == 2.5 else 0)
+    return np.arange(t0, t1 + step / 2, step), dec
+
+
 def bars_svg(labels, values, w=640, bar_h=18, fmt="{:.2f}", ref=None, ref_label="",
              marks=None):
-    """Horizontal bar chart. marks: set of indexes drawn in the accent colour."""
+    """Horizontal bar chart. marks: set of indexes drawn in the accent colour.
+    If any value is below zero, bars are drawn to the left and right of a zero line."""
     marks = marks or set()
     left, right = 230, 70
     h = bar_h * len(labels) + 30
-    vmax = max(max(values), ref or 0) or 1
-    sx = lambda v: left + v / vmax * (w - left - right)
-    p = [f"<svg viewBox='0 0 {w} {h}' class='bars' role='img'>"]
+    signed = min(values) < 0
+    if signed:
+        lo = min(min(values), ref or 0, 0)
+        hi = max(max(values), ref or 0, 0)
+        x0, x1 = left + 48, w - right          # 48 units keep negative value labels clear of row labels
+        sx = lambda v: x0 + (v - lo) / ((hi - lo) or 1) * (x1 - x0)
+    else:
+        vmax = max(max(values), ref or 0) or 1
+        sx = lambda v: left + v / vmax * (w - left - right)
+    zero = sx(0)
+    rects, texts = [], []
     for i, (lab, v) in enumerate(zip(labels, values)):
         y = 8 + i * bar_h
+        ty = f"{y + bar_h * .68:.0f}"
         cls = "m1" if i in marks else "bin"
-        p.append(f"<text x='{left - 6}' y='{y + bar_h * .68:.0f}' font-size='11' "
-                 f"text-anchor='end'>{esc(lab)}</text>"
-                 f"<rect x='{left}' y='{y + 2}' width='{max(0.5, sx(v) - left):.1f}' "
-                 f"height='{bar_h - 5}' class='{cls}'/>"
-                 f"<text x='{sx(v) + 4:.1f}' y='{y + bar_h * .68:.0f}' font-size='10' "
-                 f"class='faint'>{fmt.format(v)}</text>")
+        if v < 0:
+            x, tx, anchor = sx(v), sx(v) - 4, " text-anchor='end'"
+        else:
+            x, tx, anchor = zero, sx(v) + 4, ""
+        rects.append(f"<text x='{left - 6}' y='{ty}' font-size='11' text-anchor='end'>{esc(lab)}</text>"
+                     f"<rect x='{x:.1f}' y='{y + 2}' width='{max(0.5, abs(sx(v) - zero)):.1f}' "
+                     f"height='{bar_h - 5}' class='{cls}'><title>{esc(lab)}: {fmt.format(v)}</title></rect>")
+        texts.append(f"<text x='{tx:.1f}' y='{ty}' font-size='10'{anchor} class='faint halo'>"
+                     f"{fmt.format(v)}</text>")
+    p = [f"<svg viewBox='0 0 {w} {h}' class='bars' role='img'>"] + rects
+    if signed and ref != 0:
+        p.append(f"<line x1='{zero:.1f}' x2='{zero:.1f}' y1='4' y2='{h - 18}' class='base'/>")
     if ref is not None:
+        half = _tw(ref_label, 10) / 2 + 2
+        lx = min(max(sx(ref), half), w - half)
         p.append(f"<line x1='{sx(ref):.1f}' x2='{sx(ref):.1f}' y1='4' y2='{h - 18}' "
                  f"class='m2' stroke-width='1.5' stroke-dasharray='4 3'/>"
-                 f"<text x='{sx(ref):.1f}' y='{h - 5}' font-size='10' text-anchor='middle' "
-                 f"class='m2' stroke='none'>{esc(ref_label)}</text>")
+                 f"<text x='{lx:.1f}' y='{h - 5}' font-size='10' text-anchor='middle'>"
+                 f"{esc(ref_label)}</text>")
+    p += texts
     p.append("</svg>")
     return "".join(p)
 
 
-def hist_svg(values, marks=(), w=640, h=130, bins=40, lo=None, hi=None,
+def _place_marks(xs, widths, lo_x, hi_x, levels=3):
+    """Choose a side (label right or left of its line) and a row for each marker label so
+    that labels do not run over each other, over another marker's line, or off the chart."""
+    import itertools
+    n = len(xs)
+    if n == 0:
+        return []
+    options = list(itertools.product(("start", "end"), range(levels)))
+
+    def extent(i, side):
+        return (xs[i] + 4, xs[i] + 4 + widths[i]) if side == "start" else (xs[i] - 4 - widths[i], xs[i] - 4)
+
+    best, best_cost = None, None
+    combos = itertools.product(options, repeat=n) if n <= 4 else [tuple(("start", i % levels) for i in range(n))]
+    for combo in combos:
+        cost = 0.0
+        ext = [extent(i, combo[i][0]) for i in range(n)]
+        for i in range(n):
+            side, lev = combo[i]
+            cost += lev + (0.1 if side == "end" else 0)
+            if ext[i][0] < lo_x or ext[i][1] > hi_x:
+                cost += 100
+            for j in range(n):
+                if j == i:
+                    continue
+                if combo[j][1] <= lev and ext[i][0] - 2 <= xs[j] <= ext[i][1] + 2:
+                    cost += 20                      # another marker's line would cross this label
+                if j > i and combo[j][1] == lev and ext[i][0] < ext[j][1] + 4 and ext[j][0] < ext[i][1] + 4:
+                    cost += 50                      # two labels on the same row overlap
+        if best_cost is None or cost < best_cost:
+            best, best_cost = combo, cost
+    return list(best)
+
+
+def hist_svg(values, marks=(), w=640, h=140, bins=40, lo=None, hi=None,
              left_label="", right_label=""):
     """Histogram with labelled marker lines. marks: list of (value, label)."""
     v = np.asarray(values, float)
     lo = float(v.min()) if lo is None else lo
     hi = float(v.max()) if hi is None else hi
     counts, _ = np.histogram(v, bins=bins, range=(lo, hi))
-    pad, pb, pt = 8, 22, 30
+    pad, pb, pt = 8, 22, 42
     bw = (w - 2 * pad) / bins
     x = lambda s: pad + (s - lo) / (hi - lo) * (w - 2 * pad)
     p = [f"<svg viewBox='0 0 {w} {h}' class='hist' role='img'>"]
@@ -389,40 +460,49 @@ def hist_svg(values, marks=(), w=640, h=130, bins=40, lo=None, hi=None,
         bh = (h - pb - pt) * c / max(1, counts.max())
         p.append(f"<rect x='{pad + k * bw:.1f}' y='{h - pb - bh:.1f}' width='{bw - 1:.1f}' "
                  f"height='{bh:.1f}' class='bin'/>")
+    xs = [x(val) for val, _ in marks]
+    place = _place_marks(xs, [_tw(lab, 11) for _, lab in marks], pad, w - pad)
+    lines, texts = [], []
     for j, (val, lab) in enumerate(marks):
-        xx = x(val)
+        side, lev = place[j]
         mk = "m1" if j % 2 == 0 else "m2"
-        yy = pt - 6 + 11 * (j % 3)
-        anchor = "end" if xx > w * 0.6 else "start"
-        dx = -4 if anchor == "end" else 4
-        p.append(f"<line x1='{xx:.1f}' x2='{xx:.1f}' y1='{yy - 8}' y2='{h - pb}' class='{mk}' "
-                 f"stroke-width='2'/><text x='{xx + dx:.1f}' y='{yy}' font-size='11' "
-                 f"text-anchor='{anchor}' class='{mk}' stroke='none'>{esc(lab)}</text>")
+        yy = 12 + 11 * lev
+        dx = -4 if side == "end" else 4
+        lines.append(f"<line x1='{xs[j]:.1f}' x2='{xs[j]:.1f}' y1='{yy - 8}' y2='{h - pb}' class='{mk}' "
+                     f"stroke-width='2'/>")
+        texts.append(f"<text x='{xs[j] + dx:.1f}' y='{yy}' font-size='11' text-anchor='{side}' "
+                     f"class='halo'>{esc(lab)}</text>")
+    p += lines + texts
     p.append(f"<text x='{pad}' y='{h - 6}' font-size='10' class='faint'>{esc(left_label)} "
              f"({lo:.2f})</text><text x='{w - pad}' y='{h - 6}' font-size='10' "
              f"text-anchor='end' class='faint'>{esc(right_label)} ({hi:.2f})</text></svg>")
     return "".join(p)
 
 
-def line_svg(series: dict, w=640, h=220, ylab="", xlab="", fmt="{:.2f}"):
-    """Simple line chart. series: {label: (xs, ys)}; up to 4 series."""
+def line_svg(series: dict, w=640, h=230, ylab="", xlab="", fmt="{:.2f}"):
+    """Simple line chart. series: {label: (xs, ys)}; up to 4 series. Each line is named at its
+    right-hand end; names that would collide are moved apart and joined to their line."""
     xs_all = np.concatenate([np.asarray(v[0], float) for v in series.values()])
     ys_all = np.concatenate([np.asarray(v[1], float) for v in series.values()])
     x0, x1 = xs_all.min(), xs_all.max()
-    y0, y1 = min(0, ys_all.min()), ys_all.max() * 1.08 or 1
-    L, R, T, B = 48, 110, 12, 30
+    ticks, dec = _nice_ticks(min(0.0, float(np.nanmin(ys_all))), float(np.nanmax(ys_all)))
+    y0, y1 = float(ticks[0]), float(ticks[-1])
+    L, T, B = 48, 26, 40
+    R = int(min(250, max(72, 30 + 1.12 * max(_tw(lab, 11) for lab in series))))
     X = lambda v: L + (v - x0) / ((x1 - x0) or 1) * (w - L - R)
     Y = lambda v: h - B - (v - y0) / ((y1 - y0) or 1) * (h - T - B)
+    pct = "%" in fmt
     p = [f"<svg viewBox='0 0 {w} {h}' class='lines' role='img'>"]
-    for k in range(5):
-        yv = y0 + (y1 - y0) * k / 4
+    for yv in ticks:
+        lab = f"{yv * 100:.{max(0, dec - 2)}f}%" if pct else f"{yv + 0.0:.{dec}f}"
         p.append(f"<line x1='{L}' x2='{w - R}' y1='{Y(yv):.1f}' y2='{Y(yv):.1f}' class='grid'/>"
-                 f"<text x='{L - 4}' y='{Y(yv) + 3:.1f}' font-size='10' text-anchor='end' "
-                 f"class='faint'>{fmt.format(yv)}</text>")
+                 f"<text x='{L - 5}' y='{Y(yv) + 3.5:.1f}' font-size='10' text-anchor='end' "
+                 f"class='faint'>{lab}</text>")
     for xv in np.unique(np.asarray(xs_all)):
         if len(np.unique(xs_all)) <= 12 or int(xv) % 20 == 0:
-            p.append(f"<text x='{X(xv):.1f}' y='{h - 12}' font-size='10' text-anchor='middle' "
+            p.append(f"<text x='{X(xv):.1f}' y='{h - B + 14}' font-size='10' text-anchor='middle' "
                      f"class='faint'>{int(xv)}</text>")
+    ends = []
     for i, (lab, (xs, ys)) in enumerate(series.items()):
         cls = ["l1", "l2", "l3", "l4"][i % 4]
         pts = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in zip(xs, ys))
@@ -430,12 +510,26 @@ def line_svg(series: dict, w=640, h=220, ylab="", xlab="", fmt="{:.2f}"):
         for a, b in zip(xs, ys):
             p.append(f"<circle cx='{X(a):.1f}' cy='{Y(b):.1f}' r='2.6' class='{cls}f'>"
                      f"<title>{esc(lab)}: {int(a)}, {fmt.format(b)}</title></circle>")
-        p.append(f"<text x='{w - R + 6}' y='{Y(ys[-1]) + 4:.1f}' font-size='11' "
-                 f"class='{cls}' stroke='none'>{esc(lab)}</text>")
+        ends.append([lab, cls, X(xs[-1]), Y(ys[-1])])
+    # names at the line ends: at least 13 units apart, kept inside the plot's height
+    order = sorted(range(len(ends)), key=lambda i: ends[i][3])
+    ly = [e[3] for e in ends]
+    prev = T - 13
+    for i in order:
+        ly[i] = max(ly[i], prev + 13)
+        prev = ly[i]
+    prev = h - B + 13
+    for i in reversed(order):
+        ly[i] = min(ly[i], prev - 13)
+        prev = ly[i]
+    for (lab, cls, ex, ey), yy in zip(ends, ly):
+        p.append(f"<line x1='{ex + 4:.1f}' y1='{ey:.1f}' x2='{w - R + 14}' y2='{yy:.1f}' "
+                 f"class='{cls} lead'/>"
+                 f"<text x='{w - R + 18}' y='{yy + 3.8:.1f}' font-size='11'>{esc(lab)}</text>")
     if ylab:
-        p.append(f"<text x='4' y='10' font-size='10' class='faint'>{esc(ylab)}</text>")
+        p.append(f"<text x='4' y='11' font-size='10' class='faint'>{esc(ylab)}</text>")
     if xlab:
-        p.append(f"<text x='{(w - R + L) / 2:.0f}' y='{h - 1}' font-size='10' "
+        p.append(f"<text x='{(w - R + L) / 2:.0f}' y='{h - 7}' font-size='10' "
                  f"text-anchor='middle' class='faint'>{esc(xlab)}</text>")
     p.append("</svg>")
     return "".join(p)
