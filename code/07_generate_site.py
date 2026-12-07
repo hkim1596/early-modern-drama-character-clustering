@@ -60,7 +60,34 @@ SITE_CSS = """
   --b-fam-bg:  #ececec;  --b-fam-fg:  #55555f;
   --b-time-bg: #f5eecb;  --b-time-fg: #7a6a2e;
   --highlight: #fff3a8;
+  --mast-bg: rgba(255,255,255,.92); --banner-ink: #3f3f49;
+  --curated-bg: #fbf7ee; --curated-rule: #eadfc8; --curated-ink: #7a6a2e;
+  --hover-rule: #c9c0e2; --shadow: rgba(90,74,138,.09);
+  --row-hover: #f6f6ef; --formative-hover: #f3edda; --formative-edge: #cfc3e8;
+  --th-hover: #eaeae1; --bar-fill: #c9bfe0; --strip-corpus: #ddddd3;
+  --mark-2: #b0622d; --gold: #c9a227; --quote-bg: #ffffff;
   --maxw: 1060px; --mast-h: 47px;
+  color-scheme: light dark;
+}
+/* Follows the reader's system setting (light or dark). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e7ef; --muted: #a9a8b6; --faint: #7f7e8c;
+    --accent: #a898e0; --accent-ink: #c4b8f0; --accent-soft: #2a2540;
+    --bg: #15151b; --card: #1d1d25; --rule: #2f2f3a; --soft: #24242d;
+    --warm: #2a261b;
+    --b-proto-bg: #352c55; --b-proto-fg: #d5cbf6;
+    --b-typ-bg:  #22354a;  --b-typ-fg:  #b9d1ea;
+    --b-fam-bg:  #2c2c35;  --b-fam-fg:  #c2c2cc;
+    --b-time-bg: #3a3317;  --b-time-fg: #e6d38a;
+    --highlight: #5c5220;
+    --mast-bg: rgba(21,21,27,.9); --banner-ink: #cfcedb;
+    --curated-bg: #26221a; --curated-rule: #4a4130; --curated-ink: #e0c98a;
+    --hover-rule: #5a4f85; --shadow: rgba(0,0,0,.35);
+    --row-hover: #23232c; --formative-hover: #332d1f; --formative-edge: #6a5ca0;
+    --th-hover: #2b2b35; --bar-fill: #6c5fa3; --strip-corpus: #4a4a55;
+    --mark-2: #e39a63; --gold: #d8b648; --quote-bg: #1d1d25;
+  }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--mast-h) + 12px); }
@@ -72,7 +99,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Ne
 
 /* ---- masthead ------------------------------------------------------ */
 .masthead { position: sticky; top: 0; z-index: 60; height: var(--mast-h);
-            background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+            background: var(--mast-bg); backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
 .masthead .in { max-width: var(--maxw); margin: 0 auto; height: 100%;
                 padding: 0 28px; display: flex; align-items: center; gap: 20px; }
@@ -119,13 +146,13 @@ code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size:
 /* ---- notes & banners ----------------------------------------------- */
 .banner { background: var(--accent-soft); border-left: 3px solid var(--accent);
           border-radius: 0 8px 8px 0; padding: 10px 16px; font-size: .88rem;
-          line-height: 1.55; margin: 0 0 1.6em; color: #3f3f49; max-width: none; }
+          line-height: 1.55; margin: 0 0 1.6em; color: var(--banner-ink); max-width: none; }
 .banner b { color: var(--ink); }
 .kw-caveat { color: var(--faint); font-size: .82rem; margin: -.8em 0 1.4em; max-width: 78ch; }
-.curated { background: #fbf7ee; border: 1px solid #eadfc8; border-radius: 10px;
+.curated { background: var(--curated-bg); border: 1px solid var(--curated-rule); border-radius: 10px;
            padding: 12px 18px; margin: 0 0 1.4em; font-size: .93rem; }
 .curated .clabel { font-weight: 650; font-size: .72rem; letter-spacing: .06em;
-                   color: #7a6a2e; text-transform: uppercase; margin-right: .5em; }
+                   color: var(--curated-ink); text-transform: uppercase; margin-right: .5em; }
 
 /* ---- badges & chips (one system) ----------------------------------- */
 .badge, .chip {
@@ -142,7 +169,7 @@ code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size:
             border-radius: 10px; padding: 15px 20px; margin: 10px 0;
             text-decoration: none; color: inherit;
             transition: border-color .12s, box-shadow .12s; }
-.idx-card:hover { border-color: #c9c0e2; box-shadow: 0 2px 10px rgba(90,74,138,.08); }
+.idx-card:hover { border-color: var(--hover-rule); box-shadow: 0 2px 10px var(--shadow); }
 .idx-card h3 { margin: 0 0 .25em; color: var(--accent-ink); font-size: 1rem; }
 .idx-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
 .idx-card small { color: var(--faint); }
@@ -168,26 +195,26 @@ table.sortable thead th { position: sticky; top: var(--mast-h); z-index: 10; }
 td.num { text-align: right; font-variant-numeric: tabular-nums; }
 td a { color: var(--accent-ink); text-decoration: none; }
 td a:hover { text-decoration: underline; }
-tbody tr:hover td { background: #f6f6ef; }
+tbody tr:hover td { background: var(--row-hover); }
 tr.formative td { background: var(--warm); }
-tr.formative:hover td { background: #f3edda; }
-tr.formative td:first-child { box-shadow: inset 3px 0 0 #cfc3e8; }
+tr.formative:hover td { background: var(--formative-hover); }
+tr.formative td:first-child { box-shadow: inset 3px 0 0 var(--formative-edge); }
 th.sortable { cursor: pointer; user-select: none; }
-th.sortable:hover { background: #eaeae1; }
+th.sortable:hover { background: var(--th-hover); }
 th.sortable::after { content: " ↕"; color: var(--faint); font-size: .85em; }
 
 /* ---- bars, strips, sparks ------------------------------------------ */
 .bar { display: flex; align-items: center; gap: 8px; font-size: .85rem;
        color: var(--muted); margin: 1px 0; }
 .bar .label { width: 5.5em; text-align: right; }
-.bar .fill { background: #c9bfe0; height: 11px; border-radius: 4px; min-width: 1px; }
+.bar .fill { background: var(--bar-fill); height: 11px; border-radius: 4px; min-width: 1px; }
 .bar .count { width: 3em; }
 .tag { display: inline-block; background: var(--soft); border-radius: 999px;
        padding: 2px 10px; font-size: .84rem; margin: 0 4px 5px 0; }
 .tag .n { color: var(--faint); margin-left: 4px; font-size: .92em; }
 .tstrip { display: flex; align-items: flex-end; gap: 2px; height: 60px; margin: .7em 0 .2em; }
 .tslot { position: relative; width: 9px; height: 56px; }
-.tslot .c1 { position: absolute; bottom: 0; left: 0; width: 4px; background: #ddddd3; border-radius: 1px; }
+.tslot .c1 { position: absolute; bottom: 0; left: 0; width: 4px; background: var(--strip-corpus); border-radius: 1px; }
 .tslot .c2 { position: absolute; bottom: 0; right: 0; width: 4px; background: var(--accent);
              border-radius: 1px; opacity: .85; }
 .taxis { font-size: .76rem; color: var(--faint); margin-bottom: .6em; max-width: 78ch; }
@@ -196,7 +223,7 @@ th.sortable::after { content: " ↕"; color: var(--faint); font-size: .85em; }
                      font-size: .8rem; letter-spacing: .04em; text-transform: uppercase;
                      vertical-align: top; padding-top: 3px; }
 .spark { display: inline-flex; align-items: flex-end; gap: 1px; height: 14px; margin-left: 8px; }
-.spark i { display: inline-block; width: 3px; background: #c9bfe0; }
+.spark i { display: inline-block; width: 3px; background: var(--bar-fill); }
 
 /* ---- excerpts & character blocks ----------------------------------- */
 .character-block { background: var(--card); border: 1px solid var(--rule);
@@ -242,12 +269,50 @@ details > summary::-webkit-details-marker { display: none; }
 .entry { display: block; background: var(--card); border: 1px solid var(--rule);
          border-radius: 12px; padding: 18px 20px 16px; text-decoration: none;
          color: inherit; transition: border-color .12s, box-shadow .12s; }
-.entry:hover { border-color: #c9c0e2; box-shadow: 0 3px 14px rgba(90,74,138,.1); }
+.entry:hover { border-color: var(--hover-rule); box-shadow: 0 3px 14px var(--shadow); }
 .entry h3 { margin: 0 0 .3em; font-size: 1.02rem; color: var(--accent-ink); }
 .entry p { margin: 0 0 .8em; color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .entry .go { font-size: .85rem; color: var(--accent); font-weight: 600; }
 .methods h2 { margin-top: 2.6em; }
 .methods p b { color: var(--ink); }
+
+/* ---- case studies (shared components) ------------------------------ */
+.finding { background: var(--accent-soft); border-left: 4px solid var(--accent);
+           border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 1.2em 0 1.4em;
+           max-width: none; }
+.finding b { color: var(--ink); }
+.status { display: inline-block; font-size: .64rem; font-weight: 700; letter-spacing: .05em;
+          text-transform: uppercase; border-radius: 999px; padding: 2px 8px;
+          margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
+.s-rec { background: var(--b-typ-bg); color: var(--b-typ-fg); }
+.s-new { background: var(--b-time-bg); color: var(--b-time-fg); }
+.s-lead { background: var(--b-fam-bg); color: var(--b-fam-fg); }
+.quote-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: .8em 0 1.2em; }
+blockquote { margin: .8em 0; padding: 12px 16px; background: var(--quote-bg);
+             border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+             border-radius: 0 8px 8px 0; font-family: Georgia, "Iowan Old Style",
+             "Times New Roman", serif; font-size: .98rem; line-height: 1.55; }
+blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont,
+                  "Segoe UI", Helvetica, Arial, sans-serif; font-style: normal;
+                  color: var(--muted); font-size: .82rem; margin-top: 6px; }
+.fig { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+       padding: 6px; margin: .4em 0 1em; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig .grid { stroke: var(--rule); } .fig .base { stroke: var(--strip-corpus); }
+.fig .bin { fill: var(--strip-corpus); }
+.fig text { fill: var(--ink); font-family: -apple-system, BlinkMacSystemFont,
+            "Segoe UI", Helvetica, Arial, sans-serif; }
+.fig text.faint { fill: var(--faint); }
+.fig .m1 { stroke: var(--accent); fill: var(--accent); }
+.fig .m2 { stroke: var(--mark-2); fill: var(--mark-2); }
+.fig .e-top { stroke: var(--accent); } .fig .e-near { stroke: var(--gold); }
+.fig .e-no { stroke: var(--faint); }
+.fig .node { fill: var(--card); stroke: var(--ink); }
+.fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.fig-pair h4 { margin: .4em 0 .2em; font-size: .8rem; color: var(--muted);
+               font-weight: 650; letter-spacing: .03em; text-transform: uppercase; }
+ol.route li { margin: .35em 0; max-width: 76ch; }
+.muted { color: var(--muted); }
 
 /* ---- footer -------------------------------------------------------- */
 .footer { color: var(--faint); font-size: .84rem; margin-top: 4em;
@@ -262,6 +327,8 @@ details > summary::-webkit-details-marker { display: none; }
   .facts { gap: 6px 22px; }
   table.sortable { display: block; overflow-x: auto; }
   .hero h1 { font-size: 1.7rem; }
+  .quote-pair, .fig-pair { grid-template-columns: 1fr; }
+  .masthead nav a { padding: 4px 6px; }
 }
 """
 
@@ -272,6 +339,18 @@ FAMILIAR_AUTHORS = {"Shakespeare", "Jonson", "Marlowe", "Middleton", "Fletcher",
                     "Chapman", "Heywood", "Marston", "Shirley", "Lyly", "Greene"}
 
 REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
+
+# Research case studies (docs/case-studies/). Each page is built by its own script in
+# code/case_studies/; this list only feeds the index page and the landing card.
+CASE_STUDIES = [
+    {"slug": "rq06-landmark-origins", "rq": "RQ6",
+     "title": "Where do landmark characters come from?",
+     "summary": "Tests thirteen lineages named by scholars (Stoll, Bowers, Berek, Logan) "
+                "against every earlier character in the corpus. Gerontus of The Three "
+                "Ladies of London is Shylock's closest earlier character; the proposed "
+                "Hieronimo-to-Hamlet link ranks 22nd of 2,111.",
+     "script": "code/case_studies/rq06_landmark_origins.py"},
+]
 
 
 def page_head(title: str, root: str = "") -> str:
@@ -292,6 +371,7 @@ def masthead(root: str = "", active: str = "") -> str:
             f'<nav>'
             f'<a{cls("map")} href="{root}interactive_clusters__archetype.html">Map</a>'
             f'<a{cls("clusters")} href="{root}cluster_evidence.html">Clusters</a>'
+            f'<a{cls("cases")} href="{root}case-studies/index.html">Case studies</a>'
             f'<a{cls("methods")} href="{root}methods.html">Methods</a>'
             f'<a href="{REPO_URL}">GitHub</a>'
             f'</nav></div></header>')
@@ -492,7 +572,7 @@ def render_temporal_strip(sub: pd.DataFrame, ctx: dict) -> tuple[str, list[str]]
                      + '</div>')
     axis = (f'<div class="taxis">{ctx["bins"][0]}–{ctx["bins"][-1] + 4} in 5-year bins · '
             f'<span style="color:var(--accent)">▮</span> this cluster vs '
-            f'<span style="color:#b7b7ac">▮</span> corpus (share of dated members; hover for '
+            f'<span style="color:var(--strip-corpus)">▮</span> corpus (share of dated members; hover for '
             f'numbers). Catalogued-year basis (largely print years), matching the published '
             f'report; Entry-005 display fill years excluded. The roster below uses '
             f'performance-first dating instead, so its years can sit earlier than this strip '
@@ -1405,6 +1485,35 @@ labels</a>.</p>
 </div></body></html>"""
 
 
+def render_case_index() -> str:
+    """docs/case-studies/index.html — list of research case studies."""
+    cards = "".join(
+        f'<a class="idx-card" href="{esc(c["slug"])}.html"><h3>{esc(c["rq"])} · '
+        f'{esc(c["title"])}</h3><p>{esc(c["summary"])}</p>'
+        f'<small>Built by <code>{esc(c["script"])}</code></small></a>'
+        for c in CASE_STUDIES)
+    return f"""<!doctype html>
+<html lang="en"><head>
+{page_head("Case studies", "../")}
+</head><body>
+{masthead("../", "cases")}
+<div class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a> › Case studies</nav>
+<h1>Case studies</h1>
+<p class="lede">Each case study takes one research question and shows how to answer it
+with this site: the pages to open, the characters and criticism involved, the evidence
+from the whole corpus down to single speeches, the other explanations to rule out, and an
+assessment of how strong the case is. Every new number is produced by a script in the
+repository, and no case study changes the data.</p>
+{cards}
+<p class="footer">Status labels used on these pages: <span class="status s-rec">recorded
+run</span> a number the site already shows · <span class="status s-new">new count</span> a
+number computed for the case study · <span class="status s-lead">lead, not tested</span> a
+pattern that still needs a test.</p>
+</div></body></html>
+"""
+
+
 def render_landing_page(df: pd.DataFrame, summary: dict) -> str:
     """docs/index.html — site landing (owned by stage 07 since Entry 008;
     previously a hand-maintained static file). Numbers are computed from the
@@ -1452,6 +1561,12 @@ across a century of theatre ({span}).</p>
     <p>One page per cluster: when the type emerged, its prototype candidates,
     historical profile, signatures, and every member with speech excerpts.</p>
     <span class="go">Browse the {k} clusters →</span>
+  </a>
+  <a class="entry" href="case-studies/index.html">
+    <h3>Case studies</h3>
+    <p>Worked research questions: how to use the map, cluster pages and character
+    pages to test a claim from the criticism, with every number reproducible.</p>
+    <span class="go">Read {len(CASE_STUDIES)} case stud{'y' if len(CASE_STUDIES) == 1 else 'ies'} →</span>
   </a>
   <a class="entry" href="methods.html">
     <h3>Methods &amp; labels</h3>
@@ -1757,6 +1872,9 @@ def main() -> None:
     )
     print(f"✅ index.html (landing) written")
     (out_dir / "site.css").write_text(SITE_CSS, encoding="utf-8")
+    (out_dir / "case-studies").mkdir(exist_ok=True)
+    (out_dir / "case-studies" / "index.html").write_text(render_case_index(), encoding="utf-8")
+    print(f"✅ case-studies/index.html written")
     print(f"✅ site.css written")
 
     # 3) character pages (only for characters in non-outlier clusters)

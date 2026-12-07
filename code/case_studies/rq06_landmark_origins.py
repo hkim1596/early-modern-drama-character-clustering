@@ -197,23 +197,23 @@ def histogram_svg(d, space, marks, t, w=470, h=120, bins=40):
     for k, c in enumerate(counts):
         bh = (h - pad_b - pad_t) * c / cmax
         parts.append(f"<rect x='{pad_l + k * bw:.1f}' y='{h - pad_b - bh:.1f}' "
-                     f"width='{bw - 1:.1f}' height='{bh:.1f}' fill='#cfcfd8'/>")
+                     f"width='{bw - 1:.1f}' height='{bh:.1f}' class='bin'/>")
     for j, cid in enumerate(marks):
         if cid not in set(d.character_id):
             continue
         row = d[d.character_id == cid].iloc[0]
         xx = x(row[space])
-        colour = "#5a4a8a" if j == 0 else "#b0622d"
+        mk = "m1" if j == 0 else "m2"
         parts.append(f"<line x1='{xx:.1f}' x2='{xx:.1f}' y1='{pad_t - 4 + 12 * j}' "
-                     f"y2='{h - pad_b}' stroke='{colour}' stroke-width='2'/>")
+                     f"y2='{h - pad_b}' class='{mk}' stroke-width='2'/>")
         anchor = "end" if xx > w * 0.6 else "start"
         dx = -4 if anchor == "end" else 4
         parts.append(f"<text x='{xx + dx:.1f}' y='{pad_t + 12 * j}' font-size='11' "
-                     f"text-anchor='{anchor}' fill='{colour}'>{esc(short(t, cid))}: "
+                     f"text-anchor='{anchor}' class='{mk}' stroke='none'>{esc(short(t, cid))}: "
                      f"rank {int(row[space + '_rank'])}</text>")
-    parts.append(f"<text x='{pad_l}' y='{h - 6}' font-size='10' fill='#8b8b95'>"
+    parts.append(f"<text x='{pad_l}' y='{h - 6}' font-size='10' class='faint'>"
                  f"less similar</text><text x='{w - pad_l}' y='{h - 6}' font-size='10' "
-                 f"text-anchor='end' fill='#8b8b95'>more similar</text></svg>")
+                 f"text-anchor='end' class='faint'>more similar</text></svg>")
     return "".join(parts)
 
 
@@ -232,14 +232,14 @@ def timeline_svg(t, edges):
     p = [f"<svg viewBox='0 0 {w} {h}' class='timeline' role='img'>"]
     for yy in range(1580, 1621, 10):
         p.append(f"<line x1='{x(yy):.0f}' x2='{x(yy):.0f}' y1='8' y2='{h - 24}' "
-                 f"stroke='#eeeee8'/><text x='{x(yy):.0f}' y='{h - 8}' font-size='11' "
-                 f"text-anchor='middle' fill='#8b8b95'>{yy}</text>")
+                 f"class='grid'/><text x='{x(yy):.0f}' y='{h - 8}' font-size='11' "
+                 f"text-anchor='middle' class='faint'>{yy}</text>")
     for li, lin in enumerate(lineages):
         base = row_h * li + row_h - 54
         p.append(f"<text x='8' y='{base + 4:.0f}' font-size='13' font-weight='600' "
-                 f"fill='#1b1b22'>{esc(lin)}</text>"
+                 f">{esc(lin)}</text>"
                  f"<line x1='{left - 10}' x2='{w - 20}' y1='{base}' y2='{base}' "
-                 f"stroke='#d8d8d0'/>")
+                 f"class='base'/>")
         lin_edges = [e for e in edges if e[0] == lin]
         nodes = {}
         for e in lin_edges:
@@ -254,55 +254,26 @@ def timeline_svg(t, edges):
             xa, xb = pos[e[2]], pos[e[1]]
             best = min(e[3], e[4])
             if best <= max(1, round(e[5] * .01)):
-                colour, width, dash = "#5a4a8a", 2.6, ""
+                colour, width, dash = "e-top", 2.6, ""
             elif best <= max(1, round(e[5] * .05)):
-                colour, width, dash = "#c9a227", 2, ""
+                colour, width, dash = "e-near", 2, ""
             else:
-                colour, width, dash = "#b9b9c2", 1.6, " stroke-dasharray='4 3'"
+                colour, width, dash = "e-no", 1.6, " stroke-dasharray='4 3'"
             lift = min(88, 18 + abs(xb - xa) * 0.28)
             mx = (xa + xb) / 2
             p.append(f"<path d='M{xa:.0f},{base} Q{mx:.0f},{base - 2 * lift:.0f} "
-                     f"{xb:.0f},{base}' fill='none' stroke='{colour}' "
+                     f"{xb:.0f},{base}' fill='none' class='{colour}' "
                      f"stroke-width='{width}'{dash}><title>{esc(short(t, e[2]))} to "
                      f"{esc(short(t, e[1]))}: rank {e[3]:,} play-adjusted, {e[4]:,} "
                      f"unadjusted, of {e[5]:,} earlier characters</title></path>")
         for k, c in enumerate(order):
             ly = base + 16 + 13 * (k % 3)
-            p.append(f"<circle cx='{pos[c]:.0f}' cy='{base}' r='4.5' fill='#fff' "
-                     f"stroke='#1b1b22' stroke-width='1.4'/>"
+            p.append(f"<circle cx='{pos[c]:.0f}' cy='{base}' r='4.5' class='node' "
+                     f"stroke-width='1.4'/>"
                      f"<text x='{pos[c]:.0f}' y='{ly}' font-size='11' "
                      f"text-anchor='middle'>{esc(short(t, c))}</text>")
     p.append("</svg>")
     return "".join(p)
-
-
-CSS = """
-.cs h2{margin-top:2.2em;border-top:1px solid var(--rule);padding-top:1.1em}
-.cs .finding{background:var(--accent-soft);border-left:4px solid var(--accent);
- padding:12px 16px;border-radius:6px;margin:12px 0 18px}
-.cs .status{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;
- border-radius:10px;margin-left:6px;vertical-align:2px}
-.cs .s-rec{background:#e3ebf3;color:#3c5570}.cs .s-new{background:#f5eecb;color:#7a6a2e}
-.cs .s-lead{background:#ececec;color:#55555f}
-.cs table{border-collapse:collapse;width:100%;font-size:.9rem;margin:10px 0}
-.cs th,.cs td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;
- vertical-align:top}
-.cs th{font-weight:600;color:var(--muted);font-size:.8rem}
-.cs td.num{text-align:right;font-variant-numeric:tabular-nums}
-.cs .muted{color:var(--muted)}
-.cs blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--rule);
- background:var(--card)}
-.cs blockquote cite{display:block;font-style:normal;color:var(--muted);
- font-size:.85rem;margin-top:4px}
-.cs .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cs .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:8px 0 22px}
-.cs .hgrid h4{margin:6px 0 0;font-size:.85rem;color:var(--muted);font-weight:600}
-.cs svg{width:100%;height:auto;background:var(--card);border:1px solid var(--rule);
- border-radius:6px}
-.cs details{margin:8px 0}.cs summary{cursor:pointer;color:var(--accent-ink)}
-.cs .route li{margin:4px 0}
-@media (max-width:720px){.cs .pair,.cs .hgrid{grid-template-columns:1fr}}
-"""
 
 
 def tag(kind):
@@ -384,16 +355,16 @@ def main():
         d = candidates(t, spaces, later)
         hists.append(
             f"<h3>{who(t, later)}: all {len(d):,} earlier characters</h3>"
-            f"<div class='hgrid'><div><h4>Play-adjusted</h4>"
-            f"{histogram_svg(d, 'adj', marks, t)}</div><div><h4>Unadjusted</h4>"
-            f"{histogram_svg(d, 'raw', marks, t)}</div></div>")
+            f"<div class='fig-pair'><div><h4>Play-adjusted</h4><div class='fig'>"
+            f"{histogram_svg(d, 'adj', marks, t)}</div></div><div><h4>Unadjusted</h4>"
+            f"<div class='fig'>{histogram_svg(d, 'raw', marks, t)}</div></div></div>")
 
     edges = [(r.lineage, r.later, r.earlier, r.rank_play_adjusted, r.rank_unadjusted,
               r.n_candidates) for r in R.itertuples()]
 
     body = f"""
 <div class="wrap cs">
-<p class="muted"><a href="../index.html">Home</a> › Case studies › RQ6</p>
+<nav class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Case studies</a> › RQ6</nav>
 <h1>Where do landmark characters come from?</h1>
 <p class="lede">Case study 1 · research question RQ6 · {RUN}</p>
 
@@ -463,7 +434,7 @@ Mercadore and forgives the debt rather than see him renounce his faith:
 {clus('A15519::GERONTUS')} {tag('rec')}. The two are in different clusters, but Gerontus is
 Shylock's closest earlier character in both measures {tag('new')}. Marlowe's Barabas is
 second in the unadjusted measure and 17th in the play-adjusted one.</p>
-<div class="pair">
+<div class="quote-pair">
 <blockquote>"But many of you Christians make no conscience to falsify your faith and break
 your day. I should have been paid at three months end, and now it is two year you have
 been away."<cite>Gerontus, <i>The Three Ladies of London</i> (corpus text, TCP A15519;
@@ -471,7 +442,7 @@ Lunney quotes the same lines from the edition she uses, ll. 1245-6)</cite></bloc
 <blockquote>"He hath disgraced me, and hindered me half a million, laughed at my losses,
 mocked at my gains, scorned my nation, thwarted my bargains, cooled my friends, heated mine
 enemies, and what's his reason? I am a Jew."<cite>Shylock, <i>The Merchant of Venice</i>
-3.1 (corpus text, TCP A68727; check wording and line numbers in the reference edition)</cite></blockquote>
+3.1 (corpus text, TCP A68727)</cite></blockquote>
 </div>
 
 <h3>Malevole, Macilente and Hamlet</h3>
@@ -480,7 +451,7 @@ enemies, and what's his reason? I am a Jew."<cite>Shylock, <i>The Merchant of Ve
 In the unadjusted measure Malevole's two closest earlier characters are Hamlet and Macilente,
 and his closest later characters include Flamineo, Vindice and Bosola {tag('new')}. In the
 play-adjusted measure only Macilente stays near the top (rank 3).</p>
-<div class="pair">
+<div class="quote-pair">
 <blockquote>"I'll come among you, you goatish-blooded toderers, as gum into taffeta, to fret,
 to fret."<cite>Malevole, <i>The Malcontent</i> 1.2 (corpus text, TCP A07074)</cite></blockquote>
 <blockquote>"I envy not this buffon, for indeed / Neither his fortune's nor his parts deserve
@@ -494,7 +465,7 @@ Humour</i> (corpus text, TCP A04648)</cite></blockquote>
 Hieronimo ranks 22nd of 2,111 earlier characters for Hamlet in the unadjusted measure (top
 1.1%) and 115th in the play-adjusted one (top 5.5%) {tag('new')}. He ranks third for Henry
 Chettle's Hoffman (1602), another revenger, in the unadjusted measure.</p>
-<div class="pair">
+<div class="quote-pair">
 <blockquote>"O eyes, no eyes but fountains fraught with tears, / O life, no life, but lively
 form of death: / O world, no world but mass of public wrongs."<cite>Hieronimo, <i>The
 Spanish Tragedy</i> 3.2 (corpus text, TCP A04942)</cite></blockquote>
@@ -510,15 +481,17 @@ conceit"<cite>Hamlet, <i>Hamlet</i> 2.2 (corpus text, First Folio)</cite></block
 closest of 4,343 earlier characters to Goffe's Selimus in the play-adjusted measure and
 seventh in the unadjusted one, about thirty years later {tag('new')}. Of Berek's 1580s imitators, Lodge's Sulla ranks Tamburlaine
 10th of 634 and 6th unadjusted.</p>
-<div class="pair">
+<div class="quote-pair">
 <blockquote>"I hold the Fates bound fast in iron chains, / And with my hand turn Fortune's
 wheel about"<cite>Tamburlaine, <i>1 Tamburlaine</i> 1.2 (corpus text)</cite></blockquote>
 <blockquote>"for with this hand I [move] / The wheel of Fate"<cite>Selimus, <i>The Raging
 Turk</i> (corpus text, TCP A01839; the corpus reads "I mou", cut at the line end)</cite></blockquote>
 </div>
-<p class="muted">Play quotations are given as they stand in the corpus (modernised spelling), except that words split at a line end in the transcription are rejoined (for example "Nam cion" as "nation", "Toad rers" as "toderers") and capitals are normalised.
-Act and scene come from standard editions; line numbers should be added from the edition
-chosen for the paper.</p>
+<p class="muted">Play quotations follow the corpus text (EEBO-TCP transcription, with the
+project's modernised spelling), which is the text the speech space was built from. Words
+split at a line end in the transcription are rejoined (for example "Nam cion" as "nation",
+"Toad rers" as "toderers") and capitals are normalised; nothing else is changed. Act and
+scene are given for orientation.</p>
 
 <h2>6. Criticism</h2>
 <blockquote>"It was familiar to the audience from earlier plays, including the <i>Three
@@ -549,7 +522,7 @@ marks the named ancestor and its rank.</p>
 {''.join(hists)}
 <h3>Lineage: every link in the results table, on a timeline {tag('new')}</h3>
 <p>Each arc runs from the earlier character to the later one. Purple: the earlier character is in the top 1% of candidates in at least one measure. Gold: top 5%. Grey dashes: not near the top. Hover over an arc for both ranks. Characters with the same year are nudged apart so their labels can be read.</p>
-{timeline_svg(t, edges)}
+<div class='fig'>{timeline_svg(t, edges)}</div>
 <h3>Neighbourhood: the five nearest earlier and later characters {tag('new')}</h3>
 {''.join(f'<details><summary>{who(t, c, link=False)}</summary>{nbr_table(c)}</details>' for c in LANDMARKS)}
 <h3>Speech</h3>
@@ -583,7 +556,7 @@ Malevole–Macilente (3 and 2 of 2,515)</td></tr>
 <tr><td>Not explained by author or play</td><td>Yes: different authors and plays</td></tr>
 <tr><td>Not explained by shared subject</td><td>Not checked (see part 8)</td></tr>
 <tr><td>Engages named criticism</td><td>Yes: Lunney, Bradbrook, Doran</td></tr>
-<tr><td>Quotations checked in a named edition</td><td>Not yet; corpus text only</td></tr>
+<tr><td>Quotations checked against the text analysed</td><td>Yes: all quoted from the corpus text</td></tr>
 </table>
 <p><b>Verdict:</b> strong for Shylock–Gerontus and Malevole–Macilente once the
 subject-word test is run; promising for the malcontent line; weak for Hieronimo–Hamlet as a
@@ -611,7 +584,7 @@ Robert A. Logan, <i>Shakespeare's Marlowe</i> (2007).</li>
 </div>"""
 
     page = (f"<!doctype html><html lang='en'><head>{s7.page_head('RQ6 · Where do landmark characters come from?', '../')}"
-            f"<style>{CSS}</style></head><body>{s7.masthead('../')}{body}</body></html>")
+            f"</head><body>{s7.masthead('../', 'cases')}{body}</body></html>")
     (OUT_DIR / "rq06-landmark-origins.html").write_text(page, encoding="utf-8")
     print("written", OUT_DIR / "rq06-landmark-origins.html")
 

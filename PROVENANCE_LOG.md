@@ -557,8 +557,28 @@ claim "Hamlet's #1 ancestor = Hieronimo in both spaces" does **not** reproduce o
 2026-07-07 partition data (Hieronimo ranks 22 of 2,111 unadjusted, 115 play-adjusted).
 RESEARCH_QUESTIONS.md is not edited here; that update is Heejin's call.
 
-Not done, needs approval: a "Case studies" link in the site masthead (a change to
-`code/07_generate_site.py` and a regeneration of every page).
+The "Case studies" masthead link was approved by Heejin on 2026-12-07 and is recorded in
+Entry 012. Heejin also decided that play quotations in case studies follow the corpus text.
+
+## Entry 012 — 2026-12-07: "Case studies" menu link, case-study index, shared design, system light/dark theme (approved; presentation-only)
+
+Heejin: "Add a 'Case studies' link to the site's top menu. The corpus text. General design
+changes in accordance with new case studies. Also following system light or dark theme."
+
+- `code/07_generate_site.py`: masthead gains "Case studies"; new `CASE_STUDIES` list and
+  `render_case_index()` write `docs/case-studies/index.html`; the landing page gains a
+  "Case studies" card. `SITE_CSS`: every hard-coded colour moved into CSS variables, a
+  `prefers-color-scheme: dark` palette added, and shared case-study components (finding box,
+  status labels, quotation pairs, figure frames) moved into the one stylesheet.
+- `code/case_studies/rq06_landmark_origins.py`: uses the shared styles (no page-local CSS),
+  figures take their colours from the theme, and the quotation note now states the policy:
+  play quotations follow the corpus text.
+- Regenerated with stage 07. Checked by diff: on the 6,466 character pages the only change
+  is the masthead line; on cluster pages the masthead line plus one legend swatch colour
+  (now a variable); `cluster_evidence.html` also loses one blank line, which a regeneration
+  of the unchanged code produced as well. No data, value, name or computation changed.
+- Not changed: the interactive map (`docs/interactive_clusters__archetype.html`) is written
+  by stage 06 with Plotly; it stays light and has no masthead.
 
 ---
 
