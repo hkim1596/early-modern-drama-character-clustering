@@ -118,6 +118,36 @@ def main():
                      marks={i for i, r in enumerate(R.dropna(subset=["z"]).itertuples())
                             if r.result == "recovered"})
 
+    # the table as published before 8 December 2026: holders of each type word and the verdict
+    BEFORE = {'Vice': (9, 'recovered'),
+              'clown': (27, 'recovered'),
+              'fool or jester': (15, 'recovered'),
+              'messenger (nuntius)': (23, 'recovered'),
+              'braggart': (7, 'not recovered'),
+              'malcontent': (5, 'not recovered'),
+              'gull': (3, 'too few to test'),
+              'parasite or flatterer': (19, 'not recovered'),
+              'nurse': (18, 'alike but spread across clusters'),
+              'usurer': (29, 'alike but spread across clusters'),
+              'pedant or schoolmaster': (14, 'recovered'),
+              'conjurer, magician or witch': (27, 'recovered'),
+              'ghost': (60, 'alike but spread across clusters'),
+              'bawd or courtesan': (67, 'alike but spread across clusters'),
+              'servant': (257, 'alike but spread across clusters')}
+    gained = {k: int(n) - BEFORE[k][0] for k, n in zip(R.type, R.n) if int(n) != BEFORE[k][0]}
+    assert gained == {"nurse": 1, "usurer": 1, "pedant or schoolmaster": 1, "ghost": 1, "servant": 4}, gained
+    assert all(BEFORE[k][1] == v for k, v in zip(R.type, R.result)), "a verdict changed"
+    assert n_lines == 4781 and len(T) == 6466
+    Rt = R.set_index("type")
+    assert int(Rt.top_cluster["Vice"]) == 11 and Rt.top_share["Vice"] > 0.4      # the finding's last sentence
+    assert list(rec.type) == ["Vice", "clown", "fool or jester", "messenger (nuntius)", "pedant or schoolmaster",
+                              "conjurer, magician or witch"]
+    assert all(Rt.result[k] == "not recovered" for k in ("braggart", "malcontent", "parasite or flatterer"))
+    NOTE = (f"This study reads the role lines of the catalogue. {n_lines:,} of the {len(T):,} clustered characters "
+            "now have one, where 4,655 had, and five of the fifteen type words gained holders (nurse, usurer, pedant "
+            "or schoolmaster and ghost one each, servant four). Shares, lifts and z values moved a little. The "
+            "verdict on every type is the same.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Using the period's own labels from the Wiggins catalogue,
 {len(rec)} of the {len(R[R.result != 'too few to test'])} testable stage types are recovered
@@ -127,6 +157,7 @@ malcontent and the parasite are not recovered: the people the catalogue calls by
 do not speak alike. The gull cannot be tested, because the catalogue uses the word for only
 {len(holders['gull'])} clustered characters. One result runs against the cluster names: the Vices
 of the interludes sit mainly in {clink(names, 11)}, not in {clink(names, 15)}.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ2 (status EVIDENCE):</b> "Which types named by theatre history (Vice, clown,

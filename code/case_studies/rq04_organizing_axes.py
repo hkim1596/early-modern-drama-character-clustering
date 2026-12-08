@@ -133,6 +133,23 @@ def main():
                       ref=overall_f, ref_label=f"all {overall_f:.0%}", fmt="{:.0%}")
     top_rank = {r: rank_tab[r].idxmax() for r in rank_tab.columns}
 
+    # kappa of each facet on the page as published before 8 December 2026 (its csv)
+    BEFORE = {'gender': 0.2193, 'part length (fifths)': 0.1503, 'social rank': 0.1497, 'genre': 0.1193, 'company': 0.0735, 'decade': 0.0695, 'author': 0.0568, 'play (removed by design)': 0.04}
+    Rf = R.set_index("facet")
+    assert list(R.facet) == list(BEFORE), "the order of the facets changed"
+    assert max(abs(Rf.kappa[k] - v) for k, v in BEFORE.items()) < 0.002
+    assert [int(Rf.n_known[k]) for k in ("gender", "social rank", "genre", "company", "decade")] == [3228, 2676, 5968, 4238, 6097]
+    assert int(Rf.categories["genre"]) == 39 and (lo, f"{fs.iloc[0]:.0%}") == (14, "7%")
+    NOTE = ("The labels of this study come from the catalogue records. Gender is now known for 3,228 clustered "
+            "characters (3,156 before), rank for 2,676 (2,620), genre for 5,968 (5,911), company for 4,238 (4,202) and "
+            "a date for 6,097 (6,040); there are 39 genre labels where there were 38. No kappa moved by as much as "
+            "0.002, the order of the facets is the same, and the share of women in the cluster with the fewest prints "
+            "7% for 8%. All 73 gender tags that the corrected role lists give were read: 70 are right and 3 are wrong "
+            "(a chorus tagged as a man, a captain and an apothecary tagged as women; in each the scanned role list "
+            "runs on into the next line). Of the 57 rank tags they give, 13 are wrong (in 8 the rule takes a title in "
+            "a phrase such as \"Lady Tailbush's gentleman usher\" for the part's own, in 5 the line runs on) and 9 are "
+            "doubtful. The tags are left as the rule gives them.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Once length and play are removed, the strongest
 organizing facet is gender. Social rank comes next, level with what remains of part
@@ -143,6 +160,7 @@ its gender {R.set_index('facet').loc['gender', 'neighbour_agreement']:.0%} of th
 {R.set_index('facet').loc['social rank', 'chance']:.0%}). The share of women runs from
 {fs.iloc[0]:.0%} in {clink(names, lo)} to {fs.iloc[-1]:.0%} in {clink(names, hi)}. Some part
 length remains in the space after the length correction.</div>
+{C.records_note(NOTE, now=("Gender is known for 3,228 characters and rank for 2,676",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ4 (status OPEN):</b> "Dramatic function vs social rank vs register vs genre: which

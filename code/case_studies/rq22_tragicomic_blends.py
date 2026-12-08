@@ -549,6 +549,22 @@ def main():
     assert adj["tails"]["Tragicomedy"][0] > adj["tails"]["Comedy"][0] > 0, "low-end wording"
     assert adj["tails"]["Tragicomedy"][1] > adj["tails"]["Tragedy"][1] > 0, "high-end wording"
     assert LEAN["cast"]["lo"] < 0.02 and adj["hi"] > 0.95, "interval wording"
+    # Corrected catalogue records (PROVENANCE_LOG Entry 022). Figures "before" are those of the page as published before.
+    assert (int(n_plays["Comedy"]), int(n_plays["Tragedy"]), int(n_plays["Tragicomedy"])) == (109, 63, 27)
+    assert adj["mw_c"] < 0.001 and pf(adj["mw_t"]) == "= 0.019", "the planned comparison"
+    assert adj["both_by"]["Tragicomedy"] == (21, 27) and f"{adj['p_both']:.3f}" == "0.062"
+    records_note = C.records_note(
+        "One comedy and one tragedy among these texts are now in the comparison, with their right genre and date "
+        f"({int(n_plays['Comedy'])} comedies and {int(n_plays['Tragedy'])} tragedies; 108 and 62 before). The tests fixed in "
+        "advance read the same. Many figures moved a little, and two p moved further. The wider spread of a "
+        "tragicomedy's cast against a tragedy's, the planned "
+        f"comparison, has p {pf(adj['mw_t'])} (0.006 before). The share of tragicomedies with a part in both the lowest and "
+        f"the highest tenth is {adj['both_by']['Tragicomedy'][0]} of {adj['both_by']['Tragicomedy'][1]} (22 of 27 before), and "
+        f"its p is {adj['p_both']:.3f} (0.036 before), which is no longer below 0.05; part 4 now says so. That count was added "
+        "after the results and is not one of the tests. Two other figures of the finding print differently: the "
+        "characters of one tragedy stand 0.44 apart (0.45), and the spread of a cast is 4.3 for a tragicomedy against "
+        "3.4 and 3.8 for a comedy and a tragedy (4.2 against 3.4 and 3.7). The rating is unchanged.",
+        now=("(0.45 against 0.44;", "(4.3 against 3.4 and 3.8;"))
 
     body = f"""
 <div class="finding"><b>Finding.</b> Both, at different levels. In manner of speech a
@@ -564,6 +580,7 @@ tragedy ({adj['obs_sd']:.1f} against {adj['sd_by']['Comedy'].mean():.1f} and
 low parts of a comedy, mostly clowns, and the high parts of a tragedy, mostly grieving nobles
 and romantic leads, at once. That is what Fletcher's definition of the kind allows. A third
 element exists and is small.</div>
+{records_note}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ22 (status OPEN, signal):</b> "Tragicomedy lifts ×2.1 on the Fletcherian cluster — but
@@ -660,7 +677,8 @@ together (scores below {adj['q'][0]:.1f} and above {adj['q'][1]:.1f}).</p>
 and in the highest tenth about as often as tragedy characters do; in both cases a little more
 often. A tragicomedy has the low end of a comedy and the high end of a tragedy in one cast.
 With genre labels shuffled among the plays of each decade, a share of plays with a part in
-both tenths as high as the tragicomedies' occurs with p = {adj['p_both']:.3f}.</p>
+both tenths as high as the tragicomedies' occurs with p = {adj['p_both']:.3f}, so on this count
+alone the tragicomedies are not clearly apart from the other plays.</p>
 <p>The wider spread is the planned comparison, and it holds under three checks: when one axis
 is used for all characters (tragicomedies {adj['alt']['one']['means']['Tragicomedy']:.2f},
 comedies {adj['alt']['one']['means']['Comedy']:.2f}, tragedies

@@ -706,6 +706,35 @@ def main():
     assert abs(A_raw["cos_sg_serv"][0] - A_raw["cos_sg"][0]) < 0.1 and abs(A_raw["cos_sg_high"][0] - A_raw["cos_sg"][0]) < 0.1
     assert CL.comedy.min() >= 20 and CL.tragedy.min() >= 20, "wording: the Map"
 
+    assert (nS, int(R.sum()), Y1, Y2, int(E.sum()), T.TCP[E].nunique(), int(L.sum()), T.TCP[L].nunique(), n_pairs, n_pair_plays) == \
+        (429, 2235, 1601, 1615, 2242, 157, 1887, 156, 284, 167)
+    assert (pct(eqv("raw", "genre")), pct(eqv("raw", "service")), pct(eqv("raw", "period"))) == ("88%", "77%", "75%")
+    assert (pct(eqv("adj", "service")), pct(eqv("adj", "genre")), pct(eqv("adj", "period"))) == ("80%", "55%", "54%")
+    assert (pct(p_raw["higher"]), n_pairs) == ("89%", 284)        # the summary on the index of the case studies says so
+    import json
+    in_corr = T.TCP.isin(list(json.loads(C.RECORDS.read_text(encoding="utf-8"))["corrections"])).values
+    new_serv = T[S & in_corr]
+    # read by hand on 8 December 2026 (this page's own rule; the rule of RQ4 gives other tags for six of these parts)
+    assert set(new_serv.character_id) == {
+        "A04633.2::AMBLER", "A04633.3::BROKER", "A72473.19::GENTLEMAN", "A72473.22::TRYGUST", "A72473.22::KEEP",
+        "A72473.22::PLEASANCE", "A72473.22::NEEDLE", "A72473.23::PUPPY", "A72473.23::POL-MARTEN", "A72473.23::WISPE"}
+    assert int((R & in_corr).sum()) == 44
+    assert all(T["rank"][T.character_id == c].isna().all() for c in ("A04633.2::SATAN", "A72473.11::SLUG", "A72473.23::HILTS"))
+    NOTE = (f"The rule tags {nS} parts as servants, where it tagged 419, and {int(R.sum()):,} parts of the other ranks "
+            f"(2,191). More plays have a date, so the early third of the plays now runs up to {Y1} ({int(E.sum()):,} "
+            f"parts in {T.TCP[E].nunique()} plays), where it ran up to 1600 (2,111 parts in 149 plays), and the late "
+            f"third has {int(L.sum()):,} parts in {T.TCP[L].nunique()} plays (1,841 in 150). {n_pairs} servants have a "
+            f"master who speaks in the same play (280), and {pct(p_raw['higher'])} of them score higher on the axis than "
+            f"the master (88%; to one decimal {pct(p_raw['higher'], 1)} against 88.2%). In the unadjusted space the period axis is right "
+            f"{pct(eqv('raw', 'period'))} of the time, where it was right 77%, and the genre and service axes print as "
+            f"before; in the play-adjusted space the three figures are {pct(eqv('adj', 'service'))}, "
+            f"{pct(eqv('adj', 'genre'))} and {pct(eqv('adj', 'period'))} (81%, 56% and 53%). The 54 rank tags that "
+            "this page's rule gives in the corrected texts were read. Of the 10 servant tags none is wrong and one is "
+            f"doubtful ({C.who(t, 'A72473.22::PLEASANCE')}, who is thought to be a waiting-woman and is an heiress). Of "
+            "the 44 tags of other ranks 9 are wrong (in 6 the rule takes a title in a possessive or a nickname for the "
+            "part's own; in 3 the scanned role list runs on into the next line) and 8 are doubtful. They are left as "
+            "the rule gives them. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> No. Genre is the larger difference, and the two are not
 separate. In the unadjusted space, with {nS} parts on each side, a direction tells a comedy
@@ -722,6 +751,7 @@ the strongest of the three ({pct(eqv('adj', 'service'))} against {pct(eqv('adj',
 genre and date belong to the whole play. A check added afterwards finds that the service
 direction and the genre direction lean the same way: on the genre axis a servant in a tragedy
 stands about halfway between the average tragedy part and the average comedy part.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ28 (status OPEN):</b> "Do service relations structure the space more than genre does?

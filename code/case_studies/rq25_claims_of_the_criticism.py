@@ -189,6 +189,20 @@ Proposition 10 (Whately) is read from the table of 30a: Macbeth should stand
 between centres (a low margin, more centres near) and Richard III near one.
 One pair; an illustration, not a test.
 
+Added on 8 December 2026 (not fixed in advance), when the page was computed
+again with the corrected catalogue records (PROVENANCE_LOG Entry 022)
+  The novelty of a part (test 29) rests, as in RQ13, on one random sample of
+  100 earlier parts. That is enough for a correlation over thousands of
+  parts (29a). For a single part the place among all parts depends on the
+  sample: the published page gave the Falstaff of 1 Henry IV 83%, and the
+  same rule gave 53% when the dated set changed and the sample was drawn
+  anew. Test 29b therefore also gives (i) the lowest and highest place of
+  each Falstaff text in twenty other samples (seeds 1 to 20) and (ii) its
+  place when the value is averaged exactly over all samples of 100
+  (expected_top_mean, the function used for the nearness of 29b). What the
+  page says of the novelty of a single part rests on (ii), with the range
+  (i) beside it. It no longer calls the Falstaff of 1 Henry IV novel.
+
 Usage:  python code/case_studies/rq25_claims_of_the_criticism.py
 """
 from __future__ import annotations
@@ -379,15 +393,30 @@ def main():
     gtcp = G.TCP.values
     grow = {c: i for i, c in enumerate(G.character_id)}
     rng13 = np.random.default_rng(42)               # the sample of RQ13, drawn the same way
-    nov = np.full(len(G), np.nan)
-    for i in range(len(G)):
-        pool = np.where(valid[i] & (gy >= gy[i] - 20))[0]
-        if len(pool) < 100:
-            continue
-        nov[i] = 1 - np.sort(S[i, rng13.choice(pool, 100, replace=False)])[-5:].mean()
-    G["novelty"] = nov
+    pools = [np.where(valid[i] & (gy >= gy[i] - 20))[0] for i in range(len(G))]
+
+    def nov_draw(rng_):
+        v = np.full(len(G), np.nan)
+        for i, pool in enumerate(pools):
+            if len(pool) >= 100:
+                v[i] = 1 - np.sort(S[i, rng_.choice(pool, 100, replace=False)])[-5:].mean()
+        return v
+
+    G["novelty"] = nov_draw(rng13)
     G["band5"] = G.yg // 5 * 5
-    G["nov_adj"] = G.novelty - G.groupby("band5").novelty.transform("mean")
+
+    def for_date(v):
+        v = pd.Series(v, index=G.index)
+        return (v - v.groupby(G.band5).transform("mean")).values
+
+    G["nov_adj"] = for_date(G.novelty.values)
+    # added on 8 December 2026 (see the header): twenty other samples, and the value averaged over all samples
+    NOV_OTHER = [for_date(nov_draw(np.random.default_rng(seed))) for seed in range(1, 21)]
+    G["nov_all_adj"] = for_date(np.array([1 - expected_top_mean(S[i, pool]) if len(pool) >= 100 else np.nan
+                                          for i, pool in enumerate(pools)]))
+
+    def place_of(a, i):
+        return float((a[~np.isnan(a)] < a[i]).mean())
     G = G.merge(T[["character_id", "typ_adj", "typ_pct", "lb"]], on="character_id", how="left")
     assert (G.character_id.values == np.array(list(grow))).all()
 
@@ -422,6 +451,9 @@ def main():
                         gap=float(top_gap(Ei, y, cut95)), gap_lo=float(glo), gap_hi=float(ghi),
                         n=int((~np.isnan(y[Ei])).sum()), bands=bands)
     r29["rho_len"] = float(spearmanr(E.score, np.log(E.n_words)).statistic)
+    r29["nov_all_rho"] = float(rho(Ei, G.nov_all_adj.values))
+    r29["nov_draw_agree"] = [float(spearmanr(a[~np.isnan(a)], G.nov_all_adj.values[~np.isnan(a)]).statistic)
+                             for a in [G.nov_adj.values] + NOV_OTHER]
     r29["n_scored"] = len(E)
     r29["cut95"] = cut95
     RES["29a"] = r29
@@ -448,6 +480,8 @@ def main():
                         score_pct=float((E.score < g.score).mean()),
                         typ=float(T.typ[row[cid]]), typ_pct=float(T.typ_pct[row[cid]]),
                         nov_pct=float((G.nov_adj.dropna() < g.nov_adj).mean()),
+                        nov_other=[place_of(a, grow[cid]) for a in NOV_OTHER],
+                        nov_all_pct=place_of(G.nov_all_adj.values, grow[cid]),
                         near_before=float(g.near_before), near_after=float(g.near_after),
                         gain=float(g.gain), gain_pct=float((Gs.gain < g.gain).mean())))
     RES["29b"] = dict(rows=fal, n_span=len(Gs), mean_gain=float(Gs.gain.mean()),
@@ -770,7 +804,7 @@ def main():
               "8 Martial kings & Roman gravity 1.02")
     published(13, "The corpus places a small change between about 1595 and 1603",
               "For atypicality (distance from the cluster centre) it falls at 1595",
-              "1.0% and 0.3% of the variation between characters")
+              "1.1% and 0.4% of the variation between characters")      # 1.0% and 0.3% before the records were corrected (Entry 022)
     published(14, "The first-person rate does not change with date", "cannot be computed from the corpus text")
     published(15, "exact p = 0.15")
     published(18, "he ranks 17 of 19 for range", "All 19 authors lie within 0.012 of each other",
@@ -849,8 +883,14 @@ def main():
     assert all(d["gain"] > 0 for d in fal) and RES["29b"]["share_positive"] < 0.5
     rows_29b = [(link(d["cid"]), f"{d['words']:,}", clink(names, d["cluster"]),
                  f"{d['children']} / {num(d['expected'], 1)}", pct(d["score_pct"]), pct(d["typ_pct"]),
-                 pct(d["nov_pct"]), num(d["near_before"], 3), num(d["near_after"], 3), sgn(d["gain"], 3),
+                 pct(d["nov_pct"]), f"{pct(min(d['nov_other']))} to {pct(max(d['nov_other']))}", pct(d["nov_all_pct"]),
+                 num(d["near_before"], 3), num(d["near_after"], 3), sgn(d["gain"], 3),
                  pct(d["gain_pct"])) for d in fal]
+    # wording of the Falstaff paragraph (added on 8 December 2026)
+    assert FA[F2]["nov_all_pct"] < 0.25 and pct(max(FA[F2]["nov_other"] + [FA[F2]["nov_pct"]])) == "50%"   # "not novel"
+    assert min(FA[F1]["nov_other"]) < 0.5 < max(FA[F1]["nov_other"]) and 0.5 < FA[F1]["nov_all_pct"] < 0.75   # "above the middle"
+    assert FA[F1]["typ_pct"] < 0.33 and FA[F3]["typ_pct"] < 0.33 and FA[F2]["typ_pct"] > 0.8
+    assert r29["nov_all_rho"] < n29["rho"] < -0.5 and min(r29["nov_draw_agree"]) > 0.8
     back = {d["cid"]: d for d in add["falstaff"]}
     R29c = {(d["of"], d["target"]): d for d in r29c}
     short_play = {F1: "1 Henry IV", F2: "2 Henry IV", F3: "The Merry Wives"}
@@ -1012,7 +1052,7 @@ def main():
          "isolated tenth of all characters; Hamlet, Iago and Cleopatra are in the less isolated half.", "not supported"),
         (2, "Schücking", "Parts written before 1600 and for the open playhouses sit closer to their type than later "
          "parts and parts for the indoor playhouses.", f"{rq(13)}",
-         "Distance from the cluster centre rises a little from about 1595 (0.3% of the variation between characters). "
+         "Distance from the cluster centre rises a little from about 1595 (0.4% of the variation between characters). "
          "Typicality has not been compared between kinds of playhouse.", "supported in part"),
         (3, "Schücking", "A part such as Cleopatra is made of scenes that do not agree with one another.", "",
          "Needs a vector for each scene of a part. The data hold one vector for a part.", "cannot be tested yet"),
@@ -1170,6 +1210,25 @@ def main():
     assert all(c.startswith("A11954.") for c in (F3, "A11954.32::HAMLET", "A11954.28::JULIET", "A11954.23::RICHARD"))
     assert yr("A07009") == 1604
 
+    # the dated note on the corrected catalogue records (Entry 022); the figures in brackets stood on the page
+    # as published in version 1.7.0
+    assert (r29["n_scored"], RES["29b"]["n_span"], kt["n"], kt["n_rest"]) == (3634, 1922, 21, 66)
+    assert (sgn(s13["diff"]), pv(s13["p"])) == ("+0.39", "p = 0.044") and pct(FA[F1]["nov_pct"]) == "53%"
+    assert (pct(min(FA[F1]["nov_other"])), pct(max(FA[F1]["nov_other"])), pct(FA[F1]["nov_all_pct"])) == ("37%", "82%", "68%")
+    NOTE = ("The scorecard reports the other pages as they stand after the correction. One figure in it changed (the "
+            "rise of the distance from the cluster centre is 0.4% of the variation between characters, where it was "
+            "0.3%), and no outcome changed. In the four new tests the counts moved a little: "
+            f"{r29['n_scored']:,} parts have a prototype score (3,623), {RES['29b']['n_span']:,} parts were first "
+            f"performed 1590 to 1604 (1,910), and other authors' plays of 1600 to 1608 stand {sgn(s13['diff'])} above "
+            f"those of 1590 to 1594, {pv(s13['p'])} (+0.41, p = 0.037). One statement changed. The page said that the "
+            "Falstaff of <i>1 Henry IV</i> is novel for his date (83%). That place rests on one random sample of 100 "
+            "earlier parts for each part. The sample was drawn anew because the set of dated parts changed, and his "
+            f"place is now {pct(FA[F1]['nov_pct'])}. A check added today (part 4, test 29b) shows that the place of a "
+            f"single part depends on the sample: for him between {pct(min(FA[F1]['nov_other']))} and "
+            f"{pct(max(FA[F1]['nov_other']))} in twenty other samples, and {pct(FA[F1]['nov_all_pct'])} when the value "
+            "is averaged over all samples. The page no longer calls him novel. The finding and the outcome for "
+            "proposition 29 are the same.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> The project's survey drew thirty-three propositions from
 the criticism of dramatic character. {numword[n_tested].capitalize()} have now been tested on
@@ -1191,6 +1250,7 @@ other authors' casts rise over the same years; the tragedies are not the peak an
 are not a decline. <b>Lunney:</b> her debatable characters are not less settled in
 their clusters than her complicated ones, and Faustus and Richard II are not among Hamlet's
 nearer earlier characters.</div>
+{C.records_note(NOTE, now=("That does not hold in this form",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ25 (status OPEN, toolkit ready):</b> "Which claims of 250 years of character criticism
@@ -1213,7 +1273,9 @@ Falstaff (<i>1 Henry IV</i>) and Macbeth are in the most isolated tenth of chara
 two Falstaffs stand among the earlier characters of the priest Sir John. {rq(22)} and {rq(23)}:
 how widely a cast is spread differs by genre. While the study was prepared: the dates, lengths and genres
 of the named characters and plays, and the number of parts the catalogue calls a Vice or a
-clown before 1597. Two checks in part 4 were added after the first results and are marked.</p>
+clown before 1597. Two checks in part 4 were added after the first results, and a third on
+8 December 2026, when the page was computed again with the corrected catalogue records. All three
+are marked.</p>
 
 <h2>2. Route through the site</h2>
 <ol class="route">
@@ -1315,20 +1377,34 @@ therefore records first how near a part stands to the centre of a region. It can
 a count of imitations. This qualifies the prototype score of {rq(7)}, and a note has been added
 there.</p>
 <p><b>Falstaff.</b></p>
-{table(["Part", "Words", "Cluster", "Followers found / expected", "Place of the score", "Typicality for its length", "Novelty for its date", "Nearness, 20 years before", "Nearness, 20 years after", "Gain", "Place of the gain"], rows_29b, num=(1, 3, 4, 5, 6, 7, 8, 9, 10))}
+{table(["Part", "Words", "Cluster", "Followers found / expected", "Place of the score", "Typicality for its length", "Novelty for its date", "The same in 20 other samples", "Novelty for its date, averaged over all samples", "Nearness, 20 years before", "Nearness, 20 years after", "Gain", "Place of the gain"], rows_29b, num=(1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12))}
 <p class="muted">Test 29b. Places are the share of parts with a lower value: of the
 {r29['n_scored']:,} scored parts for the score, of the parts of the same length for typicality,
 of all dated parts for novelty, and of the {RES['29b']['n_span']:,} parts first performed 1590
 to 1604 for the gain. Nearness: the mean similarity of the part to its five nearest parts in a
 sample of 100 parts of other plays from the span, averaged exactly over all such samples. Gain
 is after minus before.</p>
+<p class="muted"><b>The novelty of a single part</b> {tag('new')}. Added on 8 December 2026; not
+fixed in advance. Novelty, as the rule of this page fixed it, rests on one random sample of 100
+earlier parts for each part (the measure of {rq(13)}). Over thousands of parts this is enough:
+the places in one sample agree with the places from the value averaged over all samples (rank
+correlation {num(min(r29['nov_draw_agree']))} to {num(max(r29['nov_draw_agree']))} in twenty-one
+samples), and with the averaged value the correlation of test 29a is
+{sgn(r29['nov_all_rho'])}. For a single part the place depends on the sample. The table
+therefore adds two columns: the lowest and the highest place of the part in twenty other
+samples, and its place when the value is averaged exactly over all samples of 100.</p>
 <p>The three texts do not behave as one character. The Falstaff of <i>2 Henry IV</i> is a
 typical member of {cl(F2)} ({pct(FA[F2]['typ_pct'])} for its length), is not novel
-({pct(FA[F2]['nov_pct'])}) and has {FA[F2]['children']} followers where
-{num(FA[F2]['expected'], 1)} are expected. The Falstaff of <i>1 Henry IV</i> is untypical
-({pct(FA[F1]['typ_pct'])}), novel ({pct(FA[F1]['nov_pct'])}) and has
-{FA[F1]['children']} follower. The Falstaff of <i>The Merry Wives</i> is untypical
-({pct(FA[F3]['typ_pct'])}) and has none. So "singular" and "followed" fall on two texts of one
+({pct(FA[F2]['nov_all_pct'])} with the averaged value; in single samples his place runs from
+{pct(min(FA[F2]['nov_other']))} to {pct(max(FA[F2]['nov_other']))}) and has {FA[F2]['children']}
+followers where {num(FA[F2]['expected'], 1)} are expected. The Falstaff of <i>1 Henry IV</i> is
+untypical ({pct(FA[F1]['typ_pct'])}) and has {FA[F1]['children']} follower. This page said that
+he is novel for his date. That does not hold in this form: his place is
+{pct(FA[F1]['nov_pct'])} in the sample of this page and runs from {pct(min(FA[F1]['nov_other']))}
+to {pct(max(FA[F1]['nov_other']))} in twenty other samples. With the averaged value it is
+{pct(FA[F1]['nov_all_pct'])}, which is above the middle and well below the most novel parts.
+The Falstaff of <i>The Merry Wives</i> is
+untypical ({pct(FA[F3]['typ_pct'])}) and has none. So the untypical Falstaff and the followed Falstaff are two texts of one
 character, and the count of followers again goes with typicality.</p>
 <p>The comparison of the twenty years before with the twenty years after does not depend on
 where a part stands, because both sides are measured for the same part. Among the
@@ -1641,7 +1717,7 @@ Several of Shakespeare's plays are read in the Folio text.</li>
 <h2>9. Strength of the case</h2>
 {C.strength_table([
     ("Case list fixed by a rule", "Yes: the thirty-three propositions as the survey lists them; the characters the critics name; Shakespeare's plays grouped by the parts of Clemen's book"),
-    ("Tests fixed before they were run", "The four new tests, yes: the script with the rules was saved in the repository before the first run. Two checks were added afterwards and are marked. The scorecard reports other pages"),
+    ("Tests fixed before they were run", "The four new tests, yes: the script with the rules was saved in the repository before the first run. Two checks were added afterwards, and a third on 8 December 2026; all are marked. The scorecard reports other pages"),
     ("Result clear of chance", f"For the general test, yes: followers and typicality {sgn(a29['rho'])} ({siv(a29['lo'], a29['hi'])}). For named characters, no: three pairs, ten parts, three Falstaff texts"),
     ("Stable across clustering runs", "Typicality, margin and centres near depend on the recorded clusters. Stability uses five refits. The measure for Clemen and the ranks use no clusters"),
     ("Not explained by length, genre or period", "Values are placed among parts of the same length. The measure for Clemen allows for the lengths of the parts and the size of the cast, and it depends on the kind of play"),

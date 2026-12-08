@@ -125,6 +125,23 @@ def main():
     fig = C.bars_svg([r.label for r in R.itertuples()], [r.diff for r in R.itertuples()],
                      fmt="{:+.2f}", ref=0.0, ref_label="same distance as other parts of the same decade and length")
 
+    # Corrected catalogue records (PROVENANCE_LOG Entry 022). Figures "before" are those of the page as published before.
+    jon = A.set_index("author").loc["Jonson"]
+    assert len(A) == 8 and int((A["diff"] > 0).sum()) == 7 and jon["diff"] < 0 and int(jon.adult_plays) == 10
+    assert f"{w.pvalue:.3f}" == "0.055" and f"{jon['diff']:+.2f}" == "-0.34"
+    assert int(len(late)) == 4087 and late.TCP.nunique() == 307
+    records_note = C.records_note(
+        f"{len(late):,} clustered parts in {late.TCP.nunique()} plays are dated 1600 or later (4,030 in 300 before). "
+        "The figures of the tests fixed in advance moved a little, and the tests read the same. One follow-up check "
+        "reads differently. Within authors, Jonson now has "
+        f"{int(jon.adult_plays)} dated plays for adult companies (9 before) and his difference is &minus;{abs(jon['diff']):.2f} "
+        "(&minus;0.27 before). Seven of the eight authors still have more distant parts in their boy-company plays, but the "
+        f"signed-rank test over the eight gives p = {w.pvalue:.3f}, where the page had 0.023. The verdict no longer says "
+        "that the boy-company difference holds in three comparisons. Two figures of the finding print differently: no "
+        "cluster draws more than 28% of its post-1600 members from one marker (29%), and the difference for the boy "
+        "companies by play has p = 0.044 (0.041). The rating is unchanged.",
+        now=("No cluster draws more than 28%", "+0.10 by play, p = 0.044"))
+
     body = f"""
 <div class="finding"><b>Finding.</b> None of the four late-period markers fills a region of its
 own. No cluster draws more than {R.max_share.max():.0%} of its post-1600 members from any one
@@ -136,6 +153,7 @@ adult-company plays of the same years ({F['d_13']:+.2f} by play, p &lt; 0.001), 
 it. Parts for adult companies at indoor playhouses, parts in tragicomedies, and parts in
 Fletcher's plays are not further from earlier drama than their contemporaries. The late changes
 appear as shifts of emphasis among existing regions, not as new regions.</div>
+{records_note}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ16 (status EVIDENCE, partial):</b> "Are late-period institutional changes visible as new
@@ -220,9 +238,9 @@ difference is small (a fifth to a quarter of a standard deviation).</li>
 <li><b>Authors.</b> {n_big4} of the {len(pb_)} boy-company plays are by Jonson, Marston, Chapman
 or Middleton, alone or with others. For {n_cat} of these the site's author field is empty, and
 the name is read from the catalogue author column of the same table (the field holds a
-number for them; the metadata are left as they stand, PROVENANCE_LOG Entry 019). The follow-up check within authors points to the companies
-and not only to the writers: {int((A['diff'] > 0).sum())} of {len(A)} authors have more distant
-parts in their boy-company plays. Jonson is the exception. The rows share plays, so this
+number for them; the metadata are left as they stand, PROVENANCE_LOG Entry 019). The follow-up check within authors points the same way, less surely:
+{int((A['diff'] > 0).sum())} of {len(A)} authors have more distant parts in their boy-company
+plays, and the signed-rank test over the {len(A)} gives p = {w.pvalue:.3f}. Jonson is the exception. The rows share plays, so this
 needs a stricter test before it is relied on.</li>
 <li><b>Subject matter.</b> The boy companies staged mainly satirical comedy in these years.
 The distance may reflect that kind of play and not the fact that boys acted it.</li>
@@ -240,7 +258,7 @@ clusters, and it also shows little.</li>
     ("Independent of the cluster solution", "Yes for the distance measure"),
     ("Engages named criticism", "Yes: van Es, quoted with page"),
     ("Metadata coverage", f"Company and genre good; playhouse type {cov:.0%}"),
-], ("promising", "The negative answer (no new regions) is well supported. The boy-company difference is small but holds in three comparisons. It needs a test fixed in advance that separates company from author and from kind of play."))}
+], ("promising", "The negative answer (no new regions) is well supported. The boy-company difference is small. It holds against other parts of the same decade and against adult-company plays of the same years; within authors 7 of 8 show it, at p = 0.055. It needs a test fixed in advance that separates company from author and from kind of play."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

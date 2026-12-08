@@ -619,6 +619,23 @@ def main():
     hist_n = pl[pl.genre_class == "History"].n_small.mean()
     com_n = pl[pl.genre_class == "Comedy"].n_small.mean()
 
+    sp_ = D["share_parts"]["per"]
+    assert (f"{sp_[0]:.2f}", f"{sp_[1]:.3f}") == ("-0.09", "0.060"), sp_                       # "falls less clearly"
+    assert D["n_small"]["per"][1] < 0.001 and D["n_parts"]["per"][1] < 0.001 and D["n_small"]["per"][2] == 410
+    assert D["words"]["per"][1] > 0.05 and f"{D['share_words']['per'][1]:.3f}" == "0.022"
+    assert jd["Year, per decade"][1] < 0 < jd["Year, per decade"][2] and J["n"] == 351          # "no trend with date"
+    assert GT["n_small"]["p_dec"] < 0.001 and f"{R['company_g']['n_small']['p']:.3f}" == "0.007"
+    assert (f"{hist_n:.1f}", f"{com_n:.1f}", f"{d90.n_small.mean():.1f}", f"{d30.n_small.mean():.1f}") == ("14.9", "6.6", "11.0", "5.6")
+    NOTE = ("The plays of this study are grouped by date, genre class and company, which come from the catalogue "
+            f"records. {D['n_small']['per'][2]} plays of {Y0} to {Y1} have a date, where 403 had, and {J['n']} of them "
+            "are in the genre classes of the joint model (346). Means, shares and p values moved a little: for "
+            f"example, a history has {hist_n:.1f} small parts on average (15.3 before), and the boy companies' plays "
+            f"have fewer small parts at p {pf(R['company_g']['n_small']['p'])} (p = 0.006). One p moved across the 5% "
+            f"line: the share of parts that are small falls with date at {rho(sp_)}, p {pf(sp_[1])}, where it was "
+            "&minus;0.10, p = 0.048. The page said before, and says now, that this share falls less clearly than the "
+            "number of small parts, and not at all once genre and play length are allowed for. In the finding the "
+            "number of small parts in the 1630s prints 5.6, where it printed 5.7. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> The first claim holds for about half of the layer, and
 the second holds for genre. The parts under 150 words are {pct(n_small / n_parts)} of all
@@ -634,6 +651,7 @@ decade and genre class ({R['company']['n_small']['a']:.1f} against
 {R['company']['n_small']['b']:.1f}; p {pf(R['company_g']['n_small']['p'])}). The comparison of
 playhouses rests on {n_venue} plays. The cluster nearest to a short part follows the part's
 length, so the clusters are not evidence about what these parts do.</div>
+{C.records_note(NOTE, now=("from 11.0 to 5.6 in the 1630s",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ24 (status OPEN):</b> "The 2,299 roles under 150 words (median 79) as a layer of pure

@@ -446,20 +446,25 @@ def compute():
     t2b, _, t4b, t5b = tests_245(S2, N2, labs, Boot(pid2), (("chunked", "words"),), ("words",))
     r["twin_run"] = dict(t2=t2b, t4=t4b, t5=t5b)
 
-    # ---- texts with a wrong catalogue record (check_records.py): how many parts, and which facts they have
+    # ---- texts with a wrong catalogue record (check_records.py): how many parts, and which facts they have.
+    #      Since site version 1.8.0 the texts with the record of another work are corrected when the table is loaded
+    #      (PROVENANCE_LOG Entry 022); "left" are the texts that are recorded only.
     rc = pd.read_csv(C.OUT_DIR / "record_check.csv", dtype=str).fillna("")
     kinds = ("record of another work", "catalogue number of another entry", "role list does not fit the speakers")
     bad = {k: sorted(set(rc.text[rc.kind == k])) for k in kinds}
-    anybad = np.isin(tcp, [x for v in bad.values() for x in v])
-    wrong_decade = 0
+    done = set(rc.text[rc.status.str.startswith("corrected")])
+    left = {k: [x for x in v if x not in done] for k, v in bad.items()}
+    anyleft = np.isin(tcp, [x for v in left.values() for x in v])
+    wrong_decade = 0                    # parts that had the wrong decade of first performance before the correction
     for _, q in rc[rc.kind == "record of another work"].iterrows():
         m_ = re.search(r"first performance (\d{4})", q.what_the_source_files_show)
         if m_ and q.first_performance_in_table and int(m_.group(1)) // 10 != int(q.first_performance_in_table) // 10:
             wrong_decade += int((tcp == q.text).sum())
-    r["records"] = dict(texts={k: len(v) for k, v in bad.items()}, parts=int(anybad.sum()),
-                        parts_by_kind={k: int(np.isin(tcp, v).sum()) for k, v in bad.items()},
-                        gender=int((anybad & labs["gender"][1]).sum()), rank=int((anybad & labs["rank"][1]).sum()),
-                        author=int((anybad & labs["author"][1]).sum()), wrong_decade=wrong_decade)
+    r["records"] = dict(texts={k: len(v) for k, v in bad.items()}, left={k: len(v) for k, v in left.items()},
+                        parts=int(anyleft.sum()), parts_by_kind={k: int(np.isin(tcp, v).sum()) for k, v in bad.items()},
+                        gender=int((anyleft & labs["gender"][1]).sum()), rank=int((anyleft & labs["rank"][1]).sum()),
+                        author=int((anyleft & labs["author"][1]).sum()), wrong_decade=wrong_decade,
+                        author_unrelated=int((np.isin(tcp, left["catalogue number of another entry"]) & labs["author"][1]).sum()))
     del S2, N2
     return r
 
@@ -588,7 +593,8 @@ def main():
     au_adj = [t2[("author", (rep, "adj"))]["agree"] for rep in REPS]
     au_chance = t2[("author", ("chunked", "raw"))]["chance"]
     assert 0.085 < min(au_raw) and max(au_raw) < 0.195 and 0.045 < min(au_adj) and max(au_adj) < 0.065 and 0.03 < au_chance < 0.035
-    assert facts["gender"]["known"] == 3156 and facts["rank"]["known"] == 2610
+    assert facts["gender"]["known"] == 3228 and facts["rank"]["known"] == 2664       # 3,156 and 2,610 before the records were corrected
+    assert facts["genre"]["known"] == 5968 and facts["decade"]["known"] == 6097      # 5,911 and 6,040
 
     # ---------------- test 3
     L = r["length"]
@@ -637,7 +643,11 @@ def main():
     # ---------------- test 5
     t5 = r["t5"]
     helps = {(adj, w): read5(t5, adj, w) for adj in ADJ for w in ("words", "fixed")}
-    assert helps[("raw", "words")] == ["gender", "author", "decade"] and helps[("adj", "words")] == ["gender", "author", "decade"]
+    # before the records of 23 texts were corrected (Entry 022) the unadjusted list had gender too, on an interval on the line
+    assert helps[("raw", "words")] == ["author", "decade"] and helps[("adj", "words")] == ["gender", "author", "decade"]
+    g5raw = t5[("gender", "raw", "words")]
+    assert g5raw["lead"] > 0 and g5raw["ci"][0] < 0 < g5raw["ci"][1]                  # wording: a lead whose interval includes zero
+    assert (lim(g5raw["ci"][0]), f"{g5raw['ci'][1]:.3f}") == ("&minus;0.001", "0.012")  # the note at the top names these figures
     assert helps[("raw", "fixed")] == ["author", "decade"] and helps[("adj", "fixed")] == ["gender", "author", "decade"]
     never = [f for f in FACTS if all(f not in helps[(adj, "words")] for adj in ADJ)]
     assert never == ["rank", "genre"]
@@ -667,12 +677,12 @@ def main():
                if clear(t4[("chunked", "words", adj)][f]["ci"]) and not clear_wide(t4[("chunked", "words", adj)][f]["ci"])] + \
               [("test 5", f, adj) for adj in ADJ for f in FACTS
                if clear(t5[(f, adj, "words")]["ci"]) and not clear_wide(t5[(f, adj, "words")]["ci"])]
-    assert on_line == [("test 4", "gender", "adj"), ("test 5", "gender", "raw"), ("test 5", "author", "adj")], on_line
+    assert on_line == [("test 5", "author", "adj")], on_line            # three before the records were corrected (Entry 022)
     R4w = {adj: read4(t4[("chunked", "words", adj)], clear_wide) for adj in ADJ}
     helps_w = {adj: read5(t5, adj, "words", clear_wide) for adj in ADJ}
     assert rate([R4w[adj][0] for adj in ADJ], [helps_w[adj] for adj in ADJ]) == "strong"
     assert helps_w == {"raw": ["author", "decade"], "adj": ["gender", "decade"]}
-    assert R4w["adj"][1] == ["rank", "genre"] and R4w["adj"][2] == ["author", "decade"]
+    assert R4w == {adj: R4[("words", adj)] for adj in ADJ}             # wording: test 4 reads the same
 
     # ---------------- additions
     LA = r["length_alone"]
@@ -717,10 +727,7 @@ def main():
     helps_t = {adj: read5(twin["t5"], adj, "words") for adj in ADJ}
     for adj in ADJ:
         assert R4t[adj] == R4[("words", adj)]
-    # one reading changes, on an interval that was on the line: gender, unadjusted, in test 5
-    assert helps_t == {"raw": ["author", "decade"], "adj": ["gender", "author", "decade"]}
-    g5 = twin["t5"][("gender", "raw", "words")]["ci"]
-    assert -EDGE < g5[0] <= 0
+    assert helps_t == {adj: helps[(adj, "words")] for adj in ADJ}      # wording: test 5 reads the same
     assert rate([R4t[adj][0] for adj in ADJ], [helps_t[adj] for adj in ADJ]) == "strong"
     assert tw["parts"] == 81 and tw["first"][("chunked", "adj")] == 72
 
@@ -728,7 +735,11 @@ def main():
     rec = r["records"]
     assert rec["texts"] == {"record of another work": 16, "catalogue number of another entry": 4, "role list does not fit the speakers": 4}
     n_bad_texts = sum(rec["texts"].values())
-    assert rec["parts"] == 235 and rec["gender"] <= 2 and rec["rank"] <= 2 and rec["wrong_decade"] == 27
+    assert rec["left"] == {"record of another work": 0, "catalogue number of another entry": 4, "role list does not fit the speakers": 4}
+    n_left_texts = sum(rec["left"].values())
+    assert rec["parts_by_kind"]["record of another work"] == 117 and rec["parts"] == 118 and rec["wrong_decade"] == 27
+    assert rec["gender"] == 0 and rec["rank"] == 0 and rec["author_unrelated"] == 0
+    assert rec["parts_by_kind"]["catalogue number of another entry"] == 56
 
     # examples
     ex = r["examples"]
@@ -786,6 +797,17 @@ def main():
     D.to_csv(OUT / "rq31_representations.csv", index=False)
 
     reg = "One space, or multi-facet embeddings whose disagreements are signal?"
+    # Corrected catalogue records (Entry 022). Figures "before" are those of the page published in version 1.7.0.
+    records_note = C.records_note(
+        f"Gender is now read for {facts['gender']['known']:,} parts (3,156 before), rank for {facts['rank']['known']:,} "
+        f"(2,610), genre for {facts['genre']['known']:,} (5,911) and the decade for {facts['decade']['known']:,} (6,040). "
+        "One reading changes. In test 5, without the play adjustment, the page said that adding the two measures helps on "
+        f"gender, author and decade. It now helps on {join(helps[('raw', 'words')])} only: the interval of the lead on gender "
+        f"ran from 0.0003 to 0.013 and was marked as on the line, and it now runs from {lim(g5raw['ci'][0])} to "
+        f"{g5raw['ci'][1]:.3f}. After the play adjustment the reading is the same as before "
+        f"({join(helps[('adj', 'words')])}). Test 4 reads the same. Three intervals were on the line and one is now. "
+        "The 16 texts that carried the record of another work are no longer among the texts with a wrong record "
+        "(part 8). The rating stays strong.")
     w_only, c_only = v_raw["author"]["b"], v_raw["author"]["a"]
     helped = join(sorted(set(helps[("raw", "words")]) | set(helps[("adj", "words")]), key=FACTS.index))
     body = f"""
@@ -802,6 +824,7 @@ is not enough: of the two, the site's vectors are the better guide to what kind 
 is, and word frequencies are the better guide to who wrote it. The register's own second facet,
 a description of each part written by a language model, does not exist yet and was not
 tested.</div>
+{records_note}
 
 <h2>1. Question and claim</h2>
 <p>RQ31 (status EVIDENCE, "strategy adopted"): "{reg}"</p>
@@ -948,8 +971,8 @@ neighbours that only the site's vectors find agree more often on
 ({pct(c_only)} against {pct(w_only)}) and genre ({pct(v_raw['genre']['a'])} against
 {pct(v_raw['genre']['b'])}). After the play adjustment they are small, from
 {100 * min(abs(v_adj[f]['diff']) for f in FACTS):.1f} to
-{100 * max(abs(v_adj[f]['diff']) for f in FACTS):.1f} points, and one interval only just
-excludes zero (gender: lower limit {lim(v_adj['gender']['ci'][0])}).</p>
+{100 * max(abs(v_adj[f]['diff']) for f in FACTS):.1f} points, and the interval for gender has
+its lower limit at {lim(v_adj['gender']['ci'][0])}.</p>
 <p>The same table for the site's vectors against the whole-part vectors:</p>
 {t4_table("whole", "site's vectors", "whole-part vectors")}
 <p>Fewer neighbours are in question here (unadjusted {w_raw['n_a']:.1f} and {w_raw['n_b']:.1f}
@@ -970,18 +993,20 @@ added, with equal weight and nothing tuned.</p>
 <p>The combination helps on a fact if it is above both and the interval of its lead excludes
 zero. Unadjusted it helps on {join(helps[('raw', 'words')])}; play-adjusted on
 {join(helps[('adj', 'words')])}. On {join(never)} it does not help: unadjusted it is below the
-site's vectors alone (the intervals exclude zero), and play-adjusted it is level with them. The
-gains are small, at most {max_gain:.1f} points, and two of the six intervals only just exclude
-zero (gender unadjusted, lower limit {lim(t5[('gender', 'raw', 'words')]['ci'][0])}; author
-play-adjusted, {lim(t5[('author', 'adj', 'words')]['ci'][0])}).</p>
+site's vectors alone (the intervals exclude zero), and play-adjusted it is level with them. On
+gender without the play adjustment the two added are above both, but the interval of the lead
+includes zero ({lim(g5raw['ci'][0])} to {g5raw['ci'][1]:.3f}). The gains are small, at most
+{max_gain:.1f} points, and one of the five intervals that exclude zero only just does so (author
+play-adjusted, lower limit {lim(t5[('author', 'adj', 'words')]['ci'][0])}).</p>
 
 <h3>Additions and checks</h3>
-<p><b>Intervals on the line</b> (not fixed in advance). Three intervals above have a limit
-within {EDGE} of zero (test 4: gender, play-adjusted; test 5: gender, unadjusted, and author,
-play-adjusted), and {N_BOOT:,} resamples cannot tell such a limit from zero. If the three are counted as not excluding zero, test 4 still holds in
-both settings (play-adjusted: {join(R4w['adj'][1])} against {join(R4w['adj'][2])}), the
-combination still helps on two facts in each ({join(helps_w['raw'])} unadjusted;
-{join(helps_w['adj'])} play-adjusted), and the rating is the same.</p>
+<p><b>An interval on the line</b> (not fixed in advance). One of the intervals above that
+exclude zero has a limit within {EDGE} of zero (test 5: author, play-adjusted), and {N_BOOT:,}
+resamples cannot tell such a limit from zero. If it is counted as not excluding zero, test 4
+reads the same, the combination still helps on two facts in each setting
+({join(helps_w['raw'])} unadjusted; {join(helps_w['adj'])} play-adjusted), and the rating is
+the same. When this page was first published three intervals were on the line; the other two
+were for gender (see the note at the top of the page).</p>
 <p><b>With the word list as first fixed</b> (ten capitalised forms left out). Test 4 holds in
 both settings, the combination helps on {join(helps[('raw', 'fixed')])} unadjusted and on
 {join(helps[('adj', 'fixed')])} play-adjusted, and the rating is the same. One reading changes:
@@ -998,10 +1023,8 @@ In the tests above each text is a play of its own, and for {tw['first'][('chunke
 these {tw['parts']} parts the nearest part in the site's space is a part of a text with the
 same speeches. Tests 2, 4 and 5 were run again with such texts counted as one play
 ({tw['plays_merged']} plays in place of {tw['plays']}). No share in the tables above moves by
-more than {100 * move:.1f} point. Test 4 reads the same in both settings. In test 5 one of the
-intervals on the line now touches zero (gender, unadjusted: lower limit {lim(g5[0])}), so that
-the combination helps on {join(helps_t['raw'])} unadjusted and on {join(helps_t['adj'])}
-play-adjusted. The rating is the same. The figures are in the file.</p>
+more than {100 * move:.1f} point. Tests 4 and 5 read the same in both settings, and the rating
+is the same. The figures are in the file.</p>
 <p><b>By the length of the part</b> (not fixed in advance). Agreement of the site's vectors
 and of the word frequencies for the shortest, middle and longest third of the parts:</p>
 {table(["Fact", "Setting", f"{band_name[0]}: site's vectors", "word frequencies", f"{band_name[1]}: site's vectors", "word frequencies", f"{band_name[2]}: site's vectors", "word frequencies"], band_rows, num=tuple(range(2, 8)))}
@@ -1074,16 +1097,23 @@ spelling as well as the writer. That would raise the agreement of word frequenci
 and author for a reason that has nothing to do with character. It was not tested.</p>
 <p><b>Wrong catalogue records.</b> The check of the texts made for this study
 (<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 021) also found
-{n_bad_texts} texts whose catalogue record is wrong in some part: {rec['texts']['record of another work']}
-carry the first performance, genre and role list of another text in the same volume (13 of them
-its title too), {rec['texts']['catalogue number of another entry']} carry the role list and
-plot of an unrelated catalogue entry, and {rec['texts']['role list does not fit the speakers']}
-have a role list that does not fit their speakers. Nothing was changed for this study. These texts
-hold {rec['parts']} of the {n:,} parts. Their effect on the five facts is small. Almost none of
-these parts has a gender or a rank in this study ({rec['gender']} and {rec['rank']}), since
-their names are not found in a wrong role list, so they count as unknown. The author is not
-affected: the other text in the same volume is by the same author. The decade of first
-performance is wrong for {rec['wrong_decade']} parts.</p>
+{n_bad_texts} texts whose catalogue record is wrong in some part.
+{rec['texts']['record of another work']} of them carried the first performance, genre and role
+list of another text in the same volume (13 of them its title too). They hold
+{rec['parts_by_kind']['record of another work']} of the {n:,} parts. When this page was first
+published nothing had been changed: almost none of these parts had a gender or a rank, and
+{rec['wrong_decade']} had the wrong decade of first performance. On 8 December 2026 each of the
+{rec['texts']['record of another work']} texts was given its own record (PROVENANCE_LOG Entry
+022), and every figure on this page was computed again. The other {n_left_texts} texts are left
+as they are: {rec['left']['catalogue number of another entry']} carry the role list and plot of
+an unrelated catalogue entry, and {rec['left']['role list does not fit the speakers']} have a
+role list that does not fit their speakers. They hold {rec['parts']} parts
+({pct(rec['parts'] / n, 1)}). None of these parts has a gender or a rank in this study, since
+their names are not found in a wrong role list, so they count as unknown. The
+{rec['left']['catalogue number of another entry']} texts with an unrelated entry
+({rec['parts_by_kind']['catalogue number of another entry']} parts) have no author in the table
+either and count as unknown for author. The other fields of these eight records were not
+checked for this study.</p>
 <p><b>Facts about the play and facts about the part.</b> Author, genre and decade are the same
 for every part of a play. Gender and rank belong to the part; they are known for
 {facts['gender']['known']:,} and {facts['rank']['known']:,} of the {n:,} parts. After the play

@@ -157,6 +157,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import html
+import json
 import re
 import warnings
 
@@ -429,9 +430,8 @@ def main():
     cnt = pd.read_csv(OUT / "rq33_catalogue_counts.csv")
     tab = pd.read_csv(OUT / "rq33_catalogue_tables.csv")
     t, sp, names = C.load()
-    full = pd.read_csv(C.config.DATA_DIR / "cluster_xy_table__archetype.csv", low_memory=False,
-                       usecols=["character_id", "TCP", "brit_drama_number", "date_first_performance",
-                                "date_first_performance_brit_display", "deep_match_status"])
+    full = C.read_table(usecols=["character_id", "TCP", "brit_drama_number", "date_first_performance",
+                                 "date_first_performance_brit_display", "deep_match_status"])
     assert (full.character_id.values == t.character_id.values).all()
     SUM = ["T", "E", "P", "U"]
 
@@ -642,20 +642,32 @@ def main():
               texts_yg=int(pl7.yg.notna().sum()), undated=int(pl7.yg.isna().sum()), undated_parts=int(pl7[pl7.yg.isna()].n.sum()),
               undated_cl=int(pl7[pl7.yg.isna()].ncl.sum()), undated_texts_cl=int(((pl7.ncl > 0) & pl7.yg.isna()).sum()),
               imputed=int((pl7.perf.isna() & pl7.yg.notna()).sum()))
-    assert abs(r7["parts_perf"] - 0.829) < 0.0005, "the register's 82.9%"
+    # The register's 82.9% was the share before the catalogue records of 23 texts were corrected (PROVENANCE_LOG
+    # Entry 022): seven texts had no record then and have a date of first performance now.
+    corr = json.loads(C.RECORDS.read_text(encoding="utf-8"))["corrections"]
+    bare7 = sorted(k for k, v in corr.items() if v["kind"] == "had no record")
+    no_entry = sorted(k for k, v in corr.items() if v["catalogue_number"] is None)
+    assert len(bare7) == 7 and no_entry == ["A72473.21", "A72473.24"]
+    assert t.date_first_performance[t.TCP.isin(bare7)].notna().all()
+    r7.update(bare_parts=int(t.TCP.isin(bare7).sum()),
+              parts_perf_before=float((t.date_first_performance.notna() & ~t.TCP.isin(bare7)).mean()))
+    assert abs(r7["parts_perf_before"] - 0.829) < 0.0005, "the register's 82.9%"
+    assert round(r7["parts_perf"], 3) == 0.836 and r7["bare_parts"] == 72
     tx = t.drop_duplicates("TCP")
     und, dated = tx[tx.yg.isna()], tx[tx.yg.notna()]
     dotted = lambda d: int(d.TCP.astype(str).str.contains(r"\.").sum())
     r7.update(untitled=int((und.title.astype(str) == und.TCP.astype(str)).sum()), und_dot=dotted(und),
               dat_dot=dotted(dated), dated=len(dated))
-    NAMED7 = {"stage": ["The Broken Heart", "The Devil Is an Ass", "The Antipodes"],
+    # "The Devil Is an Ass" stood in this list until its text was given its record (Entry 022)
+    NAMED7 = {"stage": ["The Broken Heart", "Every Man in His Humour", "The Antipodes"],
               "masque": ["The Masque of Blackness", "Hymenaei", "The Magnificent Entertainment"],
               "early": ["Everyman", "The Four PP", "Calisto and Melebea"]}
     assert all(x in set(und.title.astype(str)) for v in NAMED7.values() for x in v), "titles of texts without a year"
     fpd = full.drop_duplicates("TCP").set_index("TCP")
     assert fpd.loc[und.TCP, "deep_match_status"].isna().all(), "the texts without a year are those not matched"
     imputed_set = set(pl7[pl7.perf.isna() & pl7.yg.notna()].TCP)
-    assert set(fpd.index[fpd.brit_drama_number.isna()]) == set(und.TCP) | imputed_set, "texts without a catalogue number"
+    assert set(fpd.index[fpd.brit_drama_number.isna()]) == set(und.TCP) | imputed_set | set(no_entry), "texts without a catalogue number"
+    assert not (set(no_entry) & (set(und.TCP) | imputed_set))
 
     # ------------------------------------------------------------------ evidence files
     rec = []
@@ -735,7 +747,7 @@ def main():
     assert int(co.loc["Prince's Men", "n"]) == 10 and int(co.loc["Prince's Men", "T"]) == 7
     assert 0.38 < cov_surv < 0.40 and 0.17 < cov_all < 0.19
     assert max(cov_per) < 0.62 and min(cov_per) > 0.25
-    assert r7["undated"] == 102 and r7["imputed"] == 7
+    assert r7["undated"] == 95 and r7["imputed"] == 7                   # 102 before the seven texts were given a record
 
     def published(name, *phrases):
         """Each phrase taken from a page already published must still stand on it."""
@@ -758,11 +770,27 @@ def main():
     assert DISTINCT["raw"] < DISTINCT["adj"] < 10, "wording: the ten nearest share plays"
     assert 0.12 < cov_early < 0.14 and 0.22 < cov_late < 0.24, "wording: coverage before and after 1603"
     assert max(s_hens) < 0.30 and lost_men_3_4 == 222, "wording: Henslowe's other companies"
-    assert r7["untitled"] == 51 and r7["und_dot"] == 59 and r7["dat_dot"] == 87 and r7["dated"] == 455
+    assert r7["untitled"] == 51 and r7["und_dot"] == 52 and r7["dat_dot"] == 94 and r7["dated"] == 462
 
     f = lambda c, s="S1", sp_="adj": FL[(sp_, s)][c].mean()
     fr = lambda c, sp_="adj": (min(FL[(sp_, s_)][c].mean() for s_ in ("S1", "S2", "S4")),
                                max(FL[(sp_, s_)][c].mean() for s_ in ("S1", "S2", "S4")))
+    # Corrected catalogue records (Entry 022). Figures "before" are those of the page published in version 1.7.0.
+    assert (n_num, n_dist, n_graph, n_gplays) == (453, 448, 6097, 450)
+    assert f"{f('d10'):.0f}" == "7" and 6.4 < f("d10") < 6.6 and pct(f("top3", "S3")) == "36%"
+    records_note = C.records_note(
+        "Seven of these texts had no record and so no date of first performance. They have one now: "
+        f"{pct(r7['parts_perf'], 1)} of the speaking parts belong to a text with such a date, where the register and this "
+        f"page had {pct(r7['parts_perf_before'], 1)}, and {r7['undated']} texts have no year, where the page had 102 "
+        "(part 4, test 7). <i>The Devil Is an Ass</i> is one of the seven and is no longer named among the well-known plays "
+        "without a year; <i>Every Man in His Humour</i> is named in its place. "
+        f"{n_num} of the {n_texts} texts now have a catalogue number (448 before), and the corpus holds {n_dist} different "
+        "catalogue numbers (447 before). The tests of removal were run again on "
+        f"{n_graph:,} clustered parts with a year in {n_gplays} plays (6,040 in 443 before). Their figures move by small "
+        "amounts. For example, in the finding, at the Admiral's Men's rate the part then found is among the first "
+        f"three of the full list in {pct(f('top3', 'S3'))} of cases (35% before); and in part 4 the year by which the "
+        "first tenth of a cluster's members had appeared moves by 7 years at the catalogue's rates, where the page had "
+        "6 (6.5 against 6.2). No reading changed, and the rating stays promising.")
     wig = ("Martin Wiggins, in association with Catherine Richardson, <i>British Drama 1533&ndash;1642: A "
            "Catalogue</i>, vol. I (Oxford: Oxford University Press, 2012)")
     body = f"""
@@ -786,6 +814,7 @@ the site's links no longer run from an earlier play to a later one. Loss was not
 plays of playing companies with a genre named, comedies survive far more often than histories
 ({pct(g_share['comedy'])} against {pct(g_share['history'])}). Every surviving share is an upper
 limit, because a lost play is counted only if a record names it.</div>
+{records_note}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ33 (status OPEN):</b> "How do survival bias and lost plays distort genealogies? What
@@ -911,8 +940,9 @@ catalogue lists ({pct(cov_early)} of those up to 1602 and {pct(cov_late)} of tho
 The corpus is the drama of EEBO-TCP: printed, in English, and transcribed. Plays that survive in
 manuscript, in Latin, or in a printed book that was not transcribed are outside it. The other
 {n_texts - n_num} texts of the corpus have no catalogue number in the table: the
-{r7['undated']} texts without a year described below and the {r7['imputed']} texts of the First
-Folio whose year the project supplied.</p>
+{r7['undated']} texts without a year described below, the {r7['imputed']} texts of the First
+Folio whose year the project supplied, and two late texts of Jonson that the project's catalogue
+file does not hold (<i>Mortimer His Fall</i> and <i>The Sad Shepherd</i>).</p>
 
 <h3>Was loss random?</h3>
 {table(["Test", "Group", "Entries", "Surviving", "Compared with", "Entries", "Surviving", "Periods compared", "Pooled odds ratio", "p"], t3_rows, num=(2, 3, 5, 6, 7, 8, 9))}
@@ -1062,7 +1092,10 @@ one link in {1 / d6[:, 1].mean():.0f}. Dates change fewer links than loss does.<
 
 <h3>The register's figure</h3>
 <p>Test 7. {pct(r7['parts_perf'], 1)} of the {r7['parts']:,} speaking parts belong to a text with
-a date of first performance in the project table, the register's figure. For the
+a date of first performance in the project table. The register's figure,
+{pct(r7['parts_perf_before'], 1)}, was the share until 8 December 2026, when seven texts with
+{r7['bare_parts']} parts that had no catalogue record were given their own (see the note at the
+top of the page). For the
 {r7['cl']:,} clustered parts the share is {pct(r7['cl_perf'], 1)}. {r7['texts_perf']} of the
 {r7['texts']} texts have such a date. Seven more texts, all from the First Folio, have a year of
 first performance supplied by the project. The other {r7['undated']} texts have no year of any

@@ -232,6 +232,20 @@ def main():
     tc_row = conf_share.loc["Tragicomedy"]
     hi_row = conf_share.loc["History"]
 
+    assert (len(plays), len(Tc), [int(keep[c]) for c in classes]) == (325, 5054, [147, 95, 32, 28, 23]), (len(plays), len(Tc), dict(keep[classes]))
+    assert (f"{char_acc:.0%}", f"{char_base:.0%}", f"{acc.mean():.0%}", f"{base_acc:.0%}", f"{bal.mean():.0%}", f"{null_bal.mean():.0%}",
+            f"{p_bal:.3f}", f"{auc2.mean():.2f}", f"{acc_s.mean():.0%}", f"{auc2s.mean():.2f}") == \
+        ("46%", "44%", "55%", "45%", "40%", "20%", "0.002", "0.83", "77%", "0.96")
+    assert hi_row.idxmax() == "Tragedy" and tc_row.idxmax() == "Comedy"                # the finding's last sentence
+    assert (ALT.bal > np.percentile(null_bal, 95)).all()                               # "holds for other cluster solutions"
+    assert (f"{tc_row['Comedy']:.0%}", f"{tc_row['Tragedy']:.0%}", f"{hi_row['Tragedy']:.0%}") == ("71%", "21%", "45%")
+    NOTE = (f"Two plays are added to those whose genre the study can use: {len(plays)} plays and {len(Tc):,} "
+            "characters, where there were 323 and 5,022 (one more comedy and one more tragedy). Every figure in the "
+            f"finding prints the same except the area under the curve for comedy against tragedy ({auc2.mean():.2f}; it "
+            f"was 0.82). In the table of guesses, tragicomedies are taken for comedies {tc_row['Comedy']:.0%} of the time "
+            f"(69% before) and for tragedies {tc_row['Tragedy']:.0%} (24%), and histories for tragedies "
+            f"{hi_row['Tragedy']:.0%} (44%). No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Yes, in part. One character's cluster says almost nothing
 about the genre of its play ({char_acc:.0%} correct against {char_base:.0%} for always guessing
@@ -243,6 +257,7 @@ cluster solutions. But the way a play as a whole is written predicts its genre m
 ({acc_s.mean():.0%} correct; comedy against tragedy {auc2s.mean():.2f}). Genre is partly a
 property of who is in the cast and mostly a property of the play's language. Histories are
 most often taken for tragedies, and tragicomedies for comedies.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ21 (status OPEN):</b> "Characters individually carry almost no genre signal (NMI

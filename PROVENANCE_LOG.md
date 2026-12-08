@@ -1292,6 +1292,354 @@ Batch 6 of "Make case studies for all of research questions".
   into pieces of 1,024 tokens and averages their vectors.
 - No data, value or computation of the recorded run changed.
 
+## Entry 022 — 2026-12-08: catalogue records of 23 texts corrected on loading (approved by Heejin); every case study computed again; site v1.8.0
+
+A release of its own, made after batch 6 and before batch 7 of "Make case studies for all of
+research questions". It closes item 10 of section 7.
+
+- Approval. Entry 021 recorded that 23 texts in three collected volumes are joined to the
+  wrong catalogue entry, and three courses were put to Heejin. On 2026-12-08 (12:25 UTC) he
+  chose "Correct the records after batch 6". The option read: "Each text takes the record
+  your DEEP file names, as a logged list applied on loading; clusters stay; I rerun every
+  study and report any reading or rating that changes." The approval covers these 23 texts
+  and nothing else (see "Not corrected" below).
+- What was wrong. `data/british_drama_matched_manual.xlsx` (the match file) joins each
+  catalogue entry to one text id. For 17 entries the id names the wrong item of a volume:
+  13 in A72473 and 2 in A04633 (two volumes of Jonson's *Works*) one item too high, and 2 in
+  A16527 (Alexander's *Monarchic Tragedies*) one item too low. So 16 texts carried the
+  title, date, genre, company, role list and plot of another work of the same volume, and 7
+  texts had no record, because theirs was joined to another text.
+  `data/deep_tcp_british_drama.xlsx` (the DEEP file) names the right entry for each text,
+  and the speakers of each text agree with it (`code/case_studies/check_records.py`, check
+  1; the evidence for each text is in `docs/case-studies/record_check.csv`).
+- The rule. Each of the 23 texts takes its own row of the DEEP file. (1) Every column of the
+  table that is a column of the DEEP file takes the value of that row: 119 of the table's
+  143 columns. (2) The catalogue title takes the row's `bd_title`. (3) The plot is written
+  with single spaces, as stage 02 writes every plot. (4) The marker "not in BritDrama"
+  counts as empty. (5) Three columns that record the earlier join of the entry
+  (`brit_drama_number_deep`, `deep_match_count`, `deep_match_status`) take the values of
+  the entry's row in `data/metadata.xlsx`, and three others (`stc_deep`, `TCP_deep`,
+  `EEBO`) are empty, as they are for the other items of these volumes. No value is typed by
+  hand: every value is read from the three files. `code/build_record_corrections.py` (new)
+  builds the list and stops if a check fails: the 23 texts are those of check 1; the DEEP
+  file has exactly one row for each; for the 21 texts with an entry the title, roles, plot
+  and stage directions of the DEEP row are those of the match file's entry with the same
+  number; and the same rule, applied to the texts that are joined to the right entry, gives
+  back the values that the table has.
+- The list. `data/catalogue_record_corrections.json` (new). For each text it holds the
+  title, the catalogue number, what was wrong ("carried the record of another work", 16
+  texts; "had no record", 7 texts), the record that was carried, the evidence, the source
+  row, the columns that changed and the whole record. Nothing else was written to `data/`,
+  and no source file was changed.
+- Where it is applied. `utils.apply_record_corrections` (new) is called after each reading
+  of the table: in stage 06 (`06_visualize.py`), in stage 07 (`07_generate_site.py`) and in
+  the case studies (`case_studies/common.py`: `read_table` and `load`, which can also read
+  the table without the correction, and two scripts that read the table themselves, RQ6 and
+  RQ33). The titles approved in Entry 005 (`data/manual_metadata_fills.json`) still take
+  precedence on the site.
+- Choices made within the approval. They are recorded so that Heejin can change them.
+  (1) *Mortimer His Fall* (A72473.21) and *The Sad Shepherd* (A72473.24) are not in the
+  catalogue file. Their DEEP rows carry the marker "not in BritDrama". The two texts take
+  those rows: the title, Jonson as author, 1637 as the date of first production (the rows
+  read "1637 [1595-1637]" and "1637 [c.1612-1637]"), the genres History and Comic Pastoral,
+  the company entry "Unacted", no catalogue number, no role list and no plot. Before, they
+  carried the records of the entertainment at Bolsover (1634) and of *A Tale of a Tub*
+  (1633). The other course would be to leave the two texts without a record and so without
+  a date. This is item 12 of section 7.
+  (2) Ten of the 23 texts have a title from Entry 005, and those titles stay. The titles
+  shown on the site change for the other 13 texts (67 clustered parts stood under a wrong
+  title).
+  (3) The print year follows the DEEP row as every other column does. It changes for three
+  texts: *Croesus* (A16527.1) 1604 for 1607, *Mortimer His Fall* 1640 for 1641 and *The Sad
+  Shepherd* 1641 for 1640. The studies date a text by its first performance where one is
+  given, as these three are.
+  (4) For *Pan's Anniversary* (A72473.14) the DEEP column of first performance reads "1620
+  [Jun 19(?)] [incorrect]" and the catalogue's own column reads 1621 [Jan 6]. The studies
+  read the DEEP column, as for every text, so the text is dated 1620.
+- The 23 texts (text id; catalogue number; title on the site before, if it changed, and
+  now; year of first performance before and now; clustered parts).
+  A04633.2; 1810; The Devil Is an Ass; none, now 1616; 17.
+  A04633.3; 2174; The Staple of News; 1616, now 1626; 22.
+  A16527.1; 1425; Croesus; 1607, now 1604; 12.
+  A16527.3; 1552; The Alexandraean Tragedy; 1607 both; 16.
+  A16527.4; 1553; Julius Caesar; none, now 1607; 11.
+  A72473.4; 1813; Christmas His Masque; none, now 1616; 2.
+  A72473.5; 1822; Christmas His Masque, now Lovers Made Men; 1616, now 1617; 2.
+  A72473.6; 1814; The Vision of Delight; none, now 1617; 3.
+  A72473.7; 1854; The Vision of Delight, now Pleasure Reconciled to Virtue; 1617, now 1618; 2.
+  A72473.8; 1865; Pleasure Reconciled to Virtue, now For the Honor of Wales; 1618 both; 5.
+  A72473.9; 1921; For the Honor of Wales, now News from the New World Discovered in the
+  Moon; 1618, now 1620; 5.
+  A72473.10; 1987; News from the New World, now The Gypsies Metamorphosed; 1620, now 1621; 10.
+  A72473.11; 2004; The Gypsies Metamorphosed, now The Masque of Augurs; 1621, now 1622; 6.
+  A72473.12; 2034; The Masque of Augurs, now Time Vindicated to Himself and to His Honors;
+  1622, now 1623; 0.
+  A72473.14; 1971; Pan's Anniversary; none, now 1620; 3.
+  A72473.15; 2132; Pan's Anniversary, now The Masque of Owls; 1620, now 1624; 1.
+  A72473.16; 2156; The Masque of Owls, now The Fortunate Isles and Their Union; 1624, now
+  1625; 0.
+  A72473.19; 2404; Love's Welcome at Welbeck; none, now 1633; 3.
+  A72473.20; 2439; The King's Royal Entertainment at Welbeck, now at Bolsover; 1633, now
+  1634; 4.
+  A72473.21; no entry; The King's Royal Entertainment at Bolsover, now Mortimer His Fall;
+  1634, now 1637; 1.
+  A72473.22; 2385; The Magnetic Lady; none, now 1632; 18.
+  A72473.23; 2403; The Magnetic Lady, now A Tale of a Tub; 1632, now 1633; 17.
+  A72473.24; no entry; A Tale of a Tub, now The Sad Shepherd; 1633, now 1637; 14.
+  Together 236 parts, of which 174 are clustered. Seven texts have a year of first
+  performance for the first time, and two stand in another decade (A04633.3 and A72473.9).
+  `docs/case-studies/record_check.csv` gives the same list with a column "status" and with
+  the record that each text carried.
+- What did not change (checked on the table with and without the correction). The 24
+  columns of the table that describe a part and not its text (among them the cluster, the
+  typicality, the two Map coordinates and the text of the speeches) are the same in all
+  9,638 rows. No row outside the 23 texts differs in any column. The vectors do not use the
+  catalogue. The set of 6,466 clustered parts, the cluster of every part and the two spaces
+  that the case studies build from the vectors are identical. Stages 01 to 05 were not run.
+- What changed in the table. Clustered parts with a role line: 4,781 (4,655 before). With a
+  gender tag: 3,228 (3,156; women 993 for 969, men 2,235 for 2,187). With a rank tag: 2,676
+  by the rule of RQ4 (2,620) and 2,664 as RQ30 and RQ31 count them (2,610). With a genre:
+  5,968 (5,911), under 39 labels for 38. With a company: 4,238 (4,202). With a year: 6,097
+  (6,040). Of all speaking parts, 83.6% belong to a text with a date of first performance
+  (82.9%). Texts without any year: 95 (102). Texts with a catalogue number: 453 (448), with
+  448 different numbers (447).
+- The new tags were read by hand. The gender and rank tags are made by rules from the role
+  lines, so the corrected role lists give new tags. Gender: 73 new tags; 70 are right and 3
+  are wrong (a chorus tagged as a man, A16527.1; a captain and an apothecary tagged as
+  women, A16527.3 Lysimachus and A72473.22 Item). In each the scanned role list runs on into
+  the next line. Rank, rule of RQ4: 57 new tags; 35 are right, 13 are wrong and 9 are
+  doubtful. In 8 of the 13 the rule takes a title in a possessive or a nickname for the
+  part's own ("Lady Tailbush's gentleman usher" is read as a noble); in 5 the line runs on.
+  Rank, rule of RQ28: 54 new tags; of the 10 servant tags none is wrong and one is doubtful;
+  of the 44 tags of other ranks 9 are wrong and 8 are doubtful. The tags are left as the
+  rules give them. A hand correction of single tags is not part of the approval, and the
+  same rules are applied to every text. The pages of RQ4, RQ27, RQ28 and RQ29 say so.
+- The site (stages 06 and 07 run again; presentation only). The pages of the 174 clustered
+  parts show the corrected title, catalogued year, year of first performance, genre, play
+  type, company, catalogue number and plot summary. (A character page does not show the
+  role line; the case studies read it from the table.) The rosters and the lists of typical
+  members on the cluster pages show the corrected titles and years; for example Wittipol of
+  *The Devil Is an Ass* stands at 1616 where he stood at 1631, the print year of the
+  volume. On the cluster pages no badge, no year of establishment and no prototype changed.
+  The count of dated members rose by 0 to 5 in each cluster, 57 in all. The range of years
+  of 15 clusters ends at 1640 where it ended at 1641: 29 parts of the five texts of A72473
+  that had no record were shown at the print year of the volume, 1641 (a display date of
+  Entry 005), and now stand at their year of first performance. The median of the
+  historical profile of clusters 3, 9 and 20 moved by one year. The strips of each cluster
+  page that compare its dates, genres, companies, playhouses and play types with the
+  corpus were computed again, and their figures moved by small amounts. The corpus share
+  of dated members before 1590, which those strips print, is 8% where it was 9% (8.5%
+  against 8.6%: the same 518 members among more dated members), and the share after 1625
+  is 32.3% (31.8%). The Methods page counts 6,097 dated members (6,040) and 369 characters
+  that carry a parent-volume print year as a display date (426). It says in that sentence
+  that the published report counted 6,040 before this correction, and it has a new
+  paragraph, "Corrected catalogue records". The interactive Map carries the corrected
+  titles and years. `SITE_VERSION` is 1.8.0.
+- The case studies. All 33 scripts were run again. RQ1 and RQ15 use nothing that the
+  correction changes, and their pages and tables came out the same but for the version
+  number in the top bar. Each of the other 31 pages carries a note dated 8 December 2026,
+  placed after the Finding, which says what changed on that page; `common.records_note`
+  writes it, and the page fails to build if a phrase that the note says the page now prints
+  is not on the page. Many of the earlier scripts stated results in typed sentences that no
+  check protected. For each such sentence a check was added to the script (RQ2 to RQ12,
+  RQ14, RQ17 to RQ21, RQ23, RQ24, RQ28, RQ29), so that the page cannot be built if the
+  sentence stops being true. After the run, the Finding of every page was compared word by
+  word with the published one, and every figure of a Finding that differs is named in the
+  page's note with the figure it replaces. The summaries of RQ27 and RQ28 on the index of
+  the case studies were changed to match their pages. No rating changed.
+- Two full runs. The whole rebuild (stage 07, the record check, the 33 scripts, stage 06)
+  was made twice, the second time with another hash seed of Python (`PYTHONHASHSEED=7`).
+  Every step ended without error. Of the 6,573 files of `docs/`, 6,560 are the same byte
+  for byte in the two runs; 12 pages differ only in their dated note, which was edited
+  between the runs; and the interactive Map differs only in the element id that Plotly
+  generates anew on each run. Afterwards stage 07, RQ17 and RQ27 were run once more for the
+  changes named under "Checks added". Last, RQ2, RQ17 and RQ27 were run a third time into a
+  scratch folder, with a hash seed that Python chose at random and with the change to
+  `common.py` named under "One change to the shared code"; the three pages and the three
+  tables came out the same byte for byte as the committed ones. The record check was run
+  again after two of its comments were corrected, and its table came out the same. One
+  value of `rq23_lead_and_cast.csv` in a row that
+  the correction does not touch (King John of *The Troublesome Reign*) is written as
+  −0.1023 where the published file has −0.1024. It is the last place of a rounded number,
+  and it came out as −0.1023 in the rebuilds of Entries 020 and 021 too, where the
+  published file was kept. Eight other rows of that file change with the corrected
+  records, so the file is committed as the run wrote it.
+- Readings and statements that changed. Everything else moved in a late decimal or not at
+  all; the notes on the pages give the figures.
+  RQ31 (strong). In test 5, without the play adjustment, adding the two measures no longer
+  helps on gender: the interval of the lead runs from −0.001 to 0.012, where it ran from
+  0.0003 to 0.013 and was marked as on the line. It helps on author and decade as before,
+  and after the play adjustment the reading is the same as before.
+  RQ30 (weak). The interval of the difference for gender runs from −0.012 to 0.144 (−0.002
+  to 0.157), and 95.9% of the half-samples give a difference above zero (97.6%). The words
+  "both narrowly" are taken out of the finding and the verdict.
+  RQ27 (promising). Two results on widening moved. One test fixed in advance crossed the 5%
+  line: the fall in the likeness among men's parts across the decades has p = 0.043
+  (0.069). One count added after the first results came near that line: in clusters drawn
+  from equal numbers of women's and men's parts, the kinds of women's parts rise by +0.61
+  per decade, p = 0.064 (+0.37, p = 0.270). The same count rises for men's parts (+0.53, p
+  = 0.009), and the difference between the two does not change (p = 0.75). The finding said
+  "Nothing widens between the 1580s and the 1630s". It now says that the two tests fixed in
+  advance show no widening, and that the added count rises a little for women's and for
+  men's parts alike and is near the 5% line for women's parts. The verdict on that claim
+  reads "not supported by the tests fixed in advance", and the count is recorded as a lead.
+  The readings of the other three claims and the rating are the same. This row of the table
+  was found by a screen of every changed number on every page (see "Checks added").
+  RQ16 (promising). The follow-up test within authors gives p = 0.055 (0.023); seven of the
+  eight authors still go the same way. The verdict no longer says that the boy-company
+  difference holds in three comparisons.
+  RQ22. A count added after the results, the tragicomedies with a part in both the lowest
+  and the highest tenth, is 21 of 27 (22), p = 0.062 (0.036); the page says that it is no
+  longer below 0.05. The planned comparison has p = 0.019 (0.006).
+  RQ32 (not yet testable). With other baselines of word counts the page said that p was
+  below 0.05 in every row; in two of the five rows it is now 0.055 and 0.051 (0.047 and
+  0.048). The p of the test as fixed is 0.0025 (0.005).
+  RQ13. The interval of the atypicality break ends at 1605 (1619). The two breaks explain
+  1.1% and 0.4% of the variation (1.0% and 0.3%). Five of the six names in the list of the
+  most novel characters are new. The break years and their p are the same.
+  RQ9. The interval for clowns now reaches zero (−1.8 to +0.005 years; it was −1.9 to −0.1),
+  so the finding names clowns beside revengers and messengers.
+  RQ25. The page said that the Falstaff of *1 Henry IV* is novel for his date (83%). The
+  same rule now gives 53%, and the page no longer calls him novel (see the next item).
+  RQ18. Shylock's novelty percentile is 43% where the page had 60%, though his record and
+  the parts earlier than his did not change (see the next item). No reading rested on it.
+  RQ5. The cluster whose dates differ most from those of the corpus is 20 Conjurers, witches
+  & physicians, median year 1610 (it was cluster 19, 1608). As before, no cluster differs at
+  the corrected level.
+  RQ24. The share of parts that are small falls with date at −0.09, p = 0.060 (−0.10, p =
+  0.048). The page said before, and says now, that this share falls less clearly than the
+  number of small parts.
+  RQ33 (promising). 83.6% of the parts have a date of first performance (82.9%), and 95
+  texts have no year (102). *The Devil Is an Ass* is no longer named among the well-known
+  plays without a year; *Every Man in His Humour* is named in its place. The first tenth of
+  a cluster's members moves by 7 years at the catalogue's rates (6; 6.5 against 6.2).
+  Smaller changes of a printed figure: RQ28, the servant scores higher than the master in
+  89% of 284 pairs (88% of 280; to one decimal 88.7% against 88.2%), the early third of the
+  plays runs up to 1601 (1600) and the period axis is right 75% of the time (77%); RQ12, V
+  prints 0.10 (0.11); RQ14, p = 0.66 (0.42); RQ17, Shirley within decades p = 0.041
+  (0.057), same reading, and Chapman's first cluster within decades p = 0.048 (0.051), on
+  which no statement rests; RQ21, the area under the curve 0.83 (0.82); RQ23, p < 0.001 (p
+  = 0.001); RQ20 and RQ26, Sir John is the 10th nearest of 4,407 later characters (4,350).
+  Labels that were wrong and are right: RQ7, three parts of *The Staple of News* stand at
+  1626 (1616), and Townshead is a part of *The Gypsies Metamorphosed*, 1621 (shown under
+  *News from the New World*, 1620); RQ23, Turf is the largest part of *A Tale of a Tub*,
+  1633 (shown under *The Magnetic Lady*, 1632).
+- Why a p near 0.05 fell on the other side of the line. There are two causes.
+  (1) The data of the test changed a little, and the test has no random part. RQ16: the
+  signed-rank test is over eight authors. Jonson, whose texts were corrected, has ten dated
+  plays for adult companies where he had nine: *The Devil Is an Ass* and *The Magnetic
+  Lady* are added, and *The Sad Shepherd*, which had stood under the record of *A Tale of a
+  Tub*, is taken out as unacted. His difference is −0.34 for −0.27, and he is the one
+  author who goes the other way. RQ24: the correlation is over 410 dated plays for 403.
+  (2) The random draws changed. Several studies draw all their random numbers from one
+  stream, and several use sets that depend on dates (shuffles within decades, samples of
+  earlier parts). When seven texts get a date and two another decade, every later draw of
+  the stream is another one. RQ32 and the checks within decades of RQ17: the tested
+  differences are identical, and only the shuffles differ. A figure for one part that rests
+  on a few random samples can move a long way (RQ13, RQ18, RQ25).
+  In RQ22 and RQ27 both causes act: the sets changed (one more comedy and one more tragedy;
+  72 more parts with a gender tag), and the draws are other ones. The same holds for the
+  two intervals that now reach zero (RQ9, RQ31). A p between about 0.02 and 0.10 on these
+  pages is near the line, on whichever side it prints.
+- Checks added on this day. None was fixed in advance, and each is marked so on its page.
+  RQ9: a second interval that resamples the earlier characters with all their links, where
+  the first resamples links. With it the intervals of all six types overlap.
+  RQ13: the list of the most novel characters under four other random samples. The list
+  depends on the sample; the break years do not.
+  RQ18: the table of eight famous parts gives the lowest and the highest novelty percentile
+  of five draws (for Shylock 43% to 63%). The comparison of Shakespeare's plays with the
+  others gives the same answer in all five.
+  RQ25: novelty, as that page fixed it, rests on one random sample of 100 earlier parts for
+  each part. The table of the three Falstaff texts now also gives the lowest and the highest
+  place in twenty other samples and the place when the value is averaged exactly over all
+  samples. For the Falstaff of *1 Henry IV* these are 37% to 82% and 68%; for the Falstaff
+  of *2 Henry IV* 5% to 50% and 11%. The same calculation on the table without the
+  correction gives 68% and 11% as well, and 41% to 87% for the first: the published 83% was
+  one sample among many. Over all parts one sample is enough: test 29a gives −0.61 with the
+  sample and −0.71 with the averaged value.
+  RQ27: the two counts of kinds in clusters drawn from equal numbers rest on 20 random sets
+  of clusters. The widening test is run again with ten other draws of the sets (seeds 1 to
+  10, each draw with a generator of its own, so that no other figure of the page depends on
+  the check). Women's parts: the rise runs from +0.43 to +0.73 per decade and p from 0.032
+  to 0.177, below 0.05 in 2 of the 10. Men's parts: +0.32 to +0.56, p from 0.010 to 0.139,
+  below 0.05 in 8. Women's minus men's: p from 0.397 to 0.938. The same test on the table
+  without the correction (`rq27_female_roles.py --as-first-joined`, a new switch that
+  prints the tests and writes nothing) gives for women's parts +0.27 to +0.55, p from 0.099
+  to 0.398, below 0.05 in none of the 10, and for men's parts +0.35 to +0.55, p from 0.011
+  to 0.114, below 0.05 in 6. So the corrected records, which add 24 women's parts in plays
+  of 1604 to 1633, raised the count for women's parts a little, and the draw of the sets
+  matters about as much. The page reads the count as a lead and not as a result.
+  A screen of every number. After the two full runs, every number of every case-study page
+  that differs from the published page was listed if it moved across 0.05 or 0.10, or by a
+  factor of two or more with one of the two values at or below 0.2. Forty-one such places
+  were read. Two had not been named in a note: the RQ27 count above, and one p of RQ17
+  (Chapman's first cluster within decades, 0.048 for 0.051). Both are named now.
+- One change to the shared code, on which no published figure depends.
+  `common._role_index` keeps the role list of each text, once read, for the next use. It
+  was kept by text id alone. A process that read the table first without and then with the
+  corrected records would so have used the earlier role lists of the 23 texts a second
+  time. Only `check_records.py` reads both tables in one process, and it empties the store
+  between the two readings (it still does). The fault was found in a check made by hand,
+  which counted 36 new gender tags in the 23 texts where there are 73. The lists are now
+  kept by text id and by the role list itself. With the change, both tables read in one
+  process give 4,655 role lines, 969 women's and 2,187 men's parts without the correction
+  and 4,781, 993 and 2,235 with it, the counts given above. Every text has one role list
+  in each table, so the change cannot alter a script that reads one table; the third run
+  of RQ2, RQ17 and RQ27 named above was made with it.
+- Links and appearance. All 2,122 local links and file references on the pages of
+  `docs/case-studies/` were checked; none is broken. The new table and the note of RQ27 and
+  the new paragraph of the Methods page were looked at in the light and the dark theme, and
+  the pages of Mortimer (*Mortimer His Fall*) and of Turf (*A Tale of a Tub*) in the light
+  theme.
+- One statement that was inexact when first published, found in this work and corrected.
+  RQ9 said that the intervals of the six types overlap. The Vice's interval lay below those
+  of clowns, lovers, messengers and kings then, and it lies below those of clowns and kings
+  now. The finding says so, and gives the second interval beside it. The conclusion (the
+  data do not establish a tempo of imitation for each type) and the rating are the same.
+- Not corrected, because the approval does not cover it. All of it is recorded in Entry 021
+  and in `record_check.csv`. Four texts whose roles and plot are those of an unrelated entry
+  (A01052, A07970, A12130, A12151). Four texts whose role list is a fragment or belongs to
+  another entry (A04638, A07240, A12143, A13345). Eighteen other clustered texts that have
+  no record although the catalogue has an entry for the work, joined to another printing;
+  seven of them are First Folio texts. Twelve pairs of clustered texts that print the same
+  speeches. The author's name for the 23 plays of Entry 019: those are plays by Ford,
+  Marston, Nabbes, Chapman, Shirley, Middleton and *Gorboduc*, a different set from the 23
+  texts of this entry, and Heejin decided to leave them as they are.
+- Observations, no action taken.
+  (1) Eight texts of Jonson's *Works* of 1616 (A04632.3, .5, .6, .12, .14, .20, .26 and .27;
+  97 parts, 69 of them clustered) carry the print year 1640 in the table. Each has a date of
+  first performance, so no study dates them by 1640; the catalogued year of RQ12 and the
+  Map's decades do use it.
+  (2) The four texts with an unrelated entry (A01052, A07970, A12130, A12151) are four of
+  the 23 plays of Entry 019 that have a number in place of the author's name. Their date of
+  first performance is equal to their print year (1639, 1640, 1640, 1640). A reading that
+  was not checked against the catalogue: the whole row of each in the DEEP file is shifted,
+  so that the author and the date are wrong as well as the roles and the plot.
+  (3) Four of the corrected texts now share their catalogue number with another printing of
+  the same work in the corpus: *Croesus* (A16527.1 and A16564.1), *Lovers Made Men* (A72473.5
+  and B14287), *Time Vindicated* (A72473.12 and B00230) and *The Fortunate Isles* (A72473.16
+  and A04652). That is right for two printings of one work. With the two printings of
+  *Gorboduc* there are five such pairs.
+  (4) The rules that tag gender and rank fail in two ways that the new tags show: a line of
+  a scanned role list that runs on into the next line, and a title that stands in a
+  possessive or in a nickname. The samples read for RQ27 and RQ28 measured the rate of such
+  errors in the whole corpus before this correction.
+  (5) A figure for a single part that rests on random samples of earlier parts is not
+  stable (RQ13, RQ18, RQ25). The pages now show the range or an exact average. The novelty
+  measure of RQ13 itself is unchanged.
+- Also on the branch that is merged with this release: two earlier commits of batch 7.
+  Commit `9bbaeac32` holds the rules of RQ34 to RQ37, fixed before any test, with the
+  play-order module, the module of pieces, the server script for the piece vectors and the
+  table `docs/case-studies/play_order.csv`. Commit `04541247d` holds unfinished page code
+  of RQ34. Together they add seven scripts and one table. No page of the site uses or
+  links them, and none of the scripts was run for this release. They belong to the entry
+  of that batch, which will record them.
+- Files read: the three source spreadsheets named above and the table. Nothing was written
+  to Heejin's folders. `RESEARCH_QUESTIONS.md`, which states the share of parts with a date
+  of first performance as 82.9%, is his file and is not changed.
+- No vector, no cluster and no value of the recorded run changed. The metadata of 23 texts
+  changed as approved, on loading.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
@@ -1322,12 +1670,24 @@ Batch 6 of "Make case studies for all of research questions".
    low-typicality blends" is not supported by case study RQ3 (Entry 020, observation 2)~~ —
    **resolved 2026-12-08 (Entry 021)**: Heejin chose "Reword as proposed". The sentence now
    reads "canonical protagonists are found at both ends of the scale (case study RQ3)".
-10. Catalogue records of 23 texts in three collected volumes (A72473, A04633, A16527): 16
+10. ~~Catalogue records of 23 texts in three collected volumes (A72473, A04633, A16527): 16
    carry the record of another work of the same volume and 7 have no record (Entry 021;
-   `code/case_studies/check_records.py`, `docs/case-studies/record_check.csv`). Three
-   courses were put to Heejin on 2026-12-08: correct the records by a logged list applied
-   on loading, correct the titles only, or record only. Awaiting his decision. Nothing is
-   changed.
+   `code/case_studies/check_records.py`, `docs/case-studies/record_check.csv`)~~ —
+   **resolved 2026-12-08 (Entry 022)**: Heejin chose "Correct the records after batch 6".
+   Each text takes its own row of the DEEP file, by a logged list applied on loading
+   (`data/catalogue_record_corrections.json`).
 11. Control run for case study RQ32 (`code/case_studies/rq32_control_embed.py`, on the GPU
    server; Entry 021). Not run. Whether its result file `data/rq32_control_embeddings.npz`
    (about 55 MB) is added to the repository is for Heejin to decide.
+12. *Mortimer His Fall* (A72473.21) and *The Sad Shepherd* (A72473.24) are not in the
+   catalogue file. In Entry 022 they take the rows that the DEEP file has for them (title,
+   Jonson, 1637, genre, "Unacted"; no roles, no plot). For Heejin to confirm or change; the
+   other course is to leave both without a record and without a date.
+13. Recorded in Entry 021 and Entry 022 and not corrected, because the approval of Entry 022
+   covers the 23 texts only: 4 texts with the roles and plot of an unrelated entry, 4 texts
+   with a role list that does not fit, 18 other clustered texts without a record (7 of them
+   First Folio texts), 12 pairs of texts that print the same speeches, and the print year
+   1640 carried by 8 texts of Jonson's *Works* of 1616.
+14. Gender and rank tags that the rules get wrong (Entry 022: 3 of 73 new gender tags, 13 of
+   57 new rank tags). They are left as the rules give them. A logged list of corrected tags
+   would need approval.

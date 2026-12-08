@@ -105,6 +105,20 @@ def main():
     vice_rows = [(clink(names, k), int(r.n), f"{r.share:.0%}", f"{r.lift:.1f}")
                  for k, r in V.head(8).iterrows()]
 
+    # star measure, mean chain and longest chain of each cluster on the page as published before 8 December 2026 (its csv)
+    BEFORE = {0: (0.671, 6.404, 12), 1: (0.664, 4.884, 9), 2: (0.659, 4.311, 9), 3: (0.655, 4.098, 10), 4: (0.645, 4.102, 9), 5: (0.68, 4.39, 9), 6: (0.653, 3.548, 7), 7: (0.654, 2.757, 6), 8: (0.656, 4.431, 9), 9: (0.668, 2.902, 10), 10: (0.642, 3.895, 7), 11: (0.684, 4.979, 9), 12: (0.702, 3.531, 8), 13: (0.693, 3.763, 9), 14: (0.669, 3.86, 8), 15: (0.668, 3.48, 8), 16: (0.668, 3.991, 9), 17: (0.656, 2.386, 8), 18: (0.675, 3.213, 7), 19: (0.632, 3.307, 7), 20: (0.688, 3.604, 7), 21: (0.685, 2.14, 7), 22: (0.619, 5.657, 11), 23: (0.657, 3.103, 7), 24: (0.651, 3.669, 8)}
+    Rc = R.set_index("cluster")
+    assert max(abs(Rc.gini[k] - v[0]) for k, v in BEFORE.items()) < 0.0055
+    assert max(abs(Rc.mean_chain[k] - v[1]) for k, v in BEFORE.items()) < 0.07
+    assert [k for k, v in BEFORE.items() if int(Rc.longest_chain[k]) != v[2]] == [1] and int(Rc.longest_chain[1]) == 10
+    assert (R.gini > R.null_gini).all()                                              # "every cluster is more star-like"
+    assert (int(Rs.cluster.iloc[0]), int(Rs.cluster.iloc[-1]), int(V.index[0]), int(V.index[1]), len(kids)) == (0, 21, 11, 0, 297)
+    NOTE = ("Seven texts gained a date and fourteen another year, so the graph of nearest earlier characters changed "
+            "a little. No cluster's star measure moved by more than 0.005 and no mean chain by as much as 0.07 steps; "
+            f"the longest chain of {clink(names, 1)} is 10 steps for 9. The columns headed Random come from one random "
+            "graph, which is drawn anew with the changed dates, and moved more (the mean chain by up to half a step). "
+            f"The interlude Vices have {len(kids)} descendants, where they had 294. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> The descendant graph has the same overall shape in every
 region, so the shape alone cannot tell the transmission mechanisms apart. Every cluster is
@@ -117,6 +131,7 @@ longest chains of characters each nearest to the one before (mean
 mechanism does leave a trace: the descendants of the interlude Vices are concentrated in
 {clink(names, int(V.index[0]))} and {clink(names, int(V.index[1]))}. The Vice's speech lives on
 under other labels.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ10 (status OPEN):</b> "Survey §2b catalogues the mechanisms: classical-typological

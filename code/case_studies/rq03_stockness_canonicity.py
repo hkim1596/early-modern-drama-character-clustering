@@ -136,6 +136,11 @@ def main():
                                        "A11954.32::HAMLET"]],
                       left_label="least typical", right_label="most typical")
 
+    assert len(L) == 421 and (f"{rho.statistic:.2f}", f"{rho.pvalue:.2f}") == ("0.07", "0.17")
+    NOTE = (f"One count on this page changed: {len(L)} leading parts have the catalogue's count of editions, where 414 "
+            f"had. The result of that comparison prints the same (Spearman {rho.statistic:.2f}, p = {rho.pvalue:.2f}). "
+            "No other figure and no reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Typicality works as a measure of individual
 characters, but it is not inversely related to canonicity. Leading parts are as typical as
@@ -145,6 +150,7 @@ editions before 1642 does not predict how typical its leading part is (Spearman
 register, {n_low} fall below the middle of their cluster and {9 - n_low} above it. Authors differ
 clearly. Marlowe's characters are the most typical of the eight authors tested and Jonson's
 the least. Shakespeare's are slightly above average.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ3 (status EVIDENCE):</b> "Can typicality be treated as a variable of individual

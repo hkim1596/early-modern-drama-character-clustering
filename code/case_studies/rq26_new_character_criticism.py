@@ -77,7 +77,7 @@ def main():
                   "partition")
     published(18, "he ranks 17 of 19 for range")
     published(20, "Correction, 8 December 2026", "The play's Falstaff figure is not close to Falstaff.",
-              "he is the 10th nearest of the 4,350 later characters of other plays to the Falstaff of 1 Henry IV")
+              "he is the 10th nearest of the 4,407 later characters of other plays to the Falstaff of 1 Henry IV")
     published(24, "The parts under 150 words are 34% of all speaking parts")
     published(25, "the count of followers measures how central a part is and not how much it was imitated",
               "They have not been checked against the critics' texts for this page",
@@ -219,11 +219,15 @@ def main():
         (f"{rq(20)}, as first published", "&ldquo;The play's Falstaff figure is not close to Falstaff&rdquo; "
          "(of <i>1 Sir John Oldcastle</i>).",
          f"The two Falstaffs are the 24th and the 48th of his 1,785 earlier characters, and he is the 10th "
-         f"nearest of the 4,350 later characters of other plays to the Falstaff of <i>1 Henry IV</i>. The "
+         f"nearest of the 4,407 later characters of other plays to the Falstaff of <i>1 Henry IV</i>. The "
          f"sentence is corrected. {rq(25)}"),
     ]
     n_own = sum(1 for r in changed_rows if r[0].startswith(("The register", "The cluster names")))
     assert len(changed_rows) == 9 and n_own == 5
+
+    NOTE = ("This page reports the other pages and tests nothing. One count that it gives changed: the priest Sir John "
+            "is the 10th nearest of the 4,407 later characters of other plays to the Falstaff of <i>1 Henry IV</i>, "
+            "where the page said 4,350. The ratings and the outcomes that it reports did not change.")
 
     body = f"""
 <div class="finding"><b>Finding.</b> This is a framing question, and nothing on this page is a
@@ -240,6 +244,7 @@ cannot be tested with the present data. A named character is one point, and its 
 stable. The site's Map needs three cautions that the case studies found. <b>The sources:</b>
 the register says more than one of them does. Newman asks for character criticism beyond
 Shakespeare and for more varied methods. He does not call for quantitative study.</div>
+{C.records_note(NOTE, now=("of the 4,407 later characters",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ26 (status OPEN, positioning):</b> "Can this project be the quantitative wing of the
