@@ -126,8 +126,41 @@ def load():
     A = spaces["adj"]
     spaces["centroids"] = c4.l2(np.vstack([A[t.cluster.values == k].mean(0)
                                            for k in range(lab.max() + 1)]))
-    _CACHE.update(t=t, spaces=spaces, names=names)
+    _CACHE.update(t=t, spaces=spaces, names=names, plays=docs["TCP"].values, logw=logw)
     return t, spaces, names
+
+
+def adjusted_unnormalised():
+    """The play-adjusted vectors before the last normalisation: each raw vector minus the
+    mean of the other characters of its play, with the length directions of stage 04
+    removed. Dividing each row by its length gives the site's play-adjusted space (this is
+    asserted). The length of a row says how far the part stands from the rest of its play."""
+    if "unnorm" in _CACHE:
+        return _CACHE["unnorm"]
+    t, sp, _ = load()
+    raw, plays, logw = sp["raw"], _CACHE["plays"], _CACHE["logw"]
+    v = np.empty_like(raw)
+    for p in pd.unique(plays):
+        idx = np.where(plays == p)[0]
+        if len(idx) == 1:
+            v[idx] = raw[idx]
+            continue
+        s = raw[idx].sum(0)
+        v[idx] = raw[idx] - (s[None, :] - raw[idx]) / (len(idx) - 1)
+    X = c4.l2(v).copy()
+    y = (logw - logw.mean()).astype(np.float32)
+    ws = []
+    for _ in range(config.LENGTH_DEFLATE_ROUNDS):       # the directions that stage 04 removes
+        Xc = X - X.mean(0)
+        w = np.linalg.lstsq(Xc.T @ Xc + 10.0 * np.eye(X.shape[1], dtype=np.float32), Xc.T @ y, rcond=None)[0]
+        w /= np.linalg.norm(w)
+        ws.append(w)
+        X = X - np.outer(X @ w, w)
+    Wm = np.vstack(ws)
+    u = v - (v @ Wm.T) @ Wm
+    assert np.abs(c4.l2(u) - sp["adj"]).max() < 1e-4, "un-normalised vectors do not reproduce the play-adjusted space"
+    _CACHE["unnorm"] = u
+    return u
 
 
 # ----------------------------------------------------------------------
