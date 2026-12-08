@@ -62,7 +62,8 @@ Tests fixed before any of them was run
      between the rate of name words left in a play's embedded text (1a and 1b
      together, per 1,000 words) and the play's excess (test 2), with a p from
      2,000 shuffles of the rates among plays.
-  4. The control that needs the model (not run; rules fixed now).
+  4. The control that needs the model (not run; rules fixed now; amended
+     on 2026-12-08 before any control vector existed, see below).
      Sample   the parts of Shakespeare's 38 plays and, for each, one part by
               another author from the same decade and the same tenth of part
               length (drawn without replacement, seed 2026).
@@ -124,13 +125,51 @@ Details settled when the tests were written (2026-12-08)
     * Test 3 takes the rate over the embedded text of a play's clustered
       parts, because test 2 is about those parts. The rate is 1a (all
       occurrences left, name words as collected) plus 1b.
-  Test 4. Settled before any control vector existed.
-    * The matched part comes from a text whose author field does not
-      contain the name Shakespeare at all. Parts are taken in the order of
-      the table; a part without a free candidate stays unmatched.
-    * The sample is written to docs/case-studies/rq32_control_sample.csv,
-      and rq32_control_embed.py reads it, so that both scripts use the
-      same parts.
+  Test 4, amended on 2026-12-08. No control vector existed, and tests 2 and 3
+  had not been run in any form. Three things in the rule as first fixed
+  (above) are changed, for the reasons given; the rest stands.
+    * Every part, not a sample. As first fixed, the control embedded
+      Shakespeare's parts and one matched part for each. A matched part
+      would have been in the sample without the other parts of its play, so
+      its play signal could not be measured, and measure m2 would have had
+      nothing to compare Shakespeare with. The run of July 2026 embedded all
+      9,638 parts in 5 minutes 15 seconds (PROVENANCE_LOG, commit 2c9ac1d),
+      so the control embeds every part in both versions and no sample is
+      drawn.
+    * Version (ii). As first fixed it was speech_text as it stands, which
+      differs from the embedded text by more than the names. It is now the
+      text as stage 02 has it just before it masks: the same repairs and the
+      same removal of stage directions (its functions repair_tcp and
+      strip_stage_directions), no masking. This script checks, word by
+      word, that version (ii) and the stored embedded text differ only
+      where the stored text has a placeholder. The difference between the
+      two versions is then the effect of the masking and not an upper bound.
+      The repair of abbreviation marks is run with the corpus word list only
+      (the rule stage 02 uses when the package wordfreq is absent), so that
+      the text does not depend on the machine; the check shows that this
+      reproduces the stored text.
+    * Measures. (m1) the cosine between the two versions of a part: its mean
+      for Shakespeare's clustered parts and for the other clustered parts,
+      and their difference within fifths of the rate of masked places per
+      1,000 words (a part with more names moves more), weighted by the number
+      of Shakespeare's parts in each fifth, with an interval from resampling
+      plays. (m2) the play signal of test 2 (nearest part among the 6,466
+      clustered parts, unadjusted space; the play-adjusted space beside it)
+      for each version. Leakage through names is the rise of m2 from version
+      (i) to version (ii). "More for Shakespeare" is the mean rise of his 38
+      plays minus the mean rise of the other plays with at least 5 clustered
+      parts, with the shuffle of test 2 (2,000 shuffles of the label inside
+      decades, two-sided p) and an interval from resampling plays.
+    * The check stands as fixed, now over every part: the new vector of
+      version (i) must have a cosine of at least 0.99 with the stored vector
+      for at least 95% of the parts; otherwise the control is void.
+    * Both scripts must use the same texts. This script writes a checksum of
+      both versions of every part to docs/case-studies/rq32_control_texts.csv.
+      rq32_control_embed.py builds the texts again on the server and stops
+      before it loads the model if a checksum differs.
+    * The control vectors are kept as 16-bit numbers (59 MB for both
+      versions). This script shows on the stored vectors how many nearest
+      parts change when the vectors are rounded in that way.
     * Rating once the control has been run: "promising" if the check of
       the control passes, whatever the two rises are, because recognition
       that does not depend on names stays untested; "not yet testable" if
