@@ -111,7 +111,9 @@ def volumes(folder):
 def bbox(vol, pdf, work):
     out = Path(work) / f"v{vol}.bbox.html"
     if not out.exists():
-        subprocess.run(["pdftotext", "-bbox", str(pdf), str(out)], check=True)
+        part = Path(work) / f"v{vol}.bbox.part"       # renamed when complete, so that a stopped run leaves no half file
+        subprocess.run(["pdftotext", "-bbox", str(pdf), str(part)], check=True, stderr=subprocess.DEVNULL)
+        part.rename(out)
     return out
 
 
@@ -169,7 +171,10 @@ def lines(vol, work):
                          ("R", [w for w in rest if (w[0] + w[2]) / 2 >= g])):
             for L in group_lines(sel):
                 out.append(dict(page=pi, col=col, **L))
-    pickle.dump(out, open(pk, "wb"))
+    part = Path(work) / f"v{vol}.lines.part"
+    with open(part, "wb") as fh:
+        pickle.dump(out, fh)
+    part.rename(pk)
     return out
 
 

@@ -1,0 +1,437 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ33 · How do survival bias and lost plays distort genealogies? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.6.0, 2026-12-08">v1.6.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ33</nav><h1>How do survival bias and lost plays distort genealogies?</h1><p class='lede'>Case study · research question RQ33 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq33_survival_and_lost_plays.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> A nearest earlier part on this site is the nearest earlier
+part that survives in this corpus, and this study measures what that condition costs. Wiggins's
+catalogue for 1533 to 1636 lists 2,560 dramatic works. A text survives for 45% of
+the 2,522 entries that could be read, for 26% of the plays of playing
+companies up to 1602, and for 14% of the plays of the Admiral's Men, whose plays are
+recorded in Henslowe's account book. The corpus holds 39% of the works with a
+surviving text and 18% of all the works listed. When plays are removed from the corpus
+at the catalogue's rates, a part keeps its nearest earlier part 42% of the time. The part then found was among the first
+three of the full list in 78% of cases and among the first ten in
+99%. At the Admiral's Men's rate the three figures are 14%,
+35% and 75%. The part that stands in for a removed
+predecessor belongs to the same cluster 29% of the time and has the same
+author 6% of the time. The earliest member of a cluster appears
+13 years later on average. The list of the parts with the most followers changes
+little. Dates matter less than loss: when each play's year is drawn inside its limits,
+85% of parts keep their nearest earlier part, and 8% of
+the site's links no longer run from an earlier play to a later one. Loss was not random: among the
+plays of playing companies with a genre named, comedies survive far more often than histories
+(73% against 31%). Every surviving share is an upper
+limit, because a lost play is counted only if a record names it.</div>
+
+<h2>1. Question and claim</h2>
+<p><b>RQ33 (status OPEN):</b> "How do survival bias and lost plays distort genealogies? What
+scope conditions must any influence claim carry? perf_year parseable for 82.9% of characters;
+lost-play rates by decade/company as a distortion model; also the performance-dimension scope
+conditions of toolkit prop #25 (Tribble kinesic, Deutermann intermedial)."</p>
+<p><b>What is measured.</b> (a) How much the catalogue records as lost, by period, kind of
+production and company, and how much of what survives is in the corpus. (b) Whether loss was
+random in the respects the catalogue records. (c) What a further loss of the same size does to
+the three things a reader of the site may take for a genealogy: the nearest earlier part, the
+number of followers of a part, and the first appearance of a cluster. (d) What stands in for a
+predecessor whose play is removed. (e) How much depends on the dates. The conditions that follow
+are listed in part 8.</p>
+<p class="muted">What had been seen before the tests were fixed. The totals of the count by
+volume, by decade and by three kinds of first production, and so the overall surviving shares; a
+comparison of the catalogue numbers of the corpus plays with the count; the forms in which the
+project table writes dates and the agreement of its two date sources; the titles of some plays
+without a date. From general reading: most plays named in Henslowe's diary are lost. No count by
+company or by genre had been seen, no play had been removed, and no test of part 4 had been run.
+Six things were added after the results and are marked.</p>
+
+<h2>2. Route through the site</h2>
+<ol class="route">
+<li><b>Cluster pages.</b> The roster of a cluster gives a year in which the cluster is "first
+recorded", names its earliest member, gives a year by which it is "established" (the first tenth
+of its dated members), and marks five early and typical members as prototypes. Part 4 shows how
+far the first two move when plays are lost.</li>
+<li><b>Case studies of strand B.</b> <a href="rq06-landmark-origins.html">RQ6</a>,
+<a href="rq07-prototypes-dead-ends.html">RQ7</a>, <a href="rq09-tempo-of-imitation.html">RQ9</a>,
+<a href="rq10-transmission-signatures.html">RQ10</a> and
+<a href="rq11-what-an-edge-measures.html">RQ11</a> all rest on the nearest earlier parts of a
+part. Each of their findings carries the conditions of part 8.</li>
+<li><b>Methods page.</b> It says: "Survival is not production" and "Priority is not influence".
+This study puts numbers to both sentences.</li>
+<li><b>Not on the site.</b> The site has no record of lost plays. The counts come from the
+catalogue: <a href="rq33_catalogue_counts.csv">rq33_catalogue_counts.csv</a> (by year) and
+<a href="rq33_catalogue_tables.csv">rq33_catalogue_tables.csv</a> (by period, kind of
+production, company and genre).</li>
+</ol>
+
+<h2>3. Case selection rule</h2>
+<p><b>The catalogue.</b> Martin Wiggins, in association with Catherine Richardson, <i>British Drama 1533&ndash;1642: A Catalogue</i>, vol. I (Oxford: Oxford University Press, 2012), and volumes II to IX (to 1636). Volume X (1637 to 1642) was not
+available. Every entry opens with one of three headings: TEXT when a text survives "in whole or
+part", EVIDENCE when the play is lost and known from records, EVIDENCE/TEXT in a few mixed cases.
+All 2,560 entries are counted: 1,137 TEXT, 1,380 EVIDENCE,
+5 EVIDENCE/TEXT, and 38 whose heading could not be read. A "surviving
+text" here includes a fragment. The catalogue counts every kind of dramatic work: plays, masques,
+entertainments, civic pageants, Latin plays of schools and colleges, and translations not meant
+for the stage.</p>
+<p><b>How the count was made.</b> A program read the text layer of the nine volumes
+(<code>code/case_studies/rq33_wiggins_parse.py</code>). The year is the entry's "Best Guess" or
+its plain date, and for entries with limits only it is the year of the entries before it. The
+kind of first production is read from the first words of the field ORIGINAL PRODUCTION. Only
+counts are published. No statement is made about a single entry, because the text layer is poor
+in places.</p>
+<p><b>The corpus.</b> For tests 4 to 6: the 6,040 clustered parts with a year, in
+443 plays. A part's nearest earlier parts are parts of other plays first performed in an
+earlier year, as in <a href="rq06-landmark-origins.html">RQ6</a>. Followers of a part are the
+later parts that have it among their ten nearest earlier parts, as in
+<a href="rq07-prototypes-dead-ends.html">RQ7</a>.</p>
+<p><b>The two spaces.</b> The play-adjusted space is the one the site uses. The unadjusted space
+is the embedding as it comes from the model. Tables give both.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<h3>What the catalogue records as lost</h3>
+<table><tr><th>Years</th><th class='num'>Entries</th><th class='num'>Text survives</th><th class='num'>Lost</th><th class='num'>Not read</th><th class='num'>Surviving share</th><th class='num'>Playing companies: text survives</th><th class='num'>Lost</th><th class='num'>Surviving share</th></tr><tr><td>1533&ndash;1566</td><td class='num'>440</td><td class='num'>113</td><td class='num'>311</td><td class='num'>16</td><td class='num'>27%</td><td class='num'>1</td><td class='num'>3</td><td class='num'>25%</td></tr><tr><td>1567&ndash;1589</td><td class='num'>399</td><td class='num'>127</td><td class='num'>265</td><td class='num'>7</td><td class='num'>32%</td><td class='num'>25</td><td class='num'>70</td><td class='num'>26%</td></tr><tr><td>1590&ndash;1597</td><td class='num'>256</td><td class='num'>102</td><td class='num'>154</td><td class='num'></td><td class='num'>40%</td><td class='num'>34</td><td class='num'>87</td><td class='num'>28%</td></tr><tr><td>1598&ndash;1602</td><td class='num'>284</td><td class='num'>93</td><td class='num'>191</td><td class='num'></td><td class='num'>33%</td><td class='num'>46</td><td class='num'>135</td><td class='num'>25%</td></tr><tr><td>1603&ndash;1608</td><td class='num'>210</td><td class='num'>133</td><td class='num'>77</td><td class='num'></td><td class='num'>63%</td><td class='num'>61</td><td class='num'>25</td><td class='num'>71%</td></tr><tr><td>1609&ndash;1616</td><td class='num'>222</td><td class='num'>138</td><td class='num'>84</td><td class='num'></td><td class='num'>62%</td><td class='num'>49</td><td class='num'>21</td><td class='num'>70%</td></tr><tr><td>1617&ndash;1623</td><td class='num'>267</td><td class='num'>145</td><td class='num'>120</td><td class='num'>2</td><td class='num'>55%</td><td class='num'>47</td><td class='num'>31</td><td class='num'>60%</td></tr><tr><td>1624&ndash;1631</td><td class='num'>274</td><td class='num'>138</td><td class='num'>123</td><td class='num'>13</td><td class='num'>53%</td><td class='num'>43</td><td class='num'>27</td><td class='num'>61%</td></tr><tr><td>1632&ndash;1636</td><td class='num'>208</td><td class='num'>153</td><td class='num'>55</td><td class='num'></td><td class='num'>74%</td><td class='num'>56</td><td class='num'>16</td><td class='num'>78%</td></tr><tr><td><b>All</b></td><td class='num'>2,560</td><td class='num'>1,142</td><td class='num'>1,380</td><td class='num'>38</td><td class='num'>45%</td><td class='num'>362</td><td class='num'>415</td><td class='num'>47%</td></tr></table>
+<p class="muted">Test 1. Entries by the nine volumes of the catalogue. "Text survives" counts the
+headings TEXT and EVIDENCE/TEXT. The surviving share leaves out the entries not read; with all
+of them counted as lost it is 44.6% over the nine volumes, and with all of them counted
+as surviving 46.1%. Playing companies: entries whose first production names a company
+of men or boys (777 entries).</p>
+<div class="fig"><svg viewBox='0 0 640 230' class='lines' role='img'><line x1='48' x2='390' y1='190.0' y2='190.0' class='grid'/><text x='43' y='193.5' font-size='10' text-anchor='end' class='faint'>0%</text><line x1='48' x2='390' y1='149.0' y2='149.0' class='grid'/><text x='43' y='152.5' font-size='10' text-anchor='end' class='faint'>20%</text><line x1='48' x2='390' y1='108.0' y2='108.0' class='grid'/><text x='43' y='111.5' font-size='10' text-anchor='end' class='faint'>40%</text><line x1='48' x2='390' y1='67.0' y2='67.0' class='grid'/><text x='43' y='70.5' font-size='10' text-anchor='end' class='faint'>60%</text><line x1='48' x2='390' y1='26.0' y2='26.0' class='grid'/><text x='43' y='29.5' font-size='10' text-anchor='end' class='faint'>80%</text><text x='48.0' y='204' font-size='10' text-anchor='middle' class='faint'>1530</text><text x='82.2' y='204' font-size='10' text-anchor='middle' class='faint'>1540</text><text x='116.4' y='204' font-size='10' text-anchor='middle' class='faint'>1550</text><text x='150.6' y='204' font-size='10' text-anchor='middle' class='faint'>1560</text><text x='184.8' y='204' font-size='10' text-anchor='middle' class='faint'>1570</text><text x='219.0' y='204' font-size='10' text-anchor='middle' class='faint'>1580</text><text x='253.2' y='204' font-size='10' text-anchor='middle' class='faint'>1590</text><text x='287.4' y='204' font-size='10' text-anchor='middle' class='faint'>1600</text><text x='321.6' y='204' font-size='10' text-anchor='middle' class='faint'>1610</text><text x='355.8' y='204' font-size='10' text-anchor='middle' class='faint'>1620</text><text x='390.0' y='204' font-size='10' text-anchor='middle' class='faint'>1630</text><polyline points='48.0,148.4 82.2,137.9 116.4,143.0 150.6,116.4 184.8,146.3 219.0,96.2 253.2,117.4 287.4,81.2 321.6,65.3 355.8,87.2 390.0,41.9' fill='none' class='l1' stroke-width='2'/><circle cx='48.0' cy='148.4' r='2.6' class='l1f'><title>all entries: 1530, 20%</title></circle><circle cx='82.2' cy='137.9' r='2.6' class='l1f'><title>all entries: 1540, 25%</title></circle><circle cx='116.4' cy='143.0' r='2.6' class='l1f'><title>all entries: 1550, 23%</title></circle><circle cx='150.6' cy='116.4' r='2.6' class='l1f'><title>all entries: 1560, 36%</title></circle><circle cx='184.8' cy='146.3' r='2.6' class='l1f'><title>all entries: 1570, 21%</title></circle><circle cx='219.0' cy='96.2' r='2.6' class='l1f'><title>all entries: 1580, 46%</title></circle><circle cx='253.2' cy='117.4' r='2.6' class='l1f'><title>all entries: 1590, 35%</title></circle><circle cx='287.4' cy='81.2' r='2.6' class='l1f'><title>all entries: 1600, 53%</title></circle><circle cx='321.6' cy='65.3' r='2.6' class='l1f'><title>all entries: 1610, 61%</title></circle><circle cx='355.8' cy='87.2' r='2.6' class='l1f'><title>all entries: 1620, 50%</title></circle><circle cx='390.0' cy='41.9' r='2.6' class='l1f'><title>all entries: 1630, 72%</title></circle><polyline points='184.8,178.4 219.0,80.0 253.2,139.2 287.4,86.4 321.6,41.6 355.8,81.0 390.0,26.9' fill='none' class='l2' stroke-width='2'/><circle cx='184.8' cy='178.4' r='2.6' class='l2f'><title>first production by a playing company: 1570, 6%</title></circle><circle cx='219.0' cy='80.0' r='2.6' class='l2f'><title>first production by a playing company: 1580, 54%</title></circle><circle cx='253.2' cy='139.2' r='2.6' class='l2f'><title>first production by a playing company: 1590, 25%</title></circle><circle cx='287.4' cy='86.4' r='2.6' class='l2f'><title>first production by a playing company: 1600, 51%</title></circle><circle cx='321.6' cy='41.6' r='2.6' class='l2f'><title>first production by a playing company: 1610, 72%</title></circle><circle cx='355.8' cy='81.0' r='2.6' class='l2f'><title>first production by a playing company: 1620, 53%</title></circle><circle cx='390.0' cy='26.9' r='2.6' class='l2f'><title>first production by a playing company: 1630, 80%</title></circle><line x1='394.0' y1='41.9' x2='404' y2='41.9' class='l1 lead'/><text x='408' y='45.7' font-size='11'>all entries</text><line x1='394.0' y1='26.9' x2='404' y2='26.9' class='l2 lead'/><text x='408' y='30.7' font-size='11'>first production by a playing company</text><text x='4' y='11' font-size='10' class='faint'>share with a surviving text</text><text x='219' y='223' font-size='10' text-anchor='middle' class='faint'>decade of the entry</text></svg></div>
+<p class="muted">Share of entries with a surviving text, by decade. The line for playing
+companies starts with the first decade that has 20 such entries.</p>
+<p>A text survives for 45% of the entries. The share rises from about a quarter before
+1567 to about three quarters in 1632 to 1636. For the plays of playing companies the nine periods
+of the table show two levels with a sharp step between them: 25% to
+28% in each of the four periods up to 1602 (26% together) and
+60% to 78% in each of the five from 1603
+(68% together). By decade (figure) the line is less even: 54% in
+the 1580s and 25% in the 1590s. Henslowe's account book, the main record of plays that are lost, covers 1592 to 1603
+(from general reading; not tested here). The step falls where that record ends, which fits the
+reading given below: after 1603 fewer lost plays are on record, and the shares are upper limits
+further from the truth.</p>
+<table><tr><th>Kind of first production</th><th class='num'>Entries</th><th class='num'>Text survives</th><th class='num'>Lost</th><th class='num'>Not read</th><th class='num'>Surviving share</th></tr><tr><td>Men's company</td><td class='num'>679</td><td class='num'>293</td><td class='num'>386</td><td class='num'></td><td class='num'>43%</td></tr><tr><td>Boys' company</td><td class='num'>98</td><td class='num'>69</td><td class='num'>29</td><td class='num'></td><td class='num'>70%</td></tr><tr><td>Court</td><td class='num'>264</td><td class='num'>75</td><td class='num'>189</td><td class='num'></td><td class='num'>28%</td></tr><tr><td>Civic</td><td class='num'>133</td><td class='num'>52</td><td class='num'>81</td><td class='num'></td><td class='num'>39%</td></tr><tr><td>Academic</td><td class='num'>246</td><td class='num'>131</td><td class='num'>115</td><td class='num'></td><td class='num'>53%</td></tr><tr><td>Household</td><td class='num'>99</td><td class='num'>54</td><td class='num'>45</td><td class='num'></td><td class='num'>55%</td></tr><tr><td>Other</td><td class='num'>235</td><td class='num'>105</td><td class='num'>130</td><td class='num'></td><td class='num'>45%</td></tr><tr><td>None read</td><td class='num'>806</td><td class='num'>363</td><td class='num'>405</td><td class='num'>38</td><td class='num'>47%</td></tr></table>
+<p class="muted">The kind is read from the first words of the field ORIGINAL PRODUCTION. "None
+read" mixes three things: entries that name no production, entries whose field the program did
+not read (see the check below), and entries that have no such field although another field names
+a company. An example of the third: entry 1008, <i>Crack Me This Nut</i>, a lost play of 1595
+known from Henslowe's account book (vol. III, p. 296, seen in an image of the page). In volumes
+III and IV, 66 lost entries have no field ORIGINAL PRODUCTION and
+21 of them name Henslowe in their evidence or stage history, against
+222 lost entries read as plays of men's companies. This count was added after the
+results.</p>
+<div class="fig"><svg viewBox='0 0 640 372' class='bars' role='img'><text x='244' y='20' font-size='11' text-anchor='end'>Sussex&#x27;s Men (19)</text><rect x='250.0' y='10' width='19.1' height='13' class='bin'><title>Sussex&#x27;s Men (19): 5%</title></rect><text x='244' y='38' font-size='11' text-anchor='end'>Palsgrave&#x27;s Men (12)</text><rect x='250.0' y='28' width='30.2' height='13' class='m1'><title>Palsgrave&#x27;s Men (12): 8%</title></rect><text x='244' y='56' font-size='11' text-anchor='end'>Leicester&#x27;s Men (11)</text><rect x='250.0' y='46' width='33.0' height='13' class='bin'><title>Leicester&#x27;s Men (11): 9%</title></rect><text x='244' y='74' font-size='11' text-anchor='end'>Admiral&#x27;s Men (197)</text><rect x='250.0' y='64' width='42.3' height='13' class='m1'><title>Admiral&#x27;s Men (197): 12%</title></rect><text x='244' y='92' font-size='11' text-anchor='end'>Worcester&#x27;s Men (21)</text><rect x='250.0' y='82' width='69.1' height='13' class='bin'><title>Worcester&#x27;s Men (21): 19%</title></rect><text x='244' y='110' font-size='11' text-anchor='end'>Strange&#x27;s Men (23)</text><rect x='250.0' y='100' width='94.6' height='13' class='bin'><title>Strange&#x27;s Men (23): 26%</title></rect><text x='244' y='128' font-size='11' text-anchor='end'>Prince Charles&#x27;s Men (39)</text><rect x='250.0' y='118' width='111.6' height='13' class='bin'><title>Prince Charles&#x27;s Men (39): 31%</title></rect><text x='244' y='146' font-size='11' text-anchor='end'>Queen&#x27;s Men (18)</text><rect x='250.0' y='136' width='181.3' height='13' class='bin'><title>Queen&#x27;s Men (18): 50%</title></rect><text x='244' y='164' font-size='11' text-anchor='end'>Pembroke&#x27;s Men (13)</text><rect x='250.0' y='154' width='195.3' height='13' class='bin'><title>Pembroke&#x27;s Men (13): 54%</title></rect><text x='244' y='182' font-size='11' text-anchor='end'>Lady Elizabeth&#x27;s Men (31)</text><rect x='250.0' y='172' width='210.6' height='13' class='bin'><title>Lady Elizabeth&#x27;s Men (31): 58%</title></rect><text x='244' y='200' font-size='11' text-anchor='end'>Children of the Chapel (19)</text><rect x='250.0' y='190' width='229.1' height='13' class='bin'><title>Children of the Chapel (19): 63%</title></rect><text x='244' y='218' font-size='11' text-anchor='end'>Children of Paul&#x27;s (36)</text><rect x='250.0' y='208' width='241.8' height='13' class='bin'><title>Children of Paul&#x27;s (36): 67%</title></rect><text x='244' y='236' font-size='11' text-anchor='end'>Prince&#x27;s Men (10)</text><rect x='250.0' y='226' width='253.9' height='13' class='m1'><title>Prince&#x27;s Men (10): 70%</title></rect><text x='244' y='254' font-size='11' text-anchor='end'>Chamberlain&#x27;s Men (30)</text><rect x='250.0' y='244' width='266.0' height='13' class='m1'><title>Chamberlain&#x27;s Men (30): 73%</title></rect><text x='244' y='272' font-size='11' text-anchor='end'>King&#x27;s Men (133)</text><rect x='250.0' y='262' width='272.7' height='13' class='m1'><title>King&#x27;s Men (133): 75%</title></rect><text x='244' y='290' font-size='11' text-anchor='end'>King&#x27;s Revels Company (15)</text><rect x='250.0' y='280' width='314.3' height='13' class='bin'><title>King&#x27;s Revels Company (15): 87%</title></rect><text x='244' y='308' font-size='11' text-anchor='end'>Children of the Queen&#x27;s Revels (25)</text><rect x='250.0' y='298' width='319.1' height='13' class='bin'><title>Children of the Queen&#x27;s Revels (25): 88%</title></rect><text x='244' y='326' font-size='11' text-anchor='end'>Queen Henrietta&#x27;s Men (42)</text><rect x='250.0' y='316' width='319.5' height='13' class='bin'><title>Queen Henrietta&#x27;s Men (42): 88%</title></rect><text x='244' y='344' font-size='11' text-anchor='end'>Queen Anne&#x27;s Men (17)</text><rect x='250.0' y='334' width='320.0' height='13' class='bin'><title>Queen Anne&#x27;s Men (17): 88%</title></rect><text x='273.1' y='20' font-size='10' class='faint halo'>5%</text><text x='284.2' y='38' font-size='10' class='faint halo'>8%</text><text x='287.0' y='56' font-size='10' class='faint halo'>9%</text><text x='296.3' y='74' font-size='10' class='faint halo'>12%</text><text x='323.1' y='92' font-size='10' class='faint halo'>19%</text><text x='348.6' y='110' font-size='10' class='faint halo'>26%</text><text x='365.6' y='128' font-size='10' class='faint halo'>31%</text><text x='435.3' y='146' font-size='10' class='faint halo'>50%</text><text x='449.3' y='164' font-size='10' class='faint halo'>54%</text><text x='464.6' y='182' font-size='10' class='faint halo'>58%</text><text x='483.1' y='200' font-size='10' class='faint halo'>63%</text><text x='495.8' y='218' font-size='10' class='faint halo'>67%</text><text x='507.9' y='236' font-size='10' class='faint halo'>70%</text><text x='520.0' y='254' font-size='10' class='faint halo'>73%</text><text x='526.7' y='272' font-size='10' class='faint halo'>75%</text><text x='568.3' y='290' font-size='10' class='faint halo'>87%</text><text x='573.1' y='308' font-size='10' class='faint halo'>88%</text><text x='573.5' y='326' font-size='10' class='faint halo'>88%</text><text x='574.0' y='344' font-size='10' class='faint halo'>88%</text></svg></div>
+<p class="muted">Surviving share by company, for companies with at least 10 entries (number of
+entries in brackets). The Admiral's Men with its later names and the Chamberlain's and King's
+Men are marked.</p>
+<p>The companies differ more than the periods do. Of the 219 plays of the Admiral's Men and
+its later names (Prince Henry's Men, the Palsgrave's Men) 14% survive. Of the 163
+plays of the Chamberlain's Men and King's Men 75% survive. The first company has an
+account book, Henslowe's diary, which names its plays as they were bought. The second has none,
+so its lost plays are known only where some other record happens to name them. The difference
+between the two is in the first place a difference of records. Three other companies that played
+for Henslowe (from general reading), Sussex's, Strange's and Worcester's Men, also have low shares
+(5%, 26% and 19%). One company shows the effect of the
+record on its own. Under the name of the Admiral's Men, to 1603, 12%
+of its 197 plays survive. Under the name of the Prince's Men, from
+1604 to 1611, after the account book ends, 7 of
+10 do. This is the reading fixed in
+advance for the whole table: a lost play is counted only if a record of it survives, so every
+surviving share here is a ceiling, and the true share is lower by an amount that cannot be
+counted. The Admiral's Men's 14% is the figure least affected.</p>
+
+<h3>From the surviving texts to the corpus</h3>
+<table><tr><th>Years</th><th class='num'>Entries with a surviving text</th><th class='num'>Of these in the corpus</th><th class='num'>Share</th><th class='num'>All entries read</th><th class='num'>Share in the corpus</th></tr><tr><td>1533&ndash;1566</td><td class='num'>113</td><td class='num'>30</td><td class='num'>27%</td><td class='num'>424</td><td class='num'>7%</td></tr><tr><td>1567&ndash;1589</td><td class='num'>127</td><td class='num'>53</td><td class='num'>42%</td><td class='num'>392</td><td class='num'>14%</td></tr><tr><td>1590&ndash;1597</td><td class='num'>102</td><td class='num'>49</td><td class='num'>48%</td><td class='num'>256</td><td class='num'>19%</td></tr><tr><td>1598&ndash;1602</td><td class='num'>93</td><td class='num'>44</td><td class='num'>47%</td><td class='num'>284</td><td class='num'>15%</td></tr><tr><td>1603&ndash;1608</td><td class='num'>133</td><td class='num'>78</td><td class='num'>59%</td><td class='num'>210</td><td class='num'>37%</td></tr><tr><td>1609&ndash;1616</td><td class='num'>138</td><td class='num'>53</td><td class='num'>38%</td><td class='num'>222</td><td class='num'>24%</td></tr><tr><td>1617&ndash;1623</td><td class='num'>145</td><td class='num'>44</td><td class='num'>30%</td><td class='num'>265</td><td class='num'>17%</td></tr><tr><td>1624&ndash;1631</td><td class='num'>138</td><td class='num'>50</td><td class='num'>36%</td><td class='num'>261</td><td class='num'>19%</td></tr><tr><td>1632&ndash;1636</td><td class='num'>153</td><td class='num'>46</td><td class='num'>30%</td><td class='num'>208</td><td class='num'>22%</td></tr><tr><td><b>All</b></td><td class='num'>1,142</td><td class='num'>447</td><td class='num'>39%</td><td class='num'>2,522</td><td class='num'>18%</td></tr></table>
+<p class="muted">Test 2. Corpus plays are counted by their catalogue number in the project
+table: 448 of the 557 texts have one (447 different numbers), and the number
+places each in a volume.</p>
+<p>The corpus holds 39% of the works with a surviving text, between
+27% and 59% by period, and 18% of all the works the
+catalogue lists (13% of those up to 1602 and 23% of those from 1603).
+The corpus is the drama of EEBO-TCP: printed, in English, and transcribed. Plays that survive in
+manuscript, in Latin, or in a printed book that was not transcribed are outside it. The other
+109 texts of the corpus have no catalogue number in the table: the
+102 texts without a year described below and the 7 texts of the First
+Folio whose year the project supplied.</p>
+
+<h3>Was loss random?</h3>
+<table><tr><th>Test</th><th>Group</th><th class='num'>Entries</th><th class='num'>Surviving</th><th>Compared with</th><th class='num'>Entries</th><th class='num'>Surviving</th><th class='num'>Periods compared</th><th class='num'>Pooled odds ratio</th><th class='num'>p</th></tr><tr><td>3a</td><td>First production by a playing company</td><td class='num'>777</td><td class='num'>47%</td><td>another production named</td><td class='num'>977</td><td class='num'>43%</td><td class='num'>9</td><td class='num'>0.87</td><td class='num'>0.207</td></tr><tr><td>3b</td><td>Comedy</td><td class='num'>205</td><td class='num'>73%</td><td>the other company entries</td><td class='num'>568</td><td class='num'>37%</td><td class='num'>8</td><td class='num'>3.67</td><td class='num'>&lt; 0.001</td></tr><tr><td>3b</td><td>Tragedy</td><td class='num'>131</td><td class='num'>59%</td><td>the other company entries</td><td class='num'>642</td><td class='num'>44%</td><td class='num'>8</td><td class='num'>1.66</td><td class='num'>0.017</td></tr><tr><td>3b</td><td>History</td><td class='num'>98</td><td class='num'>31%</td><td>the other company entries</td><td class='num'>675</td><td class='num'>49%</td><td class='num'>8</td><td class='num'>0.80</td><td class='num'>0.376</td></tr><tr><td>3b</td><td>Another genre named</td><td class='num'>179</td><td class='num'>56%</td><td>the other company entries</td><td class='num'>598</td><td class='num'>44%</td><td class='num'>9</td><td class='num'>1.95</td><td class='num'>&lt; 0.001</td></tr><tr><td>3b</td><td>No genre given or read</td><td class='num'>164</td><td class='num'>2%</td><td>the other company entries</td><td class='num'>613</td><td class='num'>58%</td><td class='num'>9</td><td class='num'>0.02</td><td class='num'>&lt; 0.001</td></tr><tr><td>3c</td><td>Admiral&#x27;s Men and its later names</td><td class='num'>216</td><td class='num'>13%</td><td>Chamberlain&#x27;s and King&#x27;s Men</td><td class='num'>140</td><td class='num'>76%</td><td class='num'>6</td><td class='num'>0.07</td><td class='num'>&lt; 0.001</td></tr></table>
+<p class="muted">Test 3. The comparison is made inside each of the nine periods and pooled
+(Mantel-Haenszel). An odds ratio above 1 means that the group survives more often than the
+group it is compared with. p from 2,000 shuffles of lost and surviving inside periods.
+A period in which one of the two groups has no entry cannot be compared and is left out; the
+numbers of entries and the shares are those of the periods compared. Tests 3b and 3c use the
+entries whose first production names a playing company.</p>
+<p><b>3a.</b> Inside periods, plays of playing companies did not clearly survive more or less
+often than works with another named production (odds ratio
+0.87, p
+= 0.207). <b>3c.</b> Inside the periods
+they share, the Admiral's Men's plays survive far less often than the Chamberlain's and King's
+Men's (odds ratio 0.07); as said above,
+this measures records before it measures loss.</p>
+<p><b>3b.</b> The rule fixed in advance compares each genre class with all the other company
+entries. That comparison is not a fair one. 164 of the 777 company entries have no
+genre in the count, and 160 of those are lost. For a play known only from a payment
+or a title the catalogue often gives no genre of its own, only the word the record uses, such as
+"play"; in other entries the field was not read. Every named genre therefore looks better than
+"the rest". The table below leaves those entries out.</p>
+<table><tr><th>Genre</th><th class='num'>Entries</th><th class='num'>Surviving</th><th class='num'>Entries of the other named genres</th><th class='num'>Surviving</th><th class='num'>Periods compared</th><th class='num'>Pooled odds ratio</th><th class='num'>p</th></tr><tr><td>Comedy</td><td class='num'>205</td><td class='num'>73%</td><td class='num'>406</td><td class='num'>51%</td><td class='num'>8</td><td class='num'>1.94</td><td class='num'>0.001</td></tr><tr><td>Tragedy</td><td class='num'>131</td><td class='num'>59%</td><td class='num'>480</td><td class='num'>58%</td><td class='num'>8</td><td class='num'>0.86</td><td class='num'>0.540</td></tr><tr><td>History</td><td class='num'>98</td><td class='num'>31%</td><td class='num'>513</td><td class='num'>64%</td><td class='num'>8</td><td class='num'>0.45</td><td class='num'>0.002</td></tr><tr><td>Another genre named</td><td class='num'>177</td><td class='num'>56%</td><td class='num'>434</td><td class='num'>59%</td><td class='num'>8</td><td class='num'>0.93</td><td class='num'>0.700</td></tr></table>
+<p class="muted">Added after the results; not fixed in advance. The same test among the company
+entries with a genre named.</p>
+<p>Among the plays of playing companies with a genre named, 73% of the
+comedies survive, 59% of the tragedies and 31% of
+the histories. Inside periods the difference for comedy holds (odds ratio
+1.94, p = 0.001); for history it is
+0.45 (p = 0.002). One caution applies. For a lost play
+the genre is the cataloguer's inference, often from the title alone, and a title that names a
+king is easier to class than a proverb. Two lost plays of 1595 on one page of the catalogue show
+it: <i>Longshanks</i> (entry 1007) is classed as a history, and for <i>Crack Me This Nut</i>
+(entry 1008) the catalogue gives only the word of the record, "play" (vol. III, p. 296). Lost
+comedies may therefore be more often without a genre than lost histories. The safe statement is
+that the lost plays were not a random sample of kinds, and that histories are over-represented
+among the lost plays that can be classed.</p>
+
+<h3>Further loss: the nearest earlier part</h3>
+<table><tr><th>Scenario</th><th class='num'>Plays kept, of 443</th><th class='num'>Nearest earlier part unchanged</th><th class='num'>Mean chance that its play is kept</th><th class='num'>Found part among the first 3 of the full list</th><th class='num'>By the formula</th><th class='num'>Among the first 10</th><th class='num'>By the formula</th><th class='num'>Mean of the median place</th></tr><tr><td>S1. Catalogue rates by period, all entries</td><td class='num'>227</td><td class='num'>42% (35% to 48%)</td><td class='num'>40%</td><td class='num'>78% (71% to 85%)</td><td class='num'>78%</td><td class='num'>99% (97% to 100%)</td><td class='num'>99%</td><td class='num'>2.0</td></tr><tr><td>S2. Catalogue rates by period, playing companies</td><td class='num'>233</td><td class='num'>39% (34% to 44%)</td><td class='num'>36%</td><td class='num'>75% (67% to 81%)</td><td class='num'>74%</td><td class='num'>98% (95% to 99%)</td><td class='num'>99%</td><td class='num'>2.0</td></tr><tr><td>S3. The Admiral's Men's rate in every period</td><td class='num'>62</td><td class='num'>14% (9% to 21%)</td><td class='num'>14%</td><td class='num'>35% (25% to 49%)</td><td class='num'>37%</td><td class='num'>75% (60% to 87%)</td><td class='num'>78%</td><td class='num'>5.5</td></tr><tr><td>S4. One half in every period</td><td class='num'>221</td><td class='num'>50% (43% to 58%)</td><td class='num'>50%</td><td class='num'>86% (81% to 92%)</td><td class='num'>88%</td><td class='num'>100% (99% to 100%)</td><td class='num'>100%</td><td class='num'>1.5</td></tr></table>
+<p class="muted">Test 4, play-adjusted space. 200 removals of whole plays for each scenario;
+mean, with the range that holds 95% of the removals. Each play is kept with the chance its
+period has in the scenario: S1 27%, 32%, 40%, 33%, 63%, 62%, 55%, 53%, 74% for the nine periods;
+S2 25%, 26%, 28%, 25%, 71%, 70%, 60%, 61%, 78%; S3 14.2%; S4 50%. The corpus has
+31, 38, 56, 44, 80, 56, 36, 50, 52 plays in the nine periods (1 before 1533
+and 14 after 1636 are counted with the first and the last). The columns "by the formula"
+were added after the results: 1 &minus; (1 &minus; s)<sup>k</sup>, with s the mean chance in the
+fourth column. So was the count of plays among the ten nearest earlier parts in the text
+below.</p>
+<div class="fig"><svg viewBox='0 0 640 118' class='intervals' role='img'><line x1='300.0' x2='300.0' y1='6' y2='80' class='grid'/><text x='300.0' y='93' font-size='10' text-anchor='middle' class='faint'>20</text><line x1='369.0' x2='369.0' y1='6' y2='80' class='grid'/><text x='369.0' y='93' font-size='10' text-anchor='middle' class='faint'>40</text><line x1='438.0' x2='438.0' y1='6' y2='80' class='grid'/><text x='438.0' y='93' font-size='10' text-anchor='middle' class='faint'>60</text><line x1='507.0' x2='507.0' y1='6' y2='80' class='grid'/><text x='507.0' y='93' font-size='10' text-anchor='middle' class='faint'>80</text><line x1='576.0' x2='576.0' y1='6' y2='80' class='grid'/><text x='576.0' y='93' font-size='10' text-anchor='middle' class='faint'>100</text><text x='438' y='113' font-size='10' text-anchor='middle' class='faint'>found part among the first three of the full list (% of parts)</text><text x='292' y='20.8' font-size='11' text-anchor='end'>S1. Catalogue rates by period, all entries</text><line x1='475.2' x2='524.2' y1='17.0' y2='17.0' class='ci'/><circle cx='500.8' cy='17.0' r='4' class='pt ring'><title>S1. Catalogue rates by period, all entries: 78% (71% to 85%)</title></circle><text x='530.2' y='20.5' font-size='10' class='faint halo'>78%</text><text x='292' y='38.8' font-size='11' text-anchor='end'>S2. Catalogue rates by period, playing companies</text><line x1='463.2' x2='511.1' y1='35.0' y2='35.0' class='ci'/><circle cx='488.9' cy='35.0' r='4' class='pt ring'><title>S2. Catalogue rates by period, playing companies: 75% (67% to 81%)</title></circle><text x='517.1' y='38.5' font-size='10' class='faint halo'>75%</text><text x='292' y='56.8' font-size='11' text-anchor='end'>S3. The Admiral&#x27;s Men&#x27;s rate in every period</text><line x1='316.1' x2='399.6' y1='53.0' y2='53.0' class='ci'/><circle cx='353.2' cy='53.0' r='4' class='pt ring'><title>S3. The Admiral&#x27;s Men&#x27;s rate in every period: 35% (25% to 49%)</title></circle><text x='405.6' y='56.5' font-size='10' class='faint halo'>35%</text><text x='292' y='74.8' font-size='11' text-anchor='end'>S4. One half in every period</text><line x1='509.1' x2='546.8' y1='71.0' y2='71.0' class='ci'/><circle cx='529.1' cy='71.0' r='4' class='pt ring'><title>S4. One half in every period: 86% (81% to 92%)</title></circle><text x='552.8' y='74.5' font-size='10' class='faint halo'>86%</text></svg></div>
+<p class="muted">Play-adjusted space. The share of parts whose nearest earlier part, after
+the removal, was among the first three of their list before it. Mean and the range that holds 95%
+of the 200 removals.</p>
+<p>When about half of the plays are removed (S1, S2 and S4), a part keeps its nearest earlier
+part in 39% to
+50% of cases. That figure is arithmetic: the
+nearest earlier part is still there when its play is kept. The finding is in the next columns.
+The part found after the removal was among the first three of the full list in
+75% to
+86% of cases, and among the first ten in
+98% or more. At the Admiral's Men's rate (S3)
+only 62 plays are left, and the part found was among the first ten of the
+full list in 75% of cases.</p>
+<p>A simple formula gives nearly the same figures. If a share s of the plays is kept, and plays
+are lost independently of how their parts speak, the part found nearest is among the first k of
+the full list with probability 1 &minus; (1 &minus; s)<sup>k</sup>. The experiment falls below
+the formula where few plays are kept (S3: 75% against
+78% at ten, and 69% in the
+unadjusted space). The reason is that several of a part's nearest earlier parts often belong to
+one play and are lost together: the ten nearest earlier parts of a part come from
+9.2 plays on average, and from 8.0 in the unadjusted space.
+The formula can be turned round and applied to the loss already suffered. If s is the share of
+the plays of a period that reached this corpus, the nearest earlier part shown on the site is the
+true nearest earlier part with probability about s. With the catalogue's own figures s is at most
+18% over the whole period, for dramatic works of every kind taken together. The nearest
+earlier part on the site is then among the true first ten with a probability of about
+86%, and the chance that it is the true first is about one in
+6. These two figures hold only if plays were lost without regard to how their
+parts speak, which the tests above contradict for genre.</p>
+<table><tr><th>Scenario</th><th class='num'>Plays kept, of 443</th><th class='num'>Nearest earlier part unchanged</th><th class='num'>Mean chance that its play is kept</th><th class='num'>Found part among the first 3 of the full list</th><th class='num'>By the formula</th><th class='num'>Among the first 10</th><th class='num'>By the formula</th><th class='num'>Mean of the median place</th></tr><tr><td>S1. Catalogue rates by period, all entries</td><td class='num'>227</td><td class='num'>45% (36% to 53%)</td><td class='num'>43%</td><td class='num'>78% (69% to 86%)</td><td class='num'>81%</td><td class='num'>98% (95% to 99%)</td><td class='num'>100%</td><td class='num'>1.9</td></tr><tr><td>S2. Catalogue rates by period, playing companies</td><td class='num'>233</td><td class='num'>44% (38% to 52%)</td><td class='num'>40%</td><td class='num'>76% (68% to 83%)</td><td class='num'>78%</td><td class='num'>96% (92% to 99%)</td><td class='num'>99%</td><td class='num'>1.9</td></tr><tr><td>S3. The Admiral's Men's rate in every period</td><td class='num'>62</td><td class='num'>14% (8% to 22%)</td><td class='num'>14%</td><td class='num'>33% (21% to 47%)</td><td class='num'>37%</td><td class='num'>69% (54% to 84%)</td><td class='num'>78%</td><td class='num'>6.1</td></tr><tr><td>S4. One half in every period</td><td class='num'>221</td><td class='num'>50% (40% to 58%)</td><td class='num'>50%</td><td class='num'>84% (74% to 90%)</td><td class='num'>88%</td><td class='num'>99% (98% to 100%)</td><td class='num'>100%</td><td class='num'>1.5</td></tr></table>
+<p class="muted">The same in the unadjusted space.</p>
+
+<h3>Further loss: followers and first appearances</h3>
+<table><tr><th>Scenario</th><th class='num'>Followers: rank correlation with the full corpus</th><th class='num'>Of the 20 most followed, still among the 20</th><th class='num'>Earliest member of a cluster: years later</th><th class='num'>Fifth earliest member: years later</th><th class='num'>First tenth of the members: years later</th></tr><tr><td>S1. Catalogue rates by period, all entries</td><td class='num'>0.93 (0.92 to 0.94)</td><td class='num'>16.5</td><td class='num'>12.8 (4.0 to 24.1)</td><td class='num'>17.4 (11.3 to 25.3)</td><td class='num'>6.2 (2.2 to 9.2)</td></tr><tr><td>S2. Catalogue rates by period, playing companies</td><td class='num'>0.92 (0.91 to 0.94)</td><td class='num'>16.0</td><td class='num'>13.6 (4.7 to 24.8)</td><td class='num'>19.3 (12.2 to 26.6)</td><td class='num'>8.9 (5.1 to 12.6)</td></tr><tr><td>S3. The Admiral's Men's rate in every period</td><td class='num'>0.87 (0.82 to 0.90)</td><td class='num'>13.2</td><td class='num'>21.0 (8.2 to 34.2)</td><td class='num'>28.4 (19.2 to 36.1)</td><td class='num'>&minus;1.6 (&minus;10.6 to 7.5)</td></tr><tr><td>S4. One half in every period</td><td class='num'>0.94 (0.93 to 0.94)</td><td class='num'>16.7</td><td class='num'>6.2 (0.6 to 15.0)</td><td class='num'>8.8 (4.3 to 13.8)</td><td class='num'>&minus;1.0 (&minus;5.3 to 4.3)</td></tr></table>
+<p class="muted">Test 4, play-adjusted space. Years later: the year in the reduced corpus minus
+the year in the full corpus, mean of the 25 site clusters. The last column was added after the
+results; it is the site's "established by".</p>
+<div class="fig"><svg viewBox='0 0 640 118' class='intervals' role='img'><line x1='300.0' x2='300.0' y1='6' y2='80' class='grid'/><text x='300.0' y='93' font-size='10' text-anchor='middle' class='faint'>0</text><line x1='369.0' x2='369.0' y1='6' y2='80' class='grid'/><text x='369.0' y='93' font-size='10' text-anchor='middle' class='faint'>10</text><line x1='438.0' x2='438.0' y1='6' y2='80' class='grid'/><text x='438.0' y='93' font-size='10' text-anchor='middle' class='faint'>20</text><line x1='507.0' x2='507.0' y1='6' y2='80' class='grid'/><text x='507.0' y='93' font-size='10' text-anchor='middle' class='faint'>30</text><line x1='576.0' x2='576.0' y1='6' y2='80' class='grid'/><text x='576.0' y='93' font-size='10' text-anchor='middle' class='faint'>40</text><text x='438' y='113' font-size='10' text-anchor='middle' class='faint'>years by which the earliest member of a cluster is later</text><text x='292' y='20.8' font-size='11' text-anchor='end'>S1. Catalogue rates by period, all entries</text><line x1='327.6' x2='466.0' y1='17.0' y2='17.0' class='ci'/><circle cx='388.1' cy='17.0' r='4' class='pt ring'><title>S1. Catalogue rates by period, all entries: 12.8 (4.0 to 24.1)</title></circle><text x='472.0' y='20.5' font-size='10' class='faint halo'>12.8</text><text x='292' y='38.8' font-size='11' text-anchor='end'>S2. Catalogue rates by period, playing companies</text><line x1='332.3' x2='471.1' y1='35.0' y2='35.0' class='ci'/><circle cx='393.6' cy='35.0' r='4' class='pt ring'><title>S2. Catalogue rates by period, playing companies: 13.6 (4.7 to 24.8)</title></circle><text x='477.1' y='38.5' font-size='10' class='faint halo'>13.6</text><text x='292' y='56.8' font-size='11' text-anchor='end'>S3. The Admiral&#x27;s Men&#x27;s rate in every period</text><line x1='356.8' x2='535.8' y1='53.0' y2='53.0' class='ci'/><circle cx='444.7' cy='53.0' r='4' class='pt ring'><title>S3. The Admiral&#x27;s Men&#x27;s rate in every period: 21.0 (8.2 to 34.2)</title></circle><text x='541.8' y='56.5' font-size='10' class='faint halo'>21.0</text><text x='292' y='74.8' font-size='11' text-anchor='end'>S4. One half in every period</text><line x1='304.1' x2='403.5' y1='71.0' y2='71.0' class='ci'/><circle cx='342.7' cy='71.0' r='4' class='pt ring'><title>S4. One half in every period: 6.2 (0.6 to 15.0)</title></circle><text x='409.5' y='74.5' font-size='10' class='faint halo'>6.2</text></svg></div>
+<p class="muted">Play-adjusted space. The mean, over the 25 clusters, of the number of years
+by which the earliest member is later than in the full corpus. Mean and the range that holds 95%
+of the 200 removals.</p>
+<p><b>Followers.</b> The number of followers of a part is the most stable of the three. With
+about half of the plays removed, the ranking of the parts that remain agrees with their ranking
+in the full corpus at 0.92 to 0.94 (rank correlation), and on
+average 16.0 to 16.7 of the 20 most followed parts are still among
+the 20. This fits <a href="rq25-claims-of-the-criticism.html">RQ25</a>, which found that the
+number of followers measures how central a part is. A central part stays central whichever plays
+are lost.</p>
+<p><b>First appearances.</b> The year in which a cluster is first recorded is the least stable.
+At the catalogue's rates the earliest member of a cluster is on average 13 years
+later than in the full corpus, and the fifth earliest 17 years later. The reason is in
+the first table: the early periods have the lowest surviving shares and the fewest plays
+(31 plays before 1567). When one half is removed evenly (S4) the shift is
+6 years. The year by which the first tenth of the members had appeared, which
+the site calls "established by", moves by 6 years at the catalogue's rates (S1)
+and does not move when one half is removed evenly (S4: the range of the 200 removals includes
+zero). A share of the members is a steadier measure than a first member, and it still moves when
+early plays are lost more often than late ones.</p>
+<table><tr><th>Scenario</th><th class='num'>Followers: rank correlation with the full corpus</th><th class='num'>Of the 20 most followed, still among the 20</th><th class='num'>Earliest member of a cluster: years later</th><th class='num'>Fifth earliest member: years later</th><th class='num'>First tenth of the members: years later</th></tr><tr><td>S1. Catalogue rates by period, all entries</td><td class='num'>0.89 (0.88 to 0.91)</td><td class='num'>16.5</td><td class='num'>12.8 (4.0 to 24.1)</td><td class='num'>17.4 (11.3 to 25.3)</td><td class='num'>6.2 (2.2 to 9.2)</td></tr><tr><td>S2. Catalogue rates by period, playing companies</td><td class='num'>0.89 (0.88 to 0.91)</td><td class='num'>16.3</td><td class='num'>13.6 (4.7 to 24.8)</td><td class='num'>19.3 (12.2 to 26.6)</td><td class='num'>8.9 (5.1 to 12.6)</td></tr><tr><td>S3. The Admiral's Men's rate in every period</td><td class='num'>0.81 (0.77 to 0.85)</td><td class='num'>15.3</td><td class='num'>21.0 (8.2 to 34.2)</td><td class='num'>28.4 (19.2 to 36.1)</td><td class='num'>&minus;1.6 (&minus;10.6 to 7.5)</td></tr><tr><td>S4. One half in every period</td><td class='num'>0.90 (0.88 to 0.91)</td><td class='num'>17.1</td><td class='num'>6.2 (0.6 to 15.0)</td><td class='num'>8.8 (4.3 to 13.8)</td><td class='num'>&minus;1.0 (&minus;5.3 to 4.3)</td></tr></table>
+<p class="muted">The same in the unadjusted space. The last three columns do not depend on the
+space, because the clusters and the years are the same.</p>
+
+<h3>What stands in for a lost predecessor</h3>
+<table><tr><th>The part that stands in has</th><th class='num'>Play-adjusted: the substitute</th><th class='num'>A random earlier part</th><th class='num'>Unadjusted: the substitute</th><th class='num'>A random earlier part</th></tr><tr><td>The same site cluster as the part removed</td><td class='num'>28.7% (27.5% to 29.9%)</td><td class='num'>4.5% (3.9% to 5.0%)</td><td class='num'>14.5% (13.6% to 15.4%)</td><td class='num'>3.9% (3.5% to 4.4%)</td></tr><tr><td>A named author in common with it (both known)</td><td class='num'>6.4% (5.7% to 7.3%)</td><td class='num'>5.3% (4.6% to 6.1%)</td><td class='num'>17.1% (15.4% to 18.8%)</td><td class='num'>5.8% (5.1% to 6.6%)</td></tr><tr><td>First performed within 5 years of it</td><td class='num'>36.2% (34.7% to 37.7%)</td><td class='num'>32.1% (30.7% to 33.6%)</td><td class='num'>49.9% (47.8% to 52.1%)</td><td class='num'>34.0% (32.4% to 35.6%)</td></tr></table>
+<p class="muted">Test 5. For each of 6,022 parts the play of its nearest earlier part is
+removed, and the part then nearest is compared with the part removed. Beside it: an earlier part
+of another play drawn at random. Authors: 3,640 parts for which both have a named
+author. 95% intervals from resampling plays.</p>
+<p>In the space the site uses, the substitute belongs to the same cluster as the part it
+replaces in 29% of cases. A random earlier part does in
+4.5%, so the substitute is far from random, and it is still of another
+cluster more than two times in three. It has an author in common with the part removed in
+6.4% of cases, hardly more than a random earlier part
+(5.3%); this agrees with
+<a href="rq11-what-an-edge-measures.html">RQ11</a>, where a part's nearest earlier part shares
+its author only a little more often than chance. In the unadjusted space the
+substitute keeps the author more often (17%) and the cluster less often
+(14%), because that space still holds what the parts of a play share. A
+statement about the kind of a part's predecessor ("the nearest earlier part is a clown of the
+1590s") is therefore safer than a statement about the predecessor itself, and not safe: with
+the nearest play gone, the kind changes in most cases.</p>
+
+<h3>Dates</h3>
+<table><tr><th>Dates used</th><th class='num'>Play-adjusted: same nearest earlier part</th><th class='num'>The site's earlier part is no longer earlier</th><th class='num'>Unadjusted: same nearest earlier part</th><th class='num'>The site's earlier part is no longer earlier</th></tr><tr><td>The catalogue's best guess in place of the Annals date</td><td class='num'>87.9%</td><td class='num'>6.5%</td><td class='num'>83.7%</td><td class='num'>8.3%</td></tr><tr><td>Each play's year drawn inside its limits (200 draws)</td><td class='num'>84.8% (83.2% to 86.3%)</td><td class='num'>8.1% (7.0% to 9.3%)</td><td class='num'>80.8% (79.0% to 82.9%)</td><td class='num'>9.7% (8.3% to 10.9%)</td></tr></table>
+<p class="muted">Test 6. The project table gives two dates of first performance: the Annals date,
+which the site uses, and the catalogue's best guess. Of the 443 plays in the graph,
+432 have both; they give the same year for 279 plays, years within 2 of each
+other for 382 and within 5 for 411; the largest difference is 33 years.
+Limits are given for 258 plays (240 from the catalogue,
+18 from the Annals), with a median width of 3 years; the
+other plays keep their year in every draw, so the second row understates the uncertainty.</p>
+<p>With the catalogue's dates in place of the Annals dates, 88% of parts keep their
+nearest earlier part. With each play's year drawn inside its limits, 85% do.
+In an average draw, 8% of the site's links no longer run from an earlier
+play to a later one, because the two plays change places or fall in the same year. That is about
+one link in 12. Dates change fewer links than loss does.</p>
+
+<h3>The register's figure</h3>
+<p>Test 7. 82.9% of the 9,638 speaking parts belong to a text with
+a date of first performance in the project table, the register's figure. For the
+6,466 clustered parts the share is 91.4%. 448 of the
+557 texts have such a date. Seven more texts, all from the First Folio, have a year of
+first performance supplied by the project. The other 102 texts have no year of any
+kind: they were not matched to a record of the Database of Early English Playbooks, which is
+where the table's dates come from. They hold 1,468 parts, of which
+426 are clustered parts in 51 texts. These parts appear on
+the Map and in the clusters, and they are absent from every count on this site that uses time.
+The table records nothing else about these texts, so this study cannot say why they were not
+matched. Two things can be counted. 51 of the 102 have no title in the
+table either, and the site shows them by their number. 59 of the 102 are
+one of several texts in one file of the corpus, which is a collected volume in most cases, against
+87 of the 455 texts with a year. They are not a random set, and they are
+not confined to the edges of the period. Among those with a title are well-known plays of the
+London companies (<i>The Broken Heart</i>, <i>The Devil Is an Ass</i>, <i>The Antipodes</i>), masques and
+entertainments (<i>The Masque of Blackness</i>, <i>Hymenaei</i>, <i>The Magnificent Entertainment</i>) and early
+interludes (<i>Everyman</i>, <i>The Four PP</i>, <i>Calisto and Melebea</i>).</p>
+
+<h3>The check of the count</h3>
+<table><tr><th>What was compared</th><th>Result</th></tr><tr><td>Lost or surviving, 50 entries drawn at random</td><td>50 agree with the heading on the page</td></tr><tr><td>The same, for the 19 of the 50 that lie in volumes I, III and IV, against an image of the page</td><td>19 agree: a lost play has its title in white on black, and the count has it as lost</td></tr><tr><td>Entry number, the same 19</td><td>19 agree with the printed number</td></tr><tr><td>Year, 50 entries</td><td>50 agree with the date on the page or, where the page gives limits only, with the entries around it</td></tr><tr><td>Kind of first production, 50 entries</td><td>25 right; 6 not read although the page names a production; 6 put under &ldquo;other&rdquo; although the page names a college, a town or a company of players; 13 read as none, with none in the text of the page and no image looked at</td></tr></table>
+<p class="muted">Test 8. The sample and the reading of each entry:
+<a href="rq33_parse_check.csv">rq33_parse_check.csv</a>.</p>
+<p>The count of lost and surviving plays is sound. The count by kind of production is not exact:
+in this sample one named production in 3
+was missed or put under "other". The numbers of entries for playing companies in this study are
+therefore too low by an unknown amount, and the tests that use them (3a, 3b, 3c and scenario S2)
+assume that the entries missed are like the entries read.</p>
+
+<h2>5. Characters</h2>
+<table><tr><th>Part</th><th>Nearest earlier part on the site</th><th class='num'>Similarity</th><th class='num'>Chance that its play is kept (S2)</th><th>With that play removed</th><th class='num'>Similarity</th><th>Same cluster as the part removed</th></tr><tr><td><a href='../characters/A68727_SHYLOCK.html'>Shylock <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a></td><td><a href='../characters/A15519_GERONTUS.html'>Gerontus <span class='muted'>(The Three Ladies of London, 1581)</span></a></td><td class='num'>0.40</td><td class='num'>26%</td><td><a href='../characters/A06622_HACKNEYMAN.html'>Hackneyman <span class='muted'>(Mother Bombie, 1591)</span></a></td><td class='num'>0.37</td><td>no</td></tr><tr><td><a href='../characters/A07074_MALEVOLE.html'>Malevole <span class='muted'>(The Malcontent, 1604)</span></a></td><td><a href='../characters/A04632_5_ARRUNTIUS.html'>Arruntius <span class='muted'>(Sejanus His Fall, 1603)</span></a></td><td class='num'>0.29</td><td class='num'>71%</td><td><a href='../characters/A14715_FAITHFUL_FEW.html'>Faithful Few <span class='muted'>(The Tide Tarrieth No Man, 1576)</span></a></td><td class='num'>0.29</td><td>no</td></tr><tr><td><a href='../characters/A11954_32_HAMLET.html'>Hamlet <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a></td><td><a href='../characters/A20867_PLANET.html'>Planet <span class='muted'>(Jack Drum&#x27;s Entertainment (Katherine and Pasquil), 1600)</span></a></td><td class='num'>0.35</td><td class='num'>25%</td><td><a href='../characters/A04632_3_ANAIDES.html'>Anaides <span class='muted'>(Cynthia&#x27;s Revels, or The Fountain of Self-Love, 1600)</span></a></td><td class='num'>0.34</td><td>no</td></tr><tr><td><a href='../characters/A01839_SELIMUS.html'>Selimus <span class='muted'>(The Raging Turk, or Bajazet the Second, 1618)</span></a></td><td><a href='../characters/A07004_1_TAMBURLAINE.html'>Tamburlaine <span class='muted'>(1 Tamburlaine the Great, 1587)</span></a></td><td class='num'>0.29</td><td class='num'>26%</td><td><a href='../characters/A06185_REMILIA.html'>Remilia <span class='muted'>(A Looking Glass for London and England, 1588)</span></a></td><td class='num'>0.28</td><td>yes</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td><a href='../characters/A14625_CARNAL_CONCUPISCENCE.html'>Carnal Concupiscence <span class='muted'>(The Life and Repentance of Mary Magdalene, 1558)</span></a></td><td class='num'>0.36</td><td class='num'>25%</td><td><a href='../characters/A15045_2_LAMIA.html'>Lamia <span class='muted'>(2 Promos and Cassandra, 1578)</span></a></td><td class='num'>0.32</td><td>no</td></tr><tr><td><a href='../characters/A11966_FALSTAFF.html'>Falstaff <span class='muted'>(1 Henry the Fourth, 1597)</span></a></td><td><a href='../characters/A15517_SIMPLICITY.html'>Simplicity <span class='muted'>(The Three Lords and Three Ladies of London, 1588)</span></a></td><td class='num'>0.28</td><td class='num'>26%</td><td><a href='../characters/A13358_SANDER.html'>Sander <span class='muted'>(The Taming of a Shrew, 1592)</span></a></td><td class='num'>0.25</td><td>yes</td></tr></table>
+<p class="muted">Examples, not a sample: the four landmark parts of
+<a href="rq06-landmark-origins.html">RQ6</a>, with Vindice and the Falstaff of <i>1 Henry
+IV</i>. Play-adjusted space.
+"Chance that its play is kept": the surviving share of playing companies' plays in the period of
+that play.</p>
+<p>The table shows the test of part 4 for single parts. For each of them the part found when
+the nearest play is removed is almost as near as the part it replaces. A value for one named part
+is a weak basis for a claim, as <a href="rq25-claims-of-the-criticism.html">RQ25</a> found, and
+the table should not be read as a finding about these plays.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>This is an enumerative, descriptive, and analytical catalogue of identifiable
+dramatic works, both extant and lost, written by English, Welsh, Irish, and Scottish authors, in
+all languages, during the 110 years between 1 January 1533 and 31 December
+1642.<cite>Wiggins, <i>British Drama 1533&ndash;1642</i>, vol. I, p. ix</cite></blockquote>
+<blockquote>Readers need to bear in mind that the process inevitably entails adding a strong
+element of educated guesswork, and should use entries on lost plays with due
+caution.<cite>Wiggins, vol. I, p. xxi, on the reconstruction of lost plays</cite></blockquote>
+<blockquote>Headings for plays which are extant more or less in their entirety are given in
+black type on a white background. For plays which are extant only as fragments, the heading
+appears in black type on a grey background. Lost plays are headed in white type on a black
+background.<cite>Wiggins, vol. I, p. xxiii</cite></blockquote>
+<blockquote>For lost plays, this section gives the source of the evidence on which our knowledge
+of the play's existence is founded.<cite>Wiggins, vol. I, p. xxiv, on the section
+EVIDENCE</cite></blockquote>
+<p><b>What follows from these.</b> The catalogue lists the lost plays that can be identified. A
+play that left no record is in no list, so a count from the catalogue gives the least that was
+lost. The genre, the roles and the plot of a lost play are reconstructions, and the cataloguer
+asks for caution; the genre table of part 4 depends on them. The three kinds of heading are the
+reason why the count reads the words TEXT and EVIDENCE and not the titles: a title printed in
+white on black is often missing from the text layer of the files.</p>
+<p><b>Proposition 25 of the survey.</b> The project's survey of character criticism lists, under
+several names, what one vector for a part cannot hold: the order of the speeches, the person
+addressed, what is left unsaid, and the actor's body.
+<a href="rq25-claims-of-the-criticism.html">RQ25</a> records it as a statement of limits. It
+applies to every link on this site. Two parts can be near in their words and far apart in voice,
+gesture, music and casting, and the reverse; a likeness that an audience saw or heard and that
+the words do not carry leaves no link here. Nothing in this study tests it.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: twelve tables and four figures. Part 5: one table. The counts from the catalogue:
+<a href="rq33_catalogue_counts.csv">rq33_catalogue_counts.csv</a> and
+<a href="rq33_catalogue_tables.csv">rq33_catalogue_tables.csv</a>. Every measure of test 4, both
+spaces: <a href="rq33_further_loss.csv">rq33_further_loss.csv</a>. The check of the count:
+<a href="rq33_parse_check.csv">rq33_parse_check.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<p><b>The conditions a claim of influence must carry.</b></p>
+<ol>
+<li><b>Say what was searched.</b> "Nearest earlier part" means nearest among the earlier parts
+in this corpus: 39% of the works that survive and at most 18% of the
+works known to have existed (13% for the years up to 1602).</li>
+<li><b>Give the first ten, not the first one.</b> Under a further loss of about half the plays
+the first one changes at least as often as it stays; the part found is among the former first ten
+in
+98% of cases or more.</li>
+<li><b>Do not name the kind of the predecessor from one part.</b> With the nearest play gone,
+the part that stands in is of another cluster more than two times in three.</li>
+<li><b>Do not date the beginning of a kind by its earliest member.</b> At the catalogue's rates
+the earliest member moves by 13 years. The first tenth of the members moves by
+6.</li>
+<li><b>Give the limits of the dates.</b> When years are drawn inside their limits, about one
+link in 12 no longer runs from an earlier play to a later one, and
+102 texts have no year and are in no link.</li>
+<li><b>Followers can be compared; they do not show imitation.</b> The ranking by followers is
+stable under loss. It measures how central a part is
+(<a href="rq25-claims-of-the-criticism.html">RQ25</a>).</li>
+<li><b>Say what kinds are thin.</b> Among the plays that can be classed, histories were lost
+more often than comedies. Of the plays of playing companies up to 1602 about a quarter survive,
+and of the Admiral's Men's 14%. For companies whose lost plays no account book records,
+the share lost is not known.</li>
+<li><b>Words only.</b> A link is a likeness of words. What was seen and heard on the stage is
+outside the measure.</li>
+</ol>
+<p><b>What the experiment does not show.</b> It removes plays from the corpus as it stands. To
+read its figures as a measure of the loss already suffered, one must assume that plays were lost
+at random with respect to how their parts speak. Test 3 contradicts that for genre, and
+<a href="rq21-genre-from-cast.html">RQ21</a> found that the genre of a play can be told from the
+way the whole play is written. The real distortion is therefore uneven. It is larger than the
+experiment's for the kinds that were lost more often, such as histories, and smaller for the kinds
+that were lost less often. What the lost plays contained cannot be measured from the plays that
+survive.</p>
+<p><b>The surviving shares are ceilings.</b> A lost play is counted only if a record names it.
+For companies with no account book the count of lost plays is too low by an unknown amount.</p>
+<p><b>The count.</b> Lost and surviving were checked and agree in all 50 sampled entries. The
+kind of production is under-read, and an entry without the field ORIGINAL PRODUCTION is not
+counted for any company. Volume X is missing, so the count stops at 1636, and plays of 1637 to
+1642 take the rate of 1632 to 1636.</p>
+<p><b>One catalogue.</b> Another list of lost plays would give other numbers. The catalogue
+includes masques, pageants and college plays, which were lost and kept for other reasons than
+plays of the commercial stage; the columns for playing companies are the nearer comparison for
+most of the corpus.</p>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: every entry of volumes I to IX of the catalogue; every clustered part with a year</td></tr><tr><td>Tests fixed before they were run</td><td>Eight tests, yes, with the rating rule. The totals of the count had been seen, as the page says. Six additions are marked</td></tr><tr><td>Result clear of chance</td><td>Test 4: 200 removals for each scenario, with ranges. Test 3: p from 2,000 shuffles inside periods. Test 5: intervals from resampling plays</td></tr><tr><td>Stable across clustering runs</td><td>Tests 4a, 4b, 4c and 6 do not use the clusters. Tests 4d and 5 use the site's partition only</td></tr><tr><td>The same in both spaces</td><td>Yes: under S2 the share among the first three differs by 1.0 points and the rank correlation of followers by 0.03</td></tr><tr><td>Engages named criticism</td><td>The catalogue's own account of its scope and of its lost plays, quoted with pages; proposition 25 as a stated limit</td></tr><tr><td>Sources checked</td><td>The count against the page for 50 entries (19 of them against an image); the quotations and the two entries named against images of the pages; the count made a second time from the nine volumes by one script, with the same checksums</td></tr></table><p><b>Verdict:</b> <span class='verdict v-prom'>promising</span> By the rule fixed in advance, which does not allow &ldquo;strong&rdquo;: no experiment on surviving plays can show what the lost plays contained. The figures for further loss, for dates and for the catalogue's count are firm. The step from further loss to the loss already suffered rests on an assumption that test 3 contradicts in one respect. For print, the count needs volume X and a second reading of the kind of production.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq33_survival_and_lost_plays.py</code> (with
+<code>common.py</code>; the landmark parts of <code>rq06_landmark_origins.py</code>).</li>
+<li>The count: <code>code/case_studies/rq33_wiggins_parse.py</code> makes the two files of
+counts from the nine PDF volumes, which are not in the repository. The script above checks both
+files against a recorded checksum.</li>
+<li>Catalogue: Martin Wiggins, in association with Catherine Richardson, <i>British Drama 1533&ndash;1642: A Catalogue</i>, vol. I (Oxford: Oxford University Press, 2012), pp. ix, xxi, xxiii, xxiv; vols II&ndash;IX (2012&ndash;2018).</li>
+<li>Dates of first performance in the project table: the Database of Early English Playbooks,
+which gives the date of the <i>Annals of English Drama</i> and that of the catalogue.</li>
+</ul></div></body></html>
