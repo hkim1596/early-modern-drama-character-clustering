@@ -197,6 +197,7 @@ thead th { background: var(--soft); font-weight: 650; font-size: .8rem;
            letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
 table.sortable thead th { position: sticky; top: var(--mast-h); z-index: 10; }
 td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
 td a { color: var(--accent-ink); text-decoration: none; }
 td a:hover { text-decoration: underline; }
 tbody tr:hover td { background: var(--row-hover); }
@@ -381,7 +382,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.4.0  2026-12-08  case studies RQ12-RQ16 (strand C)
 #   1.4.1  2026-12-08  RQ16: author count corrected (28 of 52 boy-company plays)
 #   1.5.0  2026-12-08  case studies RQ17-RQ24 (strands D and E)
-SITE_VERSION = "1.5.0"
+#   1.6.0  2026-12-08  case studies RQ25-RQ29 (strands F and G); RQ7, RQ10 and RQ20 corrected
+SITE_VERSION = "1.6.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -437,11 +439,11 @@ CASE_STUDIES = [
                 "Ladies of London is Shylock's closest earlier character; the proposed "
                 "Hieronimo-to-Hamlet link ranks 22nd of 2,111.",
      "script": "code/case_studies/rq06_landmark_origins.py"},
-    {"slug": "rq07-prototypes-dead-ends", "rq": "RQ7", "strand": "B", "verdict": "promising",
+    {"slug": "rq07-prototypes-dead-ends", "rq": "RQ7", "strand": "B", "verdict": "weak",
      "title": "Which characters were prototypes, and which dead ends?",
-     "summary": "Descendants against what a character's date predicts: Thersites is the "
-                "clearest canonical prototype (80 followers, 9 expected), from Apemantus to "
-                "Caliban. Unadjusted-space prototypes are only the longest parts.",
+     "summary": "Descendants against what a character's date predicts: Thersites has 80 where 9 "
+                "are expected. Corrected after RQ25: the score follows typicality and shows how "
+                "central a part is, not that it was imitated. Rating lowered to weak.",
      "script": "code/case_studies/rq07_prototypes_dead_ends.py"},
     {"slug": "rq08-style-vs-function", "rq": "RQ8", "strand": "B", "verdict": "promising",
      "title": "Do style lineages and function lineages diverge?",
@@ -513,7 +515,8 @@ CASE_STUDIES = [
      "title": "Do rival companies imitate each other's successful characters?",
      "summary": "In the surviving plays, characters are not drawn toward the earlier "
                 "characters of a rival company. 1 Sir John Oldcastle does lean on the Henry IV "
-                "plays, in its minor parts.",
+                "plays, in its minor parts, and its priest is among the later characters nearest "
+                "to Falstaff.",
      "script": "code/case_studies/rq20_rival_repertories.py"},
     {"slug": "rq21-genre-from-cast", "rq": "RQ21", "strand": "E", "verdict": "strong",
      "title": "Can a play's genre be read from its cast?",
@@ -539,6 +542,35 @@ CASE_STUDIES = [
                 "function names. Genre matters most: a history has more than twice as many "
                 "small parts as a comedy.",
      "script": "code/case_studies/rq24_small_parts.py"},
+    {"slug": "rq25-claims-of-the-criticism", "rq": "RQ25", "strand": "F", "verdict": "promising",
+     "title": "Which claims of 250 years of character criticism survive a quantitative test?",
+     "summary": "A scorecard of the survey's 33 propositions: 21 tested, 5 supported, 7 in part, "
+                "7 not, 2 undecided. Four new tests (Deutermann, Pearlman, Clemen, Lunney). The "
+                "parts with the most followers are the most typical ones.",
+     "script": "code/case_studies/rq25_claims_of_the_criticism.py"},
+    {"slug": "rq26-new-character-criticism", "rq": "RQ26", "strand": "F", "verdict": "framing",
+     "title": "Can this project be the quantitative wing of the new character criticism?",
+     "summary": "What Newman, Nordlund and Deutermann say, with pages; what became testable and "
+                "how the tests came out; and what one vector for a part cannot hold.",
+     "script": "code/case_studies/rq26_new_character_criticism.py"},
+    {"slug": "rq27-female-roles", "rq": "RQ27", "strand": "G", "verdict": "promising",
+     "title": "Do women's parts form a narrower region, and does it widen?",
+     "summary": "A distinct region (a direction tells a woman's part from a man's 78% of the "
+                "time), but not a narrower one: the site's clusters make any small distinct group "
+                "look confined. Nothing widens between the 1580s and the 1630s.",
+     "script": "code/case_studies/rq27_female_roles.py"},
+    {"slug": "rq28-service-and-genre", "rq": "RQ28", "strand": "G", "verdict": "strong",
+     "title": "Do service relations structure the space more than genre does?",
+     "summary": "No: genre separates parts more (88% against 77%). But rank is one ladder, the "
+                "same in every genre and period, and a servant stands above the master in 88% of "
+                "280 pairs.",
+     "script": "code/case_studies/rq28_service_and_genre.py"},
+    {"slug": "rq29-disguised-heroines", "rq": "RQ29", "strand": "G", "verdict": "promising",
+     "title": "Where do heroines in male disguise sit?",
+     "summary": "32 heroines found by a rule sit inside the region of women's parts, not between "
+                "the women's and the men's, and in no region of their own. Moll Cutpurse is the "
+                "one who sits among the men.",
+     "script": "code/case_studies/rq29_disguised_heroines.py"},
 ]
 
 

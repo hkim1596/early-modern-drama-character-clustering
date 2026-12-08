@@ -126,8 +126,41 @@ def load():
     A = spaces["adj"]
     spaces["centroids"] = c4.l2(np.vstack([A[t.cluster.values == k].mean(0)
                                            for k in range(lab.max() + 1)]))
-    _CACHE.update(t=t, spaces=spaces, names=names)
+    _CACHE.update(t=t, spaces=spaces, names=names, plays=docs["TCP"].values, logw=logw)
     return t, spaces, names
+
+
+def adjusted_unnormalised():
+    """The play-adjusted vectors before the last normalisation: each raw vector minus the
+    mean of the other characters of its play, with the length directions of stage 04
+    removed. Dividing each row by its length gives the site's play-adjusted space (this is
+    asserted). The length of a row says how far the part stands from the rest of its play."""
+    if "unnorm" in _CACHE:
+        return _CACHE["unnorm"]
+    t, sp, _ = load()
+    raw, plays, logw = sp["raw"], _CACHE["plays"], _CACHE["logw"]
+    v = np.empty_like(raw)
+    for p in pd.unique(plays):
+        idx = np.where(plays == p)[0]
+        if len(idx) == 1:
+            v[idx] = raw[idx]
+            continue
+        s = raw[idx].sum(0)
+        v[idx] = raw[idx] - (s[None, :] - raw[idx]) / (len(idx) - 1)
+    X = c4.l2(v).copy()
+    y = (logw - logw.mean()).astype(np.float32)
+    ws = []
+    for _ in range(config.LENGTH_DEFLATE_ROUNDS):       # the directions that stage 04 removes
+        Xc = X - X.mean(0)
+        w = np.linalg.lstsq(Xc.T @ Xc + 10.0 * np.eye(X.shape[1], dtype=np.float32), Xc.T @ y, rcond=None)[0]
+        w /= np.linalg.norm(w)
+        ws.append(w)
+        X = X - np.outer(X @ w, w)
+    Wm = np.vstack(ws)
+    u = v - (v @ Wm.T) @ Wm
+    assert np.abs(c4.l2(u) - sp["adj"]).max() < 1e-4, "un-normalised vectors do not reproduce the play-adjusted space"
+    _CACHE["unnorm"] = u
+    return u
 
 
 # ----------------------------------------------------------------------
@@ -398,6 +431,60 @@ def perm_p(observed: float, null: np.ndarray, greater=True) -> float:
     return (k + 1) / (len(null) + 1)
 
 
+def two_sided_p(observed: float, null: np.ndarray) -> float:
+    """Two-sided p on the distance from the mean of the null distribution (a
+    null drawn inside strata is not centred on zero)."""
+    null = np.asarray(null, float)
+    mu = null.mean()
+    return float(((np.abs(null - mu) >= abs(observed - mu)).sum() + 1) / (len(null) + 1))
+
+
+def auc(pos, neg) -> float:
+    """Area under the curve: the chance that a value drawn from pos is larger
+    than a value drawn from neg (ties count half)."""
+    from scipy.stats import rankdata
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    r = rankdata(np.concatenate([pos, neg]))
+    return float((r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+
+def axis_scores(X, pos, neg, plays, folds=10, seed=42, exclude=None):
+    """Scores on the direction from the mean of the neg rows to the mean of the
+    pos rows, for every row of X, cross-fitted by play: the plays are divided
+    into `folds` groups, and the rows of one group are scored on a direction
+    built from the other groups only. Rows in `exclude` (a boolean mask) never
+    help to build a direction; they are scored like any other row. The score is
+    the plain projection on the unit direction."""
+    X = np.asarray(X)
+    pos, neg = np.asarray(pos, bool), np.asarray(neg, bool)
+    plays = np.asarray(plays)
+    ex = np.zeros(len(X), bool) if exclude is None else np.asarray(exclude, bool)
+    uniq = np.unique(plays)
+    rng = np.random.default_rng(seed)
+    fold_of = dict(zip(uniq, rng.permutation(len(uniq)) % folds))
+    f = np.array([fold_of[p] for p in plays])
+    out = np.full(len(X), np.nan)
+    for k in range(folds):
+        tr = (f != k) & ~ex
+        d = X[tr & pos].mean(0) - X[tr & neg].mean(0)
+        out[f == k] = X[f == k] @ (d / np.linalg.norm(d))
+    return out
+
+
+def refits(t, sp, seeds=(1, 2, 3, 4, 5)):
+    """The five refits used in RQ1: k-means with k=25 and n_init=10 on the
+    clustered characters in the play-adjusted space, one per seed. Returns an
+    array [len(seeds), number of clustered characters] of cluster labels, in
+    the row order of t[t.clustered]."""
+    key = ("refits", tuple(seeds))
+    if key not in _CACHE:
+        from sklearn.cluster import KMeans
+        X = sp["adj"][t.clustered.values]
+        _CACHE[key] = np.vstack([KMeans(n_clusters=25, n_init=10, random_state=s).fit_predict(X)
+                                 for s in seeds])
+    return _CACHE[key]
+
+
 # ----------------------------------------------------------------------
 # HTML helpers
 # ----------------------------------------------------------------------
@@ -439,7 +526,8 @@ def tag(kind):
 
 
 def table(header, rows, num=()):
-    out = ["<table><tr>" + "".join(f"<th>{h}</th>" for h in header) + "</tr>"]
+    out = ["<table><tr>" + "".join(
+        f"<th class='num'>{h}</th>" if i in num else f"<th>{h}</th>" for i, h in enumerate(header)) + "</tr>"]
     for row in rows:
         out.append("<tr>" + "".join(
             f"<td class='num'>{c}</td>" if i in num else f"<td>{c}</td>"
@@ -489,12 +577,25 @@ def _nice_ticks(lo: float, hi: float, n: int = 5):
     return np.arange(t0, t1 + step / 2, step), dec
 
 
+def fit(text, n: int) -> str:
+    """text cut to at most n characters at the end of a word, with an ellipsis."""
+    text = str(text)
+    if len(text) <= n:
+        return text
+    cut = text[:max(1, n - 1)]
+    if " " in cut:
+        cut = cut[:cut.rindex(" ")]
+    return cut.rstrip(" ,;:") + "\u2026"
+
+
 def bars_svg(labels, values, w=640, bar_h=18, fmt="{:.2f}", ref=None, ref_label="",
-             marks=None):
+             marks=None, left=230):
     """Horizontal bar chart. marks: set of indexes drawn in the accent colour.
-    If any value is below zero, bars are drawn to the left and right of a zero line."""
+    If any value is below zero, bars are drawn to the left and right of a zero line.
+    left: the width kept for the row labels. A value label that would stand on the
+    reference line is moved to the far side of it."""
     marks = marks or set()
-    left, right = 230, 70
+    right = 70
     h = bar_h * len(labels) + 30
     signed = min(values) < 0
     if signed:
@@ -515,6 +616,11 @@ def bars_svg(labels, values, w=640, bar_h=18, fmt="{:.2f}", ref=None, ref_label=
             x, tx, anchor = sx(v), sx(v) - 4, " text-anchor='end'"
         else:
             x, tx, anchor = zero, sx(v) + 4, ""
+        if ref is not None:                      # keep the value clear of the reference line
+            tw_ = _tw(fmt.format(v), 10)
+            a_, b_ = (tx - tw_, tx) if v < 0 else (tx, tx + tw_)
+            if a_ - 5 < sx(ref) < b_ + 5:
+                tx = sx(ref) - 5 if v < 0 else sx(ref) + 5
         rects.append(f"<text x='{left - 6}' y='{ty}' font-size='11' text-anchor='end'>{esc(lab)}</text>"
                      f"<rect x='{x:.1f}' y='{y + 2}' width='{max(0.5, abs(sx(v) - zero)):.1f}' "
                      f"height='{bar_h - 5}' class='{cls}'><title>{esc(lab)}: {fmt.format(v)}</title></rect>")
@@ -800,3 +906,24 @@ def ancestor_graph(t, sp, space="adj", k=10):
     T["n_earlier"] = nE
     cache[key] = (T, top, ok, S, valid)
     return cache[key]
+
+
+def backward_counts(S, valid, k=10):
+    """The follower count of ancestor_graph() turned round in time (RQ25). For each
+    character: how many EARLIER characters have it among their k nearest LATER characters
+    of other plays (children), and the same count if every earlier character chose its k
+    at random among its later characters (expected). An earlier part cannot imitate a
+    later one, so this count shows what a follower count records apart from imitation.
+    S, valid: as returned by ancestor_graph()."""
+    later_ok = valid.T
+    S2 = np.where(later_ok, S, -9)
+    top = np.argsort(-S2, 1)[:, :k]
+    ok = np.take_along_axis(S2, top, 1) > -9
+    nL = later_ok.sum(1)
+    ch = np.zeros(len(S))
+    ex = np.zeros(len(S))
+    for i in range(len(S)):
+        ch[top[i][ok[i]]] += 1
+        if nL[i]:
+            ex[later_ok[i]] += min(k, nL[i]) / nL[i]
+    return ch, ex

@@ -18,6 +18,15 @@ Tests fixed in advance
      with others; mean length-adjusted typicality with a bootstrap 95% interval.
   4. The nine characters named in the register's RQ3 evidence line.
 
+Note of 8 December 2026 (PROVENANCE_LOG Entry 020). Test 3 matches an author's
+surname anywhere in the site's author field, so it also counts credits that the
+field marks with a question mark (for Shakespeare: Arden of Faversham and
+Edward III). Later studies (RQ18, RQ25, RQ26) leave such credits out and give
+Shakespeare 677 characters in 38 plays, against 710 here. The published numbers
+are not changed. A paragraph under the author table now states the rule, lists
+the plays concerned and gives the three means without them. It uses its own
+random generator, so the intervals published before come out the same.
+
 Usage:  python code/case_studies/rq03_stockness_canonicity.py
 """
 from __future__ import annotations
@@ -71,6 +80,42 @@ def main():
 
     def ci(mu, lo, hi):
         return f"{mu:+.3f} ({lo:+.3f} to {hi:+.3f})"
+
+    # ---- added 8 December 2026: credits marked with a question mark (see the header note)
+    def sure_of(a):
+        return T.author.map(lambda v: any(x.startswith(a + ",") for x in C.author_names(v)))
+
+    rng2 = np.random.default_rng(2026)
+    unc, sure_mean = [], {}
+    for a in AUTHORS:
+        sub = T.author.fillna("").str.contains(a)
+        sure = sure_of(a)
+        assert not (sure & ~sub).any()
+        sure_mean[a] = float(T[sure].res.mean())
+        q = T[sub & ~sure]
+        if len(q):
+            assert q.author.str.contains(a + r"[^;]*\(\?\)").all(), a
+            v = T[sure].res.values
+            b = [rng2.choice(v, len(v)).mean() for _ in range(2000)]
+            unc.append(dict(author=a, n=int(sub.sum()), n_q=len(q), n_sure=int(sure.sum()),
+                            plays_sure=int(T[sure].TCP.nunique()),
+                            titles=[x for x in q.drop_duplicates("TCP").sort_values("TCP").title],
+                            mean=float(T[sub].res.mean()), mean_sure=sure_mean[a],
+                            lo=float(np.quantile(b, .025)), hi=float(np.quantile(b, .975))))
+    assert [u["author"] for u in unc] == ["Shakespeare", "Middleton", "Heywood"]
+    assert max(sure_mean, key=sure_mean.get) == "Marlowe" and min(sure_mean, key=sure_mean.get) == "Jonson"
+    U = {u["author"]: u for u in unc}
+    assert U["Shakespeare"]["n_sure"] == 677 and U["Shakespeare"]["plays_sure"] == 38 and U["Shakespeare"]["lo"] > 0
+    max_move = max(abs(u["mean"] - u["mean_sure"]) for u in unc)
+    slug_of = {e["rq"]: e["slug"] for e in C.s7.CASE_STUDIES}
+    both = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    later = both([f"<a href='{slug_of[k]}.html'>{k}</a>" for k in ("RQ18", "RQ25", "RQ26")])
+    f3 = lambda v: f"{v:+.3f}".replace("-0.000", "0.000").replace("+0.000", "0.000").replace("-", "&minus;")
+    unc_txt = "; ".join(
+        f"{u['n_q']} of {u['author']}'s {u['n']} characters ("
+        + both([f"<i>{esc(x)}</i>" for x in u["titles"]]) + ")" for u in unc)
+    print("uncertain credits:", [(u["author"], u["n_q"], round(u["mean_sure"], 4)) for u in unc],
+          "largest move", round(max_move, 4))
 
     named_rows = []
     for cid in NAMED:
@@ -140,6 +185,14 @@ named characters are those listed in the register before this study.</p>
 {table(["Author", "Characters", "Mean adjusted typicality (95% interval)", "Median rank in own cluster"],
        [(esc(r.author), r.n, ci(r.mean_adjusted, r.ci_low, r.ci_high), f"{r.median_percentile_in_cluster:.0%}") for r in A.itertuples()], num=(1,))}
 <p class="muted">The dashed line is the corpus mean. Full table: <a href="rq03_author_typicality.csv">rq03_author_typicality.csv</a>.</p>
+<p class="muted"><b>Added 8 December 2026.</b> This table counts a play for an author also where
+the site's author field marks the credit with a question mark. Such credits are {unc_txt}. Without
+them the means are {f3(U['Shakespeare']['mean_sure'])} for Shakespeare (95% interval
+{f3(U['Shakespeare']['lo'])} to {f3(U['Shakespeare']['hi'])}), {f3(U['Middleton']['mean_sure'])}
+for Middleton and {f3(U['Heywood']['mean_sure'])} for Heywood. No mean moves by more than
+{max_move:.3f}; Marlowe's remains the highest and Jonson's the lowest. {later} leave such
+credits out, and so count {U['Shakespeare']['n_sure']} characters in
+{U['Shakespeare']['plays_sure']} plays for Shakespeare.</p>
 <div class="fig">{fig}</div>
 
 <h2>5. Characters</h2>

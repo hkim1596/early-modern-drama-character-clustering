@@ -847,6 +847,171 @@ Batch 4 of "Make case studies for all of research questions".
 
 ---
 
+## Entry 020 — 2026-12-08: case studies RQ25–RQ29 (strands F and G); RQ3, RQ7, RQ10 and RQ20 corrected; site v1.6.0 (Heejin's request; presentation and new analysis only)
+
+Batch 5 of "Make case studies for all of research questions".
+
+- New scripts and pages (each writes only to `docs/case-studies/`). The header of each
+  script says what had been seen before its rules were written, and the page repeats it.
+  RQ25 `rq25_claims_of_the_criticism.py` (promising): a scorecard of the 33 propositions in
+  section 3 of the project's survey of the criticism
+  (`Character_Criticism_Survey_2026-07-09.md`), each set beside the published study that
+  tested it. Nothing is computed for the scorecard, and the script stops if a cited page no
+  longer says what the scorecard reports. Four propositions that no study had tested are
+  tested on the page: 29 (Deutermann), 33 (Pearlman), 21 (Clemen) and 30 (Lunney). The
+  register asks that the choices be fixed before running. The header with the rules was
+  committed before any of the four tests was run (commit `bd199c9ee`) and has not been
+  changed since. Outcomes: supported 5, supported in part 7, not supported 7, not decided
+  2, not tested 4, cannot be tested yet 7, a statement of limits 1. Tables:
+  `rq25_scorecard.csv`, `rq25_named_characters.csv`, `rq25_play_differentiation.csv`.
+  RQ26 `rq26_new_character_criticism.py` (framing): no test. What the three sources named
+  in the register say, from pages that were read; the 29 ratings counted by strand, and the
+  scorecard counted by outcome; nine statements of the register, of the site or of earlier
+  case studies that later tests corrected, each checked by the script against the page that
+  reports it; the seven propositions that need more than one vector for a part; Hamlet's
+  similarity to the 25 cluster centres as an example of what one vector holds.
+  RQ27 `rq27_female_roles.py` (promising): a gender axis cross-fitted by play; likeness and
+  number of kinds for women's and men's parts, with the tags shuffled inside plays; change
+  by decade; boy against adult companies; genre classes; margin between clusters;
+  `rq27_female_roles.csv`. The first measures give the larger group an advantage. Six
+  checks that treat the two groups alike (a to f in the script header) were added after the
+  first results and are marked on the page.
+  RQ28 `rq28_service_and_genre.py` (strong): servants against other ranks, comedy against
+  tragedy, and early against late plays, by the quality of an axis at equal numbers and by
+  a distance measure, in both spaces; the agreement of each direction across the other
+  groupings; 280 servants set beside their own masters; the ladder of ranks;
+  `rq28_service_pairs.csv`. A new servant rule reads the first clause of the catalogue line
+  only, and replaces the servant class of RQ4 in this study. Three checks on how far the
+  service direction and the genre direction are one were added after the first results and
+  are marked.
+  RQ29 `rq29_disguised_heroines.py` (promising): 32 heroines in male disguise, found by a
+  rule on the wording of the catalogue line, each compared with matched women: gender axis,
+  neighbours, cohesion, clusters, refits, service axis; `rq29_disguised_heroines.csv`. The
+  cluster numbers of the candidates were on the screen while the rule was written, and the
+  page says so.
+- RQ25: code changed after the rules were committed. The rules themselves are unchanged.
+  (1) The flag for Shakespeare's plays looked for the name "Shakespeare", where the shared
+  rule returns "Shakespeare, William", so it marked no play. It was corrected before any
+  result was read, and the script now checks that it marks 38 plays and neither *Edward
+  III* nor *Arden of Faversham*. (2) In the rank of one part among the parts nearest to
+  another, both sides of the comparison now come from one matrix product, so that rounding
+  cannot place a part ahead of itself. (3) The median length and the dates of the clown and
+  Vice groups are reported. Two additions were made after the first results and are marked
+  on the page as not fixed in advance: a count of followers that runs backward in time
+  (`common.backward_counts`), and a list of the twelve parts nearest to the Falstaff of *1
+  Henry IV*.
+- Checks by hand, on catalogue lines in the project table. RQ27: a random sample of 200
+  gender tags (3 wrong) and two samples of 100 untagged parts (4 and 20 are women's parts).
+  RQ28, before any test was run: 150 parts marked as servants (4 wrong; 3 servants only in
+  a wide sense) and 150 parts of other ranks (no household servant; about 19 placed in the
+  wrong one of the four other ranks). `--sample` prints these samples. RQ29: all 34 marked
+  lines were read; three were joined to their speakers by hand where the scanned catalogue
+  has garbled the name (Julia, Mellida, Susan), and one was removed (Speed's entry runs on
+  into Julia's). The lists are in the script (`HAND`, `RUN_ON`).
+- Corrections to pages already published. Each is marked on its page with the date. No
+  number published before is changed on any of the four pages.
+  RQ7: RQ25 tested what the prototype score measures. It follows typicality (Spearman
+  +0.71 over 3,623 parts), and a count that runs backward in time, which cannot record
+  imitation, ranks the parts nearly as the forward count does (+0.75 over 1,196 parts). The
+  finding no longer calls the highest-scoring parts "strongly generative". A correction
+  box, two columns in the table of the fifteen highest scores (typicality for length; the
+  backward count found and expected) and a section "What the score measures" are added.
+  The rating is lowered from promising to weak.
+  RQ10: one note in part 8. The concentration of descendants on a few characters is what a
+  region with a centre produces, and is not a sign of imitation.
+  RQ20: the finding ended "The play's Falstaff figure is not close to Falstaff." That was
+  too strong for the numbers, which are unchanged: the two Falstaffs are 24th and 48th of
+  the priest's 1,785 earlier characters. Seen from the other side, the priest is the 10th
+  nearest of the 4,350 later characters of other plays to the Falstaff of *1 Henry IV*
+  (new). The finding, one paragraph of part 5, the criticism paragraph and one line of part
+  8 are reworded, with a correction box.
+  RQ3: the author table matches a surname anywhere in the author field, so it also counts
+  credits that the field marks with a question mark: 33 of Shakespeare's 710 characters
+  (*Arden of Faversham*, *Edward III*), 14 of Middleton's 296 and 77 of Heywood's 358. A
+  paragraph under the table says so and gives the means without them (+0.011, −0.005,
+  0.000; no mean moves by more than 0.003). RQ18, RQ25 and RQ26 leave such credits out,
+  and so count 677 characters in 38 plays for Shakespeare.
+- Errors caught before publication (none reached the site). The Shakespeare flag of RQ25
+  (above). The RQ25 page gave "the text of 1597" for four Folio texts, because `year` holds
+  the imputed year of first performance for these texts (§4e); the page now says "First
+  Folio (1623)", and the script checks the edition. A draft of the RQ26 page called Hamlet
+  the longest part in the corpus. Three parts of *The Spanish Bawd* are longer; the page
+  now says "the longest of Shakespeare's parts", and the script checks both statements.
+- Criticism quoted or cited, read at the stated pages in the References folder during this
+  batch: Deutermann, "The Persons of the Play," *PMLA* 140.3 (2025), pp. 394, 399;
+  Pearlman, "Shakespeare's Projected Persons," *Style* 28.1 (1994), p. 31; Clemen, *The
+  Development of Shakespeare's Imagery* (Hill and Wang reprint), pp. 119, 120; Lunney,
+  "Rewriting the Narrative of Dramatic Character," *Medieval & Renaissance Drama in
+  England* 14 (2001), pp. 67, 68, 79;
+  Newman, "Introduction: Character Beyond Shakespeare," *JEMCS* 21.2 (2021), pp. 1–3 and
+  p. 18 n. 16; Nordlund, *The Shakespearean Inside* (2017), pp. 1–2; Bradbrook, *Themes and
+  Conventions of Elizabethan Tragedy*, p. 58; Belsey, *The Subject of Tragedy*, pp. 89–90,
+  149, 162; Musgrave, "When Rhetoric Is a Lady" (MA thesis, 2006), p. 7; Doran, *Endeavors
+  of Art*, pp. 77, 78, 220, 328; Melchiori, "The Rhetoric of Character Construction:
+  *Othello*," *Shakespeare Survey* 34 (1981), p. 68; Sinfield, *Faultlines*, p. 67.
+  Where a file has a poor text layer or none, the page images were read (Doran, Bradbrook,
+  Clemen, Lunney, Newman, Nordlund).
+  Printed page against PDF page: Clemen minus 16, Nordlund minus 14, Belsey minus 14,
+  Sinfield minus 14, Musgrave minus 11, *Shakespeare Survey* 34 minus 14, Newman minus 1,
+  Pearlman plus 29, Lunney plus 64, Deutermann plus 390. Doran is not constant: minus 17
+  at pp. 77 to 80 and minus 19 from p. 117 on (Entry 019 gave minus 19, which holds for the
+  pages cited there).
+- The register and its sources (RQ26). The register says that Newman "explicitly calls
+  for" a quantitative wing of the new character criticism. His introduction asks for
+  character criticism beyond Shakespeare and for more varied aims and methods (p. 2),
+  names the digital humanities among the fields the issue draws on (p. 2), and lists "the
+  value of scientific methodologies and data for the analysis of literature" as one debate
+  carried on through character (p. 3; the note cites work on cognitive science). It makes
+  no call for quantitative study. The page reports this. `RESEARCH_QUESTIONS.md` is
+  Heejin's file and is not changed.
+- `code/case_studies/common.py`: new shared helpers `axis_scores()` (a direction between
+  two groups, cross-fitted by play), `auc()`, `two_sided_p()`, `refits()` (the five refits
+  of RQ1), `adjusted_unnormalised()` (the play-adjusted vectors before the last
+  normalisation; the function checks that normalising them gives the site's space) and
+  `backward_counts()`. Presentation only: `table()` marks the header of a number column, and
+  `site.css` sets such a header to the right, above its numbers (all case-study pages).
+  `bars_svg()` moves a value label that would stand on the dashed reference line to the far
+  side of the line, and takes a width for the row labels; `fit()` cuts a long label at the
+  end of a word. In figures already published, some value labels move for this reason and
+  no value changes: RQ1 (first figure, 6 labels), RQ2 (2), RQ4 (second figure, 1), RQ7 (9),
+  RQ15 (1) and RQ18 (second figure, 3). The changed figures were viewed in the light and
+  the dark theme.
+- `code/07_generate_site.py`: five entries added to the case-study list; RQ7 entry: rating
+  weak and a new summary; RQ20 entry: summary extended; one CSS rule; SITE_VERSION 1.6.0.
+- All pages regenerated; pages outside `docs/case-studies/` change only in the version in
+  the top bar (and `site.css`). Of the 24 pages published before, 20 have the same text as
+  before; RQ3, RQ7, RQ10 and RQ20 differ only by the corrections above. In the rebuild one
+  value of `rq23_lead_and_cast.csv` came out as -0.1023 where the published file has
+  -0.1024 (the last place of a rounded number, from the order of floating-point sums); the
+  published file is kept.
+- Files read on Heejin's computer for this batch, read only: the PDFs named above, in
+  `References`; `Reports and Findings/RESEARCH_QUESTIONS.md`; `Bibliography and
+  Criticism/Character_Criticism_Survey_2026-07-09.md`. Nothing was written into his
+  folders. `data/character_documents.csv` was read for the quotations, as before. Nothing
+  is written to `data/`.
+- Observations, no action taken:
+  (1) The speech text of a part can hold stage directions that stand inside a speech in
+  the transcription. The word "exeunt" occurs in the text of 690 of the 6,466 clustered
+  parts (1,017 times) and "exit" in 1,037 (2,024 times, some of them spoken). The part of
+  Sir John of Wrotham (*1 Sir John Oldcastle*, A08469; 2,214 words) also holds two stage
+  directions about the Irishman and one speech of his, 58 words in all. Such words are in
+  the vectors. They are few: the two words together occur about 3,000 times in the 7.3
+  million words of the clustered parts. The RQ25 page notes the case.
+  (2) Methods page, label "Typicality": "canonical protagonists are often low-typicality
+  blends." RQ3 (Entry 015) does not support this. Leading parts are as typical as other
+  parts of the same length, and of the nine canonical characters named in the register
+  five stand below the middle of their cluster and four above it. The sentence is left as
+  it is; a rewording is listed as item 9 of section 7.
+  (3) *The Spanish Bawd* (A18331; 1631), Mabbe's translation of Rojas's *Celestina*, which
+  the catalogue classes as a literary tragicomedy, holds the three longest parts in the
+  corpus (Celestina, 30,206 words) and five of the six parts over 10,000 words.
+  (4) Values for one named character are not stable enough to carry a claim: the Falstaffs
+  of the two *Henry IV* plays stand at 28% and 89% for typicality among parts of their
+  length, with 1 and 68 followers (RQ25).
+- No data, value or computation of the recorded run changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
@@ -869,3 +1034,7 @@ Batch 4 of "Make case studies for all of research questions".
    deletion approved and executed** (F6; file list in the deleting commit).
 8. Stage 07 auto-pruning of stale character pages on each run — code change awaiting
    approval.
+9. Methods page, label "Typicality": the sentence "canonical protagonists are often
+   low-typicality blends" is not supported by case study RQ3 (Entry 020, observation 2).
+   Proposed rewording, not applied: "canonical protagonists are found at both ends of the
+   scale (case study RQ3)". Awaiting approval.

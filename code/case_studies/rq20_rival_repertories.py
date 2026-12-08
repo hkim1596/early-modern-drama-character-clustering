@@ -35,6 +35,14 @@ van Es (p. 135) gives as a response to the Henry IV plays. For each of its
 characters: how many of the 10 nearest earlier characters come from 1 and 2
 Henry IV, against the number expected at random.
 
+Correction of 8 December 2026 (PROVENANCE_LOG Entry 020). The first version of
+the page said that the play's Falstaff figure, the priest Sir John, "is not
+close to Falstaff". The numbers did not carry that: the two Falstaffs are 24th
+and 48th of his 1,785 earlier characters. RQ25 then looked from Falstaff's
+side. This script now adds that view (not fixed in advance): the place of Sir
+John among the later characters of other plays, by similarity to each
+Falstaff. The wording was corrected; no number published before was changed.
+
 Usage:  python code/case_studies/rq20_rival_repertories.py
 """
 from __future__ import annotations
@@ -181,6 +189,15 @@ def main():
         j = int(np.where(T.character_id.values == cid)[0][0])
         fal[cid] = (int(np.where(order_sj == j)[0][0]) + 1, float(S[i_sj, j]))
     sj_top = [T.character_id[j] for j in order_sj[:3]]
+    # the view from Falstaff's side (added 8 December 2026, after RQ25; not fixed in advance): where
+    # Sir John stands among the later characters of other plays, by similarity to each Falstaff
+    sj_from = {}
+    for cid in ("A11966::FALSTAFF", "A11974::FALSTAFF"):
+        j = int(np.where(T.character_id.values == cid)[0][0])
+        later = np.where(valid[:, j])[0]
+        assert i_sj in later
+        sj_from[cid] = (int((S[later, j] > S[i_sj, j]).sum() + 1), len(later))
+    print("Sir John among the later characters of each Falstaff:", sj_from)
     # is the Henry IV count unusual for a play of 1599? the same count for every other play of 1598-1601
     comp = []
     for q in np.unique(tcp[(y >= 1598) & (y <= 1601)]):
@@ -239,6 +256,10 @@ def main():
     cp_rows.insert(oc_rank - 1, ("<i>1 Sir John Oldcastle</i>", f"{oc_per:.2f}", len(OC)))
     ex_rows = [(who(t, r.later), who(t, r.earlier), f"{r.sim:.2f}") for r in EX.head(6).itertuples()]
     n_oc_with = int((OC.n_h4 > 0).sum())
+    f1, f2 = "A11966::FALSTAFF", "A11974::FALSTAFF"
+    ordn = lambda k: f"{k:,}" + ("th" if 10 <= k % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(k % 10, "th"))
+    assert fal[f2][0] < fal[f1][0] and max(fal[f1][0], fal[f2][0]) / len(el) < 0.03 and min(fal[f1][0], fal[f2][0]) > 10
+    assert sj_from[f1][0] <= 10 < sj_from[f2][0]
 
     body = f"""
 <div class="finding"><b>Finding.</b> In the surviving plays, the characters of one company are
@@ -251,8 +272,15 @@ from 1600 to 1613, adult-company characters have fewer boy-company characters am
 nearest earlier characters than chance gives (ratio {d_ab.ratio:.2f}). One named case agrees in
 part with the claim of imitation: the characters of <i>1 Sir John Oldcastle</i> have
 {oc_per / OC.exp.mean():.1f} times the expected number of <i>Henry IV</i> characters among their
-nearest earlier characters, in the minor parts. The play's Falstaff figure is not close to
-Falstaff.</div>
+nearest earlier characters, in the minor parts. The play's Falstaff figure, the priest Sir
+John, has the two Falstaffs {ordn(fal[f2][0])} and {ordn(fal[f1][0])} among his {len(el):,}
+earlier characters: they are near him, and they are not among his ten nearest. Seen from the
+other side, he is the {ordn(sj_from[f1][0])} nearest of the {sj_from[f1][1]:,} later characters
+of other plays to the Falstaff of <i>1 Henry IV</i>.</div>
+<div class="finding"><b>Correction, 8 December 2026.</b> The first version of this finding ended:
+"The play's Falstaff figure is not close to Falstaff." That was too strong for the numbers,
+which are unchanged. The view from Falstaff's side was added after
+<a href="rq25-claims-of-the-criticism.html">RQ25</a>.</div>
 
 <h2>1. Question and claim</h2>
 <p><b>RQ20 (status OPEN):</b> "Cross-company descendant edges in the genealogy graph: their
@@ -319,7 +347,16 @@ links within a company.</p>
 <p>Sir John of Wrotham is the play's Falstaff figure. His nearest earlier characters are
 {", ".join(who(t, c) for c in sj_top)}. Falstaff of <i>2 Henry IV</i> ranks
 {fal['A11974::FALSTAFF'][0]} of {len(el):,} and Falstaff of <i>1 Henry IV</i> ranks
-{fal['A11966::FALSTAFF'][0]}.</p>
+{fal['A11966::FALSTAFF'][0]}. Both are in the nearest 3% of his earlier characters, and neither
+is among his ten nearest.</p>
+<p>The view from Falstaff's side {tag('new')}. <span class="muted">Added on 8 December 2026,
+after <a href="rq25-claims-of-the-criticism.html">RQ25</a>; not fixed in advance.</span> Of the
+{sj_from[f1][1]:,} later characters of other plays, Sir John is the {ordn(sj_from[f1][0])}
+nearest to the Falstaff of <i>1 Henry IV</i> and the {ordn(sj_from[f2][0])} nearest to the
+Falstaff of <i>2 Henry IV</i>. The two views differ because a rank depends on how crowded the
+neighbourhood of a character is. The Falstaff of <i>1 Henry IV</i> has few near characters, so
+the priest stands high in his list. RQ25 gives the comparison among all characters, of any
+date.</p>
 <p>The same count for every play dated 1598 to 1601 {tag('lead')}:</p>
 {table(["Play", "Henry IV characters per character, among the 10 nearest earlier", "Characters"], cp_rows, num=(1, 2))}
 <p class="muted"><i>Oldcastle</i> is {oc_rank}{'rd' if oc_rank == 3 else 'th'} of {len(CP) + 1} plays;
@@ -338,8 +375,11 @@ p. 135</cite></blockquote>
 should not be especially close to Shakespeare's. Observed: the cast as a whole is closer to
 the <i>Henry IV</i> casts than chance gives, through a carrier, a hostess, conspirators and
 officers of the law.
-The Falstaff figure is not close to Falstaff. This agrees with van Es on the main part and
-qualifies him on the minor parts.</p>
+The Falstaff figure has no <i>Henry IV</i> character among his ten nearest earlier characters,
+which agrees with van Es. But the two Falstaffs are near him, and he is one of the ten later
+characters nearest to the Falstaff of <i>1 Henry IV</i>. In manner of speech the play has more
+in common with Shakespeare's than van Es allows, in the minor parts and to a smaller degree in
+the priest. (Corrected 8 December 2026.)</p>
 <blockquote>It is my argument in this chapter that the playwright&rsquo;s work in the early
 1600s involves an ideological rejection of the new drama even as it adopts important parts of
 the content of this work.<cite>Bart van Es, <i>Shakespeare in Company</i> (2013), p. 197</cite></blockquote>
@@ -357,7 +397,10 @@ boy companies of 1599 on).</p>
 <li><b>Not supported:</b> a general pull between rival repertories, a preference for printed
 successes, or quicker links across companies.</li>
 <li><b>Supported in part:</b> one named response to a success is visible in its minor parts.
-Adult and boy companies each stay closer to their own kind.</li>
+Its Falstaff figure has no <i>Henry IV</i> character among his ten nearest earlier characters,
+but he is the {ordn(sj_from[f1][0])} nearest later character to the Falstaff of <i>1 Henry
+IV</i> (a view added on 8 December 2026). Adult and boy companies each stay closer to their own
+kind.</li>
 <li><b>Lost plays.</b> Most of the Admiral's Men's repertory is lost. The family is
 represented here by {int(d_apck.plays)} plays against {int(d_ckap.plays)} for the Chamberlain's
 and King's Men. A pull toward plays that do not survive cannot be seen.</li>
