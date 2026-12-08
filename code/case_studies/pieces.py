@@ -505,6 +505,48 @@ def spread_all(pc: Pieces, X: np.ndarray, rows, clusters=None) -> pd.DataFrame:
     return pd.DataFrame(out).set_index("row")
 
 
+def dealt_spread(pc: Pieces, rows, n_deal=20, seed=36) -> pd.DataFrame:
+    """For word pieces. V: the spread of each part given (as spread_all computes it). dealt: the
+    mean V over n_deal trials in which the words of the part are dealt at random among its
+    pieces, the sizes of the pieces kept. excess = V - dealt.
+
+    A piece of 200 words gives only a rough count of the commonest forms, so two pieces of
+    the same part differ a good deal by counting alone, and by how much depends on which
+    forms the part uses. `dealt` is that share of the spread; `excess` is what the order of
+    the words in the part adds to it."""
+    o = ordered()
+    col = {w: j for j, w in enumerate(forms())}
+    word_vectors(pc)                                         # makes the scale
+    mu, sd = _MEM["scale"]
+    out = []
+    for r in rows:
+        words = o["words"][r]
+        s = pc.rows(r)
+        a, b = pc.a[s], pc.b[s]
+        n = len(a)
+        tok_word, tok_form = [], []
+        for i, w in enumerate(words):
+            for tk in TOKEN.findall(w):
+                tok_word.append(i)
+                tok_form.append(col.get(tk.lower(), -1))
+        tok_word, tok_form = np.array(tok_word), np.array(tok_form)
+        ok = tok_form >= 0
+        place = np.repeat(np.arange(n), b - a)               # piece of every word position
+
+        def spread(piece_of_word):
+            pt = piece_of_word[tok_word]
+            M = np.zeros((n, N_FORMS))
+            np.add.at(M, (pt[ok], tok_form[ok]), 1)
+            X = (M / np.maximum(np.bincount(pt, minlength=n), 1)[:, None] - mu) / sd
+            return float(((X - X.mean(0)) ** 2).sum() / (n - 1))
+
+        rng = np.random.default_rng([seed, int(r)])
+        dealt = float(np.mean([spread(place[rng.permutation(len(words))]) for _ in range(n_deal)]))
+        v = spread(place)
+        out.append(dict(row=int(r), V=v, dealt=dealt, excess=v - dealt))
+    return pd.DataFrame(out).set_index("row")
+
+
 def distance_from_play() -> np.ndarray:
     """For every part: the length of the difference between its vector (unit length) and the
     mean of the other parts of its play, before the site puts that difference to unit length.
@@ -635,3 +677,128 @@ def play_shuffle_test(value, label, play, strata, n_shuffle=2000, seed=34):
             lp[g] = lab_play[rng.permutation(g)]
         null[i] = stat(lp)
     return float(obs), float(null.mean()), C.two_sided_p(obs, null)
+
+
+# ----------------------------------------------------------------------
+# Helpers for the pages of the studies that use the pieces (RQ34 to RQ37)
+# ----------------------------------------------------------------------
+TRIAL_OUT = "/tmp/rq34_trial/case-studies"
+EMBED_SCRIPT = "code/case_studies/rq34_piece_embed.py"
+RULES_COMMIT = "9bbaeac32"               # the commit that holds the rules of RQ34 to RQ37, made before any real test
+
+
+def out_dir() -> Path:
+    """Where a study writes its page and its files: the folder of the site, or a scratch
+    folder when the piece vectors are made up (RQ34_PIECES is set)."""
+    if not made_up():
+        return C.OUT_DIR
+    p = Path(os.environ.get("RQ34_TRIAL_OUT", TRIAL_OUT))
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def trial_note() -> str:
+    return ("<p><b>Trial page.</b> The piece vectors used on this page are made up, and so are the word "
+            "frequencies. The page was written to try the code. Nothing on it is a result, and it is not part "
+            "of the site.</p>") if made_up() else ""
+
+
+def pct(v, d=1) -> str:
+    return f"{100 * v:.{d}f}%"
+
+
+def sg(v, d=3) -> str:
+    s = f"{v:+.{d}f}"
+    return ("0" if float(s) == 0 else s).replace("-", "&minus;")
+
+
+def num(v, d=3) -> str:
+    s = f"{v:.{d}f}"
+    return (s.lstrip("-") if float(s) == 0 else s).replace("-", "&minus;")
+
+
+def pv(p) -> str:
+    """A p value: two decimals from 0.10 up, three below, four below 0.01."""
+    if not np.isfinite(p):
+        return "not measured"
+    if p >= 0.0995:
+        return f"{p:.2f}"
+    if p >= 0.00995:
+        return f"{p:.3f}"
+    return f"{p:.4f}".rstrip("0")
+
+
+def join(xs, last="and") -> str:
+    xs = list(xs)
+    if not xs:
+        return ""
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {last} " + xs[-1]
+
+
+def file_note(file) -> str:
+    """One paragraph on the state of the file of piece vectors. file: None, or the dict that
+    the studies keep of it (settings, check, void)."""
+    if file is None:
+        return (f"<p><b>The piece vectors do not exist yet.</b> The script that makes them is written "
+                f"(<code>{EMBED_SCRIPT}</code>). It needs the embedding model, and the model could not be run where "
+                f"this study was made: that environment cannot reach the site from which the model is downloaded, "
+                f"and the project's embeddings are made on a server with a graphics card. On that machine the "
+                f"script is run from the folder <code>code/</code> as "
+                f"<code>python case_studies/rq34_piece_embed.py</code>. It should take about ten minutes after the "
+                f"model is loaded. Before it loads the model it puts every part in the order of the play and "
+                f"compares a checksum of each text with <a href=\"play_order.csv\">play_order.csv</a>; if one "
+                f"differs it stops. It writes one file, <code>rq34_piece_embeddings.npz</code> (about 200 MB), to "
+                f"the data folder and changes no other file. Its option <code>--check-only</code> makes the "
+                f"comparison of the texts without the model; that was run here and passed, and the rest of the "
+                f"script was tried with a stand-in for the model. With the file in the data folder, the script of "
+                f"this page makes the tests in the site's space, sets the rating by the rule of part 3 and "
+                f"rebuilds the page. No rule and no line of the analysis changes for that.</p>")
+    st, ck = file["settings"], file["check"]
+    run = (f"The piece vectors were made on {C.esc(str(st.get('made', 'a date not recorded')))} "
+           f"({C.esc(str(st.get('device', '')))}, {C.esc(str(st.get('dtype', '')))}): "
+           f"{int(st.get('n_pieces', 0)):,} pieces of 256 tokens in {int(st.get('seconds_pieces', 0)):,} seconds and "
+           f"{int(st.get('n_windows', 0)):,} windows of 1,024 tokens in {int(st.get('seconds_windows', 0)):,} seconds.")
+    check = (f"<b>The check of the run.</b> For the {ck['parts']:,} parts whose stored text is already in the order of "
+             f"the play and that are two windows or longer, the mean of the new windows must give the site's vector "
+             f"again. The cosine is at least 0.99 for {pct(ck['share'])} of them (mean {ck['mean']:.4f}, lowest "
+             f"{ck['lowest']:.4f}); the rule asks for 95%.")
+    moved = (f" For the {ck['moved_parts']:,} longer parts whose words had to be moved into the order of the play, the "
+             f"cosine between the mean of the new windows and the site's vector is {ck['moved_mean']:.4f} on average "
+             f"(lowest {ck['moved_lowest']:.4f}). That is how much the order of the stored text changed the site's "
+             f"vectors of those parts.") if ck.get("moved_parts") else ""
+    if file["void"]:
+        return f"<p><b>The piece vectors exist, but they cannot be used:</b> {C.esc(file['void'])}. {run} {check}{moved}</p>"
+    return f"<p><b>The piece vectors exist and pass their check.</b> {run} {check}{moved}</p>"
+
+
+def order_note() -> str:
+    """The short note on the order of the stored text, for the pages that do not treat it."""
+    return ("<p><b>Order of the text.</b> The table of the project stores the text of a part speech prefix by "
+            "speech prefix, not in the order of the play. Every piece on this page is cut from the text put back in "
+            "the order of the play (<code>playorder.py</code>; the order of every part is in "
+            "<a href=\"play_order.csv\">play_order.csv</a>). The finding is set out in "
+            "<a href=\"rq34-change-within-a-play.html\">RQ34</a>, part 4.</p>")
+
+
+def site_text(path) -> str:
+    """The text of a page of the site, without tags, and without the space that a tag leaves
+    before a comma, a full stop or a bracket."""
+    import html as _html
+    s = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", Path(path).read_text(encoding="utf-8"))
+    s = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+    return re.sub(r"\s+([,.;:)])", r"\1", s).replace("( ", "(")
+
+
+def published(name, *phrases) -> None:
+    """Each phrase taken from a page already published must still stand on it."""
+    txt = site_text(C.OUT_DIR / f"{name}.html")
+    for ph in phrases:
+        assert ph in txt, f"{name} no longer says: {ph}"
+
+
+def wrong_records() -> set:
+    """The texts whose catalogue record is wrong in some part (the check made for RQ31,
+    record_check.csv)."""
+    rec = pd.read_csv(C.OUT_DIR / "record_check.csv")
+    return set(rec[rec.kind.isin(["record of another work", "catalogue number of another entry",
+                                  "role list does not fit the speakers"])].text)
