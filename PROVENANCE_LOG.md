@@ -743,6 +743,110 @@ Batch 3 of "Make case studies for all of research questions".
 
 ---
 
+## Entry 019 — 2026-12-08: case studies RQ17–RQ24 (strands D and E); site v1.5.0 (Heejin's request; presentation and new analysis only)
+
+Batch 4 of "Make case studies for all of research questions".
+
+- New scripts and pages (each writes only to `docs/case-studies/`):
+  RQ17 `rq17_author_portfolios.py` (promising): the 19 authors with 60 or more credited
+  clustered characters; association of author and cluster with whole plays shuffled between
+  authors; the author-by-cluster lift table with correction over 475 cells; the signatures
+  recorded in the register; breadth in equal samples; a check that uses no clusters;
+  `rq17_author_cluster_lifts.csv`. A check with plays shuffled inside decades was added
+  after the first results and is marked on the page.
+  RQ18 `rq18_shakespeare_range.py` (promising): range (distance between an author's
+  characters in different plays, as it stands and in matched cells of genre and part size)
+  and isolation (distance to the nearest characters of other authors, with length, genre
+  and decade removed); `rq18_author_range.csv`. The comparison by matched cells replaced a
+  first least-squares version, as the script header records; a backward-looking novelty
+  check was added after the first results and is marked.
+  RQ19 `rq19_actor_lines.py` (weak): Kemp, Armin and Burbage parts as listed by van Es,
+  against controls matched for size and date and against the same kind of part written for
+  other companies; `rq19_actor_parts.csv`. Three checks were added after the first results
+  and are marked; the test on four Armin parts by other writers was fixed before those parts
+  were looked at.
+  RQ20 `rq20_rival_repertories.py` (promising): nearest-earlier links between company
+  families (volume, direction, plays with three or more editions, lag), and the named case
+  of *1 Sir John Oldcastle*; `rq20_company_edges.csv`. One check and one list were added
+  afterwards and are marked.
+  RQ21 `rq21_genre_from_cast.py` (strong): genre class predicted from one character's
+  cluster, from the cast's shares of the 25 clusters, and from 25 components of the play as
+  a whole, by cross-validation against shuffled labels; `rq21_genre_profiles.csv`. A check
+  with other numbers of clusters was added afterwards and is marked.
+  RQ22 `rq22_tragicomic_blends.py` (promising): a comedy–tragedy axis built without the
+  tragicomedies (1600 to 1642), the position and the within-play spread of tragicomedy
+  characters, tests for a third element, and the register's signal on cluster 19;
+  `rq22_tragicomedy_scores.csv`. A part on the two ends of the axis and four checks were
+  added after the first results and are marked; the scoring was changed to an average over
+  ten divisions of the plays, as the script header records.
+  RQ23 `rq23_lead_and_cast.py` (promising): the largest part against the rest of its cast
+  in typicality and in margin between clusters, as recorded and with part length allowed
+  for; `rq23_lead_and_cast.csv`. Three checks were added afterwards and are marked.
+  RQ24 `rq24_small_parts.py` (promising): parts under 150 words, counted for the 496 plays
+  that remain when duplicate editions are removed; number and share by date, genre class,
+  venue and company, with labels shuffled among plays of the same decade; names of the
+  parts; `rq24_small_parts.csv` and `rq24_small_parts_by_play.csv`. Three checks and one
+  description were added afterwards and are marked.
+- Files read for RQ24, read only: `data/corpus_master.xlsx` (sheet `characters`, the build
+  record of every speaker) and `data/edition_dedup__archetype.csv`. Nothing is written to
+  `data/`.
+- Criticism quoted or cited, read at the stated pages in the References folder during this
+  batch; every quoted passage was found again at its page by a text search of the files on
+  2026-12-08: Bloom, *Shakespeare: The Invention of the Human*, p. 5; Johnson, Preface, in
+  Raleigh's *Johnson on Shakespeare* (1908), p. 12; Bovilsky, "Poor Painted Shadows," pp.
+  179–80 and p. 204 note 8; van Es, *Shakespeare in Company*, pp. 83, 89, 103, 115, 135–36,
+  167, 172, 176, 178, 197, 234, 237–38; Doran, *Endeavors of Art*, pp. 107, 207, 209, 216;
+  Bradbrook, *Themes and Conventions of Elizabethan Tragedy*, pp. 58–59. Printed page
+  against PDF page: van Es minus 15, Doran minus 19, Bradbrook minus 10, Bloom minus 24,
+  Johnson minus 32, Bovilsky plus 176.
+  The Doran and Bradbrook files have a poor text layer and were read from page images.
+- Play quotations (RQ22, RQ24) follow the corpus text, and each script stops if a quotation
+  is not found in it.
+- `code/case_studies/common.py`: new shared rules `author_names()` (named authors from the
+  site's author field), `genre_class()` (one genre class per play), `company_family()` and
+  `is_boy_company()` (a company and its continuation under a new patron count as one); new
+  display helpers `sim_table()` (shaded similarity table) and `interval_svg()` (a dot with
+  its interval for each row; a value label is moved clear of the reference line when the two
+  would meet); `SLASH_NOTE`. `name_of()` now writes "Jailer's Daughter", not "Jailer'S
+  Daughter". These read the metadata as it stands and change no stored value.
+- Changes to pages already published. RQ6, and the new RQ22 and RQ24: a sentence says that
+  a slash in a quotation marks the start of a new line of verse. RQ12 and RQ13, part 2: a
+  sentence says that the decade strip of the cluster pages and the Map's decade menu go by
+  the catalogued year, while these studies date a play by first performance where the
+  catalogue records one. No number on these pages changes.
+- `code/07_generate_site.py`: eight entries added to the case-study list; CSS for the
+  interval chart, the similarity table and figure captions; SITE_VERSION 1.5.0.
+- All pages regenerated; pages outside `docs/case-studies/` change only in the version in
+  the top bar (and `site.css`).
+- Heejin's decision, 2026-12-08, on the proposal recorded in Entry 018 (display fills for
+  the 23 plays whose `authors_display` holds a number): **leave the metadata as it is.**
+  Nothing was applied, and item 3 of section 7 is marked accordingly. The studies that group
+  plays by author keep the site's author field as it stands: RQ3, RQ4, RQ11, RQ17 and RQ18
+  count these plays for no author, and RQ16 and the same-author check of RQ22 read the
+  catalogue `Author` column where the field is empty. Each of these pages now says so; the
+  sentence is new on the published pages of RQ3, RQ4 and RQ11, and the wording "an open
+  metadata item" on the RQ16 page is replaced by a reference to this entry. The helper
+  `author_gap_note()` in `common.py` writes the sentence from the count in the table (22
+  plays with clustered characters; the 23rd is the duplicate edition of *Gorboduc*).
+- Observations, no action taken:
+  (1) Seven Shakespeare Folio texts have no genre and no company in the metadata, so they
+  fall out of the genre and company tests of this batch.
+  (2) The Map's decade menu (`Date_Decade`, which `utils.derive_display_columns` takes from
+  `year`) and the decade strip of the cluster pages use the catalogued year; the rosters use
+  first performance (Methods page, "Three year bases"). A reader who compares the Map with
+  RQ12 or RQ13 will see small differences for that reason.
+  (3) Speakers with under 200 characters of speech were dropped at stage 01
+  (`MIN_SPEECH_CHARS`), so the corpus holds no part that small. After duplicate editions
+  are removed there are 9,862 speaking parts: 6,466 of 150 words or more, 2,022 short parts
+  in the corpus, and 1,374 that only the build record lists. The register's figure of 2,299
+  for parts under 150 words counts the short parts of every edition (2,022 and 277 in
+  duplicate editions).
+  (4) The corpus text of some parts has transcription errors (for example "Actium" for
+  "action" in *Coriolanus*). Quotations on the pages follow the corpus text as it stands.
+- No data, value or computation of the recorded run changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
@@ -753,6 +857,9 @@ Batch 3 of "Make case studies for all of research questions".
    metadata source fixes (digit junk in `authors_display`, deep_id float→string (F2),
    ~20% missing DEEP titles (F5)); consensus clustering; fixed-budget chunk pooling
    experiment; "(perf.)" year marker on site pages for the §4e values.
+   *2026-12-08 (Entry 019): a display fill for the 23 plays with a number in
+   `authors_display` was put to Heejin, who decided to leave the metadata as it is. Not to
+   be applied.*
 4. ~~Committing and pushing this log file~~ — **approved 2026-07-07**.
 5. ~~Cluster names for ids 2, 3, 4, 9, 10, 11, 12, 14, 16, 18, 19, 21, 22, 23~~ —
    **resolved 2026-07-10 (Entry 009): all fourteen approved by Heejin.**

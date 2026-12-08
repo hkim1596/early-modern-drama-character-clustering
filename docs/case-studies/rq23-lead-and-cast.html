@@ -1,0 +1,182 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ23 · Is one blended lead among typical parts the normal cast? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.5.0, 2026-12-08">v1.5.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ23</nav><h1>Is one blended lead among typical parts the normal cast?</h1><p class='lede'>Case study · research question RQ23 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq23_lead_and_cast.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> No. In the 395 plays with 8 or more
+clustered characters, the largest part is on average more typical of its cluster than the
+rest of its cast, not less (0.383 against 0.354; difference
++0.030, 95% interval +0.019 to +0.041). It is less
+typical than the middle of its cast in 38% of plays, and typicality falls
+from the largest parts to the smallest. With part length allowed for, the lead does not
+differ from its cast. Leads do not stand between clusters more than other parts do. The
+whole pattern (an untypical lead in a typical cast) occurs in 28 plays,
+<i>Macbeth</i> among them, which is no more than chance would give (37). Genre
+matters and date does not: of the five genre classes, comedy is the only one in which the
+lead is not more typical than its cast.</div>
+
+<h2>1. Question and claim</h2>
+<p><b>RQ23 (status OPEN, signal):</b> "The canonical cases show low-typicality protagonists
+surrounded by high-typicality functionaries (RQ3) — is that cast-level pattern period-wide,
+and does the mix shift by genre or decade?"</p>
+<p><b>Claim tested:</b> a play of the period is normally built from one leading part that
+does not fit a type and a cast of parts that do. Counts for it: leads less typical than
+their casts in most plays, and typicality rising as parts get smaller. Counts against it: no
+difference, or the reverse.</p>
+
+<h2>2. Route through the site</h2>
+<ol class="route">
+<li><b>Map</b>, with the title menu set to one play: the play's characters are picked out,
+and their spread over the clusters can be seen.</li>
+<li><b>Character pages</b>: each gives the character's typicality and its rank in its
+cluster. Reading the lead and then the smaller parts of one play shows the pattern for that
+play, as the register did for the canonical cases.</li>
+<li>The site has no page that sets a lead beside its cast. This study does that for every
+play: <a href="rq23_lead_and_cast.csv">rq23_lead_and_cast.csv</a>.</li>
+</ol>
+
+<h2>3. Case selection rule</h2>
+<p>All plays with 8 or more clustered characters: 395 plays and 6,120
+characters. The lead is the play's largest speaking part. Typicality is the similarity
+between a character and the centre of its cluster, as the site shows it. The margin is the
+similarity to the own centre minus the similarity to the nearest other centre; a character
+with a small margin stands between two clusters, which is the sense of "blended" used here
+(as in <a href="rq01-types-or-continuum.html">RQ1</a>).</p>
+<p class="muted">Parts under 150 words are not in the speech space, so the smallest
+functionaries are not measured here (see <a href="rq24-small-parts.html">RQ24</a>). Typicality
+rises a little with part length (r = 0.11 with the logarithm of the word count)
+and the margin falls a little (r = -0.07). A short part gives a less exact
+vector, which lowers its similarity to any centre. The length-adjusted figures allow for
+this, as in <a href="rq03-stockness-canonicity.html">RQ3</a>: each value is taken as its
+distance from the mean of parts in the same tenth of part length.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<h3>The lead against the rest of its cast</h3>
+<table><tr><th>Measure</th><th>Leads, mean</th><th>Rest of cast, mean</th><th>Lead minus cast (95% interval)</th><th>p</th><th>Plays with the lead below the middle of its cast</th><th>Plays with the lead lowest of all</th></tr><tr><td>Typicality</td><td class='num'>0.383</td><td class='num'>0.354</td><td class='num'>+0.030 (+0.019&nbsp;to&nbsp;+0.041)</td><td class='num'>&lt; 0.001</td><td class='num'>38%</td><td class='num'>5.3%</td></tr><tr><td>Typicality, length-adjusted</td><td class='num'>0.010</td><td class='num'>0.001</td><td class='num'>+0.009 (&minus;0.001&nbsp;to&nbsp;+0.020)</td><td class='num'>0.110</td><td class='num'>45%</td><td class='num'>8.1%</td></tr><tr><td>Margin</td><td class='num'>0.073</td><td class='num'>0.074</td><td class='num'>&minus;0.001 (&minus;0.007&nbsp;to&nbsp;+0.005)</td><td class='num'>0.017</td><td class='num'>51%</td><td class='num'>7.1%</td></tr><tr><td>Margin, length-adjusted</td><td class='num'>0.002</td><td class='num'>0.000</td><td class='num'>+0.001 (&minus;0.005&nbsp;to&nbsp;+0.007)</td><td class='num'>0.127</td><td class='num'>49%</td><td class='num'>6.1%</td></tr></table>
+<p class="muted">p is from a Wilcoxon signed-rank test over plays. If the lead were like any
+other member of its cast, it would be below the middle in 50% of plays and the lowest in
+6.9%. The small p for the margin comes from the shape of margins inside a cast: a
+few parts have large margins and raise the mean, so that most members of a cast are below it
+(median difference &minus;0.011). Against the middle of its cast the lead is where
+chance puts it.</p>
+<p>Each play's difference in typicality, lead minus the mean of the rest of the cast:</p>
+<div class="fig"><svg viewBox='0 0 640 140' class='hist' role='img'><rect x='8.0' y='118.0' width='14.6' height='0.0' class='bin'/><rect x='23.6' y='118.0' width='14.6' height='0.0' class='bin'/><rect x='39.2' y='118.0' width='14.6' height='0.0' class='bin'/><rect x='54.8' y='118.0' width='14.6' height='0.0' class='bin'/><rect x='70.4' y='118.0' width='14.6' height='0.0' class='bin'/><rect x='86.0' y='115.2' width='14.6' height='2.8' class='bin'/><rect x='101.6' y='112.4' width='14.6' height='5.6' class='bin'/><rect x='117.2' y='98.3' width='14.6' height='19.7' class='bin'/><rect x='132.8' y='98.3' width='14.6' height='19.7' class='bin'/><rect x='148.4' y='103.9' width='14.6' height='14.1' class='bin'/><rect x='164.0' y='101.1' width='14.6' height='16.9' class='bin'/><rect x='179.6' y='98.3' width='14.6' height='19.7' class='bin'/><rect x='195.2' y='87.0' width='14.6' height='31.0' class='bin'/><rect x='210.8' y='92.7' width='14.6' height='25.3' class='bin'/><rect x='226.4' y='84.2' width='14.6' height='33.8' class='bin'/><rect x='242.0' y='84.2' width='14.6' height='33.8' class='bin'/><rect x='257.6' y='75.8' width='14.6' height='42.2' class='bin'/><rect x='273.2' y='70.1' width='14.6' height='47.9' class='bin'/><rect x='288.8' y='42.0' width='14.6' height='76.0' class='bin'/><rect x='304.4' y='58.9' width='14.6' height='59.1' class='bin'/><rect x='320.0' y='64.5' width='14.6' height='53.5' class='bin'/><rect x='335.6' y='61.7' width='14.6' height='56.3' class='bin'/><rect x='351.2' y='58.9' width='14.6' height='59.1' class='bin'/><rect x='366.8' y='53.3' width='14.6' height='64.7' class='bin'/><rect x='382.4' y='64.5' width='14.6' height='53.5' class='bin'/><rect x='398.0' y='61.7' width='14.6' height='56.3' class='bin'/><rect x='413.6' y='61.7' width='14.6' height='56.3' class='bin'/><rect x='429.2' y='75.8' width='14.6' height='42.2' class='bin'/><rect x='444.8' y='81.4' width='14.6' height='36.6' class='bin'/><rect x='460.4' y='78.6' width='14.6' height='39.4' class='bin'/><rect x='476.0' y='84.2' width='14.6' height='33.8' class='bin'/><rect x='491.6' y='95.5' width='14.6' height='22.5' class='bin'/><rect x='507.2' y='101.1' width='14.6' height='16.9' class='bin'/><rect x='522.8' y='101.1' width='14.6' height='16.9' class='bin'/><rect x='538.4' y='103.9' width='14.6' height='14.1' class='bin'/><rect x='554.0' y='109.6' width='14.6' height='8.4' class='bin'/><rect x='569.6' y='109.6' width='14.6' height='8.4' class='bin'/><rect x='585.2' y='112.4' width='14.6' height='5.6' class='bin'/><rect x='600.8' y='109.6' width='14.6' height='8.4' class='bin'/><rect x='616.4' y='115.2' width='14.6' height='2.8' class='bin'/><line x1='320.0' x2='320.0' y1='4' y2='118' class='m1' stroke-width='2'/><line x1='350.7' x2='350.7' y1='4' y2='118' class='m2' stroke-width='2'/><line x1='140.0' x2='140.0' y1='4' y2='118' class='m1' stroke-width='2'/><text x='316.0' y='12' font-size='11' text-anchor='end' class='halo'>no difference</text><text x='354.7' y='12' font-size='11' text-anchor='start' class='halo'>mean +0.030</text><text x='144.0' y='12' font-size='11' text-anchor='start' class='halo'>Macbeth</text><text x='8' y='134' font-size='10' class='faint'>lead less typical than its cast (-0.30)</text><text x='632' y='134' font-size='10' text-anchor='end' class='faint'>lead more typical (0.30)</text></svg></div>
+<p>The lead is above the mean of its cast in 60% of plays. The canonical
+case sits far to the left: Macbeth is 0.17 below his cast.</p>
+
+<h3>From the largest parts to the smallest</h3>
+<table><tr><th>Size rank in the play</th><th>Characters</th><th>Mean words</th><th>Typicality</th><th>Length-adjusted</th><th>Margin</th><th>Length-adjusted</th></tr><tr><td>1 (the lead)</td><td class='num'>395</td><td class='num'>3,967</td><td class='num'>0.383</td><td class='num'>+0.010</td><td class='num'>0.073</td><td class='num'>+0.002</td></tr><tr><td>2</td><td class='num'>395</td><td class='num'>2,674</td><td class='num'>0.371</td><td class='num'>+0.000</td><td class='num'>0.070</td><td class='num'>&minus;0.001</td></tr><tr><td>3</td><td class='num'>395</td><td class='num'>2,029</td><td class='num'>0.367</td><td class='num'>+0.001</td><td class='num'>0.071</td><td class='num'>+0.001</td></tr><tr><td>4 to 6</td><td class='num'>1,185</td><td class='num'>1,379</td><td class='num'>0.367</td><td class='num'>+0.007</td><td class='num'>0.069</td><td class='num'>&minus;0.001</td></tr><tr><td>7 and below</td><td class='num'>3,750</td><td class='num'>515</td><td class='num'>0.348</td><td class='num'>+0.001</td><td class='num'>0.076</td><td class='num'>+0.001</td></tr></table>
+<p>Inside a play, longer parts are more typical: the rank correlation between part length
+and typicality is positive in 68% of plays (mean
+0.14, p &lt; 0.001). The margin runs slightly the other
+way: the smallest parts sit a little more clearly inside one cluster (mean correlation
+&minus;0.05, p &lt; 0.001), while being further from
+its centre. With length allowed for, neither measure changes with rank in a regular way.</p>
+
+<h3>A contrast, or a common level?</h3>
+<p>If plays were built on a contrast between lead and cast, an untypical lead should go with
+a typical cast. Across plays the two rise together: the rank correlation between the lead's
+typicality and the mean typicality of the rest of its cast is 0.28
+(p &lt; 0.001). A play has a level of typicality that its lead shares.</p>
+<p class="muted">Check added after the first results: the whole pattern, a lead in the lowest
+quarter of all characters by typicality (below 0.28) with a cast above the corpus mean
+(0.35), occurs in 28 of 395 plays. 18% of leads are in the
+lowest quarter and 52% of casts are above the mean, so 37 plays would
+show both if the two were unrelated.</p>
+
+<h3>Genre and date</h3>
+<p>Lead minus cast, typicality, with 95% intervals:</p>
+<div class="fig"><svg viewBox='0 0 640 154' class='intervals' role='img'><line x1='170.0' x2='170.0' y1='6' y2='116' class='grid'/><text x='170.0' y='129' font-size='10' text-anchor='middle' class='faint'>-0.025</text><line x1='228.0' x2='228.0' y1='6' y2='116' class='grid'/><text x='228.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.000</text><line x1='286.0' x2='286.0' y1='6' y2='116' class='grid'/><text x='286.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.025</text><line x1='344.0' x2='344.0' y1='6' y2='116' class='grid'/><text x='344.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.050</text><line x1='402.0' x2='402.0' y1='6' y2='116' class='grid'/><text x='402.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.075</text><line x1='460.0' x2='460.0' y1='6' y2='116' class='grid'/><text x='460.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.100</text><line x1='518.0' x2='518.0' y1='6' y2='116' class='grid'/><text x='518.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.125</text><line x1='576.0' x2='576.0' y1='6' y2='116' class='grid'/><text x='576.0' y='129' font-size='10' text-anchor='middle' class='faint'>0.150</text><line x1='228.0' x2='228.0' y1='4' y2='116' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='228.0' y='149' font-size='10' text-anchor='middle'>lead as typical as the rest of its cast</text><text x='162' y='20.8' font-size='11' text-anchor='end' font-weight='600'>All plays (395)</text><line x1='272.5' x2='322.0' y1='17.0' y2='17.0' class='ci'/><circle cx='296.6' cy='17.0' r='4' class='m1 ring'><title>All plays (395): +0.030 (+0.019 to +0.041)</title></circle><text x='328.0' y='20.5' font-size='10' class='faint halo'>+0.030</text><text x='162' y='38.8' font-size='11' text-anchor='end'>Comedy (146)</text><line x1='185.4' x2='265.4' y1='35.0' y2='35.0' class='ci'/><circle cx='225.8' cy='35.0' r='4' class='pt ring'><title>Comedy (146): -0.001 (-0.018 to +0.016)</title></circle><text x='271.4' y='38.5' font-size='10' class='faint halo'>-0.001</text><text x='162' y='56.8' font-size='11' text-anchor='end'>Tragedy (94)</text><line x1='258.4' x2='354.9' y1='53.0' y2='53.0' class='ci'/><circle cx='306.5' cy='53.0' r='4' class='pt ring'><title>Tragedy (94): +0.034 (+0.013 to +0.055)</title></circle><text x='360.9' y='56.5' font-size='10' class='faint halo'>+0.034</text><text x='162' y='74.8' font-size='11' text-anchor='end'>History (32)</text><line x1='281.8' x2='429.3' y1='71.0' y2='71.0' class='ci'/><circle cx='355.4' cy='71.0' r='4' class='pt ring'><title>History (32): +0.055 (+0.023 to +0.087)</title></circle><text x='435.3' y='74.5' font-size='10' class='faint halo'>+0.055</text><text x='162' y='92.8' font-size='11' text-anchor='end'>Tragicomedy (28)</text><line x1='268.9' x2='460.9' y1='89.0' y2='89.0' class='ci'/><circle cx='364.6' cy='89.0' r='4' class='pt ring'><title>Tragicomedy (28): +0.059 (+0.018 to +0.100)</title></circle><text x='466.9' y='92.5' font-size='10' class='faint halo'>+0.059</text><text x='162' y='110.8' font-size='11' text-anchor='end'>Moral (23)</text><line x1='331.5' x2='520.1' y1='107.0' y2='107.0' class='ci'/><circle cx='425.2' cy='107.0' r='4' class='pt ring'><title>Moral (23): +0.085 (+0.045 to +0.126)</title></circle><text x='526.1' y='110.5' font-size='10' class='faint halo'>+0.085</text></svg></div>
+<table><tr><th>Genre class</th><th>Plays</th><th>Leads</th><th>Rest of cast</th><th>Lead minus cast (95% interval)</th><th>Length-adjusted (95% interval)</th><th>Lead below the middle of its cast</th></tr><tr><td>All plays</td><td class='num'>395</td><td class='num'>0.383</td><td class='num'>0.354</td><td class='num'>+0.030 (+0.019&nbsp;to&nbsp;+0.041)</td><td class='num'>+0.009 (&minus;0.001&nbsp;to&nbsp;+0.019)</td><td class='num'>38%</td></tr><tr><td>Comedy</td><td class='num'>146</td><td class='num'>0.344</td><td class='num'>0.345</td><td class='num'>&minus;0.001 (&minus;0.018&nbsp;to&nbsp;+0.016)</td><td class='num'>&minus;0.020 (&minus;0.037&nbsp;to&nbsp;&minus;0.003)</td><td class='num'>47%</td></tr><tr><td>Tragedy</td><td class='num'>94</td><td class='num'>0.398</td><td class='num'>0.364</td><td class='num'>+0.034 (+0.013&nbsp;to&nbsp;+0.055)</td><td class='num'>+0.012 (&minus;0.009&nbsp;to&nbsp;+0.033)</td><td class='num'>39%</td></tr><tr><td>History</td><td class='num'>32</td><td class='num'>0.423</td><td class='num'>0.368</td><td class='num'>+0.055 (+0.023&nbsp;to&nbsp;+0.087)</td><td class='num'>+0.031 (+0.001&nbsp;to&nbsp;+0.062)</td><td class='num'>28%</td></tr><tr><td>Tragicomedy</td><td class='num'>28</td><td class='num'>0.415</td><td class='num'>0.356</td><td class='num'>+0.059 (+0.018&nbsp;to&nbsp;+0.100)</td><td class='num'>+0.040 (&minus;0.002&nbsp;to&nbsp;+0.082)</td><td class='num'>29%</td></tr><tr><td>Moral</td><td class='num'>23</td><td class='num'>0.437</td><td class='num'>0.352</td><td class='num'>+0.085 (+0.045&nbsp;to&nbsp;+0.126)</td><td class='num'>+0.062 (+0.021&nbsp;to&nbsp;+0.102)</td><td class='num'>17%</td></tr></table>
+<p>The difference varies by genre (Kruskal-Wallis p &lt; 0.001; length-adjusted
+p = 0.001). Comedy is the exception to the general result: its leads are no more
+typical than their casts, and with length allowed for they are less typical. Comedy leads
+are also less typical than the leads of the other genres (0.344 against
+0.398 in tragedy; across the five classes p &lt; 0.001).</p>
+<table><tr><th>Decade</th><th>Plays</th><th>Lead minus cast, typicality</th><th>Length-adjusted</th><th>Lead minus cast, margin</th></tr><tr><td>1580s</td><td class='num'>23</td><td class='num'>+0.059</td><td class='num'>+0.036</td><td class='num'>+0.013</td></tr><tr><td>1590s</td><td class='num'>70</td><td class='num'>+0.043</td><td class='num'>+0.022</td><td class='num'>&minus;0.005</td></tr><tr><td>1600s</td><td class='num'>101</td><td class='num'>+0.010</td><td class='num'>&minus;0.010</td><td class='num'>&minus;0.011</td></tr><tr><td>1610s</td><td class='num'>51</td><td class='num'>+0.042</td><td class='num'>+0.022</td><td class='num'>+0.002</td></tr><tr><td>1620s</td><td class='num'>42</td><td class='num'>+0.023</td><td class='num'>+0.003</td><td class='num'>&minus;0.003</td></tr><tr><td>1630s</td><td class='num'>48</td><td class='num'>+0.027</td><td class='num'>+0.009</td><td class='num'>+0.008</td></tr></table>
+<p>There is no trend with date: the rank correlation of the difference with the year of the
+play is &minus;0.02 (p = 0.708) for typicality and
++0.02 (p = 0.703) for the margin.</p>
+<p class="muted">Check added after the first results, with a measure that does not use the
+clusters: nearness, the mean similarity of a character to its 10 nearest characters in other
+plays. Leads 0.336, rest of cast 0.318; difference
++0.018 (+0.012 to +0.023),
+length-adjusted +0.007 (+0.001 to
++0.012). The answer does not depend on the cluster solution.</p>
+
+<h2>5. Characters</h2>
+<p>The nine canonical characters named in the register's evidence for
+<a href="rq03-stockness-canonicity.html">RQ3</a>:</p>
+<table><tr><th>Character</th><th>Size rank in the play</th><th>Typicality</th><th>Percentile among all characters</th><th>Rank in the cast, from least typical</th><th>Rest of cast, mean</th><th>Whole pattern</th></tr><tr><td><a href='../characters/A11954_31_MACBETH.html'>Macbeth <span class='muted'>(Macbeth, 1606)</span></a></td><td class='num'>1 of 20</td><td class='num'>0.20</td><td class='num'>6%</td><td class='num'>1 of 20</td><td class='num'>0.37</td><td>yes</td></tr><tr><td><a href='../characters/A04645_TRUEWIT.html'>Truewit <span class='muted'>(Epicene, or The Silent Woman, 1609)</span></a></td><td class='num'>1 of 14</td><td class='num'>0.23</td><td class='num'>11%</td><td class='num'>3 of 14</td><td class='num'>0.32</td><td>no</td></tr><tr><td><a href='../characters/A11954_26_CORIOLANUS.html'>Coriolanus <span class='muted'>(Coriolanus, 1608)</span></a></td><td class='num'>1 of 18</td><td class='num'>0.24</td><td class='num'>13%</td><td class='num'>3 of 18</td><td class='num'>0.32</td><td>no</td></tr><tr><td><a href='../characters/A11954_34_OTHELLO.html'>Othello <span class='muted'>(Othello, the Moor of Venice, 1604)</span></a></td><td class='num'>2 of 14</td><td class='num'>0.31</td><td class='num'>35%</td><td class='num'>4 of 14</td><td class='num'>0.38</td><td>no</td></tr><tr><td><a href='../characters/A11978_LEAR.html'>Lear <span class='muted'>(King Lear, 1605)</span></a></td><td class='num'>1 of 15</td><td class='num'>0.33</td><td class='num'>42%</td><td class='num'>10 of 15</td><td class='num'>0.33</td><td>no</td></tr><tr><td><a href='../characters/A11954_1_PROSPERO.html'>Prospero <span class='muted'>(The Tempest, 1611)</span></a></td><td class='num'>1 of 13</td><td class='num'>0.47</td><td class='num'>85%</td><td class='num'>11 of 13</td><td class='num'>0.36</td><td>no</td></tr><tr><td><a href='../characters/A04632_6_VOLPONE.html'>Volpone <span class='muted'>(Volpone, or The Fox, 1606)</span></a></td><td class='num'>1 of 12</td><td class='num'>0.47</td><td class='num'>86%</td><td class='num'>10 of 12</td><td class='num'>0.36</td><td>no</td></tr><tr><td><a href='../characters/A04636_FACE.html'>Face <span class='muted'>(The Alchemist, 1610)</span></a></td><td class='num'>1 of 12</td><td class='num'>0.43</td><td class='num'>76%</td><td class='num'>11 of 12</td><td class='num'>0.31</td><td>no</td></tr><tr><td><a href='../characters/A11954_32_HAMLET.html'>Hamlet <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a></td><td class='num'>1 of 19</td><td class='num'>0.41</td><td class='num'>72%</td><td class='num'>12 of 19</td><td class='num'>0.40</td><td>no</td></tr></table>
+<p>3 of the nine are in the lowest quarter of all characters, and
+1 shows the whole pattern. Prospero, Volpone, Face and Hamlet are more
+typical than most characters. The canonical cases do not agree among themselves.</p>
+<p><b>Plays that do show the pattern</b> (28; 18 of them comedies).
+The leads of the eight with the largest gap between lead and cast: <a href='../characters/A12128_ROLLIARDO.html'>Rolliardo <span class='muted'>(The Bird in a Cage (The Beauties), 1633)</span></a>, <a href='../characters/A19750_JULIO.html'>Julio <span class='muted'>(The Knave in Grain, New Vamped, 1625)</span></a>, <a href='../characters/A07504_FOLLYWIT.html'>Follywit <span class='muted'>(A Mad World, My Masters, 1606)</span></a>, <a href='../characters/A10407_ASOTUS.html'>Asotus <span class='muted'>(The Jealous Lovers, 1632)</span></a>, <a href='../characters/A03255_CHARTLEY.html'>Chartley <span class='muted'>(The Wise Woman of Hogsdon, 1604)</span></a>, <a href='../characters/A12023_FLOWERDALE.html'>Flowerdale <span class='muted'>(The London Prodigal, 1604)</span></a>, <a href='../characters/A00456_VIRGINIUS.html'>Virginius <span class='muted'>(Appius and Virginia, 1564)</span></a>, <a href='../characters/A01049_LIVIO.html'>Livio <span class='muted'>(The Fancies Chaste and Noble, 1638)</span></a>.</p>
+<p><b>The least typical comic leads:</b>
+<a href='../characters/A68727_PORTIA.html'>Portia <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a> (0.13), <a href='../characters/A02800_PISARO.html'>Pisaro <span class='muted'>(Englishmen for My Money, or A Woman Will Have Her Will, 1598)</span></a> (0.14), <a href='../characters/A12128_ROLLIARDO.html'>Rolliardo <span class='muted'>(The Bird in a Cage (The Beauties), 1633)</span></a> (0.15), <a href='../characters/A04633_1_QUARLOUS.html'>Quarlous <span class='muted'>(Bartholomew Fair, 1614)</span></a> (0.16), <a href='../characters/A14193_MERRYGREEK.html'>Merrygreek <span class='muted'>(Ralph Roister Doister, 1552)</span></a> (0.16), <a href='../characters/A72473_23_TURF.html'>Turf <span class='muted'>(The Magnetic Lady, or Humors Reconciled, 1632)</span></a> (0.16), <a href='../characters/A06622_DROMIO.html'>Dromio <span class='muted'>(Mother Bombie, 1591)</span></a> (0.17), <a href='../characters/A01049_LIVIO.html'>Livio <span class='muted'>(The Fancies Chaste and Noble, 1638)</span></a> (0.18).
+Leads placed in <a href='../cluster_07.html'>7 Pedants, satyrs &amp; Latin wit</a> are the least typical on average
+(0.26, 18 leads) and leads placed in
+<a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a> the most (0.46,
+19 leads), among clusters with 10 or more leads.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>For there was no attempt to make the minor characters &ldquo;human&rdquo;. First
+and second gentlemen were used as channels for conveying information to the audience; there
+was no effort to disguise the fact by making one of them into a comic clergyman and the other
+into a maiden aunt.<cite>M. C. Bradbrook, <i>Themes and Conventions of Elizabethan
+Tragedy</i> (1935), pp. 58&ndash;59</cite></blockquote>
+<blockquote>The figures of Elizabethan drama, even the minor ones, are abundantly possessed of
+that <i>energeia</i> which Aristotle had praised and which renaissance critics recognized as
+the <i>sine qua non</i> of successful imaginative writing.<cite>Madeleine Doran,
+<i>Endeavors of Art</i> (1954), p. 216</cite></blockquote>
+<blockquote>It argues instead that our identification of Shakespearean characters with
+qualities of depth, interior complexity, individuation, and naturalistic representation
+results from selective reading of Shakespeare, a critical synecdoche or tunnel vision, with a
+minority of characters from Shakespeare&rsquo;s plays taken as representative of
+Shakespeare&rsquo;s entire character practice.<cite>Lara Bovilsky, &ldquo;Poor Painted
+Shadows&rdquo; (2021), pp. 179&ndash;80</cite></blockquote>
+<p><b>Predictions.</b> Bradbrook's minor characters carry the plot and have nothing of their
+own; if such parts speak in the common manner of their kind, they should be the most typical
+parts in a cast. Doran expects individual life even in minor figures, which predicts no such
+rise in typicality among small parts. Bovilsky's argument predicts that a pattern drawn from
+a few famous parts will not hold for the plays at large.</p>
+<p><b>Observed.</b> Small parts are not the most typical; they are the least. That does not
+contradict Bradbrook. A part that only carries information may have no manner of its own to
+be typical of, and a short part is also measured less exactly. It does go against the
+register's reading of such parts as pure types. Bovilsky's prediction holds: the pattern
+belongs to some plays, such as <i>Macbeth</i>, and to no more plays than chance gives.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: four tables and two figures. Part 5: one table. Every play, with its lead and the
+differences: <a href="rq23_lead_and_cast.csv">rq23_lead_and_cast.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<ul>
+<li><b>Not supported:</b> the pattern is not a norm of the period. The average runs the other
+way.</li>
+<li><b>Supported in part:</b> the mix shifts by genre. It does not shift by decade.</li>
+<li><b>Part length.</b> The raw figures favour long parts, because a long part is measured
+more exactly. The length-adjusted figures remove this and leave no difference between lead
+and cast, except in comedy. Neither version gives the claimed pattern.</li>
+<li><b>What typicality measures.</b> Closeness to a common manner of speech, in a space from
+which the play's own average has been removed. A tragic lead who speaks the high style of
+many tragic leads is typical in this sense, whatever critics say of the character's
+individuality.</li>
+<li><b>The largest part is not always the protagonist.</b> Othello is the second part in his
+play. The rule was kept because it needs no judgement.</li>
+<li><b>The smallest parts are missing.</b> Parts under 150 words are outside the space.</li>
+</ul>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Plays, measures and tests fixed before looking</td><td>Yes; three checks added afterwards and marked</td></tr><tr><td>Result clear of chance</td><td>Yes: lead minus cast +0.030, interval +0.019 to +0.041, 395 plays</td></tr><tr><td>Holds with part length allowed for</td><td>The reverse of the claim disappears; the claim itself still finds no support</td></tr><tr><td>Independent of the cluster solution</td><td>Yes: the same result from nearness to neighbours</td></tr><tr><td>Named cases examined</td><td>Yes: 1 of 9 shows the whole pattern</td></tr><tr><td>Engages named criticism</td><td>Yes: Bradbrook, Doran and Bovilsky, quoted with pages</td></tr></table><p><b>Verdict:</b> <span class='verdict v-prom'>promising</span> A clear negative answer on tests fixed in advance, with one positive lead: comedy builds its casts differently. The comic result needs its own test, and the measure of typicality needs a check that does not depend on part length.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq23_lead_and_cast.py</code> (with <code>common.py</code>).</li>
+<li>Criticism: M. C. Bradbrook, <i>Themes and Conventions of Elizabethan Tragedy</i>
+(Cambridge: Cambridge University Press, 1935; reprinted 1966), pp. 58&ndash;59. Madeleine
+Doran, <i>Endeavors of Art: A Study of Form in Elizabethan Drama</i> (Madison: University of
+Wisconsin Press, 1954), p. 216. Lara Bovilsky, &ldquo;Poor Painted Shadows:
+&lsquo;Non-Shakespearean&rsquo; Characterization in Shakespeare,&rdquo; <i>Journal for Early
+Modern Cultural Studies</i> 21.2 (2021): 178&ndash;209, pp. 179&ndash;80.</li>
+</ul></div></body></html>

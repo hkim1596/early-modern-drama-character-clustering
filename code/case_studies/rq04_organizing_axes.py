@@ -217,6 +217,7 @@ clusters.</p>
 <ul>
 <li><b>Supported:</b> person attributes organize the space more than genre, date, company or
 author.</li>
+<li><b>Authors.</b> {C.author_gap_note("They are left out of the author facet, as anonymous plays are.")}</li>
 <li><b>Coverage.</b> Gender and rank are known only where the Wiggins line could be matched
 and is informative, which leaves out most First Folio texts and many minor parts.</li>
 <li><b>Words that name gender.</b> Name masking does not remove words such as "my lord",

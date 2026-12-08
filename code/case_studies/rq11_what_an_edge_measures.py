@@ -118,6 +118,7 @@ shared author or company could explain.</li>
 are left out of that control only. The expected share is computed from each character's own
 pool of eligible earlier characters, so it allows for the dates and the size of each author's
 and company's output.</p>
+<p class="muted">{C.author_gap_note("Their characters are left out of the author control, as those of anonymous plays are.")}</p>
 
 <h2>4. Results {tag('new')}</h2>
 {table(["Control", "Space", "Edges", "Observed", "Expected", "Ratio (95% interval)"],

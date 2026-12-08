@@ -219,8 +219,8 @@ cluster does not record whether a citizen is shown as virtuous or mocked.</p>
 difference is small (a fifth to a quarter of a standard deviation).</li>
 <li><b>Authors.</b> {n_big4} of the {len(pb_)} boy-company plays are by Jonson, Marston, Chapman
 or Middleton, alone or with others. For {n_cat} of these the site's author field is empty, and
-the name is read from the catalogue author column of the same table (an open metadata item,
-PROVENANCE_LOG section 7, item 3). The follow-up check within authors points to the companies
+the name is read from the catalogue author column of the same table (the field holds a
+number for them; the metadata are left as they stand, PROVENANCE_LOG Entry 019). The follow-up check within authors points to the companies
 and not only to the writers: {int((A['diff'] > 0).sum())} of {len(A)} authors have more distant
 parts in their boy-company plays. Jonson is the exception. The rows share plays, so this
 needs a stricter test before it is relied on.</li>

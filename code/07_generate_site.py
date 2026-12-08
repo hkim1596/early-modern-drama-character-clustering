@@ -320,6 +320,18 @@ blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont
 .fig text.halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px;
                  stroke-linejoin: round; }
 .fig line.lead { stroke-width: 1; opacity: .75; }
+.fig line.ci { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.fig circle.pt { fill: var(--ink); }
+.fig circle.ring { stroke: var(--card); stroke-width: 2; }
+table.simtab { border-collapse: collapse; font-size: .8rem; margin: .6em 0 1em; width: auto; }
+table.simtab th { font-weight: 500; color: var(--muted); padding: 3px 6px; text-align: right;
+                  border: 0; background: none; white-space: nowrap; }
+table.simtab tr:first-child th { text-align: center; vertical-align: bottom; white-space: normal;
+                                 max-width: 6.8em; line-height: 1.15; }
+table.simtab td { text-align: center; padding: 4px 6px; min-width: 3.1em; border: 1px solid var(--card);
+                  font-variant-numeric: tabular-nums; color: var(--ink); }
+table.simtab .brk { border-left: 3px solid var(--rule); }
+table.simtab .brkrow { border-top: 3px solid var(--rule); }
 .verdict { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 999px;
   padding: 1px 10px; margin-right: 4px; border: 1px solid var(--rule); }
 .verdict.v-strong { background: var(--accent-soft); color: var(--accent-ink); }
@@ -329,6 +341,8 @@ blockquote cite { display: block; font-family: -apple-system, BlinkMacSystemFont
 .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
 .fig-pair h4 { margin: .4em 0 .2em; font-size: .8rem; color: var(--muted);
                font-weight: 650; letter-spacing: .03em; text-transform: uppercase; }
+.figcap { margin: .7em 0 .1em; font-size: .8rem; color: var(--muted); font-weight: 650; }
+.figcap + .fig { margin-top: .2em; }
 ol.route li { margin: .35em 0; max-width: 76ch; }
 .muted { color: var(--muted); }
 
@@ -366,7 +380,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.3.0  2026-12-08  case studies RQ7-RQ11 (strand B)
 #   1.4.0  2026-12-08  case studies RQ12-RQ16 (strand C)
 #   1.4.1  2026-12-08  RQ16: author count corrected (28 of 52 boy-company plays)
-SITE_VERSION = "1.4.1"
+#   1.5.0  2026-12-08  case studies RQ17-RQ24 (strands D and E)
+SITE_VERSION = "1.5.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -476,6 +491,54 @@ CASE_STUDIES = [
      "summary": "No. None of them fills a cluster. Boy-company parts are slightly further from "
                 "pre-1600 drama; indoor, tragicomedy and Fletcher parts are not.",
      "script": "code/case_studies/rq16_late_institutions.py"},
+    {"slug": "rq17-author-portfolios", "rq": "RQ17", "strand": "D", "verdict": "promising",
+     "title": "Do playwrights have signature portfolios of character types?",
+     "summary": "Authors differ in their mix of clusters only a little, and no author has a "
+                "narrow portfolio. None of the six signatures recorded in the register is "
+                "secure on the current partition.",
+     "script": "code/case_studies/rq17_author_portfolios.py"},
+    {"slug": "rq18-shakespeare-range", "rq": "RQ18", "strand": "D", "verdict": "promising",
+     "title": "Is Shakespeare's range of characters exceptional?",
+     "summary": "By these measures, no: he ranks 17 of 19 authors for range, and his "
+                "characters are no further from other authors' characters than average. "
+                "Chapman, Jonson and Webster have the most isolated characters.",
+     "script": "code/case_studies/rq18_shakespeare_range.py"},
+    {"slug": "rq19-actor-lines", "rq": "RQ19", "strand": "D", "verdict": "weak",
+     "title": "Can an actor's line be detected in the parts written for him?",
+     "summary": "Shakespeare's five Armin parts are a close group and his Kemp parts are not, "
+                "but Armin parts by other writers are no nearer to them. The casting record "
+                "cannot separate the actor from the author.",
+     "script": "code/case_studies/rq19_actor_lines.py"},
+    {"slug": "rq20-rival-repertories", "rq": "RQ20", "strand": "D", "verdict": "promising",
+     "title": "Do rival companies imitate each other's successful characters?",
+     "summary": "In the surviving plays, characters are not drawn toward the earlier "
+                "characters of a rival company. 1 Sir John Oldcastle does lean on the Henry IV "
+                "plays, in its minor parts.",
+     "script": "code/case_studies/rq20_rival_repertories.py"},
+    {"slug": "rq21-genre-from-cast", "rq": "RQ21", "strand": "E", "verdict": "strong",
+     "title": "Can a play's genre be read from its cast?",
+     "summary": "One character's cluster says almost nothing about genre. The mix of clusters "
+                "in a cast gives 55% correct over five genres against 45%; the language of "
+                "the whole play gives 77%.",
+     "script": "code/case_studies/rq21_genre_from_cast.py"},
+    {"slug": "rq22-tragicomic-blends", "rq": "RQ22", "strand": "E", "verdict": "promising",
+     "title": "Are tragicomic characters blends of the comic and the tragic?",
+     "summary": "In manner of speech a tragicomic character stands about halfway between "
+                "comedy and tragedy. The cast is not a blend: it joins the low parts of a "
+                "comedy with the high parts of a tragedy.",
+     "script": "code/case_studies/rq22_tragicomic_blends.py"},
+    {"slug": "rq23-lead-and-cast", "rq": "RQ23", "strand": "E", "verdict": "promising",
+     "title": "Is one blended lead among typical parts the normal cast?",
+     "summary": "No. The largest part is on average more typical of its cluster than the rest "
+                "of its cast. An untypical lead in a typical cast occurs in 28 of 395 plays, "
+                "no more than chance gives.",
+     "script": "code/case_studies/rq23_lead_and_cast.py"},
+    {"slug": "rq24-small-parts", "rq": "RQ24", "strand": "E", "verdict": "promising",
+     "title": "Do the small parts change with genre, date or playhouse?",
+     "summary": "Parts under 150 words are a third of all speaking parts, and about half have "
+                "function names. Genre matters most: a history has more than twice as many "
+                "small parts as a comedy.",
+     "script": "code/case_studies/rq24_small_parts.py"},
 ]
 
 

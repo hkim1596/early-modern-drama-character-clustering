@@ -1,0 +1,270 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ22 · Are tragicomic characters blends of the comic and the tragic? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.5.0, 2026-12-08">v1.5.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ22</nav><h1>Are tragicomic characters blends of the comic and the tragic?</h1><p class='lede'>Case study · research question RQ22 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq22_tragicomic_blends.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> Both, at different levels. In manner of speech a
+tragicomic character is a blend. On a scale where the comedy characters of 1600 to 1642
+average 0 and the tragedy characters 1, tragicomedy characters average 0.55 (95%
+interval 0.43 to 0.69), and the characters of one tragicomedy stand as
+close together as the characters of one tragedy (0.45 against
+0.45; a cast divided between comic and tragic speakers would
+give 0.64). In the kinds of speaker that a cast brings together, a
+tragicomedy is not a blend. Its cast is spread more widely than the cast of a comedy or of a
+tragedy (4.2 against 3.4 and
+3.7; p &lt; 0.001 and p = 0.006): it has the
+low parts of a comedy, mostly clowns, and the high parts of a tragedy, mostly grieving nobles
+and romantic leads, at once. That is what Fletcher's definition of the kind allows. A third
+element exists and is small.</div>
+
+<h2>1. Question and claim</h2>
+<p><b>RQ22 (status OPEN, signal):</b> "Tragicomedy lifts ×2.1 on the Fletcherian cluster — but
+are tragicomic characters interpolated between comic and tragic regions at the individual
+level, or a third thing?"</p>
+<p><b>Claims tested.</b> Three readings are set against each other. <i>Blend:</i> each
+tragicomic character stands between the comic and the tragic. <i>Mixture:</i> a tragicomedy
+puts comic characters and tragic characters side by side. <i>A third thing:</i> tragicomic
+characters have a place of their own, off the line that joins the other two.</p>
+
+<h2>2. Route through the site</h2>
+<ol class="route">
+<li><b>Map</b>, with the genre menu set to Tragicomedy: the characters are found in
+all 25 clusters and have no region of
+their own.</li>
+<li><b>Cluster page</b> for <a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a>: sort the roster by genre to see the
+tragicomedy members that the register's signal counts.</li>
+<li><b>Character pages</b>: read two parts of one play side by side, for example
+<a href='../characters/A11954_4_POMPEY.html'>Pompey <span class='muted'>(Measure for Measure, 1604)</span></a> and <a href='../characters/A11954_4_CLAUDIO.html'>Claudio <span class='muted'>(Measure for Measure, 1604)</span></a>.</li>
+<li>The site does not measure where a character stands between two genres. This study adds
+that measure: <a href="rq22_tragicomedy_scores.csv">rq22_tragicomedy_scores.csv</a> gives it
+for every character used here.</li>
+</ol>
+
+<h2>3. Case selection rule</h2>
+<p>Plays whose genre class is Comedy, Tragedy or Tragicomedy and whose date is 1600 to 1642:
+108 comedies (1,665 clustered characters),
+62 tragedies (950) and
+27 tragicomedies (388). The genre class is
+the head word of the first genre the metadata lists, so a "Pastoral Tragicomedy" counts as a
+tragicomedy. One tragicomedy (<i>A Knack to Know an Honest Man</i>, 1594) is earlier and is left out. The
+period is limited so that comedy and tragedy are measured in the decades in which the
+tragicomedies were written.</p>
+<p><b>The scale.</b> The comedy&ndash;tragedy axis is the direction from the average comedy
+character to the average tragedy character. Every character gets a score on it: 0 is the
+comedy average and 1 the tragedy average. Comedies and tragedies are scored by an axis built
+without them (ten rounds, a tenth of the plays left out each time), and tragicomedies never
+help to build it.</p>
+<p><b>Two spaces.</b> The unadjusted space holds a character's speech as it stands, and so
+includes the general manner of its play. The play-adjusted space has each play's own average
+removed; what is left is the kind of speaker a character is within its play.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<h3>Where tragicomedy stands</h3>
+<table><tr><th>Measure</th><th>Position of tragicomedy (comedy 0, tragedy 1)</th><th>95% interval</th><th>How well the measure tells comedy from tragedy</th></tr><tr><td>Characters: speech as it stands (unadjusted space)</td><td class='num'>0.55</td><td class='num'>0.43&nbsp;to&nbsp;0.69</td><td class='num'>0.88</td></tr><tr><td>Characters: kind of speaker within the play (play-adjusted space)</td><td class='num'>0.66</td><td class='num'>0.40&nbsp;to&nbsp;1.00</td><td class='num'>0.59</td></tr><tr><td>Plays: a comedy-or-tragedy model on the cast profile</td><td class='num'>0.33</td><td class='num'>&minus;0.01&nbsp;to&nbsp;0.69</td><td class='num'>0.79</td></tr><tr><td>Plays: the same model on the play as a whole</td><td class='num'>0.41</td><td class='num'>0.26&nbsp;to&nbsp;0.58</td><td class='num'>0.97</td></tr></table>
+<p class="muted">Intervals come from resampling plays 5,000 times. The last column is the
+share of comedy&ndash;tragedy pairs that the measure puts in the right order (0.5 is chance, 1 is
+perfect). The two play-level rows were added after the first results and were not fixed in
+advance: a model trained to tell comedies from tragedies gives each play a probability of
+being a tragedy, and the position compares the tragicomedies' mean probability
+(0.35 from the cast, 0.39 from the whole play) with
+those of comedies (0.24, 0.11) and tragedies
+(0.57, 0.79) that the model had not seen.</p>
+<p>By every measure the estimate for tragicomedy lies between the two. How far along depends
+on the measure, from a third to two thirds of the way, and the intervals are wide. The
+cast-profile model cannot exclude that tragicomedies stand with the comedies (its interval
+reaches 0), and the play-adjusted measure of characters cannot exclude that they stand with
+the tragedies (its interval reaches almost to 1).</p>
+<p>Scores of single characters in the unadjusted space. Each panel is scaled to its own
+tallest bar; scores beyond the ends are counted in the end bars.</p>
+<p class='figcap'>Comedies: 1,665 characters</p><div class='fig'><svg viewBox='0 0 640 118' class='hist' role='img'><rect x='8.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='23.6' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='39.2' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='54.8' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='70.4' y='95.7' width='14.6' height='0.3' class='bin'/><rect x='86.0' y='91.9' width='14.6' height='4.1' class='bin'/><rect x='101.6' y='90.2' width='14.6' height='5.8' class='bin'/><rect x='117.2' y='80.9' width='14.6' height='15.1' class='bin'/><rect x='132.8' y='70.5' width='14.6' height='25.5' class='bin'/><rect x='148.4' y='63.3' width='14.6' height='32.7' class='bin'/><rect x='164.0' y='56.8' width='14.6' height='39.2' class='bin'/><rect x='179.6' y='42.0' width='14.6' height='54.0' class='bin'/><rect x='195.2' y='45.4' width='14.6' height='50.6' class='bin'/><rect x='210.8' y='46.8' width='14.6' height='49.2' class='bin'/><rect x='226.4' y='54.4' width='14.6' height='41.6' class='bin'/><rect x='242.0' y='58.9' width='14.6' height='37.1' class='bin'/><rect x='257.6' y='61.9' width='14.6' height='34.1' class='bin'/><rect x='273.2' y='66.1' width='14.6' height='29.9' class='bin'/><rect x='288.8' y='69.2' width='14.6' height='26.8' class='bin'/><rect x='304.4' y='64.0' width='14.6' height='32.0' class='bin'/><rect x='320.0' y='71.2' width='14.6' height='24.8' class='bin'/><rect x='335.6' y='76.1' width='14.6' height='19.9' class='bin'/><rect x='351.2' y='83.6' width='14.6' height='12.4' class='bin'/><rect x='366.8' y='84.3' width='14.6' height='11.7' class='bin'/><rect x='382.4' y='89.5' width='14.6' height='6.5' class='bin'/><rect x='398.0' y='92.2' width='14.6' height='3.8' class='bin'/><rect x='413.6' y='89.8' width='14.6' height='6.2' class='bin'/><rect x='429.2' y='91.9' width='14.6' height='4.1' class='bin'/><rect x='444.8' y='93.6' width='14.6' height='2.4' class='bin'/><rect x='460.4' y='94.6' width='14.6' height='1.4' class='bin'/><rect x='476.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='491.6' y='95.3' width='14.6' height='0.7' class='bin'/><rect x='507.2' y='95.3' width='14.6' height='0.7' class='bin'/><rect x='522.8' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='538.4' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='554.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='569.6' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='585.2' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='600.8' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='616.4' y='96.0' width='14.6' height='0.0' class='bin'/><line x1='242.0' x2='242.0' y1='4' y2='96' class='m1' stroke-width='2'/><text x='246.0' y='12' font-size='11' text-anchor='start' class='halo'>mean 0.00</text><text x='8' y='112' font-size='10' class='faint'>comedy side (-1.50)</text><text x='632' y='112' font-size='10' text-anchor='end' class='faint'>tragedy side (2.50)</text></svg></div><p class='figcap'>Tragicomedies: 388 characters</p><div class='fig'><svg viewBox='0 0 640 118' class='hist' role='img'><rect x='8.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='23.6' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='39.2' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='54.8' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='70.4' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='86.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='101.6' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='117.2' y='90.6' width='14.6' height='5.4' class='bin'/><rect x='132.8' y='92.4' width='14.6' height='3.6' class='bin'/><rect x='148.4' y='90.6' width='14.6' height='5.4' class='bin'/><rect x='164.0' y='85.2' width='14.6' height='10.8' class='bin'/><rect x='179.6' y='81.6' width='14.6' height='14.4' class='bin'/><rect x='195.2' y='78.0' width='14.6' height='18.0' class='bin'/><rect x='210.8' y='67.2' width='14.6' height='28.8' class='bin'/><rect x='226.4' y='72.6' width='14.6' height='23.4' class='bin'/><rect x='242.0' y='54.6' width='14.6' height='41.4' class='bin'/><rect x='257.6' y='54.6' width='14.6' height='41.4' class='bin'/><rect x='273.2' y='60.0' width='14.6' height='36.0' class='bin'/><rect x='288.8' y='42.0' width='14.6' height='54.0' class='bin'/><rect x='304.4' y='51.0' width='14.6' height='45.0' class='bin'/><rect x='320.0' y='54.6' width='14.6' height='41.4' class='bin'/><rect x='335.6' y='58.2' width='14.6' height='37.8' class='bin'/><rect x='351.2' y='45.6' width='14.6' height='50.4' class='bin'/><rect x='366.8' y='49.2' width='14.6' height='46.8' class='bin'/><rect x='382.4' y='60.0' width='14.6' height='36.0' class='bin'/><rect x='398.0' y='51.0' width='14.6' height='45.0' class='bin'/><rect x='413.6' y='72.6' width='14.6' height='23.4' class='bin'/><rect x='429.2' y='60.0' width='14.6' height='36.0' class='bin'/><rect x='444.8' y='78.0' width='14.6' height='18.0' class='bin'/><rect x='460.4' y='79.8' width='14.6' height='16.2' class='bin'/><rect x='476.0' y='87.0' width='14.6' height='9.0' class='bin'/><rect x='491.6' y='90.6' width='14.6' height='5.4' class='bin'/><rect x='507.2' y='94.2' width='14.6' height='1.8' class='bin'/><rect x='522.8' y='94.2' width='14.6' height='1.8' class='bin'/><rect x='538.4' y='94.2' width='14.6' height='1.8' class='bin'/><rect x='554.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='569.6' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='585.2' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='600.8' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='616.4' y='96.0' width='14.6' height='0.0' class='bin'/><line x1='328.2' x2='328.2' y1='4' y2='96' class='m1' stroke-width='2'/><text x='332.2' y='12' font-size='11' text-anchor='start' class='halo'>mean 0.55</text><text x='8' y='112' font-size='10' class='faint'>comedy side (-1.50)</text><text x='632' y='112' font-size='10' text-anchor='end' class='faint'>tragedy side (2.50)</text></svg></div><p class='figcap'>Tragedies: 950 characters</p><div class='fig'><svg viewBox='0 0 640 118' class='hist' role='img'><rect x='8.0' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='23.6' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='39.2' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='54.8' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='70.4' y='96.0' width='14.6' height='0.0' class='bin'/><rect x='86.0' y='95.1' width='14.6' height='0.9' class='bin'/><rect x='101.6' y='95.1' width='14.6' height='0.9' class='bin'/><rect x='117.2' y='89.8' width='14.6' height='6.2' class='bin'/><rect x='132.8' y='94.2' width='14.6' height='1.8' class='bin'/><rect x='148.4' y='92.5' width='14.6' height='3.5' class='bin'/><rect x='164.0' y='88.9' width='14.6' height='7.1' class='bin'/><rect x='179.6' y='86.3' width='14.6' height='9.7' class='bin'/><rect x='195.2' y='81.0' width='14.6' height='15.0' class='bin'/><rect x='210.8' y='88.9' width='14.6' height='7.1' class='bin'/><rect x='226.4' y='80.1' width='14.6' height='15.9' class='bin'/><rect x='242.0' y='79.2' width='14.6' height='16.8' class='bin'/><rect x='257.6' y='78.3' width='14.6' height='17.7' class='bin'/><rect x='273.2' y='60.6' width='14.6' height='35.4' class='bin'/><rect x='288.8' y='65.9' width='14.6' height='30.1' class='bin'/><rect x='304.4' y='69.4' width='14.6' height='26.6' class='bin'/><rect x='320.0' y='59.7' width='14.6' height='36.3' class='bin'/><rect x='335.6' y='53.5' width='14.6' height='42.5' class='bin'/><rect x='351.2' y='59.7' width='14.6' height='36.3' class='bin'/><rect x='366.8' y='60.6' width='14.6' height='35.4' class='bin'/><rect x='382.4' y='45.5' width='14.6' height='50.5' class='bin'/><rect x='398.0' y='49.1' width='14.6' height='46.9' class='bin'/><rect x='413.6' y='48.2' width='14.6' height='47.8' class='bin'/><rect x='429.2' y='54.4' width='14.6' height='41.6' class='bin'/><rect x='444.8' y='42.0' width='14.6' height='54.0' class='bin'/><rect x='460.4' y='56.2' width='14.6' height='39.8' class='bin'/><rect x='476.0' y='53.5' width='14.6' height='42.5' class='bin'/><rect x='491.6' y='50.9' width='14.6' height='45.1' class='bin'/><rect x='507.2' y='60.6' width='14.6' height='35.4' class='bin'/><rect x='522.8' y='69.4' width='14.6' height='26.6' class='bin'/><rect x='538.4' y='76.5' width='14.6' height='19.5' class='bin'/><rect x='554.0' y='79.2' width='14.6' height='16.8' class='bin'/><rect x='569.6' y='86.3' width='14.6' height='9.7' class='bin'/><rect x='585.2' y='83.6' width='14.6' height='12.4' class='bin'/><rect x='600.8' y='93.3' width='14.6' height='2.7' class='bin'/><rect x='616.4' y='91.6' width='14.6' height='4.4' class='bin'/><line x1='398.0' x2='398.0' y1='4' y2='96' class='m1' stroke-width='2'/><text x='402.0' y='12' font-size='11' text-anchor='start' class='halo'>mean 1.00</text><text x='8' y='112' font-size='10' class='faint'>comedy side (-1.50)</text><text x='632' y='112' font-size='10' text-anchor='end' class='faint'>tragedy side (2.50)</text></svg></div>
+
+<h3>Blend or mixture: the spread inside a play</h3>
+<p>If a tragicomedy set comic speakers beside tragic speakers, the scores inside one play would
+be spread widely. If every character were shifted towards the middle, the spread would be that
+of a comedy or a tragedy. Both predictions were simulated from the comedies' and tragedies' own
+within-play differences, for casts of the tragicomedies' sizes.</p>
+<div class="fig"><svg viewBox='0 0 640 136' class='intervals' role='img'><line x1='190.0' x2='190.0' y1='6' y2='98' class='grid'/><text x='190.0' y='111' font-size='10' text-anchor='middle' class='faint'>0.3</text><line x1='286.5' x2='286.5' y1='6' y2='98' class='grid'/><text x='286.5' y='111' font-size='10' text-anchor='middle' class='faint'>0.4</text><line x1='383.0' x2='383.0' y1='6' y2='98' class='grid'/><text x='383.0' y='111' font-size='10' text-anchor='middle' class='faint'>0.5</text><line x1='479.5' x2='479.5' y1='6' y2='98' class='grid'/><text x='479.5' y='111' font-size='10' text-anchor='middle' class='faint'>0.6</text><line x1='576.0' x2='576.0' y1='6' y2='98' class='grid'/><text x='576.0' y='111' font-size='10' text-anchor='middle' class='faint'>0.7</text><text x='383' y='131' font-size='10' text-anchor='middle' class='faint'>spread of scores inside a play (1 = the distance from comedy to tragedy)</text><text x='182' y='20.8' font-size='11' text-anchor='end'>Comedies, observed</text><line x1='247.2' x2='285.1' y1='17.0' y2='17.0' class='ci'/><circle cx='265.9' cy='17.0' r='4' class='pt ring'><title>Comedies, observed: 0.38 (0.36 to 0.40)</title></circle><text x='291.1' y='20.5' font-size='10' class='faint halo'>0.38</text><text x='182' y='38.8' font-size='11' text-anchor='end'>Tragedies, observed</text><line x1='302.5' x2='372.1' y1='35.0' y2='35.0' class='ci'/><circle cx='335.9' cy='35.0' r='4' class='pt ring'><title>Tragedies, observed: 0.45 (0.42 to 0.49)</title></circle><text x='378.1' y='38.5' font-size='10' class='faint halo'>0.45</text><text x='182' y='56.8' font-size='11' text-anchor='end' font-weight='600'>Tragicomedies, observed</text><line x1='295.7' x2='380.9' y1='53.0' y2='53.0' class='ci'/><circle cx='337.7' cy='53.0' r='4' class='m1 ring'><title>Tragicomedies, observed: 0.45 (0.41 to 0.50)</title></circle><text x='386.9' y='56.5' font-size='10' class='faint halo'>0.45</text><text x='182' y='74.8' font-size='11' text-anchor='end'>Predicted for a blend</text><line x1='269.0' x2='333.8' y1='71.0' y2='71.0' class='ci'/><circle cx='301.0' cy='71.0' r='4' class='pt ring'><title>Predicted for a blend: 0.42 (0.38 to 0.45)</title></circle><text x='339.8' y='74.5' font-size='10' class='faint halo'>0.42</text><text x='182' y='92.8' font-size='11' text-anchor='end'>Predicted for a mixture</text><line x1='483.6' x2='563.0' y1='89.0' y2='89.0' class='ci'/><circle cx='522.6' cy='89.0' r='4' class='pt ring'><title>Predicted for a mixture: 0.64 (0.60 to 0.69)</title></circle><text x='569.0' y='92.5' font-size='10' class='faint halo'>0.64</text></svg></div>
+<p class="muted">Unadjusted space. Observed rows: mean over plays, with a 95% interval from
+resampling plays. Predicted rows: mean and middle 95% of 5,000 simulations. The table
+below gives both spaces. Its unit is the distance from the comedy average to the tragedy
+average in each space; that distance is small in the play-adjusted space, which is why the
+figures there are larger. p is from a Mann-Whitney test over plays.</p>
+<table><tr><th>Space</th><th>Comedies</th><th>Tragicomedies</th><th>Tragedies</th><th>p, against comedies</th><th>p, against tragedies</th><th>Blend predicts</th><th>Mixture predicts</th></tr><tr><td>Unadjusted</td><td class='num'>0.38</td><td class='num'>0.45</td><td class='num'>0.45</td><td class='num'>0.001</td><td class='num'>0.779</td><td class='num'>0.42&nbsp;(0.38&nbsp;to&nbsp;0.45)</td><td class='num'>0.64&nbsp;(0.60&nbsp;to&nbsp;0.69)</td></tr><tr><td>Play-adjusted</td><td class='num'>3.36</td><td class='num'>4.24</td><td class='num'>3.73</td><td class='num'>&lt; 0.001</td><td class='num'>0.006</td><td class='num'>3.55&nbsp;(3.30&nbsp;to&nbsp;3.80)</td><td class='num'>3.58&nbsp;(3.33&nbsp;to&nbsp;3.83)</td></tr></table>
+<p>In the unadjusted space the two predictions are far apart, so the test can decide, and it
+decides for the blend: a tragicomedy's characters are as close together as a tragedy's and
+nowhere near the spread of a mixed cast. The whole cast moves towards the middle together.</p>
+<p>In the play-adjusted space comedy and tragedy characters differ so little one by one that
+the two predictions coincide, and the simulation cannot decide. The observed spread is
+nevertheless wider in tragicomedies than in comedies or in tragedies. The next part looks at
+that.</p>
+
+<h3>Kinds of speaker: both ends at once</h3>
+<p class="muted">This part was added after the first results and was not fixed in advance,
+except for the comparison of spreads in the table above.</p>
+<p>In the play-adjusted space the axis orders kinds of speaker. Each bar is the mean score of
+a cluster's comedy and tragedy characters; the two coloured clusters are the ones most
+over-represented in tragicomedy (see the last table).</p>
+<div class="fig"><svg viewBox='0 0 640 480' class='bars' role='img'><text x='224' y='20' font-size='11' text-anchor='end'>0 Clowns, beggars &amp; street sellers</text><rect x='278.0' y='10' width='140.3' height='13' class='m1'><title>0 Clowns, beggars &amp; street sellers: -5.1</title></rect><text x='224' y='38' font-size='11' text-anchor='end'>16 Errand servants &amp; brief parts</text><rect x='344.3' y='28' width='74.0' height='13' class='bin'><title>16 Errand servants &amp; brief parts: -2.7</title></rect><text x='224' y='56' font-size='11' text-anchor='end'>1 Wives, widows &amp; intimate counsel</text><rect x='345.6' y='46' width='72.7' height='13' class='bin'><title>1 Wives, widows &amp; intimate counsel: -2.7</title></rect><text x='224' y='74' font-size='11' text-anchor='end'>3 Citizens, tradesfolk &amp; neighbors</text><rect x='349.5' y='64' width='68.8' height='13' class='bin'><title>3 Citizens, tradesfolk &amp; neighbors: -2.5</title></rect><text x='224' y='92' font-size='11' text-anchor='end'>20 Conjurers, witches &amp; physicians</text><rect x='352.5' y='82' width='65.8' height='13' class='bin'><title>20 Conjurers, witches &amp; physicians: -2.4</title></rect><text x='224' y='110' font-size='11' text-anchor='end'>23 Gulls, fops &amp; laughing-stocks</text><rect x='355.9' y='100' width='62.4' height='13' class='bin'><title>23 Gulls, fops &amp; laughing-stocks: -2.3</title></rect><text x='224' y='128' font-size='11' text-anchor='end'>11 Tosspots &amp; tavern railers</text><rect x='358.3' y='118' width='60.0' height='13' class='bin'><title>11 Tosspots &amp; tavern railers: -2.2</title></rect><text x='224' y='146' font-size='11' text-anchor='end'>15 Devils, vices &amp; grotesques</text><rect x='362.9' y='136' width='55.4' height='13' class='bin'><title>15 Devils, vices &amp; grotesques: -2.0</title></rect><text x='224' y='164' font-size='11' text-anchor='end'>17 Intriguers &amp; schemers</text><rect x='396.4' y='154' width='21.9' height='13' class='bin'><title>17 Intriguers &amp; schemers: -0.8</title></rect><text x='224' y='182' font-size='11' text-anchor='end'>7 Pedants, satyrs &amp; Latin wit</text><rect x='411.8' y='172' width='6.5' height='13' class='bin'><title>7 Pedants, satyrs &amp; Latin wit: -0.2</title></rect><text x='224' y='200' font-size='11' text-anchor='end'>21 Old fathers &amp; plain counsel</text><rect x='418.3' y='190' width='1.2' height='13' class='bin'><title>21 Old fathers &amp; plain counsel: +0.0</title></rect><text x='224' y='218' font-size='11' text-anchor='end'>14 Law &amp; judgment</text><rect x='418.3' y='208' width='12.3' height='13' class='bin'><title>14 Law &amp; judgment: +0.5</title></rect><text x='224' y='236' font-size='11' text-anchor='end'>10 Mourners, mothers &amp; doleful voices</text><rect x='418.3' y='226' width='21.0' height='13' class='bin'><title>10 Mourners, mothers &amp; doleful voices: +0.8</title></rect><text x='224' y='254' font-size='11' text-anchor='end'>13 Attendant courtiers &amp; citizens</text><rect x='418.3' y='244' width='27.7' height='13' class='bin'><title>13 Attendant courtiers &amp; citizens: +1.0</title></rect><text x='224' y='272' font-size='11' text-anchor='end'>9 Boon companions &amp; bluff banter</text><rect x='418.3' y='262' width='27.8' height='13' class='bin'><title>9 Boon companions &amp; bluff banter: +1.0</title></rect><text x='224' y='290' font-size='11' text-anchor='end'>6 Battlefield messengers &amp; soldiers</text><rect x='418.3' y='280' width='37.1' height='13' class='bin'><title>6 Battlefield messengers &amp; soldiers: +1.4</title></rect><text x='224' y='308' font-size='11' text-anchor='end'>4 Constant hearts &amp; virtuous ladies</text><rect x='418.3' y='298' width='42.5' height='13' class='bin'><title>4 Constant hearts &amp; virtuous ladies: +1.6</title></rect><text x='224' y='326' font-size='11' text-anchor='end'>2 Allegory, Nature &amp; pageant voices</text><rect x='418.3' y='316' width='52.6' height='13' class='bin'><title>2 Allegory, Nature &amp; pageant voices: +1.9</title></rect><text x='224' y='344' font-size='11' text-anchor='end'>24 Gods, cupids &amp; celestial agents</text><rect x='418.3' y='334' width='55.3' height='13' class='bin'><title>24 Gods, cupids &amp; celestial agents: +2.0</title></rect><text x='224' y='362' font-size='11' text-anchor='end'>12 Wooers, gallants &amp; courtly love-talk</text><rect x='418.3' y='352' width='57.8' height='13' class='bin'><title>12 Wooers, gallants &amp; courtly love-talk: +2.1</title></rect><text x='224' y='380' font-size='11' text-anchor='end'>22 Ghosts, curses &amp; horror voices</text><rect x='418.3' y='370' width='68.0' height='13' class='bin'><title>22 Ghosts, curses &amp; horror voices: +2.5</title></rect><text x='224' y='398' font-size='11' text-anchor='end'>8 Martial kings &amp; Roman gravity</text><rect x='418.3' y='388' width='114.7' height='13' class='bin'><title>8 Martial kings &amp; Roman gravity: +4.2</title></rect><text x='224' y='416' font-size='11' text-anchor='end'>19 Grieving nobles &amp; tragicomic sufferers</text><rect x='418.3' y='406' width='118.9' height='13' class='m1'><title>19 Grieving nobles &amp; tragicomic sufferers: +4.4</title></rect><text x='224' y='434' font-size='11' text-anchor='end'>18 Chronicle statesmen &amp; prelates</text><rect x='418.3' y='424' width='140.7' height='13' class='bin'><title>18 Chronicle statesmen &amp; prelates: +5.2</title></rect><text x='224' y='452' font-size='11' text-anchor='end'>5 Romantic leads (high style)</text><rect x='418.3' y='442' width='151.7' height='13' class='bin'><title>5 Romantic leads (high style): +5.6</title></rect><line x1='418.3' x2='418.3' y1='4' y2='462' class='base'/><text x='274.0' y='20' font-size='10' text-anchor='end' class='faint halo'>-5.1</text><text x='340.3' y='38' font-size='10' text-anchor='end' class='faint halo'>-2.7</text><text x='341.6' y='56' font-size='10' text-anchor='end' class='faint halo'>-2.7</text><text x='345.5' y='74' font-size='10' text-anchor='end' class='faint halo'>-2.5</text><text x='348.5' y='92' font-size='10' text-anchor='end' class='faint halo'>-2.4</text><text x='351.9' y='110' font-size='10' text-anchor='end' class='faint halo'>-2.3</text><text x='354.3' y='128' font-size='10' text-anchor='end' class='faint halo'>-2.2</text><text x='358.9' y='146' font-size='10' text-anchor='end' class='faint halo'>-2.0</text><text x='392.4' y='164' font-size='10' text-anchor='end' class='faint halo'>-0.8</text><text x='407.8' y='182' font-size='10' text-anchor='end' class='faint halo'>-0.2</text><text x='423.5' y='200' font-size='10' class='faint halo'>+0.0</text><text x='434.6' y='218' font-size='10' class='faint halo'>+0.5</text><text x='443.3' y='236' font-size='10' class='faint halo'>+0.8</text><text x='450.0' y='254' font-size='10' class='faint halo'>+1.0</text><text x='450.1' y='272' font-size='10' class='faint halo'>+1.0</text><text x='459.4' y='290' font-size='10' class='faint halo'>+1.4</text><text x='464.8' y='308' font-size='10' class='faint halo'>+1.6</text><text x='474.9' y='326' font-size='10' class='faint halo'>+1.9</text><text x='477.6' y='344' font-size='10' class='faint halo'>+2.0</text><text x='480.1' y='362' font-size='10' class='faint halo'>+2.1</text><text x='490.3' y='380' font-size='10' class='faint halo'>+2.5</text><text x='537.0' y='398' font-size='10' class='faint halo'>+4.2</text><text x='541.2' y='416' font-size='10' class='faint halo'>+4.4</text><text x='563.0' y='434' font-size='10' class='faint halo'>+5.2</text><text x='574.0' y='452' font-size='10' class='faint halo'>+5.6</text></svg></div>
+<p>The lowest tenth and the highest tenth are cut on the comedy and tragedy characters
+together (scores below -4.3 and above 5.0).</p>
+<table><tr><th>Genre</th><th>Characters</th><th>In the lowest tenth</th><th>In the highest tenth</th><th>Plays with a part in both</th></tr><tr><td>Comedies</td><td class='num'>1,665</td><td class='num'>10.5%</td><td class='num'>7.1%</td><td class='num'>59 of 108 (55%)</td></tr><tr><td>Tragicomedies</td><td class='num'>388</td><td class='num'>12.6%</td><td class='num'>18.0%</td><td class='num'>22 of 27 (81%)</td></tr><tr><td>Tragedies</td><td class='num'>950</td><td class='num'>9.3%</td><td class='num'>15.2%</td><td class='num'>43 of 62 (69%)</td></tr></table>
+<p>Tragicomedy characters fall in the lowest tenth about as often as comedy characters do,
+and in the highest tenth about as often as tragedy characters do; in both cases a little more
+often. A tragicomedy has the low end of a comedy and the high end of a tragedy in one cast.
+With genre labels shuffled among the plays of each decade, a share of plays with a part in
+both tenths as high as the tragicomedies' occurs with p = 0.036.</p>
+<p>The wider spread is the planned comparison, and it holds under three checks: when one axis
+is used for all characters (tragicomedies 3.17,
+comedies 2.51, tragedies
+2.86; p &lt; 0.001 and
+p = 0.024), when part length is removed from the score
+(4.07, 3.35,
+3.52; p &lt; 0.001 and
+p = 0.005), and against comedies and tragedies of the same decades
+(4.24 against 3.55, p &lt; 0.001).</p>
+
+<h3>A third thing?</h3>
+<table><tr><th>Test</th><th>Tragicomedy</th><th>By chance, mean</th><th>By chance, top 5% begins at</th><th>p</th></tr><tr><td>Centre off the comedy&ndash;tragedy line, unadjusted space (share of the line's length)</td><td class='num'>0.34</td><td class='num'>0.23</td><td class='num'>0.28</td><td class='num'>0.002</td></tr><tr><td>The same, play-adjusted space</td><td class='num'>0.75</td><td class='num'>0.63</td><td class='num'>0.74</td><td class='num'>0.042</td></tr><tr><td>Tragicomedy told from comedy and tragedy by the cast profile (area under the curve)</td><td class='num'>0.57</td><td class='num'>0.49</td><td class='num'>0.61</td><td class='num'>0.140</td></tr><tr><td>The same, by the play as a whole</td><td class='num'>0.70</td><td class='num'>0.49</td><td class='num'>0.62</td><td class='num'>0.002</td></tr></table>
+<p class="muted">Rows 1 and 2: chance is 2,000 sets of 27 comedies
+and tragedies drawn from the tragicomedies' decades; such a set lies off the line only by
+accident of sampling. Rows 3 and 4: the area under the curve is the share of pairs (one
+tragicomedy, one other play) that the model puts in the right order; chance is the same model
+with the tragicomedy label shuffled among plays 500 times; plays with 8 or more
+clustered characters (196 plays, 27 tragicomedies).</p>
+<p>The centre of tragicomic speech lies about halfway along the line and off it by
+0.34 of its length, where sampling alone gives 0.23. The
+excess is real and small. A model can pick out tragicomedies from the manner of the whole play
+to a moderate degree (0.70), and not reliably from the cast profile
+(0.57, p = 0.140).</p>
+<p>Neighbours. For each character, the 10 nearest characters from other plays were found
+among the 3,003 characters of this study. The table gives how many times more often than
+expected a neighbour belongs to the character's own genre (p in brackets, labels shuffled
+among plays of a decade 2,000 times).</p>
+<table><tr><th>Space and neighbours counted</th><th>Comedy</th><th>Tragicomedy</th><th>Tragedy</th></tr><tr><td>Unadjusted, all other plays</td><td class='num'>1.34 (&lt; 0.001)</td><td class='num'>1.68 (0.003)</td><td class='num'>1.81 (&lt; 0.001)</td></tr><tr><td>Unadjusted, other authors' plays only</td><td class='num'>1.33 (&lt; 0.001)</td><td class='num'>1.78 (0.002)</td><td class='num'>1.77 (&lt; 0.001)</td></tr><tr><td>Play-adjusted, all other plays</td><td class='num'>1.07 (0.020)</td><td class='num'>1.28 (0.007)</td><td class='num'>1.36 (&lt; 0.001)</td></tr><tr><td>Play-adjusted, other authors' plays only</td><td class='num'>1.06 (0.022)</td><td class='num'>1.31 (0.005)</td><td class='num'>1.34 (&lt; 0.001)</td></tr></table>
+<p class="muted">The "other authors" rows were added after the first results. They leave out
+neighbours from plays that share an author with the character's play. Authors are read from
+the site's author field, or from the catalogue's author column where that field is empty;
+4 of the 197 plays have no author name in either and are treated as sharing
+none. A tragicomedy character
+has tragicomedy neighbours more often than chance, about as much as a tragedy character has
+tragedy neighbours. This rules out the reading that tragicomic characters are comedy
+characters and tragedy characters under another label. It does not separate a blend from a
+third thing, because characters that stand between two regions are also each other's
+neighbours.</p>
+<p><b>What the third element is</b> <span class='status s-lead'>lead, not tested</span>. The direction in which tragicomedy lies
+off the line points towards <a href='../cluster_04.html'>4 Constant hearts &amp; virtuous ladies</a>, <a href='../cluster_12.html'>12 Wooers, gallants &amp; courtly love-talk</a>, <a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a>,
+and away from <a href='../cluster_11.html'>11 Tosspots &amp; tavern railers</a>, <a href='../cluster_16.html'>16 Errand servants &amp; brief parts</a>, <a href='../cluster_09.html'>9 Boon companions &amp; bluff banter</a>. It is not peculiar
+to plays labelled tragicomedy. Among comedies and tragedies it rises with date (correlation
+with year 0.29), and 9 of the 10 comedies and tragedies that have most of it are
+by Fletcher, Massinger or Shirley (first: <i>The Great Duke of Florence</i>). This is a
+description made after the results, not a test.</p>
+
+<h3>The register's signal</h3>
+<table><tr><th>Compared with</th><th>Tragicomedies</th><th>Their characters in cluster 19</th><th>Lift</th><th>p, labels shuffled among plays</th><th>p, shuffled within decades</th></tr><tr><td>All characters whose play has a genre</td><td class='num'>28</td><td class='num'>29 of 404</td><td class='num'>1.87</td><td class='num'>0.001</td><td class='num'>0.007</td></tr><tr><td>Comedy, tragedy and tragicomedy, 1600 to 1642</td><td class='num'>27</td><td class='num'>28 of 388</td><td class='num'>1.52</td><td class='num'>0.009</td><td class='num'>0.013</td></tr><tr><td>The same, without plays credited to Fletcher or Massinger</td><td class='num'>19</td><td class='num'>19 of 274</td><td class='num'>1.56</td><td class='num'>0.020</td><td class='num'>0.025</td></tr></table>
+<p class="muted">Lift is the share of tragicomedy characters in the cluster divided by the
+share of all the characters compared. The register's ×2.1 is recomputed here as
+×1.87 (×1.95 against all clustered characters,
+with or without a genre); the reason for the small difference was not traced.</p>
+<p>The signal is there. Within 1600 to 1642 it is smaller, because <a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a> is a
+late cluster and so are the tragicomedies. In that period
+7.2% of tragicomedy characters are in the cluster, against
+4.0% of comedy characters and 5.1% of tragedy
+characters. Other clusters lifted in the same comparison:
+<a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a> ×1.56 (p = 0.007), <a href='../cluster_12.html'>12 Wooers, gallants &amp; courtly love-talk</a> ×1.34 (p = 0.094), <a href='../cluster_20.html'>20 Conjurers, witches &amp; physicians</a> ×1.32 (p = 0.124).
+No cluster passes correction over the 25 clusters.</p>
+
+<h2>5. Characters</h2>
+<p><i>Measure for Measure</i> is a tragicomedy in the metadata. On the play-adjusted axis its
+parts run from <a href='../characters/A11954_4_POMPEY.html'>Pompey <span class='muted'>(Measure for Measure)</span></a> (-7.1) to
+<a href='../characters/A11954_4_CLAUDIO.html'>Claudio <span class='muted'>(Measure for Measure)</span></a> (+6.6), with
+<a href='../characters/A11954_4_ANGELO.html'>Angelo <span class='muted'>(Measure for Measure)</span></a> at +5.4 and
+<a href='../characters/A11954_4_ISABELLA.html'>Isabella <span class='muted'>(Measure for Measure)</span></a> at +4.1.</p>
+<div class="quote-pair">
+<blockquote>"Truly Sir, in my poor opinion they will too't then: if your worship will take order for the drabs and the knaves, you needs not to fear the bawds."<cite>Pompey, <i>Measure for Measure</i> (corpus text, TCP A11954);
+cluster <a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a>; score -7.1</cite></blockquote>
+<blockquote>"I, but to die, and go we know not where, / To lie in cold obstruction, and to rot, / This sensible warm motion, to become / A kneaded clod;"<cite>Claudio, <i>Measure for Measure</i> (corpus text, TCP A11954);
+cluster <a href='../cluster_05.html'>5 Romantic leads (high style)</a>; score +6.6</cite></blockquote>
+</div>
+<p class='muted'>Play quotations follow the corpus text (EEBO-TCP transcription, with the project's modernised spelling), which is the text the speech space was built from. Words split at a line end in the transcription are rejoined and capitals are normalised; nothing else is changed.</p>
+<p class='muted'>In the quotations a slash marks the start of a new line of verse.</p>
+<p><b>Low end</b> of the tragicomedies (49 characters in the lowest tenth;
+19 in <a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a>, 10 in <a href='../cluster_16.html'>16 Errand servants &amp; brief parts</a>):
+<a href='../characters/A07234_GRACCULO.html'>Gracculo <span class='muted'>(The Bondman (The Noble Bondman), 1623)</span></a>, <a href='../characters/A12158_PAGE.html'>Page <span class='muted'>(The Young Admiral, 1633)</span></a>, <a href='../characters/A12158_MAURITIO.html'>Mauritio <span class='muted'>(The Young Admiral, 1633)</span></a>, <a href='../characters/A03190_CLOWN.html'>Clown <span class='muted'>(A Challenge for Beauty, 1635)</span></a>, <a href='../characters/A04604_RIGAZZO.html'>Rigazzo <span class='muted'>(Adrasta, or The Woman&#x27;s Spleen and Love&#x27;s Conquest, 1635)</span></a>, <a href='../characters/A07246_GAZET.html'>Gazet <span class='muted'>(The Renegado, or The Gentleman of Venice, 1624)</span></a>, <a href='../characters/A19877_NIENTE.html'>Niente <span class='muted'>(The Just Italian, 1629)</span></a>, <a href='../characters/A00969_JAILER_S_DAUGHTER.html'>Jailer&#x27;s Daughter <span class='muted'>(The Two Noble Kinsmen, 1613)</span></a>.</p>
+<p><b>High end</b> (70 characters in the highest tenth;
+20 in <a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a>, 13 in <a href='../cluster_05.html'>5 Romantic leads (high style)</a>, 9 in <a href='../cluster_18.html'>18 Chronicle statesmen &amp; prelates</a>):
+<a href='../characters/A04604_LUCILIO.html'>Lucilio <span class='muted'>(Adrasta, or The Woman&#x27;s Spleen and Love&#x27;s Conquest, 1635)</span></a>, <a href='../characters/A07063_ANDRUGIO.html'>Andrugio <span class='muted'>(Antonio and Mellida, 1602)</span></a>, <a href='../characters/A07238_THEODOSIUS.html'>Theodosius <span class='muted'>(The Emperor of the East, 1631)</span></a>, <a href='../characters/A07074_AURELIA.html'>Aurelia <span class='muted'>(The Malcontent, 1604)</span></a>, <a href='../characters/A19877_ALTAMONT.html'>Altamont <span class='muted'>(The Just Italian, 1629)</span></a>, <a href='../characters/A12158_VITTORI.html'>Vittori <span class='muted'>(The Young Admiral, 1633)</span></a>, <a href='../characters/A07238_PAULINUS.html'>Paulinus <span class='muted'>(The Emperor of the East, 1631)</span></a>, <a href='../characters/A18083_CRATANDER.html'>Cratander <span class='muted'>(The Royal Slave, 1636)</span></a>.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>Guarini rightly argues that there is no question, in the tragi-comedy he is
+seeking to define, of a mere compound of the unchanged elements of tragedy and comedy; for
+these are not found in tragi-comedy as entire forms, but only as qualities that, like heat and
+cold, moist and dry, in interaction lose their own proper forms and conspire to make new ones.
+Copper and tin are mixed to make bronze; but bronze is different from
+either.<cite>Madeleine Doran, <i>Endeavors of Art</i> (1954), p. 207</cite></blockquote>
+<p><b>Prediction.</b> If English tragicomedy is what Guarini describes, its characters should
+not divide into comic ones and tragic ones (no "mere compound"), and the whole should differ
+somewhat from both. <b>Observed.</b> In manner of speech the first holds: the cast of a
+tragicomedy stands together between comedy and tragedy, and a divided cast is excluded. The
+second holds only to a small degree: most of what distinguishes tragicomic speech lies on the
+line between the two.</p>
+<blockquote>A tragi-comedy is not so called in respect of mirth and killing, but in respect it
+wants deaths, which is enough to make it no tragedy, yet brings some near it, which is enough
+to make it no comedy, which must be a representation of familiar people, with such kind of
+trouble as no life be questioned; so that a god is as lawful in this as in tragedy, and mean
+people as in a comedy.<cite>John Fletcher, the definition prefixed to <i>The Faithful
+Shepherdess</i>, as quoted in Doran, <i>Endeavors of Art</i>, p. 209</cite></blockquote>
+<blockquote>It is interesting to note, however, that in Fletcher&rsquo;s reduction of Guarini
+to a brief formula, the subtler points have fallen out and prominence is given to social
+position and ending, the key points in the old conventionalized formulae for tragedy and
+comedy.<cite>Doran, <i>Endeavors of Art</i>, p. 209</cite></blockquote>
+<p><b>Prediction.</b> Fletcher's definition has two parts. The first concerns the action (no
+deaths, but some brought near death), which a measure of speech cannot test. The second
+concerns persons: a tragicomedy may take its high persons from tragedy and its mean people
+from comedy. If playwrights did so, a tragicomedy's cast should reach to both ends of the
+scale of persons. <b>Observed.</b> The casts do reach to both ends, more than the casts of
+comedies or tragedies: clowns at one end, grieving nobles and romantic leads at the other.
+<i>The Faithful Shepherdess</i> itself has 2 of its 13 clustered parts in the
+lowest tenth and 1 in the highest.</p>
+<p>The two statements describe different things, and the two spaces separate them. Guarini's
+blend is found in the manner that a whole play shares. Fletcher's persons from both kinds are
+found in the differences between the speakers of one play.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: six tables and three figures. Scores of all 3,003 characters in both spaces:
+<a href="rq22_tragicomedy_scores.csv">rq22_tragicomedy_scores.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<ul>
+<li><b>Supported: blend, in manner of speech.</b> The test had two distinct predictions and
+the result fits one of them.</li>
+<li><b>Supported with a caution: both ends, in kinds of speaker.</b> The wider spread was a
+planned comparison. Describing it by the two tenths, and the checks on it, came after the
+results.</li>
+<li><b>Qualified: a third thing.</b> Small, and shared with the comedies and tragedies of the
+same playwrights and years. It may be the manner of a school or a period more than of a
+genre.</li>
+<li><b>Labels.</b> 27 plays carry the label, one label for each
+play, from the catalogue. Plays that critics call tragicomedies but the metadata calls
+comedies or romances are not counted as tragicomedies here.</li>
+<li><b>Few authors.</b> 4 of the tragicomedies are Massinger's and 4 have
+Fletcher's name. The neighbour result holds without same-author neighbours, and the lift on
+cluster 19 holds without Fletcher's and Massinger's plays; the other tests were not repeated
+without them.</li>
+<li><b>What the axis measures</b> is not known in detail. In the unadjusted space it may owe
+much to verse and prose, or to subject matter. In the play-adjusted space it orders kinds of
+speaker from clowns to romantic leads, which is close to an order of rank and style.</li>
+<li><b>Part length.</b> Tragicomedy parts are longer on average (1,492
+words against 1,254 in comedy and 1,196 in tragedy). The
+spread result holds with part length removed from the score.</li>
+</ul>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Plays, axis and tests fixed before looking</td><td>Yes for tests 1 to 4; the part on the two ends and four checks were added afterwards and are marked</td></tr><tr><td>The main test could have failed either way</td><td>Yes in the unadjusted space: blend predicts 0.42, mixture 0.64, observed 0.45</td></tr><tr><td>Units are plays, not characters</td><td>Yes: intervals and tests resample or shuffle whole plays</td></tr><tr><td>Period and authorship considered</td><td>Period: yes, decade-matched controls. Authorship: in part</td></tr><tr><td>Enough cases</td><td>Limited: 27 tragicomedies</td></tr><tr><td>Engages named criticism</td><td>Yes: Guarini's account and Fletcher's definition, both from Doran, with pages</td></tr></table><p><b>Verdict:</b> <span class='verdict v-prom'>promising</span> The question gets a two-part answer that fits the two period accounts of the kind: the play's manner is a blend, as Guarini has it, and its cast is drawn from both ends, as Fletcher has it. The second part should be tested again, with the test fixed in advance, on other plays or other genre labels before it is used as a finding.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq22_tragicomic_blends.py</code> (with <code>common.py</code>).</li>
+<li>Criticism: Madeleine Doran, <i>Endeavors of Art: A Study of Form in Elizabethan Drama</i>
+(Madison: University of Wisconsin Press, 1954), pp. 207 and 209.</li>
+<li>Related: <a href="rq21-genre-from-cast.html">RQ21</a> (genre from the cast),
+<a href="rq16-late-institutions.html">RQ16</a> (cluster 19 and the late drama).</li>
+</ul></div></body></html>
