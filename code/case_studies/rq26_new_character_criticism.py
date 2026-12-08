@@ -85,7 +85,9 @@ def main():
     # the Methods page of the site (written by stage 07), read in the same way
     meth = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", (C.OUT_DIR.parent / "methods.html").read_text(
         encoding="utf-8"))).split())
-    assert "canonical protagonists are often low -typicality blends" in meth, "the Methods page has changed"
+    # the sentence was reworded on 8 December 2026 (PROVENANCE_LOG Entry 021); this page reports both wordings
+    assert "canonical protagonists are found at both ends of the scale" in meth, "the Methods page has changed"
+    assert "protagonists are often low" not in meth, "the Methods page still has the old sentence"
     published(27, "That appearance comes from their number")
     published(28, "because that space takes out what the parts of one play share")
 
@@ -100,6 +102,16 @@ def main():
                    for k, v in by_strand.items()]
     strand_rows.append(("<b>All</b>", f"<b>{len(CS)}</b>") + tuple(f"<b>{tally[o]}</b>" for o in ORDER if tally[o]))
     first_rq, last_rq = CS[0]["rq"], CS[-1]["rq"]
+    # every rating that occurs is named (a study rated "not yet testable" was first published in version 1.7.0)
+    rating_words = ", ".join(f"{tally[o]} {o}" for o in ORDER if tally[o])
+    MEANING = {"strong": "ready to cite", "promising": "a clear result that needs one more check",
+               "weak": "no clear result", "not yet testable": "the data needed does not exist yet",
+               "framing": "a conceptual question"}
+    legend = " ".join(f"{o.capitalize()}: {MEANING[o]}." for o in ORDER if tally[o])
+    index_txt = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", (C.OUT_DIR / "index.html").read_text(
+        encoding="utf-8"))).split())
+    for o in ORDER:                      # the meanings are those of the index page
+        assert f"{o} ({MEANING[o]})" in index_txt, f"the index page no longer defines '{o}' in these words"
 
     SC = pd.read_csv(C.OUT_DIR / "rq25_scorecard.csv")
     assert len(SC) == 33 and set(SC.outcome) <= set(OUTCOMES)
@@ -190,9 +202,11 @@ def main():
          f"late by about ten years less. {rq(12)}"),
         ("The register", "Six authors each have a signature cluster.",
          f"None of the six is secure on the current clusters. {rq(17)}"),
-        ("The register and the site's Methods page", "Canonical protagonists are often low-typicality blends.",
+        ("The register, and the site's Methods page until 8 December 2026", "Canonical protagonists are often "
+         "low-typicality blends.",
          f"Leading parts are as typical as other parts of the same length. Of the nine canonical characters "
-         f"that the register names, five stand below the middle of their cluster and four above it. {rq(3)}"),
+         f"that the register names, five stand below the middle of their cluster and four above it. {rq(3)} "
+         f"The Methods page now says that canonical protagonists are found at both ends of the scale."),
         ("The site's Map and cluster pages", "Women's parts fill fewer clusters than men's, so their region looks "
          "narrower.", f"The appearance comes from their number. With equal numbers the two are equally wide. {rq(27)}"),
         ("The site's Map and cluster pages", "Parts of one kind of play, or of one decade, should sit together.",
@@ -217,8 +231,7 @@ test. The page reports what the sources say and what the case studies have shown
 answer they allow is: in part. <b>What is gained</b> is one measure for every part of 150 words
 or more in {n_plays} plays, of which {n_sh_plays} are Shakespeare's. With it, {n_tested} of the
 33 propositions that the project's survey drew from the criticism have been tested, and
-{len(CS)} case studies carry a rating ({tally['strong']} strong, {tally['promising']} promising,
-{tally['weak']} weak, {tally['framing']} framing). The tests can fail: {len(changed_rows)}
+{len(CS)} case studies carry a rating ({rating_words}). The tests can fail: {len(changed_rows)}
 statements of the register, of the site or of earlier case studies were corrected by later
 tests.
 <b>What is lost</b> is as plain. One vector for a part holds no order of speeches, no
@@ -258,7 +271,9 @@ part with many near neighbours is a central part, not a much imitated one ({rq(2
 <h2>3. Case selection rule</h2>
 <p>The sources are the three that the register names for this question. The record is every
 case study published on the site, {first_rq} to {last_rq}, with the rating given in part 9 of
-its page, and the scorecard of {rq(25)}. The statements that later tests corrected are those
+its page, and the scorecard of {rq(25)}. The counts of case studies and ratings on this page are
+those of version {C.s7.SITE_VERSION} of the site; they change when further case studies are
+published. The statements that later tests corrected are those
 that a published page reports as not borne out; each is checked by the script against the text
 of that page. The example in part 5 is the longest of Shakespeare's parts in the corpus.</p>
 
@@ -289,8 +304,7 @@ among the other dramatists.</p>
 <h3>What became testable</h3>
 {table(["Strand of the register", "Case studies"] + [o for o in ORDER if tally[o]], strand_rows, num=tuple(range(1, 2 + sum(1 for o in ORDER if tally[o]))))}
 <p class="muted">Ratings as given in part 9 of each page and defined on the
-<a href="index.html">index</a>. Strong: ready to cite. Promising: a clear result that needs
-one more check. Weak: no clear result. Framing: a conceptual question.</p>
+<a href="index.html">index</a>. {legend}</p>
 {table(["Outcome in the scorecard of RQ25", "Propositions", "Numbers"], oc_rows, num=(1,))}
 <p>{n_tested} of the 33 propositions have been tested. The propositions that hold are about
 the whole system: regions of manner with typical centres and soft borders, ordered by rank,
@@ -303,7 +317,9 @@ characters and about Shakespeare as an exception ({rq(25)}).</p>
 project's own, made from an earlier run, from the cluster names or in the account of the
 method. The next two are ways of reading the Map that seem natural and are mistaken. The last
 two were published on this site as case studies, and both pages were corrected on 8 December
-2026. The register, the cluster names and the Methods page stand as they were.</p>
+2026. The register and the cluster names stand as they were. The sentence of the Methods page
+was reworded on 8 December 2026 (site version 1.7.0), and this paragraph and the fifth row of the
+table were changed on the same day to say so.</p>
 
 <h3>What the present data cannot test</h3>
 {table(["", "From", "Proposition, in the survey's reading", "What it needs"], need_rows)}
@@ -385,7 +401,7 @@ proposition 25.</li>
 <li><b>Lost: the single character.</b> A part is one point. The Falstaffs of the two
 <i>Henry IV</i> plays stand at {pct(FAL1.typ_pct)} and {pct(FAL2.typ_pct)} for typicality among
 parts of their length ({rq(25)}). A claim about one character cannot rest on such a value.</li>
-<li><b>A cost: the instrument needs its own study.</b> Three results of the last two strands
+<li><b>A cost: the instrument needs its own study.</b> Three results of strands F and G
 are about how to read the measure and not about the drama: the size of a group ({rq(27)}), what
 the play-adjusted space takes out ({rq(28)}), and what a count of followers records
 ({rq(25)}).</li>
