@@ -1,0 +1,452 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ32 · How much canon leakage survives name masking? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.7.0, 2026-12-08">v1.7.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ32</nav><h1>How much canon leakage survives name masking?</h1><p class='lede'>Case study · research question RQ32 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq32_canon_leakage.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> The register's question cannot be settled from the stored data. The direct
+test embeds every part twice, once with the names masked and once with the names left in. That needs one run of
+the embedding model, and the model could not be run where this study was made. The script for that run is written; it takes about eleven minutes on the project's server. Three
+things were measured without the model. (1) The masking removes 99.75% of the capitalised occurrences of
+the names of a play's own speakers. Other name-like words are left at 5.3 per 1,000 words
+(9.7 before the masking). About half of those left are names such as John, Harry and Pyrrhus. They are
+left because the step of stage 02 that looks for further names leaves a single word alone if the word occurs five
+times or more in the corpus. In 434 of the 557 texts the name of a speaker of the play is left in another
+spelling (Anthonio for Antonio, Iessica for Jessica). (2) The parts of one play are each other's nearest parts
+more often than their shared words explain. For Shakespeare's 38 plays this excess is larger than for other
+plays in the site's unadjusted vectors (0.19 against 0.09, p = 0.005). An excess
+of that kind is what recognition of famous plays would produce, but it does not show recognition: plays by Lyly,
+Dekker, Fletcher and Jonson have an excess of about the same size; in vectors made from whole parts the
+difference is half as large and not clear of chance (p = 0.20); and <i>Hamlet</i> and <i>The Merchant
+of Venice</i> are two of his three plays with the smallest excess. (3) Plays with more names left do not have a
+larger excess. The site's own space is play-adjusted, and the adjustment removes most of what the parts of a play
+share: the nearest part is of the same play for 40% of parts before it and 15%
+after it.</div>
+
+<h2>1. Question and claim</h2>
+<p>RQ32 (status OPEN): &ldquo;Does the embedding model still &quot;recognize&quot; Hamlet despite masking? Needs a leakage audit (probe famous characters; masked-vs-unmasked controls). Note: masking round-2 for variant name forms still pending.&rdquo;</p>
+<p><b>The worry.</b> The embedding model was made from a very large amount of text. Shakespeare's plays are among
+the most printed and most quoted texts in English, so it is assumed here that the model has read them many
+times; the assumption was not tested. If the model recognises a famous play in the speeches it is given, it may
+place a part by what it knows about the play and not by how the part speaks. The position of Hamlet on the Map
+would then be in part a fact about the fame of <i>Hamlet</i>. The register calls this canon leakage. To guard
+against it, stage 02 of the pipeline replaces names with placeholders before the text is embedded:
+<i>someone</i> for a person, <i>that place</i> for a place, <i>foreign</i> or <i>foreigners</i> for a people,
+<i>the god</i> or <i>the gods</i> for a pagan god. The register asks how much recognition is left after
+that.</p>
+<p><b>Claim tested:</b> after the masking, the vectors still carry what the model knows about a famous play.
+<b>Counts for it:</b> names are left in the embedded text; the parts of a famous play are drawn together more
+than their words explain, and more than the parts of other plays; plays with more names left are drawn together
+more; putting the names back moves the parts of famous plays more than other parts. <b>Counts against it:</b> no
+names left; no excess for famous plays; no link between the names left and the excess; the same effect of the
+names for famous plays and for others.</p>
+<p><b>What could not be done here.</b> The register names two tools: probes of famous characters, and a
+comparison of vectors made with and without the names. Both need the embedding model. The model could not be
+run in the environment where this study was made: that environment cannot reach the site from which the model
+is downloaded, and the project's embeddings are made on a server with a graphics card. No stored run is a usable
+control. The run of May 2026 kept the names, but it also used the original spelling and an earlier assignment of
+speeches to speakers, so three things differ at once (counted on 8 December 2026 from a backup of that run,
+which is not in the repository: 1,516 of its 12,630 part ids exist in the current table). Tests 1 to 3 use only
+the stored text and the stored vectors. Test 4 is the comparison that the register asks for; it is written out
+in part 4 and needs one run of the model.</p>
+<p><b>What had been seen before the tests were fixed.</b> The Methods page says that name-like words are left in
+the cluster vocabularies and that a second masking pass is an open item. The code of stage 02 had been read to
+learn how names are found. The part ids of the May 2026 run had been compared with the current table. No count
+of the names left had been made, and no test had been run in any form.</p>
+
+<h2>2. Route through the site</h2>
+<p><b><a href="../methods.html">Methods page</a>:</b> &ldquo;Character and place names in the speeches are masked (someone, that place, …) and spelling is modernized, so clusters reflect register rather than named content.&rdquo; And, on the vocabulary of the clusters: &ldquo;Name-like tokens that survive (e.g. mephastophilis) are residue of incomplete masking, not register — a second masking pass is a recorded open item.&rdquo;</p>
+<p><b>The <a href="../cluster_evidence.html">cluster pages</a>:</b> each of the 25 pages lists ten words under
+&ldquo;Distinguishing vocabulary&rdquo;, with a note that words which look like proper names are what the masking
+left. This is the place on the site where a reader sees the residue. Of the 250 words in the 25
+lists, 77 are name-like words by rule 1b of this study (for example <i>massinissa</i>,
+<i>mephastophilis</i>, <i>griselda</i>, <i>harry</i>, <i>henry</i>, <i>george</i> and <i>tom</i>), and
+26 of those are another spelling of the name of a speaker in some play (<i>massinissa</i>,
+<i>hercles</i>).</p>
+<p><b>Character pages:</b> a character page prints the speeches with the names in them
+(<a href="../characters/A11954_32_HAMLET.html">Hamlet's page</a> prints &ldquo;Horatio&rdquo;).
+The text that the model was given is not shown on the site. It is the column
+<code>speech_text_embedding</code> of <code>data/character_documents.csv.gz</code> in the repository.</p>
+<p><b>The <a href="../interactive_clusters__archetype.html">Map</a> and the clusters</b> are made from the
+play-adjusted vectors. Test 2 measures how far the parts of one play are drawn together before and after that
+adjustment.</p>
+<p><b>Files of this study:</b> <a href="rq32_name_residue.csv">rq32_name_residue.csv</a> (the 4,293
+name-like word forms with their counts); <a href="rq32_play_signal.csv">rq32_play_signal.csv</a> (one row for
+each of the 494 texts); <a href="rq32_sample_read.csv">rq32_sample_read.csv</a> (the 200 occurrences that
+were read, with the reading of each); <a href="rq32_control_texts.csv">rq32_control_texts.csv</a> (the checksums
+that tie the control run to the texts counted here).</p>
+
+<h2>3. Case selection rule</h2>
+<p>Test 1 counts all 9,638 parts of the table (557 texts), which is the text that stage 02 masked. Tests 2 and 3
+use the 6,466 clustered parts (494 texts); a play enters the comparison if it has at least 5 clustered
+parts (424 texts). The famous case is Shakespeare, because the register names Hamlet: the texts whose author
+field names him without a mark of doubt (45 texts in test 1; 38 with clustered parts in tests 2 and 3; two
+texts credited to him with a question mark count among the others). The project has no measure of how famous
+each play is, so the study compares his plays with the rest and then lists his plays one by one.</p>
+<p><b>The tests, fixed before any of them was run.</b> <i>Test 1</i>, what is left in the embedded text. (a) The
+name words of each play's own speakers, exactly as stage 02 collects them: their occurrences before and after
+the masking. (b) Other name-like words. A word form is name-like if it occurs at least 5 times away from the
+start of a sentence, at least 90% of those occurrences are capitalised, and it is not in stage 02's lists of
+titles, role words, personifications and sacred words. (c) Both counts for Shakespeare's parts and for the rest.
+<i>Test 2.</i> For each clustered part: is its nearest part, among the parts of all plays, a part of its own
+play? This <i>play signal</i> is measured in the site's vectors before the play adjustment, in the whole-part
+vectors (<a href="rq31-representing-character.html">RQ31</a>), and in a baseline that knows only word counts (the
+5,000 most frequent word forms of the embedded text, with tf-idf weights). A play's <i>excess</i> is its
+play signal in the vectors minus its play signal in the baseline. If the model recognised Shakespeare's plays,
+their excess would be larger. The test is the mean excess of his plays minus the mean excess of the other
+plays, against 2,000 shuffles of the Shakespeare label among plays of the same decade. <i>Test 3.</i> Over
+plays, the rank correlation between the rate of name words left (1a and 1b together) and the excess.
+<i>Test 4.</i> The control with the model. <i>Rating rule:</i> &ldquo;not yet testable&rdquo; while the control
+has not been run; the page then reports tests 1 to 3 and says plainly if test 2 shows an excess for Shakespeare
+(p below 0.05).</p>
+<p><b>Changed before tests 2 and 3 were run and before any control vector existed.</b> Test 4 as first fixed
+embedded Shakespeare's parts and, for each, one matched part by another author. A matched part would have been
+in the sample without the other parts of its play, so its play signal could not have been measured. The control
+now embeds every part. As first fixed, the text with names was the speeches as they stand before stage 02,
+which differ from the embedded text by more than the names. It is now the text as stage 02 has it just before
+it masks. Both forms of the rule are in the header of the script.</p>
+<p><b>Settled when the tests were written.</b> The first counts of test 1 had been seen when these details were
+settled: what counts as a word (a first count that cut words at apostrophes was dominated by the letter s of
+&ldquo;what's&rdquo;); that a name-like form is counted under 1b unless it is one of the play's own name words;
+and a second count of 1a that reads the long s of the old speech prefixes as s.</p>
+<p><b>Added after the results were seen.</b> Each is marked &ldquo;not fixed in advance&rdquo; where it appears: a
+reading of the 30 most frequent name-like forms left; a reading of 200 occurrences drawn at random; how
+stage 02's own lists explain what is left; speaker names left in another spelling; rarer forms; words that the
+modern-spelling text puts in the place of another word; test 2 again with other baselines, without a baseline,
+with another shuffle, and with the parts of the author's other plays not eligible; authors and Shakespeare's
+plays one by one; test 3 with three other rates; six example parts.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<h3>What stage 02 masks</h3>
+<p>Stage 02 looks for names in three steps: the names of the play's own speakers; its own lists of gods,
+classical persons, places and peoples (652 words); and a program that finds names in running text
+(spaCy), for whatever is left. It counted 136,499 masks: 96,342 persons, 18,901
+places, 9,645 peoples and 11,611 gods. For the control, the text with the names left in was
+built again with stage 02's own cleaning and compared with the embedded text word by word. The two differ at
+131,691 places: 131,682 where the embedded text has a placeholder; 8 where it only
+has a capital letter on words of the play itself (&ldquo;The gods&rdquo; seven times, &ldquo;That place&rdquo;
+once); and one where stage 02 masked the words &ldquo;I. And I.&rdquo; as a name and the comparison cannot pair
+the two texts. The number of places is lower than the number of masks because stage 02 writes one placeholder
+for names that stand side by side (&ldquo;Jack Falstalffe&rdquo; becomes &ldquo;someone&rdquo;). 8,601 of
+the 9,638 parts have at least one masked place; 1,037 parts are the same in both texts.</p>
+<p>The words masked most often: France 1,450, Caesar 1,299, England 1,003, Jove 985, French 887, English 821, Actium 791, London 733, Venus 729, John 659, Roman 609, Mars 515. The seventh, Actium, is almost never a name in these texts. The
+modern-spelling text prints it where the original has the word <i>action</i>, and stage 02 then masks it as a
+place (see below).</p>
+
+<h3>Test 1a. The names of the play's own speakers</h3>
+<table><tr><th>Name words</th><th class='num'>In the speeches before stage 02: all</th><th class='num'>Capitalised</th><th class='num'>After cleaning, before masking: all</th><th class='num'>Left in the embedded text: all</th><th class='num'>Capitalised</th><th class='num'>Removed: all</th><th class='num'>Capitalised</th></tr><tr><td>Name words exactly as stage 02 collects them (22,835)</td><td class='num'>89,594</td><td class='num'>81,504</td><td class='num'>89,044</td><td class='num'>8,296</td><td class='num'>206</td><td class='num'>90.7%</td><td class='num'>99.75%</td></tr><tr><td>Long s read as s; role words dropped (22,483); not fixed in advance</td><td class='num'>90,014</td><td class='num'>81,802</td><td class='num'></td><td class='num'>8,694</td><td class='num'>471</td><td class='num'>90.3%</td><td class='num'>99.42%</td></tr></table>
+<p class="muted">Occurrences in all 9,638 parts, in any letter case. Cleaning: stage 02's repair of the
+transcription and its removal of stage directions.</p>
+<p>For the names that stage 02 looks for, the masking is nearly complete: 99.75% of the capitalised
+occurrences are gone. Stage 02 masks a speaker's name only where it is printed with a capital, so that a
+speaker called Good or Soul does not take the ordinary word with him. Of the 8,296 occurrences left,
+8,090 are in lower case, in 973 word forms, for example <i>good</i> (472), <i>soul</i> (215), <i>great</i> (165), <i>him</i> (148), <i>keep</i> (131). These are ordinary
+words, left on purpose. 206 are capitalised: &ldquo;CAESARS&rdquo; in capitals in two texts of one volume
+(36 places; stage 02 looks for the genitive ending in lower case only); plural role words such
+as Shepherds (12), Knights (11), Priests (6), Queens
+(5) and Judges (5); and names printed with two capitals.</p>
+<p>817 of the 22,835 name words contain the long s of the old speech prefixes
+(Hore&#383;tes). The modern-spelling text does not print the long s, so these name words find nothing. Read
+with s, and without the role words that then appear (ma&#383;ter), the count left is 8,694, of which 471
+capitalised: a few hundred more names are left than the first row shows.</p>
+
+<h3>Test 1b. Other name-like words</h3>
+<p>4,293 word forms are name-like by the rule. They occur 85,526 times in the speeches before stage 02
+(10.1 per 1,000 words). 3,252 of these are the stage directions Exit and Exeunt, which the
+cleaning takes out. In the cleaned text, before the masking, there are 81,939 (9.7 per 1,000
+words). In the embedded text 45,204 are left (5.3 per 1,000 words), 43,724 of them
+capitalised. The masking removes 45% of them.</p>
+<table><tr><th>Word form</th><th>Read as</th><th class='num'>Left</th><th class='num'>Before masking</th><th class='num'>Texts in which it is left</th><th>Example from the embedded text</th></tr><tr><td><b>S</b></td><td>Piece of a word: a capital S that stands apart from the rest of its word</td><td class='num'>2,284</td><td class='num'>2,591</td><td class='num'>353</td><td><a href='../characters/A00958_AUBREY.html'>Aubrey <span class='muted'>(The Bloody Brother (Rollo, Duke of Normandy))</span></a>: &ldquo;a weak woman only left To S ay their bloody hands&rdquo;</td></tr><tr><td><b>Lordship</b></td><td>Title: form of address</td><td class='num'>1,180</td><td class='num'>1,182</td><td class='num'>217</td><td><a href='../characters/A00725_WILL.html'>Will <span class='muted'>(A Woman Is a Weathercock)</span></a>: &ldquo;you may thank his Lordship indeed&rdquo;</td></tr><tr><td><b>Wertenberg</b></td><td>Error of the modern-spelling table: stands for “wert”</td><td class='num'>735</td><td class='num'>741</td><td class='num'>297</td><td><a href='../characters/A00958_AUBREY.html'>Aubrey <span class='muted'>(The Bloody Brother (Rollo, Duke of Normandy))</span></a>: &ldquo;As if thou Wertenberg to pass a ford&rdquo;</td></tr><tr><td><b>John</b></td><td>Name: first name</td><td class='num'>730</td><td class='num'>873</td><td class='num'>116</td><td><a href='../characters/A01779_VALENTINE.html'>Valentine <span class='muted'>(Wit in a Constable)</span></a>: &ldquo;John the Mercer&rdquo;</td></tr><tr><td><b>Christian</b></td><td>Ordinary word: word for a faith; stage 02 keeps it on purpose</td><td class='num'>614</td><td class='num'>635</td><td class='num'>197</td><td><a href='../characters/A00725_SIR_ABRAHAM.html'>Sir Abraham <span class='muted'>(A Woman Is a Weathercock)</span></a>: &ldquo;as I am a Christian I cannot endure him&rdquo;</td></tr><tr><td><b>Mr</b></td><td>Title: form of address</td><td class='num'>482</td><td class='num'>484</td><td class='num'>48</td><td><a href='../characters/A00958_MASTER-COOK.html'>Master-Cook <span class='muted'>(The Bloody Brother (Rollo, Duke of Normandy))</span></a>: &ldquo;good Mr Sheriff, let me not be printed&rdquo;</td></tr><tr><td><b>Ladyship</b></td><td>Title: form of address</td><td class='num'>422</td><td class='num'>423</td><td class='num'>129</td><td><a href='../characters/A00725_SCUDMORE.html'>Scudmore <span class='muted'>(A Woman Is a Weathercock)</span></a>: &ldquo;I&#x27;ll send your Ladyship to the Devil quick&rdquo;</td></tr><tr><td><b>Lion</b></td><td>Ordinary word: the animal</td><td class='num'>421</td><td class='num'>427</td><td class='num'>190</td><td><a href='../characters/A00725_SIR_ABRAHAM.html'>Sir Abraham <span class='muted'>(A Woman Is a Weathercock)</span></a>: &ldquo;Love, thou hast made a Lion of a Sheep&rdquo;</td></tr><tr><td><b>Jack</b></td><td>Name: first name; in some places the noun (a vessel, a machine, a knave)</td><td class='num'>413</td><td class='num'>459</td><td class='num'>138</td><td><a href='../characters/A02070_GEORGE-A-GREENE.html'>George-A-Greene <span class='muted'>(George a Green, the Pinner of Wakefield)</span></a>: &ldquo;Proud dapper Jack, vail bonnet&rdquo;</td></tr><tr><td><b>Beatrice</b></td><td>Error of the modern-spelling table: stands for “beat”</td><td class='num'>401</td><td class='num'>409</td><td class='num'>192</td><td>Bube <span class='muted'>(A00959)</span>: &ldquo;And Beatrice the Fryer, if he go not well&rdquo;</td></tr><tr><td><b>Senate</b></td><td>Ordinary word: the body of senators</td><td class='num'>362</td><td class='num'>362</td><td class='num'>70</td><td><a href='../characters/A00979_ARMILLUS.html'>Armillus <span class='muted'>(Sicelides (The Sicilians))</span></a>: &ldquo;Commend the Senate for their gravity&rdquo;</td></tr><tr><td><b>Christians</b></td><td>Ordinary word: word for a faith</td><td class='num'>259</td><td class='num'>262</td><td class='num'>69</td><td><a href='../characters/A00960_RALPH.html'>Ralph <span class='muted'>(The Elder Brother)</span></a>: &ldquo;As other Christians do&rdquo;</td></tr><tr><td><b>Ʋ</b></td><td>Piece of a word: the first letter of a name, printed apart (“Ʋ ulcan” for Vulcan)</td><td class='num'>252</td><td class='num'>256</td><td class='num'>63</td><td><a href='../characters/A01989_NEBULO.html'>Nebulo <span class='muted'>(The Strange Discovery)</span></a>: &ldquo;Did Ʋ ulcan do so?&rdquo;</td></tr><tr><td><b>Ocean</b></td><td>Ordinary word: the sea</td><td class='num'>241</td><td class='num'>246</td><td class='num'>155</td><td><a href='../characters/A00968_THIERRY.html'>Thierry <span class='muted'>(Thierry and Theodoret)</span></a>: &ldquo;The rages of the Ocean have their slumbers&rdquo;</td></tr><tr><td><b>Thomas</b></td><td>Name: first name</td><td class='num'>234</td><td class='num'>301</td><td class='num'>48</td><td><a href='../characters/A03217_GRESHAM.html'>Gresham <span class='muted'>(2 If You Know Not Me You Know Nobody (The Second Part of Queen Elizabeth&#x27;s Troubles))</span></a>: &ldquo;Thomas Ramsies mind&rdquo;</td></tr><tr><td><b>Harry</b></td><td>Name: first name</td><td class='num'>227</td><td class='num'>269</td><td class='num'>43</td><td><a href='../characters/A03208_ELIZABETH.html'>Elizabeth <span class='muted'>(1 If You Know Not Me You Know Nobody, or The Troubles of Queen Elizabeth)</span></a>: &ldquo;Help me to some ink and paper good Sir Harry&rdquo;</td></tr><tr><td><b>Due</b></td><td>Error of the modern-spelling table: stands for “dew”</td><td class='num'>226</td><td class='num'>229</td><td class='num'>151</td><td><a href='../characters/A00969_THESEUS.html'>Theseus <span class='muted'>(The Two Noble Kinsmen)</span></a>: &ldquo;The blissful Due of heaven&rdquo;</td></tr><tr><td><b>Latin</b></td><td>Ordinary word: the language</td><td class='num'>220</td><td class='num'>227</td><td class='num'>112</td><td><a href='../characters/A00966_TOBY.html'>Toby <span class='muted'>(The Night Walker, or The Little Thief)</span></a>: &ldquo;for he speaks Latin&rdquo;</td></tr><tr><td><b>Taylor</b></td><td>Ordinary word: a tailor</td><td class='num'>212</td><td class='num'>217</td><td class='num'>97</td><td><a href='../characters/A00725_FREDERICK.html'>Frederick <span class='muted'>(A Woman Is a Weathercock)</span></a>: &ldquo;Thou&#x27;ast a good Taylor&rdquo;</td></tr><tr><td><b>Lyons</b></td><td>Ordinary word: lions</td><td class='num'>186</td><td class='num'>187</td><td class='num'>116</td><td><a href='../characters/A01500_CORNELIA.html'>Cornelia <span class='muted'>(Cornelia (Pompey the Great His Fair Cornelia&#x27;s Tragedy))</span></a>: &ldquo;Tigers, and Lyons, breed with you for ever&rdquo;</td></tr><tr><td><b>Tom</b></td><td>Name: first name</td><td class='num'>185</td><td class='num'>224</td><td class='num'>43</td><td><a href='../characters/A01779_VALENTINE.html'>Valentine <span class='muted'>(Wit in a Constable)</span></a>: &ldquo;Tom the Drapers man&rdquo;</td></tr><tr><td><b>Jesu</b></td><td>Sacred name: a form of the name Jesus, which stage 02 keeps on purpose</td><td class='num'>177</td><td class='num'>186</td><td class='num'>65</td><td>Drawer <span class='muted'>(Amends for Ladies)</span>: &ldquo;O Jesu.&rdquo;</td></tr><tr><td><b>Henry</b></td><td>Name: first name</td><td class='num'>169</td><td class='num'>200</td><td class='num'>35</td><td><a href='../characters/A03224_1_KING_EDWARD.html'>King Edward <span class='muted'>(1 Edward the Fourth)</span></a>: &ldquo;King Henry is dead&rdquo;</td></tr><tr><td><b>Anthony</b></td><td>Name: Mark Antony, or the first name</td><td class='num'>164</td><td class='num'>213</td><td class='num'>28</td><td><a href='../characters/A06982_HEROD.html'>Herod <span class='muted'>(Herod and Antipater)</span></a>: &ldquo;I aided Anthony&rdquo;</td></tr><tr><td><b>Kenned</b></td><td>Error of the modern-spelling table: stands for “Kent”</td><td class='num'>157</td><td class='num'>164</td><td class='num'>49</td><td><a href='../characters/A02070_KING_JAMES.html'>King James <span class='muted'>(George a Green, the Pinner of Wakefield)</span></a>: &ldquo;My Lord of Kenned. you are welcome to the court&rdquo;</td></tr><tr><td><b>Inn</b></td><td>Ordinary word: an inn</td><td class='num'>157</td><td class='num'>168</td><td class='num'>88</td><td><a href='../characters/A02127_BACON.html'>Bacon <span class='muted'>(Friar Bacon and Friar Bongay)</span></a>: &ldquo;My scholar shall go bring them to their Inn&rdquo;</td></tr><tr><td><b>Island</b></td><td>Ordinary word: an island</td><td class='num'>143</td><td class='num'>150</td><td class='num'>81</td><td><a href='../characters/A00760_NENNIUS.html'>Nennius <span class='muted'>(Fuimus Troes (The True Trojans))</span></a>: &ldquo;To sink our Island with his Armies weight&rdquo;</td></tr><tr><td><b>Richard</b></td><td>Name: first name</td><td class='num'>142</td><td class='num'>167</td><td class='num'>34</td><td><a href='../characters/A03224_1_CROSBY.html'>Crosby <span class='muted'>(1 Edward the Fourth)</span></a>: &ldquo;Think that in Richard&#x27;s time&rdquo;</td></tr><tr><td><b>Philip</b></td><td>Name: first name; in some places it stands for “fillip”</td><td class='num'>136</td><td class='num'>145</td><td class='num'>33</td><td><a href='../characters/A06270_ALVA.html'>Alva <span class='muted'>(A Larum for London, or The Siege of Antwerp)</span></a>: &ldquo;Of royal Philip, nor withstand his right&rdquo;</td></tr><tr><td><b>Adam</b></td><td>Name: the first man</td><td class='num'>129</td><td class='num'>152</td><td class='num'>71</td><td><a href='../characters/A00960_BRISAC.html'>Brisac <span class='muted'>(The Elder Brother)</span></a>: &ldquo;from Adam to this time&rdquo;</td></tr></table>
+<p class="muted">The 30 most frequent name-like forms left (rule 1b). The reading of each form was made after
+the counts, from the places where it occurs; it is not fixed in advance. Examples are quoted as the embedded
+text prints them.</p>
+<p>The 30 forms hold 11,660 of the 45,204 occurrences left. Ten are names of persons
+(2,529 occurrences): John, Jack, Thomas, Harry, Tom, Henry, Anthony, Richard, Philip, Adam. Three are forms of address (2,084). Ten are
+ordinary words that the text prints with a capital (2,815). Four are words that the
+modern-spelling text has put in the place of another word (1,519; see below). Two are pieces of
+broken words (2,536), and one is a sacred name (177).</p>
+
+<h3>A reading of 200 occurrences drawn at random <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Read as</th><th class='num'>Of 200</th><th class='num'>Share</th></tr><tr><td>Name of a person, a people or a place</td><td class='num'>104</td><td class='num'>52.0%</td></tr><tr><td>Ordinary word</td><td class='num'>57</td><td class='num'>28.5%</td></tr><tr><td>Title or form of address</td><td class='num'>18</td><td class='num'>9.0%</td></tr><tr><td>Error of the modern-spelling table</td><td class='num'>9</td><td class='num'>4.5%</td></tr><tr><td>Piece of a word</td><td class='num'>9</td><td class='num'>4.5%</td></tr><tr><td>Stage direction</td><td class='num'>2</td><td class='num'>1.0%</td></tr><tr><td>Sacred name</td><td class='num'>1</td><td class='num'>0.5%</td></tr></table>
+<p>The 30 most frequent forms are not a fair picture of the rest, so 200 of the 45,204 occurrences left
+were drawn at random and read with the words around them
+(<a href="rq32_sample_read.csv">rq32_sample_read.csv</a>). About half are names of persons, peoples or
+places: 104 of 200 (52%; with 200 read, between 45% and
+59%). If the sample is fair, about 23,500 of the occurrences left are names (between
+20,400 and 26,600), which is 2.8 per 1,000 words. The
+rest are ordinary words with a capital, forms of address, errors of the modern-spelling text and pieces of
+broken words. The reading is one reader's judgement of each place.</p>
+
+<h3>Why the names are left <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Name-like forms</th><th class='num'>Forms</th><th class='num'>Occurrences before masking</th><th class='num'>Left</th><th class='num'>Removed</th></tr><tr><td>In one of stage 02's lists of gods, classical persons, places and peoples</td><td class='num'>483</td><td class='num'>33,158</td><td class='num'>305</td><td class='num'>99.1%</td></tr><tr><td>In no list, but found five times or more in the corpus, so that the step that looks for further names leaves the word alone when it stands by itself</td><td class='num'>3,709</td><td class='num'>47,484</td><td class='num'>43,864</td><td class='num'>7.6%</td></tr><tr><td>Neither (forms with a hyphen, an apostrophe or an unusual letter)</td><td class='num'>101</td><td class='num'>1,297</td><td class='num'>1,035</td><td class='num'>20.2%</td></tr></table>
+<p>Stage 02 removes nearly every occurrence of a name that is in one of its own lists. For any other word its
+last step decides, the program that finds names in running text. That step has a safeguard. Early modern print
+gives a capital to many ordinary nouns, so the step leaves a single word alone if the word occurs five times or
+more in the corpus, in any letter case (function <code>ner_mask</code> of stage 02). A name-like form, by rule
+1b, occurs at least five times. The safeguard therefore covers 4,192 of the 4,293 name-like
+forms, among them all ten first names of the table above, and the step can mask such a name only as part of a
+longer name. That is why John, Harry and Thomas are left wherever they are not speakers of the play.</p>
+
+<h3>Speaker names left in another spelling <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p>The register notes that a second masking round for variant forms of names is pending (PROVENANCE_LOG, part
+7, item 3). To count what that round would find, a capitalised form left in a play's text is taken as another
+spelling of a speaker's name of that play in two cases: the two are the same word once i is read for j, u for
+v and s for the long s (Iessica for Jessica); or they begin with the same letter and differ by one letter when
+the shorter has four or five letters, by at most two when it has six or more. There are 8,992 such
+places, in 2,816 parts of 434 of the 557 texts (1,005 of them differ
+only in i and j, u and v or the long s). The most frequent (the name as stage 02 collected it from the speech
+prefixes, then the form left in the text):
+Iohn &rarr; John 132, Antony &rarr; Anthony 116, Bourbon &rarr; Burbon 100, Antonio &rarr; Anthonio 100, Seianvs &rarr; Seianus 93, Flavia &rarr; Flaviam 88, Baiazet &rarr; Bajazet 74, Raph &rarr; Ralph 71, Skink &rarr; Skinke 67, Hercules &rarr; Hercles 66, Desdemona &rarr; Desdemon 65, Phyllis &rarr; Phillis 64. Where two names of a play fit a form equally well, the place is counted under the first of them in
+alphabetical order. These places are part of the counts above and below (7,455 among the name-like
+forms of 1b, 1,537 among the rarer forms); they are not in addition to them. The rule is a
+rough one: it will take some other word for a spelling of a name, and it will miss spellings that differ
+more.</p>
+
+<h3>Rarer forms <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p>Rule 1b needs five occurrences. 25,016 more word forms occur one to four times away from the
+start of a sentence and always with a capital. They occur 32,508 times in the speeches before stage
+02 and 18,816 times in the embedded text. They were not read, so how many of them are names is not
+known.</p>
+
+<h3>Words that the modern-spelling text puts in the place of another word <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Word in the modern-spelling text</th><th>Word in the original-spelling text</th><th class='num'>Occurrences in the modern-spelling text</th><th class='num'>Left in the embedded text</th><th class='num'>Texts in which it is left</th><th class='num'>Places paired</th><th class='num'>Of which the original has the word of column 2</th></tr><tr><td><b>Wertenberg</b></td><td>wert</td><td class='num'>741</td><td class='num'>735</td><td class='num'>297</td><td class='num'>137</td><td class='num'>134</td></tr><tr><td><b>Actium</b></td><td>action</td><td class='num'>797</td><td class='num'>0</td><td class='num'>0</td><td class='num'>190</td><td class='num'>186</td></tr><tr><td><b>Beatrice</b></td><td>beat</td><td class='num'>511</td><td class='num'>401</td><td class='num'>192</td><td class='num'>101</td><td class='num'>87</td></tr><tr><td><b>Kenned</b></td><td>Kent</td><td class='num'>164</td><td class='num'>157</td><td class='num'>49</td><td class='num'>34</td><td class='num'>33</td></tr><tr><td><b>Due</b></td><td>dew</td><td class='num'>229</td><td class='num'>226</td><td class='num'>151</td><td class='num'>56</td><td class='num'>56</td></tr><tr><td><b>Lyons</b></td><td>lyons</td><td class='num'>197</td><td class='num'>186</td><td class='num'>116</td><td class='num'>37</td><td class='num'>37</td></tr><tr><td><b>Taylor</b></td><td>taylor</td><td class='num'>235</td><td class='num'>214</td><td class='num'>97</td><td class='num'>38</td><td class='num'>38</td></tr><tr><td><b>Flaviam</b></td><td>Flavia</td><td class='num'>95</td><td class='num'>90</td><td class='num'>7</td><td class='num'>29</td><td class='num'>29</td></tr><tr><td><b>Victoriam</b></td><td>Victoria</td><td class='num'>45</td><td class='num'>44</td><td class='num'>5</td><td class='num'>35</td><td class='num'>35</td></tr></table>
+<p class="muted">The project has the speeches in two tables, one in the original spelling and one in a
+modernised spelling made before this pipeline; stage 02 reads the second. The two were paired word by word for
+the 4,244 parts that have the same number of words in both (1,791,172 words).</p>
+<p>The reading of the 30 forms found words that are not in the plays. <i>Wertenberg</i> stands for
+<i>wert</i> (&ldquo;As if thou Wertenberg to pass a ford&rdquo;) and is left in 297 texts.
+<i>Beatrice</i> stands for <i>beat</i> in 87 of 101
+paired places, <i>Kenned</i> for <i>Kent</i>, <i>Due</i> for <i>dew</i>. <i>Actium</i> stands for
+<i>action</i>, and stage 02 masks it as a place, so the embedded text has &ldquo;that place&rdquo; where the
+play has &ldquo;action&rdquo;. One line of Hamlet's part in the three texts: original spelling,
+&ldquo;Sute the Action to the Word, the Word to the Action&rdquo;; modern spelling, &ldquo;Suit the Actium to the Word, the Word to the Actium&rdquo;; embedded text, &ldquo;Suit the that place to the Word, the Word to the that place&rdquo;. <i>Lyons</i> and
+<i>Taylor</i> are old spellings of <i>lions</i> and <i>tailor</i> that the modern-spelling text keeps with a
+capital. <i>Flaviam</i> and <i>Victoriam</i> are the names Flavia and Victoria. These words are not a matter of
+names only. They are errors in the text from which every vector was made: Wertenberg, Beatrice, Kenned and Due
+stand in the embedded text 1,519 times, and a masked Actium stands for <i>action</i> in most of at least
+791 places. Nothing was changed for this study; the words found are recorded in PROVENANCE_LOG, Entry
+021.</p>
+
+<h3>Test 1c. Shakespeare's parts and the rest</h3>
+<table><tr><th>Parts</th><th class='num'>Speaker names before: all</th><th class='num'>Left</th><th class='num'>Removed</th><th class='num'>Capitalised: before</th><th class='num'>Left</th><th class='num'>Removed</th><th class='num'>Other name-like words per 1,000 words: before masking</th><th class='num'>Left</th><th class='num'>Speaker names in another spelling, per 1,000 words</th></tr><tr><td>Shakespeare's parts (1,120 in 45 texts)</td><td class='num'>12,190</td><td class='num'>564</td><td class='num'>95.4%</td><td class='num'>11,640</td><td class='num'>14</td><td class='num'>99.88%</td><td class='num'>10.54</td><td class='num'>5.72</td><td class='num'>1.23</td></tr><tr><td>All other parts (8,518 in 512 texts)</td><td class='num'>77,404</td><td class='num'>7,732</td><td class='num'>90.0%</td><td class='num'>69,864</td><td class='num'>192</td><td class='num'>99.73%</td><td class='num'>9.54</td><td class='num'>5.26</td><td class='num'>1.03</td></tr></table>
+<p>The masking does as much for Shakespeare's parts as for the rest. A little more of the speaker names is
+removed in his parts, and a little more of the other name-like words is left
+(5.7 against 5.3 per 1,000 words).</p>
+<h3>Test 2. Are the parts of Shakespeare's plays drawn together more than their words explain?</h3>
+<table><tr><th>Representation</th><th class='num'>Nearest part is of the same play, all 6,466 parts</th><th class='num'>Mean over Shakespeare's 38 plays</th><th class='num'>Other 386 plays</th><th class='num'>Excess over the baseline: Shakespeare</th><th class='num'>Other plays</th><th class='num'>Difference</th><th class='num'>p</th><th class='num'>Interval</th></tr><tr><td>Site's vectors, unadjusted</td><td class='num'>39.5%</td><td class='num'>0.432</td><td class='num'>0.397</td><td class='num'>+0.194</td><td class='num'>+0.092</td><td class='num'>+0.102</td><td class='num'>0.005</td><td class='num'>0.046 to 0.155</td></tr><tr><td>Whole-part vectors, unadjusted</td><td class='num'>35.0%</td><td class='num'>0.342</td><td class='num'>0.359</td><td class='num'>+0.104</td><td class='num'>+0.054</td><td class='num'>+0.050</td><td class='num'>0.20</td><td class='num'>&minus;0.013 to 0.113</td></tr><tr><td>Word counts (the baseline)</td><td class='num'>29.1%</td><td class='num'>0.238</td><td class='num'>0.305</td><td class='num'></td><td class='num'></td><td class='num'></td><td class='num'></td><td class='num'></td></tr><tr><td>Site's space (play-adjusted); reported beside the two, not one of the two spaces of the test</td><td class='num'>15.1%</td><td class='num'>0.171</td><td class='num'>0.135</td><td class='num'>&minus;0.068</td><td class='num'>&minus;0.170</td><td class='num'>+0.102</td><td class='num'>0.13</td><td class='num'>0.039 to 0.162</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 174' class='bars' role='img'><text x='324' y='20' font-size='11' text-anchor='end'>Site&#x27;s vectors, unadjusted: Shakespeare&#x27;s 38 plays</text><rect x='330.0' y='10' width='240.0' height='13' class='m1'><title>Site&#x27;s vectors, unadjusted: Shakespeare&#x27;s 38 plays: 0.43</title></rect><text x='324' y='38' font-size='11' text-anchor='end'>Site&#x27;s vectors, unadjusted: other 386 plays</text><rect x='330.0' y='28' width='220.3' height='13' class='bin'><title>Site&#x27;s vectors, unadjusted: other 386 plays: 0.40</title></rect><text x='324' y='56' font-size='11' text-anchor='end'>Whole-part vectors, unadjusted: Shakespeare&#x27;s 38 plays</text><rect x='330.0' y='46' width='189.9' height='13' class='m1'><title>Whole-part vectors, unadjusted: Shakespeare&#x27;s 38 plays: 0.34</title></rect><text x='324' y='74' font-size='11' text-anchor='end'>Whole-part vectors, unadjusted: other 386 plays</text><rect x='330.0' y='64' width='199.0' height='13' class='bin'><title>Whole-part vectors, unadjusted: other 386 plays: 0.36</title></rect><text x='324' y='92' font-size='11' text-anchor='end'>Word counts (the baseline): Shakespeare&#x27;s 38 plays</text><rect x='330.0' y='82' width='132.3' height='13' class='m1'><title>Word counts (the baseline): Shakespeare&#x27;s 38 plays: 0.24</title></rect><text x='324' y='110' font-size='11' text-anchor='end'>Word counts (the baseline): other 386 plays</text><rect x='330.0' y='100' width='169.2' height='13' class='bin'><title>Word counts (the baseline): other 386 plays: 0.30</title></rect><text x='324' y='128' font-size='11' text-anchor='end'>Site&#x27;s space (play-adjusted): Shakespeare&#x27;s 38 plays</text><rect x='330.0' y='118' width='94.8' height='13' class='m1'><title>Site&#x27;s space (play-adjusted): Shakespeare&#x27;s 38 plays: 0.17</title></rect><text x='324' y='146' font-size='11' text-anchor='end'>Site&#x27;s space (play-adjusted): other 386 plays</text><rect x='330.0' y='136' width='75.0' height='13' class='bin'><title>Site&#x27;s space (play-adjusted): other 386 plays: 0.14</title></rect><text x='574.0' y='20' font-size='10' class='faint halo'>0.43</text><text x='554.3' y='38' font-size='10' class='faint halo'>0.40</text><text x='523.9' y='56' font-size='10' class='faint halo'>0.34</text><text x='533.0' y='74' font-size='10' class='faint halo'>0.36</text><text x='466.3' y='92' font-size='10' class='faint halo'>0.24</text><text x='503.2' y='110' font-size='10' class='faint halo'>0.30</text><text x='428.8' y='128' font-size='10' class='faint halo'>0.17</text><text x='409.0' y='146' font-size='10' class='faint halo'>0.14</text></svg></div>
+<p class="muted">Play signal: the share of a play's clustered parts whose nearest part, among the 6,465 other
+clustered parts, is a part of the same play; mean over plays with at least 5 clustered parts. Excess:
+the play signal minus the play signal in the baseline of word counts. p from 2,000 shuffles of the
+Shakespeare label among plays of the same decade; interval from 2,000 resamples of plays, which do not take
+the decade into account. The baseline is not play-adjusted, so in the last row the excess is below zero for both
+groups.</p>
+<p>In the site's vectors before the play adjustment, the nearest part of a part is a part of the same play for
+40% of parts. A baseline that knows only which words a part uses gives 29%. So
+plays in general show an excess over the baseline: the vectors hold more of what the parts of a play share than
+word counts do.</p>
+<p><b>Test 2 shows an excess for Shakespeare in the site's unadjusted vectors.</b> The excess of his plays is
+0.194 and that of the other plays 0.092. The difference of 0.102 is clear
+of chance (p = 0.005; interval 0.046 to 0.155). In the whole-part vectors the difference is
+0.050 and is not clear of chance (p = 0.20; interval &minus;0.013 to 0.113).</p>
+<p>The difference comes from the baseline as much as from the vectors. In the site's unadjusted vectors the play
+signal of his plays is only a little higher than that of other plays (0.43 against
+0.40). In the baseline it is lower (0.24 against 0.30). Without
+any baseline, the play signal of his plays does not differ clearly from that of other plays in any
+representation (site's unadjusted vectors +0.035, p = 0.14; whole-part
+vectors &minus;0.016, p = 0.78; site's space +0.036, p =
+0.59; this comparison is not fixed in advance).</p>
+
+<h3>Is it the number of plays by one author? <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Representation</th><th class='num'>Shakespeare's 677 clustered parts: nearest part in the same play</th><th class='num'>In another play of his</th><th class='num'>Other parts with a named author (4,747): in the same play</th><th class='num'>In another play by the same author</th></tr><tr><td>Site's vectors, unadjusted</td><td class='num'>43%</td><td class='num'>23%</td><td class='num'>40%</td><td class='num'>7%</td></tr><tr><td>Whole-part vectors, unadjusted</td><td class='num'>34%</td><td class='num'>18%</td><td class='num'>35%</td><td class='num'>6%</td></tr><tr><td>Word counts (the baseline)</td><td class='num'>24%</td><td class='num'>39%</td><td class='num'>31%</td><td class='num'>11%</td></tr><tr><td>Site's space (play-adjusted)</td><td class='num'>17%</td><td class='num'>14%</td><td class='num'>15%</td><td class='num'>5%</td></tr></table>
+<p>Shakespeare has 38 plays in the comparison, more than any other author, so a part of his has many parts
+by the same author to be near. By word counts, the nearest part of a part of his is in another play of his
+39% of the time and in its own play 24% of the
+time, and that lowers his play signal in the baseline. In the site's unadjusted vectors the two figures are
+23% and 43%. The test was therefore run
+again with the parts of the author's other plays not eligible as the nearest part. The difference stays: in the
+site's unadjusted vectors +0.104 (p = 0.0095), in the whole-part vectors
++0.038 (p = 0.39). Over the 424 plays, the rank correlation between the
+number of plays by a play's author and its excess is 0.10 (p = 0.047);
+with the author's other plays not eligible it is 0.05 (p = 0.28).
+So the number of his plays does not explain the excess.</p>
+
+<h3>Authors one by one <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Author</th><th class='num'>Plays</th><th class='num'>Play signal: site's unadjusted vectors</th><th class='num'>Word counts</th><th class='num'>Excess</th><th class='num'>With the author's other plays not eligible: site's vectors</th><th class='num'>Word counts</th><th class='num'>Excess</th></tr><tr><td>Lyly, John</td><td class='num'>8</td><td class='num'>0.504</td><td class='num'>0.310</td><td class='num'>+0.194</td><td class='num'>0.536</td><td class='num'>0.342</td><td class='num'>+0.194</td></tr><tr><td>Shakespeare, William</td><td class='num'>38</td><td class='num'>0.432</td><td class='num'>0.238</td><td class='num'>+0.194</td><td class='num'>0.495</td><td class='num'>0.312</td><td class='num'>+0.183</td></tr><tr><td>Dekker, Thomas</td><td class='num'>17</td><td class='num'>0.355</td><td class='num'>0.174</td><td class='num'>+0.181</td><td class='num'>0.375</td><td class='num'>0.180</td><td class='num'>+0.195</td></tr><tr><td>Fletcher, John</td><td class='num'>15</td><td class='num'>0.418</td><td class='num'>0.259</td><td class='num'>+0.159</td><td class='num'>0.456</td><td class='num'>0.336</td><td class='num'>+0.119</td></tr><tr><td>Jonson, Ben</td><td class='num'>27</td><td class='num'>0.447</td><td class='num'>0.291</td><td class='num'>+0.156</td><td class='num'>0.493</td><td class='num'>0.376</td><td class='num'>+0.117</td></tr><tr><td>Massinger, Philip</td><td class='num'>13</td><td class='num'>0.372</td><td class='num'>0.228</td><td class='num'>+0.144</td><td class='num'>0.415</td><td class='num'>0.314</td><td class='num'>+0.101</td></tr><tr><td>Heywood, Thomas</td><td class='num'>15</td><td class='num'>0.373</td><td class='num'>0.268</td><td class='num'>+0.105</td><td class='num'>0.379</td><td class='num'>0.271</td><td class='num'>+0.109</td></tr><tr><td>Middleton, Thomas</td><td class='num'>18</td><td class='num'>0.295</td><td class='num'>0.207</td><td class='num'>+0.088</td><td class='num'>0.317</td><td class='num'>0.252</td><td class='num'>+0.065</td></tr><tr><td>Chapman, George</td><td class='num'>9</td><td class='num'>0.454</td><td class='num'>0.369</td><td class='num'>+0.085</td><td class='num'>0.501</td><td class='num'>0.465</td><td class='num'>+0.036</td></tr><tr><td>Shirley, James</td><td class='num'>23</td><td class='num'>0.363</td><td class='num'>0.277</td><td class='num'>+0.085</td><td class='num'>0.383</td><td class='num'>0.352</td><td class='num'>+0.031</td></tr><tr><td>Marlowe, Christopher</td><td class='num'>9</td><td class='num'>0.403</td><td class='num'>0.330</td><td class='num'>+0.073</td><td class='num'>0.451</td><td class='num'>0.400</td><td class='num'>+0.051</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 228' class='bars' role='img'><text x='164' y='20' font-size='11' text-anchor='end'>Lyly (8 plays)</text><rect x='170.0' y='10' width='400.0' height='13' class='bin'><title>Lyly (8 plays): +0.19</title></rect><text x='164' y='38' font-size='11' text-anchor='end'>Shakespeare (38 plays)</text><rect x='170.0' y='28' width='399.9' height='13' class='m1'><title>Shakespeare (38 plays): +0.19</title></rect><text x='164' y='56' font-size='11' text-anchor='end'>Dekker (17 plays)</text><rect x='170.0' y='46' width='373.7' height='13' class='bin'><title>Dekker (17 plays): +0.18</title></rect><text x='164' y='74' font-size='11' text-anchor='end'>Fletcher (15 plays)</text><rect x='170.0' y='64' width='327.9' height='13' class='bin'><title>Fletcher (15 plays): +0.16</title></rect><text x='164' y='92' font-size='11' text-anchor='end'>Jonson (27 plays)</text><rect x='170.0' y='82' width='322.2' height='13' class='bin'><title>Jonson (27 plays): +0.16</title></rect><text x='164' y='110' font-size='11' text-anchor='end'>Massinger (13 plays)</text><rect x='170.0' y='100' width='297.0' height='13' class='bin'><title>Massinger (13 plays): +0.14</title></rect><text x='164' y='128' font-size='11' text-anchor='end'>Heywood (15 plays)</text><rect x='170.0' y='118' width='215.6' height='13' class='bin'><title>Heywood (15 plays): +0.10</title></rect><text x='164' y='146' font-size='11' text-anchor='end'>Middleton (18 plays)</text><rect x='170.0' y='136' width='181.0' height='13' class='bin'><title>Middleton (18 plays): +0.09</title></rect><text x='164' y='164' font-size='11' text-anchor='end'>Chapman (9 plays)</text><rect x='170.0' y='154' width='175.8' height='13' class='bin'><title>Chapman (9 plays): +0.09</title></rect><text x='164' y='182' font-size='11' text-anchor='end'>Shirley (23 plays)</text><rect x='170.0' y='172' width='175.8' height='13' class='bin'><title>Shirley (23 plays): +0.09</title></rect><text x='164' y='200' font-size='11' text-anchor='end'>Marlowe (9 plays)</text><rect x='170.0' y='190' width='149.6' height='13' class='bin'><title>Marlowe (9 plays): +0.07</title></rect><line x1='378.6' x2='378.6' y1='4' y2='210' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='378.6' y='223' font-size='10' text-anchor='middle'>all 424 plays +0.10</text><text x='574.0' y='20' font-size='10' class='faint halo'>+0.19</text><text x='573.9' y='38' font-size='10' class='faint halo'>+0.19</text><text x='547.7' y='56' font-size='10' class='faint halo'>+0.18</text><text x='501.9' y='74' font-size='10' class='faint halo'>+0.16</text><text x='496.2' y='92' font-size='10' class='faint halo'>+0.16</text><text x='471.0' y='110' font-size='10' class='faint halo'>+0.14</text><text x='389.6' y='128' font-size='10' class='faint halo'>+0.10</text><text x='383.6' y='146' font-size='10' class='faint halo'>+0.09</text><text x='383.6' y='164' font-size='10' class='faint halo'>+0.09</text><text x='383.6' y='182' font-size='10' class='faint halo'>+0.09</text><text x='323.6' y='200' font-size='10' class='faint halo'>+0.07</text></svg></div>
+<p class="muted">The 11 authors with at least 8 plays in the comparison (a play with two
+named authors counts for both). Excess in the site's unadjusted vectors; the line is the mean of all 424
+plays.</p>
+<p>Shakespeare's excess is not his alone. Lyly (+0.19), Dekker (+0.18),
+Fletcher (+0.16) and Jonson (+0.16) stand beside him
+(+0.19). If the excess were recognition of famous texts, it should be largest for the most
+famous author and small for an author such as Dekker or Lyly, whose plays are far less often printed and quoted
+(an assumption; no count was made). That is not the pattern. No test was made of the differences between single
+authors.</p>
+
+<h3>Shakespeare's plays one by one <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<div class="fig"><svg viewBox='0 0 640 600' class='bars' role='img'><text x='184' y='18' font-size='11' text-anchor='end'>Cymbeline</text><rect x='310.6' y='10' width='259.4' height='10' class='bin'><title>Cymbeline: +0.48</title></rect><text x='184' y='33' font-size='11' text-anchor='end'>Measure for Measure</text><rect x='310.6' y='25' width='251.4' height='10' class='bin'><title>Measure for Measure: +0.46</title></rect><text x='184' y='48' font-size='11' text-anchor='end'>Henry the Eighth</text><rect x='310.6' y='40' width='249.6' height='10' class='bin'><title>Henry the Eighth: +0.46</title></rect><text x='184' y='63' font-size='11' text-anchor='end'>Titus Andronicus</text><rect x='310.6' y='55' width='238.3' height='10' class='bin'><title>Titus Andronicus: +0.44</title></rect><text x='184' y='78' font-size='11' text-anchor='end'>All&#x27;s Well That Ends Well</text><rect x='310.6' y='70' width='233.4' height='10' class='bin'><title>All&#x27;s Well That Ends Well: +0.43</title></rect><text x='184' y='93' font-size='11' text-anchor='end'>King Lear</text><rect x='310.6' y='85' width='217.9' height='10' class='bin'><title>King Lear: +0.40</title></rect><text x='184' y='108' font-size='11' text-anchor='end'>1 Henry the Sixth</text><rect x='310.6' y='100' width='194.5' height='10' class='bin'><title>1 Henry the Sixth: +0.36</title></rect><text x='184' y='123' font-size='11' text-anchor='end'>Twelfth Night</text><rect x='310.6' y='115' width='181.6' height='10' class='bin'><title>Twelfth Night: +0.33</title></rect><text x='184' y='138' font-size='11' text-anchor='end'>Love&#x27;s Labor&#x27;s Lost</text><rect x='310.6' y='130' width='181.6' height='10' class='bin'><title>Love&#x27;s Labor&#x27;s Lost: +0.33</title></rect><text x='184' y='153' font-size='11' text-anchor='end'>The Tempest</text><rect x='310.6' y='145' width='167.6' height='10' class='bin'><title>The Tempest: +0.31</title></rect><text x='184' y='168' font-size='11' text-anchor='end'>Pericles</text><rect x='310.6' y='160' width='160.2' height='10' class='bin'><title>Pericles: +0.29</title></rect><text x='184' y='183' font-size='11' text-anchor='end'>Troilus and Cressida</text><rect x='310.6' y='175' width='151.3' height='10' class='bin'><title>Troilus and Cressida: +0.28</title></rect><text x='184' y='198' font-size='11' text-anchor='end'>The Winter&#x27;s Tale</text><rect x='310.6' y='190' width='143.3' height='10' class='bin'><title>The Winter&#x27;s Tale: +0.26</title></rect><text x='184' y='213' font-size='11' text-anchor='end'>Macbeth</text><rect x='310.6' y='205' width='136.2' height='10' class='bin'><title>Macbeth: +0.25</title></rect><text x='184' y='228' font-size='11' text-anchor='end'>Richard the Second</text><rect x='310.6' y='220' width='129.7' height='10' class='bin'><title>Richard the Second: +0.24</title></rect><text x='184' y='243' font-size='11' text-anchor='end'>The Merry Wives of Windsor</text><rect x='310.6' y='235' width='128.2' height='10' class='bin'><title>The Merry Wives of Windsor: +0.24</title></rect><text x='184' y='258' font-size='11' text-anchor='end'>A Midsummer Night&#x27;s Dream</text><rect x='310.6' y='250' width='128.2' height='10' class='bin'><title>A Midsummer Night&#x27;s Dream: +0.24</title></rect><text x='184' y='273' font-size='11' text-anchor='end'>As You Like It</text><rect x='310.6' y='265' width='121.0' height='10' class='bin'><title>As You Like It: +0.22</title></rect><text x='184' y='288' font-size='11' text-anchor='end'>The Two Gentlemen of Verona</text><rect x='310.6' y='280' width='108.9' height='10' class='bin'><title>The Two Gentlemen of Verona: +0.20</title></rect><text x='184' y='303' font-size='11' text-anchor='end'>The Taming of the Shrew</text><rect x='310.6' y='295' width='108.9' height='10' class='bin'><title>The Taming of the Shrew: +0.20</title></rect><text x='184' y='318' font-size='11' text-anchor='end'>Much Ado About Nothing</text><rect x='310.6' y='310' width='102.1' height='10' class='bin'><title>Much Ado About Nothing: +0.19</title></rect><text x='184' y='333' font-size='11' text-anchor='end'>Coriolanus</text><rect x='310.6' y='325' width='90.8' height='10' class='bin'><title>Coriolanus: +0.17</title></rect><text x='184' y='348' font-size='11' text-anchor='end'>Timon of Athens</text><rect x='310.6' y='340' width='86.0' height='10' class='bin'><title>Timon of Athens: +0.16</title></rect><text x='184' y='363' font-size='11' text-anchor='end'>Othello</text><rect x='310.6' y='355' width='77.8' height='10' class='bin'><title>Othello: +0.14</title></rect><text x='184' y='378' font-size='11' text-anchor='end'>3 Henry the Sixth</text><rect x='310.6' y='370' width='74.3' height='10' class='bin'><title>3 Henry the Sixth: +0.14</title></rect><text x='184' y='393' font-size='11' text-anchor='end'>The Two Noble Kinsmen</text><rect x='310.6' y='385' width='72.6' height='10' class='bin'><title>The Two Noble Kinsmen: +0.13</title></rect><text x='184' y='408' font-size='11' text-anchor='end'>Henry the Fifth</text><rect x='310.6' y='400' width='36.3' height='10' class='bin'><title>Henry the Fifth: +0.07</title></rect><text x='184' y='423' font-size='11' text-anchor='end'>Romeo and Juliet</text><rect x='310.6' y='415' width='34.0' height='10' class='bin'><title>Romeo and Juliet: +0.06</title></rect><text x='184' y='438' font-size='11' text-anchor='end'>Julius Caesar</text><rect x='310.6' y='430' width='32.0' height='10' class='bin'><title>Julius Caesar: +0.06</title></rect><text x='184' y='453' font-size='11' text-anchor='end'>1 Henry the Fourth</text><rect x='310.6' y='445' width='27.2' height='10' class='bin'><title>1 Henry the Fourth: +0.05</title></rect><text x='184' y='468' font-size='11' text-anchor='end'>2 Henry the Sixth</text><rect x='310.6' y='460' width='27.2' height='10' class='bin'><title>2 Henry the Sixth: +0.05</title></rect><text x='184' y='483' font-size='11' text-anchor='end'>Richard the Third</text><rect x='310.6' y='475' width='23.7' height='10' class='bin'><title>Richard the Third: +0.04</title></rect><text x='184' y='498' font-size='11' text-anchor='end'>Antony and Cleopatra</text><rect x='310.6' y='490' width='0.5' height='10' class='bin'><title>Antony and Cleopatra: +0.00</title></rect><text x='184' y='513' font-size='11' text-anchor='end'>The Comedy of Errors</text><rect x='310.6' y='505' width='0.5' height='10' class='bin'><title>The Comedy of Errors: +0.00</title></rect><text x='184' y='528' font-size='11' text-anchor='end'>2 Henry the Fourth</text><rect x='310.6' y='520' width='0.5' height='10' class='bin'><title>2 Henry the Fourth: +0.00</title></rect><text x='184' y='543' font-size='11' text-anchor='end'>King John</text><rect x='280.4' y='535' width='30.3' height='10' class='bin'><title>King John: -0.06</title></rect><text x='184' y='558' font-size='11' text-anchor='end'>Hamlet</text><rect x='253.3' y='550' width='57.3' height='10' class='m1'><title>Hamlet: -0.11</title></rect><text x='184' y='573' font-size='11' text-anchor='end'>The Merchant of Venice</text><rect x='238.0' y='565' width='72.6' height='10' class='bin'><title>The Merchant of Venice: -0.13</title></rect><line x1='310.6' x2='310.6' y1='4' y2='582' class='base'/><line x1='360.8' x2='360.8' y1='4' y2='582' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='360.8' y='595' font-size='10' text-anchor='middle'>other plays +0.09</text><text x='574.0' y='18' font-size='10' class='faint halo'>+0.48</text><text x='566.0' y='33' font-size='10' class='faint halo'>+0.46</text><text x='564.3' y='48' font-size='10' class='faint halo'>+0.46</text><text x='552.9' y='63' font-size='10' class='faint halo'>+0.44</text><text x='548.1' y='78' font-size='10' class='faint halo'>+0.43</text><text x='532.5' y='93' font-size='10' class='faint halo'>+0.40</text><text x='509.2' y='108' font-size='10' class='faint halo'>+0.36</text><text x='496.2' y='123' font-size='10' class='faint halo'>+0.33</text><text x='496.2' y='138' font-size='10' class='faint halo'>+0.33</text><text x='482.2' y='153' font-size='10' class='faint halo'>+0.31</text><text x='474.8' y='168' font-size='10' class='faint halo'>+0.29</text><text x='465.9' y='183' font-size='10' class='faint halo'>+0.28</text><text x='458.0' y='198' font-size='10' class='faint halo'>+0.26</text><text x='450.8' y='213' font-size='10' class='faint halo'>+0.25</text><text x='444.3' y='228' font-size='10' class='faint halo'>+0.24</text><text x='442.8' y='243' font-size='10' class='faint halo'>+0.24</text><text x='442.8' y='258' font-size='10' class='faint halo'>+0.24</text><text x='435.7' y='273' font-size='10' class='faint halo'>+0.22</text><text x='423.6' y='288' font-size='10' class='faint halo'>+0.20</text><text x='423.6' y='303' font-size='10' class='faint halo'>+0.20</text><text x='416.8' y='318' font-size='10' class='faint halo'>+0.19</text><text x='405.4' y='333' font-size='10' class='faint halo'>+0.17</text><text x='400.6' y='348' font-size='10' class='faint halo'>+0.16</text><text x='392.4' y='363' font-size='10' class='faint halo'>+0.14</text><text x='388.9' y='378' font-size='10' class='faint halo'>+0.14</text><text x='387.2' y='393' font-size='10' class='faint halo'>+0.13</text><text x='365.8' y='408' font-size='10' class='faint halo'>+0.07</text><text x='365.8' y='423' font-size='10' class='faint halo'>+0.06</text><text x='365.8' y='438' font-size='10' class='faint halo'>+0.06</text><text x='365.8' y='453' font-size='10' class='faint halo'>+0.05</text><text x='365.8' y='468' font-size='10' class='faint halo'>+0.05</text><text x='365.8' y='483' font-size='10' class='faint halo'>+0.04</text><text x='314.6' y='498' font-size='10' class='faint halo'>+0.00</text><text x='314.6' y='513' font-size='10' class='faint halo'>+0.00</text><text x='314.6' y='528' font-size='10' class='faint halo'>+0.00</text><text x='276.4' y='543' font-size='10' text-anchor='end' class='faint halo'>-0.06</text><text x='249.3' y='558' font-size='10' text-anchor='end' class='faint halo'>-0.11</text><text x='234.0' y='573' font-size='10' text-anchor='end' class='faint halo'>-0.13</text></svg></div>
+<p class="muted">Excess of each of Shakespeare's 38 plays in the site's unadjusted vectors. The line is the
+mean of the other 386 plays. A play has between 12 and 28
+clustered parts, so the figure for one play is rough.</p>
+<p>The largest excess is that of <i>Cymbeline</i> (+0.48), <i>Measure for Measure</i> and
+<i>Henry the Eighth</i>. The smallest is that of <i>The Merchant of Venice</i> (&minus;0.13), <i>Hamlet</i>
+(&minus;0.11) and <i>King John</i>. If the excess measured recognition of a famous play,
+<i>Hamlet</i> should stand near the top. It stands second from the bottom: its play signal is 0.26 in
+the site's unadjusted vectors, below the mean of his plays (0.43), and 0.37 by word
+counts, above their mean (0.24). The 24 plays taken from the First Folio have a mean excess of
+0.20 and the 14 taken from other printings 0.18.</p>
+
+<h3>Other baselines and another shuffle <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Baseline of word counts</th><th class='num'>Word forms</th><th class='num'>Its play signal, all parts</th><th class='num'>Difference of the excess, site's unadjusted vectors</th><th class='num'>p</th><th class='num'>Whole-part vectors</th><th class='num'>p</th></tr><tr><td>The baseline of the rule: the 5,000 most frequent word forms</td><td class='num'>5,000</td><td class='num'>29.1%</td><td class='num'>+0.102</td><td class='num'>0.005</td><td class='num'>+0.050</td><td class='num'>0.20</td></tr><tr><td>Every word form found in two parts or more</td><td class='num'>44,533</td><td class='num'>27.9%</td><td class='num'>+0.069</td><td class='num'>0.047</td><td class='num'>+0.017</td><td class='num'>0.57</td></tr><tr><td>The 20,000 most frequent word forms</td><td class='num'>20,000</td><td class='num'>29.2%</td><td class='num'>+0.072</td><td class='num'>0.048</td><td class='num'>+0.020</td><td class='num'>0.55</td></tr><tr><td>The 1,000 most frequent word forms</td><td class='num'>1,000</td><td class='num'>29.0%</td><td class='num'>+0.119</td><td class='num'>0.0015</td><td class='num'>+0.067</td><td class='num'>0.072</td></tr><tr><td>The 5,000 most frequent, counts damped (1 + log of the count)</td><td class='num'>5,000</td><td class='num'>65.8%</td><td class='num'>+0.121</td><td class='num'>0.0005</td><td class='num'>+0.070</td><td class='num'>0.028</td></tr></table>
+<p>The size of the difference depends on what the baseline holds: from 0.07 to 0.12
+in the site's unadjusted vectors, with p below 0.05 in every row. In the whole-part vectors it is clear of chance
+in one row of five, the baseline with damped counts, and that baseline finds the own play more often than the
+vectors do (66% of parts). With the Shakespeare label shuffled among plays of the same decade and about
+the same number of parts (his plays have 17.8 clustered parts on average, the others
+14.5), the p of the test as fixed is 0.006 in the site's unadjusted vectors and
+0.16 in the whole-part vectors.</p>
+
+<h3>Test 3. Do plays with more names left have a larger excess?</h3>
+<table><tr><th>Rate of names left, per 1,000 words</th><th class='num'>Rank correlation with the excess, site's unadjusted vectors</th><th class='num'>p</th><th class='num'>Whole-part vectors</th><th class='num'>p</th></tr><tr><td>The rule as fixed: all name words left (1a and 1b together)</td><td class='num'>&minus;0.068</td><td class='num'>0.17</td><td class='num'>&minus;0.036</td><td class='num'>0.46</td></tr><tr><td>Capitalised occurrences only (not fixed in advance)</td><td class='num'>&minus;0.015</td><td class='num'>0.78</td><td class='num'>0.000</td><td class='num'>0.98</td></tr><tr><td>Without the 20 of the 30 most frequent forms that were read as not names (not fixed in advance)</td><td class='num'>&minus;0.057</td><td class='num'>0.25</td><td class='num'>&minus;0.029</td><td class='num'>0.56</td></tr><tr><td>Speaker names left in another spelling only (not fixed in advance)</td><td class='num'>0.017</td><td class='num'>0.71</td><td class='num'>0.011</td><td class='num'>0.81</td></tr></table>
+<p class="muted">Over the 424 plays with at least 5 clustered parts; p from 2,000 shuffles of the
+rates among plays.</p>
+<p>No. The embedded text of a play's clustered parts has 6.1 name words left per 1,000 words on
+average (6.3 in Shakespeare's plays, 6.1 in the others). Plays with more names left do not
+have a larger excess: the rank correlation is &minus;0.07
+(p = 0.17), and it is no larger with the three other rates. So the names that the
+masking leaves do not explain the excess of test 2. The test does not show that names have no effect: every
+play has names left, and the test only compares plays with more and with fewer.</p>
+
+<h3>Test 4. The control that needs the model</h3>
+<p><b>Not run.</b> The control embeds every one of the 9,638 parts twice, with the model and the settings of the
+site's vectors: once from the embedded text as it is stored, and once from the same text with the names left in.
+The second text is built with stage 02's own cleaning, so the two differ only at the 131,691 places counted above.
+<i>Check:</i> the new vectors of the masked text must match the stored vectors (cosine at least 0.99 for at least
+95% of the parts); otherwise the control is void. <i>Measure 1:</i> how far a part moves when its names are put
+back (the cosine between its two vectors), for Shakespeare's parts and for other parts with as many masked places.
+<i>Measure 2:</i> the play signal of test 2 with the names masked and with the names left in. The rise from the
+first to the second is the leakage through names; the question is whether it is larger for Shakespeare's 38
+plays than for the others.</p>
+<p><b>What the control can and cannot show.</b> It measures what the masking takes away. If the names carry
+recognition, putting them back will draw the parts of a famous play together more than the parts of other plays.
+It does not measure recognition that needs no name, such as a famous line known by its wording. On that, tests 2
+and 3 are the only evidence here.</p>
+<p><b>How to run it.</b> On the machine that made the site's embeddings, from the folder <code>code/</code>:
+<code>python case_studies/rq32_control_embed.py</code> (with <code>CHAR_CLUSTERING_BASE</code> set to the project
+folder if the data are kept elsewhere, as for stage 03). The run of
+July 2026 embedded all parts once in 5 minutes 15 seconds (PROVENANCE_LOG, Entry 001), so two passes should take
+about 11 minutes after the model is loaded. Before it loads the model, the script builds both texts again and
+compares a checksum of every text with <a href="rq32_control_texts.csv">rq32_control_texts.csv</a>; if one differs
+it stops. It writes <code>rq32_control_embeddings.npz</code> (about 55 MB) to the data folder and changes no other
+file. With that file in the data folder, the script of this page runs test 4 and rebuilds the page. The vectors
+are kept as 16-bit numbers; rounding the stored vectors in that way changes the nearest part of
+3 of the 6,466 parts.</p>
+
+<h2>5. Characters</h2>
+<table><tr><th>Part</th><th class='num'>Words in the embedded text</th><th class='num'>Masked places</th><th>Masked most often</th><th class='num'>Name-like words left</th><th>Left most often</th></tr><tr><td><a href='../characters/A68727_SHYLOCK.html'>Shylock <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a></td><td class='num'>2,936</td><td class='num'>36</td><td>Tuball 8, Jew 5, Venice 4, Jacob 3, Jacob&#x27;s 3, Daniel 2</td><td class='num'>41</td><td>Christian 11, Iessica 7, Anthonio 6, Ryalto 3, Abram 2, Genowa 2, Argosy 1</td></tr><tr><td><a href='../characters/A07074_MALEVOLE.html'>Malevole <span class='muted'>(The Malcontent, 1604)</span></a></td><td class='num'>5,760</td><td class='num'>92</td><td>Celso 9, Mendoza 8, Florence 5, Maquerelle 4, Maria 4, Agamemnon 2</td><td class='num'>40</td><td>Celzo 3, Christians 3, Cornuto 3, Egistus 3, Lordship 3, Altofront 2, Arthur 2</td></tr><tr><td><a href='../characters/A11954_32_HAMLET.html'>Hamlet <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a></td><td class='num'>10,777</td><td class='num'>138</td><td>Horatio 18, Hamlet 10, England 7, Actium 6, Laertes 6, Denmark 5</td><td class='num'>36</td><td>Nunnery 5, Pyrrhus 4, Gonzago 3, Epitaph 2, Guildensterne 2, Scoene 2, Baptista 1</td></tr><tr><td><a href='../characters/A01839_SELIMUS.html'>Selimus <span class='muted'>(The Raging Turk, or Bajazet the Second, 1618)</span></a></td><td class='num'>3,205</td><td class='num'>57</td><td>Achomates 5, Hamon 5, Isaac 3, Jove 3, Mahomet 3, Corcutus 3</td><td class='num'>25</td><td>Bajazet 16, Bassa 2, Vize-roy 2, Alps 1, Heroes 1, Ocean 1, S 1</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td class='num'>7,320</td><td class='num'>23</td><td>Actium 2, Nobles 2, Vindice 2, Tenant to Tragedy 1, French 1, Dutch 1</td><td class='num'>12</td><td>Lordship 4, Wertenberg 2, Due 1, Epicure 1, Gloriana 1, Ladyship 1, Lordships 1</td></tr><tr><td><a href='../characters/A11966_FALSTAFF.html'>Falstaff <span class='muted'>(1 Henry the Fourth, 1597)</span></a></td><td class='num'>5,622</td><td class='num'>64</td><td>Percy 6, Jack Falstalffe 6, Poynes 5, England 3, Peto 3, Poines 3</td><td class='num'>49</td><td>Jack 5, Bardoll 4, Harry 4, Falstalffe 3, Lion 3, Harries 2, S 2</td></tr></table>
+<p class="muted">Not fixed in advance. Examples, not a sample: the six parts used as examples in
+<a href="rq30-typology-weak-structure.html">RQ30</a> and <a href="rq31-representing-character.html">RQ31</a>. The
+number after a word is the number of places. Name-like words left: rule 1b.</p>
+<p>The table shows for single parts what test 1 counts. In Hamlet's part the names of the speakers are gone
+(Horatio 18 times, Hamlet 10, Laertes 6), and so are England and Denmark. Left are the names of persons who do
+not speak in the play (Pyrrhus, Gonzago), the place Wittenberg, the word Nunnery, and Guildensterne, a
+speaker's name in another spelling. Six of the masked places are the word <i>action</i>, which the
+modern-spelling text prints as Actium. In Shylock's part Tuball, Venice and the word Jew are masked. Stage 02
+has Jew in its list of peoples, and a note in its code says that it keeps Christian as a word of register; so in
+this part one of the two words is masked and the other is left 11 times. Iessica and Anthonio are left because
+the text spells the names of two speakers in another way than the speech prefixes do. Selimus keeps Bajazet 16 times for the same reason, and
+Falstaff keeps Jack, Harry and Bardoll. A reader who knows the plays could tell most of these parts from the
+names that are left: Iessica and Ryalto; Altofront; Gonzago and Guildensterne; Gloriana; Bardoll and Falstalffe.
+Whether the model does is what test 4 measures.</p>
+
+<h2>6. Criticism</h2>
+<p>No work in the project's References folder treats this question. It is a question about the instrument, and
+the nearest published evidence is from the study of language models.</p>
+<blockquote>We formulate our task as a cloze: given some context, predict a single token that fills in a mask.<cite>Kent K. Chang, Mackenzie Cramer, Sandeep Soni and David Bamman, &ldquo;Speak,
+Memory: An Archaeology of Books Known to ChatGPT/GPT-4&rdquo;, <i>Proceedings of the 2023 Conference on Empirical
+Methods in Natural Language Processing</i> (2023), pp. 7312&ndash;7327, section 3.1</cite></blockquote>
+<p><b>What follows from it.</b> Chang and co-authors gave two language models passages of 40 to 60 tokens
+from books, each with one name of a person replaced by a mask and no other name in it, and asked for the name.
+On <i>Alice's Adventures in Wonderland</i> one model gave the right name for 98% of the passages and the other
+for 82% (their Table 1); a human reader working from the passage alone scored 0% (section 3.2). Books whose
+passages are found more often on the web were filled in better, which the authors report as a correlation and
+not as a cause (section 6.2). The result bears on the site in one way: masking the names does not hide a
+well-known text from a model that has read it often. That is the register's worry, stated for another kind of
+model.</p>
+<p><b>What does not follow.</b> The models of that study produce text, and they were asked for the name. The
+site's model produces a vector for a passage and is asked for nothing; stage 03 of the pipeline loads it as a
+language model of the same general kind, but whether its vector for a masked speech holds anything like
+&ldquo;this is <i>Hamlet</i>&rdquo; is not shown by that study. The study tests no plays and no text of this
+period. So the article gives a reason to run the control. It is not evidence about this corpus.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: eleven tables and three figures. Part 5: one table. Every name-like form with its counts:
+<a href="rq32_name_residue.csv">rq32_name_residue.csv</a>. Every play with its play signals and rates:
+<a href="rq32_play_signal.csv">rq32_play_signal.csv</a>. The 200 occurrences read:
+<a href="rq32_sample_read.csv">rq32_sample_read.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<p><b>The answer on this evidence.</b> Not settled. The Methods page says that some name-like words are left;
+the counts show how many. About half of 5.3 name-like words per 1,000 are names, and speaker names
+in another spelling are left in 434 texts. The parts of Shakespeare's plays are drawn together more than
+their words explain, and more so than the parts of other plays in one of the two unadjusted spaces. That fits
+recognition, but three findings speak against reading it so: other authors show the same excess, the plays with
+the smallest excess include <i>Hamlet</i> and <i>The Merchant of Venice</i>, and the names left do not go with
+the excess.</p>
+<p><b>What a second masking pass would have to cover.</b> Two kinds of name, by these counts. First, the names
+of a play's speakers in other spellings (8,992 places). Second, names that occur five times or more in
+the corpus and are in none of stage 02's lists, which its safeguard now protects (about
+23,500 places, by the sample). The forms are listed in
+<a href="rq32_name_residue.csv">rq32_name_residue.csv</a>, but about half of their occurrences are not names,
+so the list would have to be read before it is used. Any change to the masking changes the embedded text and
+needs a new run of the model. Nothing was changed for this study.</p>
+<p><b>Another reading: an author's manner, not fame.</b> The excess measures what the parts of a play share beyond the words they
+use: the order of the words, the build of the sentences, a subject treated in different words. A model made to
+read meaning will find more of that than word counts do, for any play. It may find more of it in authors whose
+plays are each strongly of one piece. That would explain why Lyly, Dekker, Fletcher and Jonson stand beside
+Shakespeare, and it has nothing to do with what the model has read before. This reading was not tested.</p>
+<p><b>The baseline.</b> The difference of test 2 rests on a baseline, and with other baselines it is between
+0.07 and 0.12. Without a baseline there is no clear difference. A result that needs
+a baseline to appear is weaker than one that does not.</p>
+<p><b>The site's space.</b> The Map and the clusters use the play-adjusted vectors: each part minus the mean of
+the other parts of its play. Whatever the parts of a play share, for whatever reason, is mostly removed by that
+step: the play signal falls from 40% to 15%, and in the site's space it is
+0.17 for Shakespeare's plays against 0.14 for the others, a difference that
+is not clear of chance (p = 0.59). So if the model does recognise a play, the adjustment
+removes much of what that would do to the Map. It cannot remove what the model may know about one part as distinct
+from the rest of its play (the prince as distinct from the play <i>Hamlet</i>). No test here measures that.</p>
+<p><b>Errors in the embedded text.</b> The words that the modern-spelling text puts in the place of others
+(Wertenberg, Actium and the rest) are in many texts. They do not bear on recognition, but they are noise in
+every vector, and a masked <i>action</i> is a loss of a word that matters in a play.</p>
+<p><b>Wrong catalogue records.</b> The check of the texts made for <a href="rq31-representing-character.html">RQ31</a>
+(<a href="record_check.csv">record_check.csv</a>) found 24 texts whose catalogue record is wrong in some
+part. The masking does not use the catalogue: the names of speakers come from the text's own speech prefixes.
+Test 2 uses the author and the decade of a play. None of the 24 texts is credited to Shakespeare. The
+same check found pairs of texts that print the same speeches. Only one pair is in the comparison of test 2, the
+two versions of <i>Every Man in His Humour</i>; without those two texts the difference is
++0.102 (p = 0.0035).</p>
+<p><b>What was not tested.</b> Whether the model can name a play or a part from its masked speeches (the
+register's probes); the effect of the names on the vectors (test 4); recognition without names.</p>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: all 9,638 parts for test 1, the 6,466 clustered parts for tests 2 and 3; Shakespeare's plays by the author field</td></tr><tr><td>Tests fixed before they were run</td><td>Tests 1 to 4 and the rating rule, yes. Test 4 was amended before tests 2 and 3 were run and before any control vector existed. Details of test 1 were settled after its first counts. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>Test 1: counts, no chance model; the reading of 200 has an interval. Test 2: p = 0.005 in the site's unadjusted vectors, 0.20 in the whole-part vectors. Test 3: no link</td></tr><tr><td>Stable across clustering runs</td><td>No test uses the clusters</td></tr><tr><td>The same in both spaces</td><td>No. The excess for Shakespeare is clear in the site's unadjusted vectors only. In the site's own space the play signal is small for all plays</td></tr><tr><td>Engages named criticism</td><td>No criticism treats the question. One study of language models, quoted with its section, with what follows from it and what does not</td></tr><tr><td>Sources checked</td><td>The article read on the web on 8 December 2026 (publisher's page and full text). The register read again. Stage 02 and stage 03 read in the repository</td></tr></table><p><b>Verdict:</b> <span class='verdict v-weak'>not yet testable</span> By the rule fixed in advance, while the control of test 4 has not been run. What tests 1 to 3 found stands beside the rating: names are left in the embedded text, test 2 shows an excess for Shakespeare's plays in the site's unadjusted vectors (p = 0.005) and none that is clear in the whole-part vectors, and test 3 finds no link between the names left and the excess. The control needs one run of about 11 minutes on the project's server. When it has been run and its check passes, the rating by the rule will be &ldquo;promising&rdquo;, whatever it finds, because recognition that does not depend on names stays untested.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq32_canon_leakage.py</code> (with <code>common.py</code> and
+<code>rq32_control_embed.py</code>, whose functions build the two texts). About five minutes. It needs
+<code>data/embeddings_wholedoc.npy</code> (the whole-part vectors, in the project's data folder and not in the
+repository) and both tables of speeches.</li>
+<li>Control run: <code>code/case_studies/rq32_control_embed.py</code>, on the machine that made the site's
+embeddings. Its header says what it reads and writes. Checksum of the texts counted here:
+<code>8e548f9aa6e77a52</code>.</li>
+<li>The reading of the 30 forms and of the 200 occurrences is in the script (<code>READING</code>,
+<code>SAMPLE_READ</code>); the script checks that the sample drawn is the sample that was read.</li>
+<li>Article: Kent K. Chang, Mackenzie Cramer, Sandeep Soni and David Bamman, &ldquo;Speak, Memory: An Archaeology
+of Books Known to ChatGPT/GPT-4&rdquo;, <i>Proceedings of the 2023 Conference on Empirical Methods in Natural
+Language Processing</i>, pp. 7312&ndash;7327,
+<a href="https://aclanthology.org/2023.emnlp-main.453">aclanthology.org/2023.emnlp-main.453</a>; full text read at
+<a href="https://ar5iv.labs.arxiv.org/html/2305.00118">ar5iv.labs.arxiv.org/html/2305.00118</a>. Read on 8
+December 2026. Not in the project's References folder.</li>
+<li>Register: RESEARCH_QUESTIONS.md, RQ32, read on 8 December 2026. PROVENANCE_LOG, Entry 001 (the run of July
+2026) and part 7, item 3 (the second masking round).</li>
+</ul></div></body></html>
