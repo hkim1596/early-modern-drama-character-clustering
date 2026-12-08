@@ -109,6 +109,8 @@ def pv(p):
 
 
 def sgn(v, d=3):
+    if abs(v) < 0.5 * 10 ** -d:
+        return f"{0:.{d}f}"
     return f"{v:+.{d}f}".replace("-", "&minus;")
 
 
@@ -717,10 +719,11 @@ space are set mostly by men's parts. When the clusters are drawn again from equa
 women's and men's parts, women's parts fill {eqM['w']:.1f} kinds and men's {eqM['b']:.1f}, and
 when women's parts are made the larger group it is the men's parts that look confined.
 Measured around its own average, the women's region is as wide as the men's. Nothing widens
-between the 1580s and the 1630s. The limit set by boy actors shows in number and not in range:
-in 1599 to 1613 women's parts are {pct(y13['share']['boy'])} of the tagged parts of a play of
-the boy companies and {pct(y13['share']['adult'])} of a play of the adult companies, while the
-difference in manner between women's and men's parts is the same in both.</div>
+between the 1580s and the 1630s. The difference in manner between women's and men's parts is
+the same in plays of the boy companies and of the adult companies. A check added afterwards
+finds a difference in number: in 1599 to 1613 a play of the boy companies gives women
+{pct(y13['share']['boy'])} of its tagged parts, and a play of the adult companies
+{pct(y13['share']['adult'])}.</div>
 
 <h2>1. Question and claim</h2>
 <p><b>RQ27 (status OPEN):</b> "Do female roles occupy distinct regions, and does the female
@@ -753,8 +756,8 @@ They are marked.</p>
 lists its members in date order. The lowest share is in {clink(names, low_k)}.</li>
 <li><b><a href="rq04-organizing-axes.html">RQ4</a></b> has a chart of the share of women's
 parts in every cluster.</li>
-<li><b>Map</b>, with those clusters selected: the region where women's parts are most
-frequent.</li>
+<li><b>Map.</b> A double click on one of these clusters in the legend shows it alone: the
+region where women's parts are most frequent.</li>
 <li>The site has no field for gender. The tags come from the catalogue's description of each
 character. Women's and men's parts in each cluster:
 <a href="rq27_female_roles.csv">rq27_female_roles.csv</a>.</li>
@@ -818,7 +821,8 @@ still not evidence that women's parts are a narrower repertoire, for the reason 
 
 <h3>Why these two measures cannot answer the question {tag('new')}</h3>
 <p class="muted">Added after the first results; not fixed in advance.</p>
-<p>Both measures give the larger group an advantage, and about four parts in five are men's.</p>
+<p>When two groups lie in different regions, both measures make the smaller group look
+narrower, and about four parts in five are men's.</p>
 <ul>
 <li><b>Kinds.</b> The 25 clusters were drawn from all {n:,} parts. The method cuts the space
 into small pieces where parts are many and into large pieces where parts are few. The region
@@ -856,9 +860,10 @@ sample, by the share of women's parts in the sample (mean of {N_SWEEP} samples a
 At 20% women's parts fill {SWP.w.iloc[0]:.1f} kinds and men's {SWP.m.iloc[0]:.1f}; at 80% the
 figures are {SWP.w.iloc[-1]:.1f} and {SWP.m.iloc[-1]:.1f}. The lines cross near one half.
 On the site women's parts are about a fifth of all parts.</p>
-<p><b>Spread.</b> The play-adjusted space is made in two steps: the average of the other parts
-of the play is taken away from each part, and the result is brought to length one. Before the
-second step the place of the centre does not matter. There the <i>spread</i> of a group is
+<p><b>Spread.</b> The play-adjusted space is made in steps: the average of the other parts of
+the play is taken away from each part, three directions that follow part length are removed,
+and the result is brought to length one. Before the last step the place of the centre does
+not matter. There the <i>spread</i> of a group is
 half the mean squared distance between two of its parts from different plays. It is
 {spread['W']:.3f} for women's parts, {spread['M']:.3f} for tagged men's parts and
 {spread['O']:.3f} for other parts. Long parts stand nearer to the rest of their play (r =
@@ -866,9 +871,9 @@ half the mean squared distance between two of its parts from different plays. It
 are shorter, so the comparison is made inside thirds of part length:</p>
 {table(["Part length", "Women's parts", "Men's parts", "Spread, women's", "Spread, men's", "Ratio to men's (95% interval)", "Ratio to other parts (95% interval)"], th_rows, num=(1, 2, 3, 4, 5, 6))}
 <p>Against the tagged men the ratio is 1 within the interval in every third. Against all other
-parts the spread of women's parts is lower by {pct(1 - TH.sw.iloc[1] / TH.so.iloc[1])} and
-{pct(1 - TH.sw.iloc[2] / TH.so.iloc[2])} in the two upper thirds. That is the largest
-difference any of these measures finds.</p>
+parts the spread of women's parts is lower by about
+{pct((2 - TH.sw.iloc[1] / TH.so.iloc[1] - TH.sw.iloc[2] / TH.so.iloc[2]) / 2)} in the two upper
+thirds. That is the largest difference any of these measures finds.</p>
 <p><b>Directions.</b> A third measure uses neither clusters nor distances from a centre: the
 number of independent directions in which the parts of a group differ from one another
 (the participation ratio of the group's covariance), at equal numbers.</p>
@@ -950,13 +955,16 @@ woman's part.</p>
 <blockquote>"{q_gond}"<cite>Gondarino, <i>The Woman Hater</i> (corpus text, TCP A06458)</cite></blockquote>
 {C.QUOTE_NOTE}
 {C.SLASH_NOTE}
-<p>The table shows what the gender axis carries. The women's parts highest on it are wives,
-daughters and queens who speak of marriage, kin and their own standing. The women's parts
-lowest on it are a witch, an alehouse keeper, a pig-woman and a chambermaid who plots with the
-men of the household; Cleopatra and Tamora, queens who rule, stand near the men's average. The
-men's parts highest on it are wooers and husbands, and the woman-hater Gondarino, who speaks of
-little but women. The region of women's parts is a region of subjects and of persons addressed
-as much as of manner, and men's parts enter it when they speak of love and marriage.</p>
+<p>A reading of these examples, not a test. The women's parts highest on the axis are a
+citizen's daughter set on marrying a knight (Gertrude), a countess in a love intrigue (Tamyra)
+and a queen who defends her marriage (Katherine). The women's parts lowest on it are a witch
+and bawd (Poneria), a chambermaid who plots with the men of the household (Maria), an alehouse
+keeper (Dame Chat), a prostitute (Doll) and a pig-woman (Ursula). Tamora stands at the men's
+average and Cleopatra halfway between the two. The men's parts highest on the axis are wooers
+and husbands, and Gondarino, whose subject is women. The axis seems to carry the subjects of a
+part and the persons it addresses as much as a manner of speaking. The clusters say the same:
+in the six that hold the most women's parts, between a third and three fifths of the tagged
+parts are men's (table in part 4), and their names are names of subjects and relations.</p>
 
 <h2>6. Criticism</h2>
 <blockquote>The women of Elizabethan drama may be divided into the chaste and the unchaste. It
@@ -972,8 +980,9 @@ rhetorical women in the tragedies &mdash; including Lady Macbeth, Desdemona, Cle
 Lavinia, Cordelia, and Ophelia &mdash; are fated, across the board, to suffer and die for their
 social and verbal crimes.<cite>Katharine F. M. Musgrave, &ldquo;When Rhetoric Is a Lady&rdquo;
 (2006), p. 7</cite></blockquote>
-<p><b>Predictions.</b> Bradbrook's division predicts a small repertoire: two kinds of women's
-part against many kinds of men's. Belsey's claim concerns the single part. A woman who speaks
+<p><b>Predictions.</b> Read as a statement about the range of parts, Bradbrook's division
+predicts a small repertoire: two kinds of women's part against many kinds of men's. Belsey's
+claim concerns the single part. A woman who speaks
 from several incompatible positions should stand between clusters, or change place from scene
 to scene. The project's survey of criticism (proposition 13) draws a further prediction from
 Musgrave, which her thesis does not state in these words: if all stage rhetoric was written and
@@ -1005,8 +1014,9 @@ This part of the result rests on checks added after the first results.</li>
 a limit on the number of boys an adult company had, and it was not fixed in advance.</li>
 <li><b>For users of the site.</b> On the Map and the cluster pages women's parts appear in few
 clusters. This should not be read as a small repertoire. The same caution applies to any small
-group of parts: a group that is a small share of the corpus will fill few of the site's
-clusters, and will look more alike in the play-adjusted space than a large group does.</li>
+group of parts that differs from the rest: it will fill few of the site's clusters, and its
+members will look more alike in the play-adjusted space than those of a large group, whether
+or not its range is small.</li>
 <li><b>The tags.</b> About {pct(CHECK['wrong'] / CHECK['n'], 1)} of the tags are wrong, and
 tagged men are a selected group. The comparison with all other parts gives the same answers,
 except that the spread of women's parts is a few per cent lower.</li>
