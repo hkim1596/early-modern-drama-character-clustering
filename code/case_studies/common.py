@@ -359,6 +359,22 @@ def is_boy_company(family) -> bool:
     return isinstance(family, str) and "Children" in family
 
 
+def author_gap() -> int:
+    """Plays with clustered characters whose author field holds a number in place of a name,
+    so that the site's author field is empty for them. Heejin decided on 2026-12-08 to leave
+    the metadata as it is (PROVENANCE_LOG Entry 019); studies that group plays by author
+    say on the page how they treat these plays."""
+    t = load()[0]
+    return int(t[t.clustered & t.authors_display.astype(str).str.fullmatch(r"\d+(\.0)?")].TCP.nunique())
+
+
+def author_gap_note(effect="They count for no author in this study.") -> str:
+    return (f"{author_gap()} plays with clustered characters have a number in place of the "
+            "author's name in the site's metadata (plays by Ford, Marston, Nabbes, Chapman, "
+            f"Shirley and Middleton, and <i>Gorboduc</i>). {effect} The metadata are left as "
+            "they stand (PROVENANCE_LOG Entry 019).")
+
+
 # ----------------------------------------------------------------------
 # Small statistics
 # ----------------------------------------------------------------------
@@ -550,11 +566,14 @@ def interval_svg(labels, values, lo, hi, w=640, row_h=18, fmt="{:.3f}", ref=None
         y = 8 + i * row_h + row_h / 2
         cls = "m1" if i in marks else "pt"
         wt = " font-weight='600'" if i in marks else ""
+        tx = sx(h_) + 6
+        if ref is not None and tx - 3 <= sx(ref) <= tx + _tw(fmt.format(v), 10) + 2:
+            tx = sx(ref) + 5          # keep the value clear of the reference line
         p.append(f"<text x='{left - 8}' y='{y + 3.8:.1f}' font-size='11' text-anchor='end'{wt}>{esc(lab)}</text>"
                  f"<line x1='{sx(l_):.1f}' x2='{sx(h_):.1f}' y1='{y:.1f}' y2='{y:.1f}' class='ci'/>"
                  f"<circle cx='{sx(v):.1f}' cy='{y:.1f}' r='4' class='{cls} ring'>"
                  f"<title>{esc(lab)}: {fmt.format(v)} ({fmt.format(l_)} to {fmt.format(h_)})</title></circle>"
-                 f"<text x='{sx(h_) + 6:.1f}' y='{y + 3.5:.1f}' font-size='10' class='faint halo'>"
+                 f"<text x='{tx:.1f}' y='{y + 3.5:.1f}' font-size='10' class='faint halo'>"
                  f"{fmt.format(v)}</text>")
     p.append("</svg>")
     return "".join(p)

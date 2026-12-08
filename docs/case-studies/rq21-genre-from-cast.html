@@ -1,7 +1,7 @@
 <!doctype html><html lang='en'><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RQ21 · Can a play&#x27;s genre be read from its cast? · Character Clustering</title>
-<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.4.1, 2026-12-08">v1.4.1</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ21</nav><h1>Can a play&#x27;s genre be read from its cast?</h1><p class='lede'>Case study · research question RQ21 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq21_genre_from_cast.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.5.0, 2026-12-08">v1.5.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ21</nav><h1>Can a play&#x27;s genre be read from its cast?</h1><p class='lede'>Case study · research question RQ21 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq21_genre_from_cast.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
 <div class="finding"><b>Finding.</b> Yes, in part. One character's cluster says almost nothing
 about the genre of its play (46% correct against 44% for always guessing
 comedy). The mix of clusters in a play's cast says much more: 55% correct over
@@ -11,7 +11,7 @@ are told apart with an area under the curve of 0.82. The result holds for other
 cluster solutions. But the way a play as a whole is written predicts its genre much better
 (77% correct; comedy against tragedy 0.96). Genre is partly a
 property of who is in the cast and mostly a property of the play's language. Histories are
-mostly taken for tragedies, and tragicomedies for comedies.</div>
+most often taken for tragedies, and tragicomedies for comedies.</div>
 
 <h2>1. Question and claim</h2>
 <p><b>RQ21 (status OPEN):</b> "Characters individually carry almost no genre signal (NMI
@@ -42,21 +42,25 @@ record the general manner of the play. Test 4 measures that general manner separ
 the vectors before the play's average was removed.</p>
 
 <h2>4. Results <span class='status s-new'>new count</span></h2>
-<table><tr><th>Predictor</th><th>Correct</th><th>Balanced accuracy</th></tr><tr><td>Always guess the commonest genre (Comedy)</td><td class='num'>45%</td><td class='num'>20%</td></tr><tr><td>One character's cluster (test 1, by character)</td><td class='num'>46%</td><td class='num'>23%</td></tr><tr><td>The cast: shares of the 25 clusters (test 2)</td><td class='num'>55%</td><td class='num'>40%</td></tr><tr><td>The cast, genre labels shuffled among plays</td><td class='num'>38%</td><td class='num'>20%</td></tr><tr><td>How the play as a whole is written: 25 components (test 4)</td><td class='num'>77%</td><td class='num'>66%</td></tr></table>
-<p class="muted">Stratified 10-fold cross-validation, repeated 20 times; a multinomial
-logistic regression in each case. Balanced accuracy is the mean of the five per-genre
+<table><tr><th>What is guessed, and from what</th><th>Correct</th><th>Balanced accuracy</th></tr><tr><td>Each character: always guess comedy</td><td class='num'>44%</td><td class='num'>20%</td></tr><tr><td>Each character: its own cluster alone (test 1)</td><td class='num'>46%</td><td class='num'>23%</td></tr><tr><td>Each play: always guess comedy</td><td class='num'>45%</td><td class='num'>20%</td></tr><tr><td>Each play: the cast, as shares of the 25 clusters (test 2)</td><td class='num'>55%</td><td class='num'>40%</td></tr><tr><td>Each play: the cast, with genre labels shuffled among plays</td><td class='num'>38%</td><td class='num'>20%</td></tr><tr><td>Each play: how the play as a whole is written, 25 components (test 4)</td><td class='num'>77%</td><td class='num'>66%</td></tr><tr><td>Each play: the cast and the whole-play components together</td><td class='num'>70%</td><td class='num'>59%</td></tr></table>
+<p class="muted">The first two rows count characters (5,022); the others count plays
+(323). Each result should be read against the "always guess comedy" row for the same
+unit. Stratified 10-fold cross-validation, repeated 20 times; a multinomial
+logistic regression in each play-level case. Balanced accuracy is the mean of the five per-genre
 recalls, so always guessing one genre scores 20%. With labels shuffled 500 times, the
 highest 5% of balanced accuracies begin at 24%. Comedy against
 tragedy only (240 plays): area under the curve 0.82 from the cast,
 0.96 from the play as a whole. Putting the two predictors together does not
-improve on the second alone (70% correct).</p>
+improve on the second alone.</p>
 <h3>Which genres are confused</h3>
 <table><tr><th>True genre</th><th>Guessed Comedy</th><th>Guessed Tragedy</th><th>Guessed History</th><th>Guessed Tragicomedy</th><th>Guessed Moral</th><th>Plays</th></tr><tr><td>Comedy</td><td class='num'>73%</td><td class='num'>14%</td><td class='num'>2%</td><td class='num'>6%</td><td class='num'>5%</td><td class='num'>146</td></tr><tr><td>Tragedy</td><td class='num'>26%</td><td class='num'>58%</td><td class='num'>11%</td><td class='num'>3%</td><td class='num'>1%</td><td class='num'>94</td></tr><tr><td>History</td><td class='num'>27%</td><td class='num'>44%</td><td class='num'>26%</td><td class='num'>0%</td><td class='num'>3%</td><td class='num'>32</td></tr><tr><td>Tragicomedy</td><td class='num'>69%</td><td class='num'>24%</td><td class='num'>0%</td><td class='num'>6%</td><td class='num'>1%</td><td class='num'>28</td></tr><tr><td>Moral</td><td class='num'>48%</td><td class='num'>15%</td><td class='num'>2%</td><td class='num'>0%</td><td class='num'>35%</td><td class='num'>23</td></tr></table>
 <p>Tragicomedies are guessed as comedies 69% of the time and as tragedies
 24%; they are recognised as tragicomedies 6% of the
-time. Histories are guessed as tragedies 44% of the time. By the kinds of
-speaker in the cast, a tragicomedy looks like a comedy, and a history like a tragedy (see
-<a href="rq22-tragicomic-blends.html">RQ22</a>).</p>
+time. Histories are guessed as tragedies 44% of the time, as comedies
+27% and as histories 26%. By its cast profile a
+tragicomedy is most often taken for a comedy, and a history for a tragedy.
+<a href="rq22-tragicomic-blends.html">RQ22</a> measures where tragicomedy stands between comedy
+and tragedy.</p>
 <h3>Which clusters differ between comedy and tragedy</h3>
 <p>Each bar is the cluster's mean share of a tragedy's cast minus its mean share of a comedy's
 cast, in percentage points. Coloured bars pass correction over the 25 clusters.</p>

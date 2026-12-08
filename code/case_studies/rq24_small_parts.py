@@ -616,8 +616,26 @@ def main():
 
     CH = R["chk_date"]
     rho = lambda x: sgn(x[0], 2)
+    hist_n = pl[pl.genre_class == "History"].n_small.mean()
+    com_n = pl[pl.genre_class == "Comedy"].n_small.mean()
+
     body = f"""
-<h2>1. Question</h2>
+<div class="finding"><b>Finding.</b> The first claim holds for about half of the layer, and
+the second holds for genre. The parts under 150 words are {pct(n_small / n_parts)} of all
+speaking parts and speak {pct(w_share, 1)} of the words. {pct(fn_small)} of them have a
+function name (Servant, 1 Gentleman); the others have names of their own. The size of the
+layer depends most on genre: a history has {hist_n:.1f} small parts on average and a comedy
+{com_n:.1f}, and the genre classes also differ among plays of the same decade
+(p {pf(GT['n_small']['p_dec'])}). The number of small parts in a play falls after the 1590s,
+from {d90.n_small.mean():.1f} to {d30.n_small.mean():.1f} in the 1630s, as casts get smaller;
+with genre and play length allowed for, their share of the cast has no trend with date. Plays
+for the boy companies have fewer small parts than plays for the adult companies of the same
+decade and genre class ({R['company']['n_small']['a']:.1f} against
+{R['company']['n_small']['b']:.1f}; p {pf(R['company_g']['n_small']['p'])}). The comparison of
+playhouses rests on {n_venue} plays. The cluster nearest to a short part follows the part's
+length, so the clusters are not evidence about what these parts do.</div>
+
+<h2>1. Question and claim</h2>
 <p><b>RQ24 (status OPEN):</b> "The 2,299 roles under 150 words (median 79) as a layer of pure
 dramatic function: does the size and composition of the functionary economy change with
 playhouse, genre, or decade?"</p>

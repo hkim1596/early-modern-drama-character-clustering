@@ -228,8 +228,11 @@ def main():
     best = np.unravel_index(np.argmin(p), p.shape)          # the strongest single pairing
     b_author, b_k = AU[best[0]], int(best[1])
     Bs = B.sort_values("effn")
-    fig_breadth = C.bars_svg([short(a) for a in Bs.author], list(Bs.effn), fmt="{:.1f}", ref=ref[0],
-                             ref_label=f"random samples of {SAMPLE} characters: {ref[0]:.1f}")
+    b_lab = [short(a) for a in Bs.author] + [f"Random samples (95% range)"]
+    b_val = list(Bs.effn) + [ref[0]]
+    fig_breadth = C.interval_svg(b_lab, b_val, list(Bs.effn) + [ref[1]], list(Bs.effn) + [ref[2]],
+                                 fmt="{:.1f}", marks={len(b_lab) - 1}, left=190,
+                                 xlab=f"effective number of clusters in a sample of {SAMPLE} characters")
     fig_same = C.bars_svg([short(a) for a in PA.author], list(PA["diff"]), fmt="{:+.4f}", ref=0.0,
                           ref_label="same as plays by other authors")
     top_rows = []
@@ -295,8 +298,9 @@ share characters. The {len(AU)} authors with {MIN_CHARS} or more credited charac
 studied.</p>
 <p class="muted">{n_num} plays with clustered characters have a number in place of the author's
 name in the metadata (plays by Ford, Marston, Nabbes, Chapman, Shirley, Middleton, and
-<i>Gorboduc</i>). They are left out here. This is an open metadata item (PROVENANCE_LOG
-section 7, item 3). Ford and Nabbes would enter the list of authors if it were resolved.</p>
+<i>Gorboduc</i>). They are left out here. The metadata are left as they stand (PROVENANCE_LOG
+Entry 019). Ford and Nabbes would enter the list of authors if these plays carried their
+names.</p>
 
 <h2>4. Results {tag('new')}</h2>
 <h3>Author and cluster overall</h3>
@@ -327,7 +331,8 @@ characters (25 if the sample were spread evenly, 1 if all fell in one cluster). 
 {SAMPLE} from all named-author characters give {ref[0]:.1f} (95% of samples between {ref[1]:.1f}
 and {ref[2]:.1f}).</p>
 <div class="fig">{fig_breadth}</div>
-<p>Every author lies inside the range of random samples. The narrowest are {low3}.</p>
+<p>Every author lies inside the range of random samples, which is the last row of the figure.
+The narrowest are {low3}.</p>
 <h3>Without clusters</h3>
 <p>For pairs of plays dated within 10 years of each other, the mean cosine similarity between
 the characters of two plays by the same author is {obs5:+.4f} higher than between two plays by
@@ -377,7 +382,7 @@ Rowley. Dividing such plays by scene would need attributions that the corpus doe
 hold.</li>
 <li><b>Genre.</b> An author who wrote mainly comedy will have more comic types. The tests do
 not separate an author's choice of genre from his handling of character within a genre.</li>
-<li><b>Missing authors.</b> {n_num} plays are left out (part 3).</li>
+<li><b>Plays with no author name.</b> {n_num} plays are left out (part 3).</li>
 </ul>
 
 <h2>9. Strength of the case</h2>
@@ -387,8 +392,8 @@ not separate an author's choice of genre from his handling of character within a
     ("Independent of the cluster solution", "Yes for the test on play pairs"),
     ("Unit of analysis", "The play, not the character"),
     ("Engages named criticism", "Yes: Bloom, quoted with page"),
-    ("Metadata coverage", f"{len(N):,} of {int(t.clustered.sum()):,} clustered characters have a named author; {n_num} plays await an author fill"),
-], ("promising", "The answer is clear: authors have weak signatures and broad portfolios, and the register's older lifts should not be cited. Before publication it needs the missing authors and a treatment of co-written plays."))}
+    ("Metadata coverage", f"{len(N):,} of {int(t.clustered.sum()):,} clustered characters have a named author; {n_num} plays have a number in place of the name and are left out"),
+], ("promising", "The answer is clear: authors have weak signatures and broad portfolios, and the register's older lifts should not be cited. For print it would need the plays that carry no author name and a treatment of co-written plays."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

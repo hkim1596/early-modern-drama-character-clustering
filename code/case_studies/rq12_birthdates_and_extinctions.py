@@ -117,6 +117,9 @@ diversity. <b>Counts for it:</b> clusters confined to periods, and entropy that 
 <li><b>Cluster pages</b>: the decade strip on each page shows the cluster's share of dated
 members against the corpus.</li>
 <li><b>Interactive map</b>: the decade filter.</li>
+<li>The strip and the Map's decades go by the catalogued year, which is largely the year of
+printing (see <a href="../methods.html">Methods</a>). This study dates a play by its first
+performance where the catalogue records one, and Part 4 gives the results under both rules.</li>
 <li>This study adds the test, the two dating rules and the diversity measure.</li>
 </ol>
 

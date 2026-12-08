@@ -292,7 +292,8 @@ def main():
                                ref_label=f"any two characters from different plays: {mean_pair:.4f}",
                                marks={int(RGs.index[RGs.author == SH][0])})
     ISs = IS.sort_values("mean", ascending=False).reset_index(drop=True)
-    fig_iso = C.bars_svg([short(a) for a in ISs.author], list(ISs["mean"]), fmt="{:+.2f}", ref=0.0,
+    fig_iso = C.bars_svg([short(a) for a in ISs.author], [round(float(v), 2) + 0.0 for v in ISs["mean"]],
+                         fmt="{:+.2f}", ref=0.0,
                          ref_label="mean of all named-author characters",
                          marks={int(ISs.index[ISs.author == SH][0])})
     sh_rg = RG[RG.author == SH].iloc[0]
@@ -350,6 +351,7 @@ comparisons across authors: range, and distance from other authors' characters.<
 Shakespeare is credited with {int(sh_rg.plays)} plays and {int(sh_rg.chars)} characters;
 <i>Edward III</i> and <i>Arden of Faversham</i>, where the catalogue marks his part as
 uncertain, are not counted as his.</p>
+<p class="muted">{C.author_gap_note("As in RQ17, they count for no author here, so Ford and Nabbes are not among the authors compared.")}</p>
 <p class="muted">Seven Shakespeare texts have no genre in the metadata ({", ".join(no_genre_sh)}).
 They are left out of the genre-matched comparison of range and kept in every other test.</p>
 

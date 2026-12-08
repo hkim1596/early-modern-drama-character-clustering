@@ -111,7 +111,10 @@ no-development view predicts no break beyond chance.</p>
 
 <h2>2. Route through the site</h2>
 <ol class="route">
-<li><b>Interactive map</b>: filter by decade to see the space fill.</li>
+<li><b>Interactive map</b>: filter by decade to see the space fill. The Map's decades go by
+the catalogued year, which is largely the year of printing (see
+<a href="../methods.html">Methods</a>); this study dates a play by its first performance where
+the catalogue records one.</li>
 <li><b>Character pages</b>: typicality (whose complement is the atypicality used here).</li>
 <li>This study adds the novelty measure and the change-point test.</li>
 </ol>

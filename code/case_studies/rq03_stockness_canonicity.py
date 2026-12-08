@@ -126,6 +126,7 @@ joined to the table (available for {len(L):,} of 494 leading parts). The authors
 three named in the criticism below plus the five others with the most clustered characters;
 a play counts for an author when the author is credited alone or with others. The nine
 named characters are those listed in the register before this study.</p>
+<p class="muted">{C.author_gap_note("They count for no author in this study; three of them are by Middleton or Shirley, who are among the eight authors compared.")}</p>
 
 <h2>4. Results {tag('new')}</h2>
 {table(["Test", "Result"], [

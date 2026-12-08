@@ -287,9 +287,11 @@ improve on the second alone.</p>
 {table(["True genre"] + [f"Guessed {c}" for c in classes] + ["Plays"], conf_rows, num=tuple(range(1, len(classes) + 2)))}
 <p>Tragicomedies are guessed as comedies {tc_row['Comedy']:.0%} of the time and as tragedies
 {tc_row['Tragedy']:.0%}; they are recognised as tragicomedies {tc_row['Tragicomedy']:.0%} of the
-time. Histories are guessed as tragedies {hi_row['Tragedy']:.0%} of the time. By the kinds of
-speaker in the cast, a tragicomedy looks like a comedy, and a history like a tragedy (see
-<a href="rq22-tragicomic-blends.html">RQ22</a>).</p>
+time. Histories are guessed as tragedies {hi_row['Tragedy']:.0%} of the time, as comedies
+{hi_row['Comedy']:.0%} and as histories {hi_row['History']:.0%}. By its cast profile a
+tragicomedy is most often taken for a comedy, and a history for a tragedy.
+<a href="rq22-tragicomic-blends.html">RQ22</a> measures where tragicomedy stands between comedy
+and tragedy.</p>
 <h3>Which clusters differ between comedy and tragedy</h3>
 <p>Each bar is the cluster's mean share of a tragedy's cast minus its mean share of a comedy's
 cast, in percentage points. Coloured bars pass correction over the 25 clusters.</p>

@@ -690,8 +690,10 @@ expected a neighbour belongs to the character's own genre (p in brackets, labels
 among plays of a decade {N_SHUF:,} times).</p>
 {table(["Space and neighbours counted", "Comedy", "Tragicomedy", "Tragedy"], nb_rows, num=(1, 2, 3))}
 <p class="muted">The "other authors" rows were added after the first results. They leave out
-neighbours from plays that share an author with the character's play; {no_author} of the
-{len(pg)} plays have no author name and are treated as sharing none. A tragicomedy character
+neighbours from plays that share an author with the character's play. Authors are read from
+the site's author field, or from the catalogue's author column where that field is empty;
+{no_author} of the {len(pg)} plays have no author name in either and are treated as sharing
+none. A tragicomedy character
 has tragicomedy neighbours more often than chance, about as much as a tragedy character has
 tragedy neighbours. This rules out the reading that tragicomic characters are comedy
 characters and tragedy characters under another label. It does not separate a blend from a
