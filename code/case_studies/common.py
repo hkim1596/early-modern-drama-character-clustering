@@ -398,6 +398,60 @@ def perm_p(observed: float, null: np.ndarray, greater=True) -> float:
     return (k + 1) / (len(null) + 1)
 
 
+def two_sided_p(observed: float, null: np.ndarray) -> float:
+    """Two-sided p on the distance from the mean of the null distribution (a
+    null drawn inside strata is not centred on zero)."""
+    null = np.asarray(null, float)
+    mu = null.mean()
+    return float(((np.abs(null - mu) >= abs(observed - mu)).sum() + 1) / (len(null) + 1))
+
+
+def auc(pos, neg) -> float:
+    """Area under the curve: the chance that a value drawn from pos is larger
+    than a value drawn from neg (ties count half)."""
+    from scipy.stats import rankdata
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    r = rankdata(np.concatenate([pos, neg]))
+    return float((r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+
+def axis_scores(X, pos, neg, plays, folds=10, seed=42, exclude=None):
+    """Scores on the direction from the mean of the neg rows to the mean of the
+    pos rows, for every row of X, cross-fitted by play: the plays are divided
+    into `folds` groups, and the rows of one group are scored on a direction
+    built from the other groups only. Rows in `exclude` (a boolean mask) never
+    help to build a direction; they are scored like any other row. The score is
+    the plain projection on the unit direction."""
+    X = np.asarray(X)
+    pos, neg = np.asarray(pos, bool), np.asarray(neg, bool)
+    plays = np.asarray(plays)
+    ex = np.zeros(len(X), bool) if exclude is None else np.asarray(exclude, bool)
+    uniq = np.unique(plays)
+    rng = np.random.default_rng(seed)
+    fold_of = dict(zip(uniq, rng.permutation(len(uniq)) % folds))
+    f = np.array([fold_of[p] for p in plays])
+    out = np.full(len(X), np.nan)
+    for k in range(folds):
+        tr = (f != k) & ~ex
+        d = X[tr & pos].mean(0) - X[tr & neg].mean(0)
+        out[f == k] = X[f == k] @ (d / np.linalg.norm(d))
+    return out
+
+
+def refits(t, sp, seeds=(1, 2, 3, 4, 5)):
+    """The five refits used in RQ1: k-means with k=25 and n_init=10 on the
+    clustered characters in the play-adjusted space, one per seed. Returns an
+    array [len(seeds), number of clustered characters] of cluster labels, in
+    the row order of t[t.clustered]."""
+    key = ("refits", tuple(seeds))
+    if key not in _CACHE:
+        from sklearn.cluster import KMeans
+        X = sp["adj"][t.clustered.values]
+        _CACHE[key] = np.vstack([KMeans(n_clusters=25, n_init=10, random_state=s).fit_predict(X)
+                                 for s in seeds])
+    return _CACHE[key]
+
+
 # ----------------------------------------------------------------------
 # HTML helpers
 # ----------------------------------------------------------------------
