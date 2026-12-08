@@ -91,6 +91,64 @@ Rating rule (fixed in advance)
   this script runs test 4 and the rating is decided then, by the size of the
   two rises.
 
+Details settled when the tests were written (2026-12-08)
+  Test 1. The first counts were seen before these details were settled.
+    * Words. A word is a run of letters, and an apostrophe or a hyphen between
+      letters does not end it; a final 's is taken off ("Caesar's" counts
+      under "caesar"). A first count that cut words at apostrophes was
+      dominated by the letter s of "what's".
+    * Guard lists in 1b. A form is left out if it, or its part before a first
+      apostrophe or hyphen, is in the guard lists ("I'll" is the pronoun I).
+    * "Other" in 1b. In a play, a name-like form is counted under 1b unless
+      it is one of that play's own name words (1a).
+    * The long s. 817 of the 22,835 name words that stage 02 collects contain
+      the long s of the old speech prefixes ("Horeſtes"), which the
+      modern-spelling text does not use. Rule 1a is run with the name words
+      exactly as collected. A second count reads the long s as s and drops
+      the words that then fall in the guard lists ("maſter"). The second
+      count is not fixed in advance.
+    * Parts. Test 1 counts all 9,638 parts of the table (557 texts), which
+      is the text that stage 02 masked. "Shakespeare's parts" are the parts
+      of texts whose author field names him without a mark of doubt.
+  Tests 2 and 3. Settled before either was run in any form.
+    * Parts: the 6,466 clustered parts. The nearest part is the part with
+      the highest cosine among the other 6,465.
+    * Baseline: scikit-learn's TfidfVectorizer over the 5,000 most frequent
+      word forms (runs of letters, lower case) of the embedded text of
+      these parts, with its default weights.
+    * Shakespeare's plays: the 38 texts with clustered parts whose author
+      field names him without a mark of doubt. Two texts credited to him
+      with "(?)" count among the others.
+    * Decade: the decade of first performance used by the other case
+      studies (t.yg). Texts without one form a group of their own.
+    * Test 3 takes the rate over the embedded text of a play's clustered
+      parts, because test 2 is about those parts. The rate is 1a (all
+      occurrences left, name words as collected) plus 1b.
+  Test 4. Settled before any control vector existed.
+    * The matched part comes from a text whose author field does not
+      contain the name Shakespeare at all. Parts are taken in the order of
+      the table; a part without a free candidate stays unmatched.
+    * The sample is written to docs/case-studies/rq32_control_sample.csv,
+      and rq32_control_embed.py reads it, so that both scripts use the
+      same parts.
+    * Rating once the control has been run: "promising" if the check of
+      the control passes, whatever the two rises are, because recognition
+      that does not depend on names stays untested; "not yet testable" if
+      the check fails. "Strong" is not open to this study as designed.
+
+Added after the results were seen (marked on the page; not fixed in advance)
+  a. A reading of the 30 most frequent survivors of 1b (personal name,
+     title, common noun with a capital, error of the modern-spelling text
+     and so on), made by reading the places where they occur, with the
+     count of each form in the original-spelling text beside it.
+  b. Words that the modern-spelling text puts in the place of another word
+     ("Wertenberg" for "wert", "Actium" for "action"), counted in the
+     original-spelling and the modern-spelling tables.
+  c. Test 3 again with the capitalised occurrences only, and without the
+     forms of the 30 that were read as not names.
+  d. Six example parts (the examples of RQ30 and RQ31): what is masked in
+     each and which name-like words are left.
+
 Usage:  python code/case_studies/rq32_canon_leakage.py
 """
 from __future__ import annotations
