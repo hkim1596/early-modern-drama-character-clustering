@@ -1252,7 +1252,14 @@ def main():
     for lab, v in ob.items():
         rows_base.append([esc(lab.capitalize()), f"{v['features']:,}", pct(v["signal"], 1), sg(v["chunked"]["obs"]), pv(v["chunked"]["p"]), sg(v["whole"]["obs"]), pv(v["whole"]["p"])])
     base_obs = [tc["obs"]] + [v["chunked"]["obs"] for v in ob.values()]
-    assert all(v["chunked"]["p"] < 0.05 for v in ob.values()) and 0.065 < min(base_obs) < 0.075 and 0.115 < max(base_obs) < 0.125
+    assert 0.065 < min(base_obs) < 0.075 and 0.115 < max(base_obs) < 0.125
+    # The label is shuffled among plays of the same decade. When the catalogue records of 23 texts were corrected
+    # (PROVENANCE_LOG Entry 022) seven texts were given a decade and two another one, so the shuffles are other
+    # shuffles. Two p that were just under 0.05 (0.047 and 0.048) are now just over it.
+    at_line = {lab: v["chunked"]["p"] for lab, v in ob.items() if v["chunked"]["p"] >= 0.05}
+    assert list(at_line) == ["every word form found in two parts or more", "the 20,000 most frequent word forms"]
+    assert [pv(x) for x in at_line.values()] == ["0.055", "0.051"] and tc["p"] < 0.01
+    assert all(v["chunked"]["p"] < 0.01 for lab, v in ob.items() if lab not in at_line)
     whole_clear = [lab for lab, v in ob.items() if v["whole"]["p"] < 0.05]
     assert whole_clear == ["the 5,000 most frequent, counts damped (1 + log of the count)"]
     damped = ob[whole_clear[0]]
@@ -1356,6 +1363,8 @@ def main():
     # ---------------- the texts with a wrong catalogue record (the check made for RQ31)
     wrong = set(rec[rec.kind.isin(["record of another work", "catalogue number of another entry", "role list does not fit the speakers"])].text)
     assert len(wrong) == 24 and not any(SHAKESPEARE in C.author_names(a) for a in t[t.TCP.isin(wrong)].author)
+    n_done = len(wrong & set(rec[rec.status.str.startswith("corrected")].text))
+    assert n_done == 16
     published("rq31-representing-character", "texts whose catalogue record is wrong in some part")
 
     # ---------------- test 4
@@ -1439,6 +1448,16 @@ are kept as 16-bit numbers; rounding the stored vectors in that way changes the 
     trial_note = ("<p><b>Trial page.</b> The control vectors used on this page are made up, to try the code of test 4. "
                   "This page is not part of the site.</p>") if trial else ""
     finding_control = control_line if c else "The script for that run is written; it takes about eleven minutes on the project's server."
+    # Corrected catalogue records (Entry 022). Figures "before" are those of the page published in version 1.7.0.
+    assert (pv(tc["p"]), pv(tw["p"])) == ("0.0025", "0.17")
+    records_note = C.records_note(
+        "The masking and the count of names left (test 1) do not use the catalogue and are the same. Test 2 shuffles the "
+        "Shakespeare label among plays of the same decade. The correction gave seven texts a decade and two another one, "
+        "so every p of test 2 now comes from other shuffles; the differences that are tested do not depend on the decade "
+        f"and are the same. The p of the test as fixed is {pv(tc['p'])} in the site's unadjusted vectors (0.005 before) and "
+        f"{pv(tw['p'])} in the whole-part vectors (0.20 before). One statement no longer holds. With other baselines of word "
+        "counts the page said that p was below 0.05 in every row; in two of the five rows it is now "
+        f"{' and '.join(pv(x) for x in at_line.values())} (0.047 and 0.048 before). The rating is unchanged: not yet testable.")
     body = f"""
 {trial_note}<div class="finding"><b>Finding.</b> The register's question cannot be settled from the stored data. The direct
 test embeds every part twice, once with the names masked and once with the names left in. That needs one run of
@@ -1458,6 +1477,7 @@ of Venice</i> are two of his three plays with the smallest excess. (3) Plays wit
 larger excess. The site's own space is play-adjusted, and the adjustment removes most of what the parts of a play
 share: the nearest part is of the same play for {pct(op['chunked'])} of parts before it and {pct(op['adjusted'])}
 after it.</div>
+{records_note}
 
 <h2>1. Question and claim</h2>
 <p>RQ32 (status OPEN): {q(REGISTER)}</p>
@@ -1737,7 +1757,10 @@ counts, above their mean ({grp['words'][0]:.2f}). The {int((shp & folio).sum())}
 <h3>Other baselines and another shuffle {nf}</h3>
 {table(["Baseline of word counts", "Word forms", "Its play signal, all parts", "Difference of the excess, site's unadjusted vectors", "p", "Whole-part vectors", "p"], rows_base, num=tuple(range(1, 7)))}
 <p>The size of the difference depends on what the baseline holds: from {min(base_obs):.2f} to {max(base_obs):.2f}
-in the site's unadjusted vectors, with p below 0.05 in every row. In the whole-part vectors it is clear of chance
+in the site's unadjusted vectors. Its p is below 0.01 in three rows of five. In the two rows with the longest
+lists of word forms it is {" and ".join(pv(x) for x in at_line.values())}, at the line of 0.05; these two were 0.047
+and 0.048 when the page was first published, and {N_SHUF:,} shuffles cannot tell such figures apart (see the note
+at the top of the page). In the whole-part vectors it is clear of chance
 in one row of five, the baseline with damped counts, and that baseline finds the own play more often than the
 vectors do ({pct(damped['signal'])} of parts). With the Shakespeare label shuffled among plays of the same decade and about
 the same number of parts (his plays have {mean_parts[0]:.1f} clustered parts on average, the others
@@ -1836,7 +1859,8 @@ from the rest of its play (the prince as distinct from the play <i>Hamlet</i>). 
 every vector, and a masked <i>action</i> is a loss of a word that matters in a play.</p>
 <p><b>Wrong catalogue records.</b> The check of the texts made for <a href="rq31-representing-character.html">RQ31</a>
 (<a href="record_check.csv">record_check.csv</a>) found {len(wrong)} texts whose catalogue record is wrong in some
-part. The masking does not use the catalogue: the names of speakers come from the text's own speech prefixes.
+part. {n_done} of them carried the record of another work and were given their own on 8 December 2026 (PROVENANCE_LOG
+Entry 022). The masking does not use the catalogue: the names of speakers come from the text's own speech prefixes.
 Test 2 uses the author and the decade of a play. None of the {len(wrong)} texts is credited to Shakespeare. The
 same check found pairs of texts that print the same speeches. Only one pair is in the comparison of test 2, the
 two versions of <i>Every Man in His Humour</i>; without those two texts the difference is

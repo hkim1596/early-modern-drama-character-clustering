@@ -285,6 +285,10 @@ def main() -> None:
             print(f"⚠ {name}: missing {path.name} — run 04 first")
             continue
         df = pd.read_csv(path, low_memory=False)
+        # catalogue records of 23 texts, corrected on loading (PROVENANCE_LOG Entry 022)
+        from utils import apply_record_corrections
+        df = apply_record_corrections(
+            df, config.DATA_DIR / "catalogue_record_corrections.json")
         from utils import derive_display_columns
         df = derive_display_columns(
             df, fills_path=config.DATA_DIR / "manual_metadata_fills.json")

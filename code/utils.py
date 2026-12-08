@@ -37,6 +37,59 @@ def clean_speech_text(s: str) -> str:
     return s.strip()
 
 
+def apply_record_corrections(df, path):
+    """Give the 23 texts of data/catalogue_record_corrections.json their own catalogue
+    record (PROVENANCE_LOG Entry 022; approved by Heejin 2026-12-08).
+
+    Stage 02 joined each catalogue entry to a text by the text id of the hand-made match
+    file, which names the wrong item of a collected volume for 17 entries. So 16 texts
+    carried the record of another work and 7 had none. The file holds, for each of the 23
+    texts, the values of its own row in the DEEP file (built by
+    build_record_corrections.py, which types no value by hand).
+
+    Call this directly after reading a cluster_xy_table__*.csv, before any column is
+    used. For every row of a listed text, each metadata column of the table that the
+    frame has is replaced: by the value in the file, or by an empty cell if the file has
+    none. Nothing else in the frame is touched; texts not in the file are left as they
+    are. Applying it twice gives the same frame. Source files are never modified; vectors
+    and clusters do not use these columns.
+
+    Returns the same frame.
+    """
+    import pandas as pd
+
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found: the corrected catalogue records cannot be applied "
+                                f"(build it with code/build_record_corrections.py)")
+    if "TCP" not in df.columns:
+        return df
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    records = {k: v["record"] for k, v in doc["corrections"].items()}
+    tcp = df["TCP"].astype(str)
+    rows = tcp.isin(records)
+    if not rows.any():
+        return df
+    keys = tcp[rows].tolist()
+
+    def empty(v):
+        return v is None or (isinstance(v, float) and v != v)
+
+    for c in doc["columns"]:
+        if c == "TCP" or c not in df.columns:
+            continue
+        vals = [records[k].get(c) for k in keys]
+        if pd.api.types.is_numeric_dtype(df[c]):
+            try:
+                df.loc[rows, c] = [float("nan") if empty(v) else float(v) for v in vals]
+                continue
+            except (TypeError, ValueError):           # text in a number column: keep the text
+                df[c] = df[c].astype(object)
+        df.loc[rows, c] = [float("nan") if empty(v) else (v if isinstance(v, str) else str(v)) for v in vals]
+    return df
+
+
 def derive_display_columns(df, fills_path=None):
     """Add the flat display columns stages 06/07 expect (author, genre,
     company, play_type, Date_Decade) on top of the raw master-table schema.

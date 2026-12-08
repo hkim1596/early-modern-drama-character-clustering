@@ -5,7 +5,7 @@
 <title>Methods &amp; labels · Character Clustering</title>
 <link rel="stylesheet" href="site.css">
 </head><body>
-<header class="masthead"><div class="in"><a class="brand" href="index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.7.0, 2026-12-08">v1.7.0</span><nav><a href="interactive_clusters__archetype.html">Map</a><a href="cluster_evidence.html">Clusters</a><a href="case-studies/index.html">Case studies</a><a class="active" href="methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header>
+<header class="masthead"><div class="in"><a class="brand" href="index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.8.0, 2026-12-08">v1.8.0</span><nav><a href="interactive_clusters__archetype.html">Map</a><a href="cluster_evidence.html">Clusters</a><a href="case-studies/index.html">Case studies</a><a class="active" href="methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header>
 <div class="wrap methods">
 
 <nav class="crumbs">
@@ -57,16 +57,28 @@ protagonists are found at both ends of the scale
 
 <p><b>Three year bases.</b> (1) <em>Catalogued year</em> — the year in the DEEP/TCP
 catalogue record, largely the <em>print</em> year: used by the historical-profile strip
-and its badges, matching the published report (6,040 dated members,
-median 1611). (2) <em>Performance-first dating</em> — the first-performance
-year where the catalogue records one (5,911 of 6,040 dated members),
+and its badges (6,097 dated members, median 1611; the published report
+counted 6,040, before the catalogue records of 23 texts were corrected on 8 December 2026,
+as described below). (2) <em>Performance-first dating</em> — the first-performance
+year where the catalogue records one (5,968 of 6,097 dated members),
 else the catalogued year: used by the roster, its Year column and sort, the emergence
 line, prototype badges, index year-ranges and sparklines. Performance years run a median
 of ~3 years earlier than print years, sometimes decades. (3) <em>Display fills</em> —
-426 characters from metadata-bare collection items carry an
+369 characters from metadata-bare collection items carry an
 approved parent-volume print year as a last-resort display date (marked in the
 provenance log); these never enter the emergence computation. Character pages show the
 catalogued year and, where the catalogue records one, the first-performance year.</p>
+
+<p><b>Corrected catalogue records.</b> Twenty-three texts in three collected volumes (two
+volumes of Jonson's <i>Works</i> and Alexander's <i>Monarchic Tragedies</i>) had been joined
+to the wrong catalogue entry: 16 carried the title, date, genre, company, role list and plot
+of another work of the same volume, and 7 had no record. Since 8 December 2026 each carries
+its own record. The correction is a logged list
+(<code>data/catalogue_record_corrections.json</code>, PROVENANCE_LOG Entry 022) that is
+applied when the site and the case studies read the table; the source files are unchanged.
+The vectors, the set of clustered characters, the clusters and the Map did not change. The
+list of the 23 texts, with the record each had and the record it has now, is in
+<a href="case-studies/record_check.csv">record_check.csv</a>.</p>
 
 <p><b>First recorded / established by (emergence).</b> Computed per cluster on
 performance-first dating, for clusters with ≥20 dated members.

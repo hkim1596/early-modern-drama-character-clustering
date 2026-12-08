@@ -229,30 +229,41 @@ def main():
     # follow-up check a: novelty (backward only), 1590-1613
     D = T[T.yg.notna()]
     d_pos, d_year, d_tcp = D.pos.values, D.yg.values, D.TCP.values
-    W = N[(N.yg >= 1590) & (N.yg <= 1613)].copy()
-    nov = pd.Series(np.nan, index=W.index)
-    for tcp, g in W.groupby("TCP"):
-        mine = auth_sets[tcp]
-        ok = (d_year < g.yg.iloc[0]) & np.array([not (auth_sets[q] & mine) for q in d_tcp])
-        cand = d_pos[ok]
-        if len(cand) < 500:
-            continue
-        acc = np.zeros(len(g))
-        for _ in range(DRAWS):
-            sub = rng.choice(cand, 500, replace=False)
-            acc += 1 - np.sort(X[g.pos.values] @ X[sub].T, axis=1)[:, -KNN:].mean(1)
-        nov.loc[g.index] = acc / DRAWS
-    W["nov"] = nov
-    W = W[W.nov.notna()].copy()
-    Zn = np.column_stack([np.ones(len(W)), W.yg.values - 1600, (W.yg.values - 1600) ** 2,
-                          pd.get_dummies(W.gcl).astype(float).values[:, 1:], np.log(W.n_words.values)])
-    bn = np.linalg.lstsq(Zn, W.nov.values, rcond=None)[0]
-    W["nres"] = (W.nov.values - Zn @ bn) / W.nov.std()
-    pn = W.groupby("TCP").nres.mean()
-    sh_n = pd.Series({tcp: SH in auth_sets[tcp] for tcp in pn.index})
-    mwn = mannwhitneyu(pn[sh_n], pn[~sh_n])
-    d_nov = float(pn[sh_n].mean() - pn[~sh_n].mean())
-    W["npct"] = W.nres.rank(pct=True)
+    def novelty_run(rng_):
+        """Novelty of every part of 1590 to 1613, with the random samples of earlier parts drawn from rng_."""
+        W = N[(N.yg >= 1590) & (N.yg <= 1613)].copy()
+        nov = pd.Series(np.nan, index=W.index)
+        for tcp, g in W.groupby("TCP"):
+            mine = auth_sets[tcp]
+            ok = (d_year < g.yg.iloc[0]) & np.array([not (auth_sets[q] & mine) for q in d_tcp])
+            cand = d_pos[ok]
+            if len(cand) < 500:
+                continue
+            acc = np.zeros(len(g))
+            for _ in range(DRAWS):
+                sub = rng_.choice(cand, 500, replace=False)
+                acc += 1 - np.sort(X[g.pos.values] @ X[sub].T, axis=1)[:, -KNN:].mean(1)
+            nov.loc[g.index] = acc / DRAWS
+        W["nov"] = nov
+        W = W[W.nov.notna()].copy()
+        Zn = np.column_stack([np.ones(len(W)), W.yg.values - 1600, (W.yg.values - 1600) ** 2,
+                              pd.get_dummies(W.gcl).astype(float).values[:, 1:], np.log(W.n_words.values)])
+        bn = np.linalg.lstsq(Zn, W.nov.values, rcond=None)[0]
+        W["nres"] = (W.nov.values - Zn @ bn) / W.nov.std()
+        pn = W.groupby("TCP").nres.mean()
+        sh_n = pd.Series({tcp: SH in auth_sets[tcp] for tcp in pn.index})
+        mwn = mannwhitneyu(pn[sh_n], pn[~sh_n])
+        d_nov = float(pn[sh_n].mean() - pn[~sh_n].mean())
+        W["npct"] = W.nres.rank(pct=True)
+        return W, sh_n, mwn, d_nov
+
+    W, sh_n, mwn, d_nov = novelty_run(rng)                 # the page's figures, from the script's one stream
+    # Added on 8 December 2026 (not fixed in advance): the same with four other streams of random numbers. A
+    # part's novelty is a mean over DRAWS = 5 samples of 500 earlier parts, so it depends on the draw.
+    other = [novelty_run(np.random.default_rng(s)) for s in (1, 2, 3, 4)]
+    draws_npct = pd.concat([W.set_index("character_id").npct] + [o[0].set_index("character_id").npct for o in other], axis=1)
+    draws_play = [(d_nov, float(mwn.pvalue))] + [(o[3], float(o[2].pvalue)) for o in other]
+    print("novelty over five draws: difference", [round(d, 3) for d, _ in draws_play], "p", [round(p_, 3) for _, p_ in draws_play])
 
     out = RG.merge(IS[["author", "mean", "by_play", "rank"]].rename(
         columns={"mean": "isolation", "by_play": "isolation_by_play", "rank": "isolation_rank"}), on="author")
@@ -307,9 +318,30 @@ def main():
                for _, r in MDv.sort_values("diff").iterrows()]
     no_cells = ", ".join(short(a) for a in MD[MD["diff"].isna()].author)
     top3 = "{}, {} and {}".format(*[short(a) for a in ISs.author[:3]])
+    rg_ = lambda c: (float(draws_npct.loc[c].min()), float(draws_npct.loc[c].max()))
     fam_rows = [(who(t, r.character_id), f"{int(r.n_words):,}", f"{r.res:+.2f}", f"{r.pct:.0%}",
-                 f"{r.npct:.0%}" if pd.notna(r.npct) else "")
+                 f"{r.npct:.0%} ({rg_(r.character_id)[0]:.0%} to {rg_(r.character_id)[1]:.0%})" if pd.notna(r.npct) else "")
                 for r in fam.sort_values("res", ascending=False).itertuples()]
+    # how far a single part's novelty percentile depends on the random draw (five draws)
+    rho_draws = draws_npct.corr(method="spearman").values
+    rho_min = float(rho_draws[~np.eye(5, dtype=bool)].min())
+    spread = draws_npct.max(1) - draws_npct.min(1)
+    shy = "A68727::SHYLOCK"
+    assert draws_npct.notna().all().all() and rho_min > 0.97 and 0.05 < spread.median() < 0.10
+    assert (f"{draws_npct.loc[shy].iloc[0]:.0%}", f"{rg_(shy)[0]:.0%}", f"{rg_(shy)[1]:.0%}") == ("43%", "43%", "63%")
+    assert spread[fam.character_id].drop(shy).max() < 0.11
+    assert min(p_ for _, p_ in draws_play) > 0.5 and max(d for d, _ in draws_play) < 0 and mwb.pvalue > 0.05
+    assert (f"{ci_play[0]:+.2f}", f"{ci_play[1]:+.2f}", f"{mw.pvalue:.2f}") == ("-0.16", "+0.07", "0.46")
+    NOTE = ("Most figures on this page moved in the second decimal or not at all: for example, the difference "
+            f"between Shakespeare's plays and the others in isolation has the same interval ({ci_play[0]:+.2f} to "
+            f"{ci_play[1]:+.2f}) with p = {mw.pvalue:.2f}, where p was 0.44. One figure for a single part moved a long "
+            f"way: Shylock's novelty percentile is {draws_npct.loc[shy].iloc[0]:.0%}, where the page had 60%. His own "
+            "record and the parts earlier than his did not change. The novelty of a part is a mean over five random "
+            "samples of 500 earlier parts, and the script's one stream of random numbers gives other samples once the "
+            "set of dated parts has changed. The table in part 5 now gives, for each of the eight famous parts, the "
+            f"lowest and the highest percentile of five draws (for Shylock {rg_(shy)[0]:.0%} to {rg_(shy)[1]:.0%}; "
+            "added on this date, not fixed in advance). The comparison of Shakespeare's plays with the others in "
+            "novelty gives the same answer in all five draws. No reading changed.")
     most_rows = [(who(t, r.character_id), C.clus(t, names, r.character_id), f"{int(r.n_words):,}", f"{r.res:+.2f}")
                  for r in most.itertuples()]
     least_rows = [(who(t, r.character_id), C.clus(t, names, r.character_id), f"{int(r.n_words):,}", f"{r.res:+.2f}")
@@ -327,6 +359,7 @@ characters are as far from other authors' characters as the average named-author
 when only earlier drama is counted. The most isolated characters are those of {top3}. Of eight
 famous parts, {" and ".join(hi_f)} are among the most isolated tenth of all characters;
 {", ".join(lo_f[:-1])} and {lo_f[-1]} are in the less isolated half.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ18 (status OPEN):</b> "Bradley/Bloom exceptionalism as an outlier test: are
@@ -394,7 +427,14 @@ character as neighbours, and novelty counts only characters dated earlier.</p>
 <h2>5. Characters</h2>
 <p>Eight famous parts, chosen before their values were computed. The percentile is the part's
 place among all {len(N):,} named-author characters (100% = the most isolated).</p>
-{table(["Character", "Words", "Isolation", "Percentile", "Novelty percentile, 1590 to 1613"], fam_rows, num=(1, 2, 3, 4))}
+{table(["Character", "Words", "Isolation", "Percentile", "Novelty percentile, 1590 to 1613 (lowest and highest of five draws)"], fam_rows, num=(1, 2, 3, 4))}
+<p class="muted">The novelty of a part is a mean over {DRAWS} random samples of 500 earlier parts, so its percentile
+depends on the draw. The brackets give the lowest and the highest of five draws (added on 8 December 2026, not fixed
+in advance). Over all {len(draws_npct):,} parts of 1590 to 1613, the percentiles of any two draws have a rank
+correlation of {rho_min:.2f} or more, and half of the parts move by {spread.median() * 100:.0f} points or more between
+their lowest and their highest draw. The comparison of plays is steadier: in the five draws the difference between
+Shakespeare's plays and the others is {min(d for d, _ in draws_play):+.2f} to {max(d for d, _ in draws_play):+.2f}
+standard deviations, with p from {min(p_ for _, p_ in draws_play):.2f} to {max(p_ for _, p_ in draws_play):.2f}.</p>
 <p>Shakespeare's most isolated parts of 1,000 words or more:</p>
 {table(["Character", "Cluster", "Words", "Isolation"], most_rows, num=(2, 3))}
 <p>His least isolated parts of 1,000 words or more:</p>

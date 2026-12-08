@@ -16,6 +16,11 @@ Types (fixed in advance): Wiggins type words for clown, revenger, lover or
 suitor, Vice, messenger, king (the register names clowns, revengers and
 romantic leads). Bootstrap 95% intervals over links.
 
+Added on 8 December 2026 (not fixed in advance): a second interval for each type
+that resamples the earlier characters, each with all its links, because the links
+of one earlier character are not independent. It has its own stream of random
+numbers, so the intervals over links are computed as before.
+
 Usage:  python code/case_studies/rq09_tempo_of_imitation.py
 """
 from __future__ import annotations
@@ -56,16 +61,40 @@ def main():
         b = [rng.choice(v, len(v)).mean() for _ in range(1000)]
         return np.quantile(b, .025), np.quantile(b, .975)
 
+    rng_c = np.random.default_rng(9)          # the check added on 8 December 2026
+
+    def boot_chars(l):
+        g = [d.values for _, d in l.groupby("anc")["diff"]]
+        b = [np.concatenate([g[q] for q in rng_c.integers(0, len(g), len(g))]).mean() for _ in range(2000)]
+        return np.quantile(b, .025), np.quantile(b, .975), len(g)
+
     out = []
     for k, p in TYPES.items():
         mem = np.where(T.role_line.fillna("").str.contains(p, flags=re.I))[0]
         l = L[L.anc.isin(mem)]
         lo, hi = boot(l["diff"].values)
+        clo, chi, n_with = boot_chars(l)
         out.append(dict(type=k, ancestors=len(mem), links=len(l), median_lag=l.lag.median(),
                         mean_lag=l.lag.mean(), expected=l.expected.mean(),
                         difference=l["diff"].mean(), ci_low=lo, ci_high=hi,
-                        within_5_years=(l.lag <= 5).mean(), lag_90th=l.lag.quantile(.9)))
+                        within_5_years=(l.lag <= 5).mean(), lag_90th=l.lag.quantile(.9),
+                        with_links=n_with, char_low=clo, char_high=chi))
     R = pd.DataFrame(out)
+    Rt = R.set_index("type")
+
+    def apart(lo_, hi_):
+        return sorted((a, b) for a in R.type for b in R.type if a < b
+                      and (Rt.loc[a, hi_] < Rt.loc[b, lo_] or Rt.loc[b, hi_] < Rt.loc[a, lo_]))
+
+    # what the finding says of the types
+    assert (R.difference < 0).all()
+    assert [k for k in R.type if Rt.ci_high[k] >= 0] == ["clown", "revenger", "messenger"]
+    assert 0 < Rt.ci_high["clown"] < 0.01 and f"{Rt.ci_high['clown']:+.3f}" == "+0.005"
+    assert apart("ci_low", "ci_high") == [("Vice", "clown"), ("Vice", "king")]
+    assert apart("char_low", "char_high") == []
+    assert [k for k in R.type if Rt.char_high[k] >= 0] == ["clown", "revenger", "messenger"]
+    assert (Rt.ancestors["revenger"], Rt.ancestors["Vice"]) == (5, 9) and sorted(R.ancestors)[:2] == [5, 9]
+    assert (Rt.with_links["revenger"], Rt.with_links["Vice"]) == (4, 9)
     lo_all, hi_all = boot(L["diff"].values)
     C.OUT_DIR.mkdir(parents=True, exist_ok=True)
     R.round(3).to_csv(C.OUT_DIR / "rq09_lags_by_type.csv", index=False)
@@ -79,6 +108,36 @@ def main():
     all_hist = C.hist_svg(L["diff"].values, marks=[(0, "chance"), (L["diff"].mean(), "mean")],
                           bins=50, left_label="sooner than chance", right_label="later than chance")
 
+    def lim(v):
+        return f"{v:+.1f}" if abs(v) >= 0.05 else f"{v:+.3f}"
+
+    # the page as published before 8 December 2026 (its csv): intervals over links and differences
+    BEFORE = dict(ancestors=486, links=6326,
+                  ci={"clown": (-1.857, -0.089), "revenger": (-10.441, 0.95), "lover or suitor": (-2.337, -0.597),
+                      "Vice": (-6.455, -2.661), "messenger": (-2.6, 0.381), "king": (-1.974, -1.291)},
+                  difference={"clown": -0.989, "revenger": -5.056, "lover or suitor": -1.49, "Vice": -4.531,
+                              "messenger": -1.151, "king": -1.636})
+    moved = max(abs(Rt.difference[k] - v) for k, v in BEFORE["difference"].items())
+    assert moved < 0.5 and (int(R.ancestors.sum()), int(R.links.sum())) == (490, 6365)
+    was_apart = [k for k, (lo_, hi_) in BEFORE["ci"].items() if lo_ > BEFORE["ci"]["Vice"][1]]
+    assert was_apart == ["clown", "lover or suitor", "messenger", "king"]
+    assert [k for k, (lo_, hi_) in BEFORE["ci"].items() if hi_ >= 0] == ["revenger", "messenger"]
+    NOW = (f"{Rt.difference['clown']:+.1f} ({Rt.ci_low['clown']:+.1f} to {lim(Rt.ci_high['clown'])})",
+           "Across 60,870 links", "between 0.9 and 5.1 years sooner")
+    note = (f"The rows of the table on this page count {int(R.ancestors.sum())} earlier characters and "
+            f"{int(R.links.sum()):,} links together, where they counted {BEFORE['ancestors']} and "
+            f"{BEFORE['links']:,}, and no difference moved by as much as half a year. Over all characters the page "
+            "counts 60,870 links (60,300). The finding gives the range of the six types as 0.9 to 5.1 years, where it "
+            "said one to five years. One statement changes: the interval for clowns now has its "
+            f"upper limit at zero ({Rt.ci_low['clown']:+.1f} to {lim(Rt.ci_high['clown'])} years; it was "
+            f"{BEFORE['ci']['clown'][0]:+.1f} to {BEFORE['ci']['clown'][1]:+.1f}), so the finding names clowns beside "
+            "revengers and messengers. One statement was inexact when the page was first published and is corrected: "
+            "the finding said that the intervals of the types overlap, but the Vice's interval lay below those of "
+            "clowns, lovers, messengers and kings then, and it lies below those of clowns and kings now. The finding "
+            "now says so, and the table has a second interval that resamples the earlier characters (added on this "
+            "date, not fixed in advance); with it the intervals of all six types overlap. The conclusion and the "
+            "rating are the same.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Followers come only a little sooner than a character's
 date alone would predict. Across {len(L):,} links, the mean lag is
@@ -87,8 +146,13 @@ date alone would predict. Across {len(L):,} links, the mean lag is
 types differ in raw lag (Vices' followers come {R.set_index('type').loc['Vice', 'mean_lag']:.0f}
 years later on average, lovers' {R.set_index('type').loc['lover or suitor', 'mean_lag']:.0f}),
 but almost all of that difference comes from when each type first appeared. After allowing for
-date, the types are followed between one and five years sooner than chance (for messengers
-and revengers the interval includes zero), and their intervals overlap. The data show no type-specific tempo.</div>
+date, the types are followed between {abs(R.difference).min():.1f} and {abs(R.difference).max():.1f} years sooner
+than chance (for revengers and messengers the interval includes zero, and for clowns its upper limit
+is at zero). In the table the Vice's interval lies below those of clowns and kings; when the earlier
+characters are resampled instead of the links, the intervals of all six types overlap. The two largest
+differences belong to the two smallest types (revengers, {Rt.ancestors['revenger']} earlier characters;
+Vices, {Rt.ancestors['Vice']}). The data do not establish a type-specific tempo.</div>
+{C.records_note(note, now=NOW)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ9 (status OPEN):</b> "How quickly does a hit character spawn followers, how long does a
@@ -112,11 +176,18 @@ and kings for comparison. Only five characters are called revengers in their Wig
 so that type is small. The character in part 5 is RQ7's case, Thersites.</p>
 
 <h2>4. Results {tag('new')}</h2>
-{table(["Type", "Earlier characters", "Links", "Mean lag (years)", "Expected", "Difference (95% interval)", "Within 5 years", "90th percentile"],
+{table(["Type", "Earlier characters", "Links", "Mean lag (years)", "Expected", "Difference (95% interval)",
+        "Interval when earlier characters are resampled", "Within 5 years", "90th percentile"],
        [(esc(r.type), r.ancestors, f"{r.links:,}", f"{r.mean_lag:.1f}", f"{r.expected:.1f}",
-         f"{r.difference:+.1f} ({r.ci_low:+.1f} to {r.ci_high:+.1f})", f"{r.within_5_years:.0%}", f"{r.lag_90th:.0f}")
-        for r in R.itertuples()], num=(1, 2, 3, 4, 6, 7))}
-<p class="muted">Full table: <a href="rq09_lags_by_type.csv">rq09_lags_by_type.csv</a>.</p>
+         f"{r.difference:+.1f} ({r.ci_low:+.1f} to {lim(r.ci_high)})", f"{r.char_low:+.1f} to {lim(r.char_high)}",
+         f"{r.within_5_years:.0%}", f"{r.lag_90th:.0f}")
+        for r in R.itertuples()], num=(1, 2, 3, 4, 7, 8))}
+<p class="muted">Full table: <a href="rq09_lags_by_type.csv">rq09_lags_by_type.csv</a>. The interval in the sixth
+column resamples the links, as fixed for this study. The links of one earlier character are not independent, so
+the seventh column, added on 8 December 2026 and not fixed in advance, resamples the earlier characters, each with
+all its links. An earlier character without a link enters neither interval
+({Rt.with_links['revenger']} of the {Rt.ancestors['revenger']} revengers have a link). A limit printed with
+three decimals is one that would round to zero.</p>
 <h3>All links: lag minus expected lag</h3>
 <div class="fig">{all_hist}</div>
 
@@ -141,7 +212,9 @@ a character's followers arrive barely sooner than chance.</p>
 <h2>8. Result and other explanations</h2>
 <ul>
 <li><b>Not supported:</b> type-specific tempo. Raw differences between types reflect their
-dates of origin.</li>
+dates of origin. The Vice's larger difference after allowing for date rests on
+{Rt.ancestors['Vice']} earlier characters, and its interval overlaps the others' when the
+characters are resampled.</li>
 <li><b>Supported, weakly:</b> followers come slightly sooner than chance, which fits either
 imitation or a shared period style.</li>
 <li><b>Dating.</b> Performance dates are often estimates within a range of years, which blurs
@@ -152,7 +225,7 @@ lags under five years.</li>
 <h2>9. Strength of the case</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes"),
-    ("Result above chance", "Only slightly (one to two years sooner than chance overall)"),
+    ("Result above chance", f"Only slightly ({abs(L['diff'].mean()):.1f} years sooner than chance overall)"),
     ("Controls for date of origin", "Yes: expected lag per earlier character"),
     ("Engages named criticism", "Yes: Deutermann"),
     ("Quotations", "None here; see RQ7"),

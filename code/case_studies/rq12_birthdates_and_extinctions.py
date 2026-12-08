@@ -94,6 +94,29 @@ def main():
     efig = C.line_svg({"entropy": (Ev.decade.values.astype(float), Ev.entropy.values)},
                       ylab="bits (sample of 150)", xlab="decade", fmt="{:.2f}")
 
+    # median year of each cluster, by first performance and by catalogued year, as published before 8 December 2026
+    BEFORE = {0: (1606.0, 1612.0), 1: (1607.0, 1611.0), 2: (1603.0, 1606.0), 3: (1605.5, 1607.5), 4: (1609.5, 1620.0), 5: (1605.0, 1609.0), 6: (1607.0, 1613.0), 7: (1606.0, 1611.0), 8: (1605.0, 1608.0), 9: (1607.0, 1611.5), 10: (1604.0, 1608.0), 11: (1605.0, 1608.0), 12: (1606.0, 1613.0), 13: (1604.0, 1608.0), 14: (1606.0, 1609.0), 15: (1604.0, 1609.0), 16: (1605.5, 1610.0), 17: (1605.0, 1609.0), 18: (1606.0, 1611.0), 19: (1608.5, 1619.0), 20: (1609.0, 1621.0), 21: (1606.0, 1612.0), 22: (1604.0, 1607.0), 23: (1606.5, 1613.0), 24: (1608.5, 1615.0)}
+    mv1 = [k for k, v in BEFORE.items() if L1.loc[k, "median_year"] != v[0]]
+    mv2 = [k for k, v in BEFORE.items() if L2.loc[k, "median_year"] != v[1]]
+    assert (len(mv1), len(mv2)) == (6, 6), (mv1, mv2)
+    assert max(abs(L1.loc[k, "median_year"] - v[0]) for k, v in BEFORE.items()) <= 1
+    assert max(abs(L2.loc[k, "median_year"] - v[1]) for k, v in BEFORE.items()) <= 1
+    assert (len(d1), len(d2), f"{v1:.3f}", f"{v2:.3f}") == (6097, 6097, "0.104", "0.113") and max(p1, p2) < 0.001
+    # the finding's statements about single clusters and decades
+    assert set(early) == {2, 24, 22, 15} and set(late) == {4, 20, 19, 24}
+    assert all(L1.loc[k, "before 1590"] > 1.2 and L1.loc[k, "1610-1642"] < 0.9 for k in (2, 15, 22, 10))
+    assert all(L1.loc[k, "1610-1642"] > 1.15 for k in (4, 20, 19, 24))
+    per_dec = pd.crosstab(d1.dec, d1.cluster).loc[1580:1630]
+    assert per_dec.shape == (6, 25) and per_dec.values.min() >= 6, per_dec.values.min()
+    e6 = E[(E.decade >= 1580) & (E.decade <= 1630)]
+    assert len(e6) == 6 and e6.entropy.max() - e6.entropy.min() < 0.1 and e6.lo.max() < e6.hi.min()
+    assert 1619 <= L2.loc[20, "median_year"] <= 1622 and 8 <= L2.loc[20, "median_year"] - L1.loc[20, "median_year"] <= 13
+    NOTE = (f"{len(d1):,} clustered characters have a date, where 6,040 had. The link between cluster and period is "
+            f"V = {v1:.3f} by first performance (0.105 before) and {v2:.3f} by catalogued year (0.114), so the finding "
+            "prints 0.10 where it printed 0.11. The median year of six clusters by first performance, and of six by "
+            "catalogued year, moved by half a year or one year. The same four clusters are the most over-represented "
+            "before 1590 and the same four from 1610. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Regions of the space have dates, but weak ones. The link
 between cluster and period is real (Cramér's V {v1:.2f}, p &lt; 0.001) and small. Allegory,
@@ -104,6 +127,7 @@ every decade from the 1580s to the 1630s. Diversity does not change: in equal sa
 clusters is much the same in every decade from the 1580s to the 1630s. The register's late
 medians (about 1620 for {esc(names[20].lower())}) come from catalogued (mostly print) dates; with
 first-performance dates the same clusters are late, but by about a decade less.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ12 (status EVIDENCE):</b> "Are types historically rooted rather than timeless, and does

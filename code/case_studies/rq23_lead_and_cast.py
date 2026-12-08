@@ -238,6 +238,18 @@ def main():
     assert rho3["typ"][0] > 0 and rho3["typ"][1] < 0.05, "common-level wording"
     assert com.lead < trg.lead and com.rest < trg.rest, "genre wording"
 
+    assert (int(com.plays), int(trg.plays)) == (147, 95) and kw["d_typ_adj"] < 0.001 and kw["d_typ"] < 0.001
+    assert com.lo < 0 < com.hi and (GEN[GEN.genre != "Comedy"].lo > 0).all()       # "comedy is the only one"
+    assert all(v[1] > 0.5 for v in rho_year.values())                              # "date does not"
+    turf = t[t.character_id == "A72473.23::TURF"].iloc[0]
+    assert turf.title == "A Tale of a Tub" and turf.yg == 1633 and "A72473.23::TURF" in set(low_comic.character_id)
+    NOTE = (f"The same {len(pl)} plays are used. Their grouping by genre and by decade changed a little (comedy "
+            f"{int(com.plays)} plays for 146, tragedy {int(trg.plays)} for 94), and the differences in the tables moved in "
+            "the third decimal. The length-adjusted test across the genre classes prints p &lt; 0.001, where it printed "
+            "p = 0.001. One label was wrong and is right now: Turf, listed in part 5 among the least typical comic leads as "
+            "a part of <i>The Magnetic Lady</i> (1632), is the largest part of <i>A Tale of a Tub</i> (1633). No "
+            "reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> No. In the {len(pl)} plays with {MIN_CAST} or more
 clustered characters, the largest part is on average more typical of its cluster than the
@@ -250,6 +262,7 @@ whole pattern (an untypical lead in a typical cast) occurs in {int(pat.sum())} p
 <i>Macbeth</i> among them, which is no more than chance would give ({pat_exp:.0f}). Genre
 matters and date does not: of the five genre classes, comedy is the only one in which the
 lead is not more typical than its cast.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ23 (status OPEN, signal):</b> "The canonical cases show low-typicality protagonists

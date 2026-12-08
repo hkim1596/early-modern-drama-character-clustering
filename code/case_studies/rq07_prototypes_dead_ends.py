@@ -125,6 +125,27 @@ def main():
     fig = C.bars_svg([f"{k} {names[k]}" for k in by_cl.index], by_cl.mean_score.tolist(),
                      ref=1, ref_label="chance = 1", fmt="{:.2f}")
 
+    # the fifteen highest scores on the page as published before 8 December 2026 (its csv), and the labels corrected
+    BEFORE_TOP15 = ['A15549::SOPHOS', 'A04888::EDGAR', 'A20100::EARL', 'A11954.25::THERSITES', 'A12578::PISTON', 'A06343::BELLARIO', 'A03248::ISABELLA', 'A11262::TROMPART', 'A03244::PRIEST', 'A03248::MARSHAL', 'A11954.23::STANLEY', 'A15517::SIMPLICITY', 'A20092::PLAIN-DEALING', 'A18415::AURELIO', 'A06629::LEARCHUS']
+    assert set(top15.character_id) == set(BEFORE_TOP15) and len(E) == 3634
+    assert int((E.TCP == "A16527.4").sum()) == 11 and len(E) - 11 == 3623        # the parts added to the 3,623
+    assert {"A11954.12::PAROLLES", "A11978::FOOL", "A11954.29::APEMANTUS", "A04636::SURLY", "A11954.1::CALIBAN"} <= set(K.character_id)
+    staple = K[K.TCP == "A04633.3"]
+    assert sorted(staple.character_id) == ["A04633.3::EXPECTATION", "A04633.3::SHUNFIELD", "A04633.3::TATTLE"] and (staple.yg == 1626).all()
+    town = K[K.character_id == "A72473.10::TOWNSHEAD"].iloc[0]
+    assert town.title == "The Gypsies Metamorphosed" and town.yg == 1621
+    NOTE = (f"{len(E):,} parts have a score, where 3,623 had: the eleven clustered parts of Alexander's <i>Julius "
+            "Caesar</i>, which now has a date, are added. Scores moved a little. The fifteen highest belong to the same "
+            "fifteen parts, and two neighbouring pairs changed places. Two labels in the list of Thersites's followers "
+            "in part 5 were wrong and are right now: three parts of <i>The Staple of News</i> stand at 1626, where "
+            "they stood at 1616 with the record of <i>The Devil Is an Ass</i>, and Townshead, shown as a part of "
+            "<i>News from the New World Discovered in the Moon</i> (1620), is a part of <i>The Gypsies "
+            "Metamorphosed</i> (1621). Figures of the two finding boxes that print differently: Thersites has 80 "
+            "followers against 9.4 expected (9.3); 214 of the 3,634 scored parts are dead ends (216 of 3,623); the "
+            "comparison with print afterlife has 237 plays (236); the backward count ranks the parts as the forward "
+            "count does at +0.76 (+0.75); and 29 earlier characters have Thersites among their nearest later "
+            "characters against 4.6 expected (4.7). No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> A prototype score (descendants found, divided by
 descendants expected from the character's date) picks out a few characters whom many later
@@ -150,6 +171,7 @@ imitated. The first version of this finding called these characters "strongly ge
 which claimed too much. Thersites stands at {ths.typ_pct * 100:.1f}% for typicality, and
 {int(ths.back_children)} earlier characters have him among their ten nearest later characters,
 against {ths.back_expected:.1f} expected.</div>
+{C.records_note(NOTE, now=("against 9.4 expected", "(214 of 3,634)", "237 plays", "(+0.76)", "against 4.6 expected"))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ7 (status OPEN):</b> "Prototype score = early position + many later descendants; dead

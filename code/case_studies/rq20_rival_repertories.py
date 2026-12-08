@@ -261,6 +261,31 @@ def main():
     assert fal[f2][0] < fal[f1][0] and max(fal[f1][0], fal[f2][0]) / len(el) < 0.03 and min(fal[f1][0], fal[f2][0]) > 10
     assert sj_from[f1][0] <= 10 < sj_from[f2][0]
 
+    # ratios with their intervals on the page as published before 8 December 2026 (its csv)
+    BEFORE = {"Admiral's family, to earlier Chamberlain's / King's": (0.9218, 0.807, 1.0227),
+              "Chamberlain's / King's, to earlier Admiral's family": (1.0336, 0.962, 1.1106),
+              "Chamberlain's / King's, to their own earlier plays": (1.0173, 0.963, 1.0662),
+              "Admiral's family, to their own earlier plays": (1.1486, 1.0215, 1.313),
+              'Adult companies, to earlier boy companies': (0.8289, 0.7753, 0.8838),
+              'Boy companies, to earlier adult companies': (0.9516, 0.9248, 0.9777),
+              'Boy companies, to earlier boy companies': (1.1213, 1.0531, 1.1955),
+              'Adult companies, to earlier adult companies': (1.0752, 1.0512, 1.0999),
+              'Adult companies, to boy companies of 1599 on': (0.857, 0.7819, 0.9381)}
+    assert list(D.index) == list(BEFORE)
+    assert max(abs(D.ratio[k] - v[0]) for k, v in BEFORE.items()) < 0.01
+    assert all((D.lo[k] > 1) == (v[1] > 1) and (D.hi[k] < 1) == (v[2] < 1) for k, v in BEFORE.items()), "an interval crossed 1"
+    assert (n_char_known, n_char_all, int(E.k.sum()), len(E), E.play.nunique()) == (4041, 6097, 24518, 3987, 251)
+    assert (f"{obs_share:.1%}", f"{exp_share:.1%}", sj_from[f1]) == ("87.0%", "88.5%", (10, 4407))
+    # the finding's statements on the two adult companies and on the adult and boy companies
+    assert d_apck.lo < 1 < d_apck.hi and d_ckap.lo < 1 < d_ckap.hi and d_ab.hi < 1
+    NOTE = (f"A company is known for {n_char_known:,} of the {n_char_all:,} dated clustered characters, where it was "
+            f"known for 4,020 of 6,040, and the links counted are {int(E.k.sum()):,} from {len(E):,} characters in "
+            f"{E.play.nunique()} plays (24,404, 3,966 and 250 before). {obs_share:.1%} of the links cross company "
+            f"families against {exp_share:.1%} expected (87.1% and 88.6%), so the finding prints 88% for the share "
+            "that chance gives, where it printed 89%. No ratio in the table of directions moved by "
+            "as much as 0.01, and no interval moved across 1. Sir John is still the 10th nearest later character to "
+            f"the Falstaff of <i>1 Henry IV</i>, now of {sj_from[f1][1]:,} (4,350). No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> In the surviving plays, the characters of one company are
 not drawn toward the earlier characters of a rival. {obs_share:.0%} of nearest-earlier links
@@ -281,6 +306,7 @@ of other plays to the Falstaff of <i>1 Henry IV</i>.</div>
 "The play's Falstaff figure is not close to Falstaff." That was too strong for the numbers,
 which are unchanged. The view from Falstaff's side was added after
 <a href="rq25-claims-of-the-criticism.html">RQ25</a>.</div>
+{C.records_note(NOTE, now=("slightly fewer than the 88% that chance gives",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ20 (status OPEN):</b> "Cross-company descendant edges in the genealogy graph: their

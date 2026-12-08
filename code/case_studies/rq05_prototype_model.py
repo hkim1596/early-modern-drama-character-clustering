@@ -94,6 +94,12 @@ def main():
 
     qfig = C.bars_svg(list(qtab.index.astype(str)), qtab.values.tolist(), fmt="{:.0%}")
 
+    assert (ks[0][0], f"{ks[0][1]:.2f}", f"{ks[0][3]:.0f}", n_sig) == (20, "0.11", "1610", 0)
+    assert (above, int(held.sum())) == (32, 47)
+    NOTE = ("One sentence on this page changed. The cluster whose dates differ most from the dates of the whole corpus "
+            f"is now {clink(names, ks[0][0])} (median year {ks[0][3]:.0f}); it was {clink(names, 19)} (median year 1608). "
+            "As before, no cluster differs at the corrected level, and no other figure on the page moved.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> The measured space behaves as a prototype model
 predicts. Membership is graded, with no gap at the borders (RQ1). Characters the period
@@ -104,6 +110,7 @@ typicality (binomial p = {bt.pvalue:.3f}). Members resemble the centre (mean sim
 family resemblance. The least typical quarter of each cluster has its nearest neighbour in
 another cluster {1 - qtab.iloc[0]:.0%} of the time. No cluster is confined to a period of
 the corpus, which leaves the historical question to RQ12.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ5 (status OPEN, framing):</b> "Rosch/Crane graded prototypes vs Theophrastan

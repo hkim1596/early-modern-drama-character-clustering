@@ -239,6 +239,12 @@ def main():
                     "; ".join(who(t, c) for c in BURBAGE_EXT[len(BURBAGE_REC):])))
     arm_in = float(Dt[Dt.set == "Armin"].mean_sim_to_rest.min()), float(Dt[Dt.set == "Armin"].mean_sim_to_rest.max())
 
+    assert (f"{ar.c2_p:.2f}", rank_armin, f"{ke.c2_p:.2f}", f"{p_a:.2f}", f"{rb.loc['Burbage, recorded', 'p']:.2f}",
+            f"{rb.loc['Burbage, extended', 'p']:.2f}") == ("0.03", 4, "0.97", "0.69", "0.22", "0.14")
+    NOTE = ("The sets that the actors' parts are compared with (clown parts and leading parts written for other "
+            "companies) changed a little, because company and genre come from the catalogue records. Each p in the "
+            "finding prints the same as before or differs by 0.01 (0.69 for 0.70; 0.22 for 0.21). No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> No actor's line can be shown with the casting evidence
 available. The five parts Shakespeare wrote for Armin are a close group: closer than sets of
@@ -251,6 +257,7 @@ not more alike than the leading parts of other companies' tragedies and historie
 (p = {rb.loc['Burbage, recorded', 'p']:.2f} for six recorded parts, {rb.loc['Burbage, extended', 'p']:.2f} for
 fourteen). What the Armin group shares may be the actor or may be Shakespeare's writing of the
 fool between 1599 and 1605; these data cannot separate the two.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ19 (status OPEN):</b> "Are roles written for the same body (Kemp parts, Armin parts,

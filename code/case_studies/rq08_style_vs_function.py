@@ -109,6 +109,16 @@ def main():
                      [ovl.adj_desc, ovl.raw_desc, ovl.adj_raw, O.expected.mean()],
                      fmt="{:.2f}", marks={0, 1, 2})
 
+    k_adj, k_raw = "speech (play-adjusted) and description", "speech (unadjusted) and description"
+    assert len(idx) == 4781 and (f"{corr[k_adj]:.3f}", f"{corr[k_raw]:.3f}", f"{ovl.adj_desc:.2f}") == ("0.041", "0.212", "0.23")
+    assert 1.8 < ovl.adj_desc / O.expected.mean() < 2.5 and (O.adj_desc == 0).mean() > 0.8      # "twice chance"; "share none"
+    sp_names = [C.short(t, T.character_id[j]) for j in lists["play-adjusted speech"]]
+    assert {"Simplicity", "Lance", "Adam"} <= set(sp_names), sp_names                         # the finding's last sentence
+    NOTE = (f"This study uses the catalogue's role lines as descriptions. {len(idx):,} dated clustered characters have "
+            "one, where 4,655 had. The rank correlation between likeness of speech and likeness of description is "
+            f"{corr[k_adj]:.3f} in the play-adjusted space (0.044 before) and {corr[k_raw]:.3f} in the unadjusted space "
+            f"(0.213), and the two lists of ten share {ovl.adj_desc:.2f} characters on average (0.24). No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Style lineages and function lineages largely go their
 own ways. The function facet here is the Wiggins catalogue's own description of each
@@ -120,6 +130,7 @@ nearest earlier characters by speech and its ten nearest by description share
 the description more closely ({corr['speech (unadjusted) and description']:.2f}). Falstaff
 shows the split: his nearest earlier characters by speech are clowns (Simplicity, Lance,
 Adam), and by description they are old men and knights.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ8 (status EVIDENCE):</b> "Can a character inherit its rhetoric from one ancestor and

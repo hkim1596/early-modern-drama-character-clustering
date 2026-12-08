@@ -76,8 +76,19 @@ Checks added after the first results (marked on the page as not fixed in advance
   e. likeness inside thirds of part length (the measure of test 2)
   f. women's share of the tagged parts per play, by company type (plays with
      four or more tagged parts), also for comedies of 1599 to 1613
+  g. added on 8 December 2026, when the catalogue records of 23 texts were
+     corrected (PROVENANCE_LOG Entry 022; 993 women's parts for 969): the
+     widening test of (d) with ten other draws of the 20 sets of clusters,
+     each from a generator of its own (seeds 1 to 10). Reason: with the
+     corrected records the count of (d) for women's parts came near the 5%
+     line (p = 0.064; 0.270 with the records as first joined), and the count
+     rests on random sets.
 
-Usage:  python code/case_studies/rq27_female_roles.py [--sample]
+Usage:  python code/case_studies/rq27_female_roles.py [--sample | --as-first-joined]
+        --sample            prints the samples read for the check of the tags
+        --as-first-joined   runs the tests up to (g) on the table without the
+                            corrected catalogue records, prints them and
+                            writes nothing
 """
 from __future__ import annotations
 
@@ -94,6 +105,7 @@ from common import tag, clink, table
 SLUG = "rq27-female-roles"
 N_SHUF, N_BOOT = 2000, 2000
 N_SAMPLES, N_SWEEP, SWEEP_N = 20, 20, 1200
+OTHER_SEEDS = range(1, 11)        # other draws of the sets of clusters (check added on 8 December 2026)
 SHARES = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
 DECADES = [1580, 1590, 1600, 1610, 1620, 1630]
 CHECK = dict(n=200, wrong=3, seed=2027, unt_line=(100, 4), unt_noline=(100, 20), seed2=2028)
@@ -139,7 +151,8 @@ def print_samples(t):
 
 def main():
     warnings.filterwarnings("ignore")
-    t, sp, names = C.load()
+    as_first_joined = "--as-first-joined" in sys.argv     # the table without the corrected catalogue records
+    t, sp, names = C.load(corrected=not as_first_joined)
     t = C.add_roles(t)
     if "--sample" in sys.argv:
         return print_samples(t)
@@ -539,6 +552,37 @@ def main():
     print("added e: widening again", {k_: {a_: round(b_, 4) for a_, b_ in v.items()} for k_, v in R3F.items()})
     print(dec_tab[["fkw", "fkm", "sw", "sm"]].round(4).to_string())
 
+    # Added on 8 December 2026, with the corrected catalogue records (not fixed in advance). The counts of kinds in
+    # the equal-number partitions rest on N_SAMPLES random sets of clusters. The test of widening is run again with
+    # other draws of the sets. Each draw has a generator of its own, so no other figure of the page depends on it.
+    def widen_other(seed):
+        r_ = np.random.default_rng(seed)
+        cw_, cm_ = np.zeros((nP, N_SAMPLES, 25)), np.zeros((nP, N_SAMPLES, 25))
+        for s_ in range(N_SAMPLES):
+            idx = np.concatenate([wi, r_.choice(mi, len(wi), replace=False)])
+            c = X[idx].mean(0)
+            fit_ = KMeans(n_clusters=25, n_init=3, random_state=int(r_.integers(1 << 30))).fit(l2(X[idx] - c))
+            lab_ = fit_.predict(l2(X[ti_all] - c))
+            np.add.at(cw_[:, s_], (pid_t[Wt_], lab_[Wt_]), 1)
+            np.add.at(cm_[:, s_], (pid_t[~Wt_], lab_[~Wt_]), 1)
+
+        def sl(dec_of):
+            Dm = (dec_of[None, :] == np.array(DECADES)[:, None]).astype(float)
+            kw_ = kinds_rows(np.einsum("dp,psk->dsk", Dm, cw_[P_idx]))
+            km_ = kinds_rows(np.einsum("dp,psk->dsk", Dm, cm_[P_idx]))
+            x = np.arange(len(DECADES)) - (len(DECADES) - 1) / 2
+            return np.array([np.polyfit(x, kw_, 1)[0], np.polyfit(x, km_, 1)[0], np.polyfit(x, kw_ - km_, 1)[0]])
+        obs_ = sl(play_dec[P_idx])
+        null_ = np.array([sl(r_.permutation(play_dec[P_idx])) for _ in range(N_SHUF)])
+        return {k_: dict(obs=float(obs_[i]), p=C.two_sided_p(obs_[i], null_[:, i])) for i, k_ in enumerate(["kw", "km", "diff"])}
+    OTHER = [widen_other(seed) for seed in OTHER_SEEDS]
+    print("added 8 December 2026: widening with other draws of the sets (observed, p)")
+    for seed, o in zip(OTHER_SEEDS, OTHER):
+        print(f"   draw {seed}: " + "; ".join(f"{k_} {v['obs']:+.3f} p {v['p']:.4f}" for k_, v in o.items()))
+    if as_first_joined:
+        print("--as-first-joined: the table without the corrected catalogue records; nothing is written.")
+        return
+
     # (f) women's share of a play's parts, by company type and by genre, on two bases
     allp = pd.DataFrame({"pid": pid, "words": T.n_words.values}).groupby("pid").agg(n_all=("words", "size"),
                                                                                    words_all=("words", "sum"))
@@ -700,8 +744,33 @@ def main():
     assert SWP.w.iloc[0] < SWP.m.iloc[0] - 3 and SWP.w.iloc[-1] > SWP.m.iloc[-1] + 3, "wording: the sweep"
     assert all(0.94 < r.r_lo < 1 < r.r_hi < 1.09 for r in TH.itertuples()), "wording: spread inside thirds"
     assert abs(dir_W - dir_M.mean()) < 3 and dir_M.min() < dir_W < dir_M.max(), "wording: directions"
-    assert all(v["p"] > 0.05 for v in R3.values()) and R3F["kw"]["p"] > 0.05 and R3F["diff"]["p"] > 0.05 \
-        and R3F["ratio"]["p"] > 0.05, "wording: no widening"
+    # Widening. The two tests of women's parts that were fixed in advance, and every test of the difference between
+    # women's and men's parts, are far from the 5% line. (With the catalogue records as first joined the likeness
+    # among men's parts had p = 0.069; with the corrected records of 8 December 2026 it has p = 0.043.) One count
+    # added after the first results is near the line with the corrected records: the kinds of women's parts in the
+    # equal-number partitions (as first joined: +0.37 per decade, p = 0.270). The kinds of men's parts rise as well.
+    assert all(R3[k_]["p"] > 0.5 for k_ in ("ww", "diff", "kinds", "kinds_diff")), "wording: the tests fixed in advance"
+    assert R3F["diff"]["p"] > 0.3 and all(o["diff"]["p"] > 0.3 for o in OTHER) and R3F["ratio"]["p"] > 0.05, "wording: the difference"
+    kw_obs, kw_p = [o["kw"]["obs"] for o in OTHER], [o["kw"]["p"] for o in OTHER]
+    km_obs, km_p = [o["km"]["obs"] for o in OTHER], [o["km"]["p"] for o in OTHER]
+    assert 0.05 < R3F["kw"]["p"] < 0.10 and R3F["kw"]["obs"] > 0.3 and min(kw_obs) > 0.3, "wording: near the line, a rise in every draw"
+    assert 0.02 < min(kw_p) and max(kw_p) < 0.25 and 0 < sum(v < 0.05 for v in kw_p) < len(kw_p) / 2, "wording: p on both sides of 0.05"
+    assert R3F["km"]["p"] < 0.02 and min(km_obs) > 0.25 and sum(v < 0.05 for v in km_p) > len(km_p) / 2, "wording: men's parts rise as well"
+    assert abs(np.mean(kw_obs + [R3F["kw"]["obs"]]) - 0.5) < 0.15 and abs(np.mean(km_obs + [R3F["km"]["obs"]]) - 0.5) < 0.15, "wording: about half a kind"
+    assert 0.03 < R3["mm"]["p"] < 0.05 and R3["mm"]["obs"] < 0, "wording: men's parts"
+    n_oth = len(OTHER)
+    oth_word = {8: "eight", 10: "ten", 12: "twelve", 20: "twenty"}[n_oth]
+    span = lambda v, f: f"{f(min(v))} to {f(max(v))}"
+    other_rows = [(lab_, sgn(R3F[k_]["obs"], 2), pv(R3F[k_]["p"]), span([o[k_]["obs"] for o in OTHER], lambda x: sgn(x, 2)),
+                   span([o[k_]["p"] for o in OTHER], lambda x: f"{x:.3f}"),
+                   f"{sum(o[k_]['p'] < 0.05 for o in OTHER)} of {n_oth}")
+                  for k_, lab_ in (("kw", "Kinds of women's parts, clusters from equal numbers"),
+                                   ("km", "Kinds of men's parts, clusters from equal numbers"),
+                                   ("diff", "Kinds, women's minus men's, clusters from equal numbers"))]
+    kw_span, kw_pspan = span(kw_obs, lambda x: sgn(x, 2)), span(kw_p, lambda x: f"{x:.2f}")
+    kw_below, km_below = sum(v < 0.05 for v in kw_p), sum(v < 0.05 for v in km_p)
+    assert round(R3["mm"]["p"], 3) == 0.043, "the note at the top of the page names this figure"
+    assert (int(W.sum()), int(M.sum())) == (993, 2235), "the note at the top of the page: 72 more tagged parts than 969 and 2,187"
     assert all(R4[k_]["lo"] < 0 < R4[k_]["hi"] for k_ in R4), "wording: companies, manner"
     assert all(R6c[k_]["share"]["lo"] > 0 and R6c[k_]["share_all"]["lo"] > 0 for k_ in R6c), "wording: companies, number"
     assert R2["margin"]["p"] > 0.05, "wording: margin"
@@ -718,12 +787,37 @@ from their number. About four parts in five are men's, so the clusters and the c
 space are set mostly by men's parts. When the clusters are drawn again from equal numbers of
 women's and men's parts, women's parts fill {eqM['w']:.1f} kinds and men's {eqM['b']:.1f}, and
 when women's parts are made the larger group it is the men's parts that look confined.
-Measured around its own average, the women's region is as wide as the men's. Nothing widens
-between the 1580s and the 1630s. The difference in manner between women's and men's parts is
-the same in plays of the boy companies and of the adult companies. A check added afterwards
+Measured around its own average, the women's region is as wide as the men's. The two tests
+fixed in advance show no widening between the 1580s and the 1630s. A count added afterwards, in
+clusters drawn from equal numbers, rises a little for women's and for men's parts alike; for
+women's parts the rise is near the 5% line and is not secure (p {pf(R3F['kw']['p'])}; from
+{min(kw_p):.2f} to {max(kw_p):.2f} in {oth_word} other random draws). The difference in manner
+between women's and men's parts is the same in plays of the boy companies and of the adult
+companies. A check added afterwards
 finds a difference in number: in 1599 to 1613 a play of the boy companies gives women
 {pct(y13['share']['boy'])} of its tagged parts, and a play of the adult companies
 {pct(y13['share']['adult'])}.</div>
+{C.records_note(f"""Seventy-two more parts have a gender tag: {W.sum()} women's parts, where the first
+version of this page had 969, and {M.sum():,} men's parts for 2,187. Most figures moved a little. Two results on
+widening moved further (part 4, "Widening across the period?"). One test fixed in advance crossed the 5% line: the
+fall in the likeness among men's parts across the decades has p {pf(R3['mm']['p'])}, where it had p = 0.069. It is a
+test of men's parts. One count added after the first results came near that line: the kinds of women's parts in the
+clusters drawn from equal numbers rise by {sgn(R3F['kw']['obs'], 2)} per decade, p {pf(R3F['kw']['p'])}, where the
+page had +0.37, p = 0.270. That count rests on {N_SAMPLES} random sets of clusters, so the test was run again with
+{oth_word} other draws of the sets (added on this date, not fixed in advance): the rise runs from {kw_span} and p
+from {kw_pspan}. The same count rises for men's parts, and the difference between women's and men's parts stays far
+from the line. The two tests of the women's region that were fixed in advance stay far from it as well (p
+{pf(R3['ww']['p'])} and p {pf(R3['kinds']['p'])}). The finding said "Nothing widens between the 1580s and the 1630s";
+it now says that the tests fixed in advance show no widening and that the added count is near the line.
+In the finding, the clusters drawn again from equal numbers give 20.8 kinds for women's parts and 20.8 for men's
+(20.9 and 20.4 before); these come from random draws of parts.
+The sample of 200 tags in part 3 was drawn and read before the correction. All 73 gender tags that the corrected role
+lists give were read since: 70 are right and 3 are wrong (a chorus tagged as a man, a captain and an apothecary
+tagged as women; in each the scanned role list runs on into the next line). They are left as the rule gives them.
+The reading of the claim that the region widens now carries this lead (part 8). The readings of the other three
+claims and the rating did not change.""", now=("women's parts fill 20.8 kinds and men's 20.8",
+                                              "the rise is near the 5% line and is not secure",
+                                              f"per decade (p {pf(R3F['kw']['p'])})".replace("&lt;", "<")))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ27 (status OPEN):</b> "Do female roles occupy distinct regions, and does the female
@@ -889,11 +983,30 @@ are counted in the {N_SAMPLES} sets of clusters drawn from equal numbers of wome
 parts. Gender axis: how often a woman's part scores above a man's.</p>
 <div class="fig">{fig_dec}</div>
 {table(["Change per decade", "Observed", "Expected when plays are shuffled among decades", "p", "Test"], slope_rows, num=(1, 2, 3))}
-<p>No measure of the variety of women's parts rises across the six decades beyond what a
-shuffle of plays gives, neither the two fixed in advance nor the two added. The one small p in
-the table belongs to the kinds of men's parts in the clusters drawn from equal numbers
-({sgn(R3F['km']['obs'], 2)} per decade, p {pf(R3F['km']['p'])}); it is one of nine tests and was
-not fixed in advance.</p>
+<p>The two measures of the variety of women's parts that were fixed in advance do not rise
+across the six decades beyond what a shuffle of plays gives (p {pf(R3['ww']['p'])} and p
+{pf(R3['kinds']['p'])}), and by no measure does the difference between women's and men's parts
+change. One of the two measures added afterwards does rise: the kinds of women's parts in the
+clusters drawn from equal numbers, by {sgn(R3F['kw']['obs'], 2)} per decade (p
+{pf(R3F['kw']['p'])}). That is near the 5% line and not below it. The kinds of men's parts rise
+in the same clusters ({sgn(R3F['km']['obs'], 2)} per decade, p {pf(R3F['km']['p'])}; not fixed
+in advance), and the difference between the two does not change (p {pf(R3F['diff']['p'])}). The
+likeness among men's parts falls a little ({sgn(R3['mm']['obs'], 4)} per decade, p
+{pf(R3['mm']['p'])}; this test was fixed in advance). Nine tests are in the table, and no
+correction for their number was made.</p>
+<p>The two counts in clusters drawn from equal numbers rest on {N_SAMPLES} random sets of
+clusters. The test was therefore run again with {oth_word} other draws of the sets (added on 8
+December 2026, when the catalogue records of 23 texts were corrected; not fixed in advance):</p>
+{table(["Change per decade", "The draw of this page", "p", f"{oth_word.capitalize()} other draws, lowest to highest", "p, lowest to highest", "Draws with p below 0.05"], other_rows, num=(1, 2, 3, 4, 5))}
+<p>In every draw the kinds of women's parts rise, by about half a kind per decade, and the kinds
+of men's parts rise by about as much. For women's parts p lies between {min(kw_p):.2f} and
+{max(kw_p):.2f} and is below 0.05 in {kw_below} of the {oth_word} draws; for men's parts it is
+below 0.05 in {km_below}. So the clusters drawn from equal numbers show a small rise in the
+kinds of parts of both sexes. It is not a widening of the women's region in particular, and for
+women's parts it is not secure: it comes from a count added after the first results, it is near
+the line, and its p depends on the draw. With the catalogue records as first joined, the draw
+of this page gave +0.37 per decade (p = 0.270) for women's parts. It is recorded here as a
+lead.</p>
 
 <h3>Boy companies and adult companies</h3>
 <p>In a boy company every part was played by a boy. If the manner of women's parts were shaped
@@ -1009,7 +1122,10 @@ every genre class, in every decade and in both kinds of company.</li>
 <li><b>Not supported:</b> a narrower repertoire. The two measures fixed in advance show one,
 and both follow the size of the group. Three measures that treat the groups alike show none.
 This part of the result rests on checks added after the first results.</li>
-<li><b>Not supported:</b> a widening across the period.</li>
+<li><b>Not supported by the tests fixed in advance:</b> a widening across the period. A lead: a
+count added afterwards, the kinds of parts in clusters drawn from equal numbers, rises by about
+half a kind per decade for women's and for men's parts alike. For women's parts the rise is
+near the 5% line and is not secure (part 4).</li>
 <li><b>A lead:</b> plays of the boy companies give women a larger share of the parts. This fits
 a limit on the number of boys an adult company had, and it was not fixed in advance.</li>
 <li><b>For users of the site.</b> On the Map and the cluster pages women's parts appear in few

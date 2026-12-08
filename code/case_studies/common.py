@@ -77,9 +77,43 @@ def _year(series: pd.Series) -> pd.Series:
     return v
 
 
-def load():
-    """Return (t, spaces, cluster_names). t is row-aligned with the embeddings."""
-    if "t" in _CACHE:
+RECORDS = config.DATA_DIR / "catalogue_record_corrections.json"
+
+
+def read_table(corrected=True, **kw):
+    """The site's table, data/cluster_xy_table__archetype.csv, as stages 06 and 07 read it:
+    with the catalogue records of 23 texts corrected on loading (PROVENANCE_LOG Entry 022;
+    utils.apply_record_corrections). corrected=False gives the table as stage 04 wrote it;
+    only check_records.py, which documents what was wrong, reads it that way."""
+    full = pd.read_csv(config.DATA_DIR / "cluster_xy_table__archetype.csv", low_memory=False, **kw)
+    if corrected:
+        from utils import apply_record_corrections
+        apply_record_corrections(full, RECORDS)
+    return full
+
+
+_NOTE_CHECKS: list = []
+
+
+def records_note(changes: str, now=()) -> str:
+    """The dated note of a published page that was computed again after the catalogue records
+    of 23 texts were corrected (PROVENANCE_LOG Entry 022, site version 1.8.0). `changes` says
+    what changed on the page. Every figure it names is asserted in the page's script, or it is
+    given in `now`: phrases that the page itself must print outside this note (page() checks
+    them, so that a figure typed into a note cannot differ from the figure of the page)."""
+    _NOTE_CHECKS.extend(now)
+    return ('<div class="finding records-note"><b>Corrected catalogue records, 8 December 2026.</b> Twenty-three texts in three '
+            'collected volumes (two volumes of Jonson\'s <i>Works</i> and Alexander\'s <i>Monarchic Tragedies</i>) had been '
+            'joined to the wrong catalogue entry: 16 carried the record of another work of the same volume and 7 had none. '
+            'Each now has its own record (<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 022), and '
+            f'this page was computed again. {changes}</div>')
+
+
+def load(corrected=True):
+    """Return (t, spaces, cluster_names). t is row-aligned with the embeddings.
+    corrected=False: without the corrected catalogue records (see read_table); the result
+    is then not kept for later calls."""
+    if corrected and "t" in _CACHE:
         return _CACHE["t"], _CACHE["spaces"], _CACHE["names"]
     doc_path = config.DATA_DIR / "character_documents.csv"
     if not doc_path.exists():
@@ -87,8 +121,7 @@ def load():
     docs = pd.read_csv(doc_path, usecols=["character_id", "TCP", "n_words"],
                        low_memory=False)
     emb = np.load(config.DATA_DIR / "embeddings.npy").astype(np.float32)
-    full = pd.read_csv(config.DATA_DIR / "cluster_xy_table__archetype.csv",
-                       low_memory=False)
+    full = read_table(corrected)
     assert (full.character_id.values == docs.character_id.values).all(), "row order differs"
 
     logw = np.log10(docs["n_words"].clip(lower=1)).values
@@ -126,7 +159,9 @@ def load():
     A = spaces["adj"]
     spaces["centroids"] = c4.l2(np.vstack([A[t.cluster.values == k].mean(0)
                                            for k in range(lab.max() + 1)]))
-    _CACHE.update(t=t, spaces=spaces, names=names, plays=docs["TCP"].values, logw=logw)
+    _CACHE.update(plays=docs["TCP"].values, logw=logw)
+    if corrected:
+        _CACHE.update(t=t, spaces=spaces, names=names)
     return t, spaces, names
 
 
@@ -179,13 +214,17 @@ _ROLE_CACHE: dict = {}
 
 
 def _role_index(tcp: str, text: str):
-    if tcp not in _ROLE_CACHE:
+    # Kept by text id and by the role list itself: a text can have one list in the table as
+    # stage 04 wrote it and another with the corrected catalogue records (Entry 022), and
+    # one process may read both.
+    key = (tcp, text)
+    if key not in _ROLE_CACHE:
         flat = re.sub(r"=====\s*PAGE\s*\d+\s*=====", " ", text)
         flat = re.sub(r"\s+", " ", flat)
-        _ROLE_CACHE[tcp] = (flat, [(m.start(), m.end(), m.group(1))
+        _ROLE_CACHE[key] = (flat, [(m.start(), m.end(), m.group(1))
                                    for m in _CAPS.finditer(flat)
                                    if m.group(1) != "ROLES"])
-    return _ROLE_CACHE[tcp]
+    return _ROLE_CACHE[key]
 
 
 def role_entry(name, roles, tcp) -> tuple[str | None, str]:
@@ -866,6 +905,12 @@ def page(slug: str, title: str, rq: str, body: str, number: int | str):
             f"it, {tag('new')} when it was computed for this case study by "
             f"<code>code/case_studies/{slug.replace('-', '_')}.py</code>, or {tag('lead')} "
             f"when it is a pattern that still needs a test.</p>")
+    if _NOTE_CHECKS:                       # figures named in the note on the corrected catalogue records
+        rest = re.sub(r'(?s)<div class="finding records-note">.*?</div>', " ", body)
+        rest = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", rest)).split())
+        for ph in _NOTE_CHECKS:
+            assert ph in rest, f"{slug}: the note names a figure that the page does not print: {ph}"
+        _NOTE_CHECKS.clear()
     html_ = (f"<!doctype html><html lang='en'><head>"
              f"{s7.page_head(f'{rq} · {title}', '../')}</head><body>"
              f"{s7.masthead('../', 'cases')}{head}{body}</div></body></html>")

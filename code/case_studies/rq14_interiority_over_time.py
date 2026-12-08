@@ -72,16 +72,31 @@ def main():
     leads = T[T.n_words == T.groupby("TCP").n_words.transform("max")]
     top_in = leads[leads.n_words >= 3000].nlargest(6, "inward")
 
+    def pf(p):
+        return "p &lt; 0.001" if p < 0.0005 else f"p = {p:.3f}"
+
+    assert (len(T), len(g)) == (6097, 3228)
+    assert (f"{r_fp.statistic:.2f}", f"{r_fp.pvalue:.2f}", f"{r_in.statistic:.2f}") == ("0.01", "0.66", "-0.05") and r_in.pvalue < 0.0005
+    five = [d for d in bg.index if 1590 <= d <= 1630]                                 # "in every decade from the 1590s to the 1630s"
+    assert len(five) == 5 and all(bg.loc[d, (m_, "female")] > bg.loc[d, (m_, "male")] for d in five for m_ in ("first_person", "inward"))
+    NOTE = (f"{len(T):,} dated clustered characters are used, where 6,040 were, and gender is known for {len(g):,} of "
+            f"them (3,156). The first-person rate still does not change with date (Spearman {r_fp.statistic:.2f}, "
+            f"p = {r_fp.pvalue:.2f}; p was 0.42). Inward words still fall slightly ({r_in.statistic:.2f}, {pf(r_in.pvalue)}; "
+            "before -0.04, p = 0.001). Women's parts use both more than men's in every decade from the 1590s to the "
+            "1630s, as before; the rate of inward words in men's parts prints 6.4 per 1,000 words, where it printed "
+            "6.5. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Two word-based measures of a self-referring, inward
 register show no rise across the period. The first-person rate does not change with date
 (Spearman {r_fp.statistic:.2f}, p = {r_fp.pvalue:.2f}). Inward words (heart, soul, mind,
-conscience, grief and the like) fall slightly ({r_in.statistic:.2f}, p = {r_in.pvalue:.3f}). Women's
+conscience, grief and the like) fall slightly ({r_in.statistic:.2f}, {pf(r_in.pvalue)}). Women's
 parts use both more than men's in every decade from the 1590s to the 1630s (first person
 {gf.first_person.mean():.0f} against {gm.first_person.mean():.0f} per 1,000 words; inward words
 {gf.inward.mean():.1f} against {gm.inward.mean():.1f}). By these measures there is no date at which
 interiority appears, and no sign that women's parts lack it. The register's preferred
 measure, soliloquy share, cannot be computed from the corpus text.</div>
+{C.records_note(NOTE, now=("inward words 8.0 against 6.4",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ14 (status OPEN):</b> "The Belsey-vs-Maus decade panel: does an interiority proxy

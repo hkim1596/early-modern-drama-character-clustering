@@ -385,7 +385,10 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.6.0  2026-12-08  case studies RQ25-RQ29 (strands F and G); RQ7, RQ10 and RQ20 corrected
 #   1.7.0  2026-12-08  case studies RQ30-RQ33 (strand H); Methods page: sentence on canonical
 #                      protagonists reworded (approved by Heejin Kim, Entry 021)
-SITE_VERSION = "1.7.0"
+#   1.8.0  2026-12-08  catalogue records of 23 texts corrected on loading (approved by Heejin
+#                      Kim, Entry 022); every case study computed again, with a dated note on
+#                      each page that changed; Methods page: paragraph on the correction
+SITE_VERSION = "1.8.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -559,13 +562,14 @@ CASE_STUDIES = [
      "title": "Do women's parts form a narrower region, and does it widen?",
      "summary": "A distinct region (a direction tells a woman's part from a man's 78% of the "
                 "time), but not a narrower one: the site's clusters make any small distinct group "
-                "look confined. Nothing widens between the 1580s and the 1630s.",
+                "look confined. The tests fixed in advance show no widening between the 1580s and "
+                "the 1630s; a count added afterwards rises a little and is near the 5% line.",
      "script": "code/case_studies/rq27_female_roles.py"},
     {"slug": "rq28-service-and-genre", "rq": "RQ28", "strand": "G", "verdict": "strong",
      "title": "Do service relations structure the space more than genre does?",
      "summary": "No: genre separates parts more (88% against 77%). But rank is one ladder, the "
-                "same in every genre and period, and a servant stands above the master in 88% of "
-                "280 pairs.",
+                "same in every genre and period, and a servant stands above the master in 89% of "
+                "284 pairs.",
      "script": "code/case_studies/rq28_service_and_genre.py"},
     {"slug": "rq29-disguised-heroines", "rq": "RQ29", "strand": "G", "verdict": "promising",
      "title": "Where do heroines in male disguise sit?",
@@ -739,8 +743,11 @@ def _analysis_years(frame: pd.DataFrame) -> pd.Series:
     """Year series used for the historical profile: the performance year as
     recorded in the master table (numeric + 4-digit extraction), WITHOUT the
     Entry-005 display-layer fill years (parent-volume print years, late-
-    skewed). This reproduces the report's dated base exactly (n=6,040,
-    median 1611, pre-1590 8.6%, post-1625 31.8% on the 2026-07-07 partition);
+    skewed). On the table as stage 04 wrote it this reproduces the report's
+    dated base exactly (n=6,040, median 1611, pre-1590 8.6%, post-1625 31.8%
+    on the 2026-07-07 partition). With the catalogue records of 23 texts
+    corrected on loading (Entry 022) the base is n=6,097, median 1611,
+    pre-1590 8.5%, post-1625 32.3%, on the same partition;
     the roster/landmark 'Year' columns keep the display year."""
     col = "year_analysis" if "year_analysis" in frame.columns else "year"
     return frame[col].dropna().astype(int)
@@ -1968,8 +1975,9 @@ protagonists are found at both ends of the scale
 
 <p><b>Three year bases.</b> (1) <em>Catalogued year</em> — the year in the DEEP/TCP
 catalogue record, largely the <em>print</em> year: used by the historical-profile strip
-and its badges, matching the published report ({ctx["dated_n"]:,} dated members,
-median {ctx["median"]}). (2) <em>Performance-first dating</em> — the first-performance
+and its badges ({ctx["dated_n"]:,} dated members, median {ctx["median"]}; the published report
+counted 6,040, before the catalogue records of 23 texts were corrected on 8 December 2026,
+as described below). (2) <em>Performance-first dating</em> — the first-performance
 year where the catalogue records one ({dated_perf:,} of {dated_gen:,} dated members),
 else the catalogued year: used by the roster, its Year column and sort, the emergence
 line, prototype badges, index year-ranges and sparklines. Performance years run a median
@@ -1978,6 +1986,17 @@ of ~3 years earlier than print years, sometimes decades. (3) <em>Display fills</
 approved parent-volume print year as a last-resort display date (marked in the
 provenance log); these never enter the emergence computation. Character pages show the
 catalogued year and, where the catalogue records one, the first-performance year.</p>
+
+<p><b>Corrected catalogue records.</b> Twenty-three texts in three collected volumes (two
+volumes of Jonson's <i>Works</i> and Alexander's <i>Monarchic Tragedies</i>) had been joined
+to the wrong catalogue entry: 16 carried the title, date, genre, company, role list and plot
+of another work of the same volume, and 7 had no record. Since 8 December 2026 each carries
+its own record. The correction is a logged list
+(<code>data/catalogue_record_corrections.json</code>, PROVENANCE_LOG Entry 022) that is
+applied when the site and the case studies read the table; the source files are unchanged.
+The vectors, the set of clustered characters, the clusters and the Map did not change. The
+list of the 23 texts, with the record each had and the record it has now, is in
+<a href="case-studies/record_check.csv">record_check.csv</a>.</p>
 
 <p><b>First recorded / established by (emergence).</b> Computed per cluster on
 performance-first dating, for clusters with ≥{EMERGE_MIN_DATED} dated members.
@@ -2059,6 +2078,12 @@ def main() -> None:
     if not cxy.exists():
         raise FileNotFoundError(f"{cxy} not found. Run 04_cluster.py first.")
     df = pd.read_csv(cxy, low_memory=False)
+    # Catalogue records of 23 texts in three collected volumes, corrected on loading
+    # (PROVENANCE_LOG Entry 022; data/catalogue_record_corrections.json). Applied
+    # before any column is used. Source files, vectors and clusters are untouched.
+    from utils import apply_record_corrections
+    df = apply_record_corrections(
+        df, config.DATA_DIR / "catalogue_record_corrections.json")
     # Analysis-grade year (performance year, pre-fill) captured BEFORE
     # derive_display_columns applies the Entry-005 display fills — the
     # historical-profile strip and its badges use this; see _analysis_years.

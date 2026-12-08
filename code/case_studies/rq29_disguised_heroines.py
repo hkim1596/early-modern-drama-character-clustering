@@ -454,6 +454,19 @@ def main():
     assert moll["g"] < 0 and bell.g == L.g.max(), "wording: Moll and Bellario"
     assert R4["k4_p"] > 0.05 and R4["k4_new_p"] > 0.05, "wording: cluster 4"
 
+    assert (n_case, n_play) == (32, 29)                                               # the same heroines as before
+    assert (f"{R1['case']:.2f}", f"{R1['ctrl']:.2f}", sgn(R1["diff"]), sgn(R1["lo"]), sgn(R1["hi"])) == \
+        ("1.30", "1.10", sgn(0.20), sgn(-0.09), sgn(0.49)), (R1["case"], R1["ctrl"], R1["diff"], R1["lo"], R1["hi"])
+    assert (f"{R3['obs']:.3f}", f"{R3['exp']:.3f}", f"{R3['p']:.3f}", f"{R4['k4_exp']:.1f}", f"{R4['k4_p']:.3f}") == ("0.088", "0.052", "0.006", "4.2", "0.115")
+    NOTE = (f"The rule finds the same {n_case} heroines in {n_play} plays. The sets they are compared with changed a "
+            "little, because gender, genre and date come from the catalogue records. On the gender axis the heroines "
+            f"average {R1['case']:.2f} against {R1['ctrl']:.2f} for matched women (difference {sgn(R1['diff'])}, interval "
+            f"{sgn(R1['lo'])} to {sgn(R1['hi'])}; before 1.31, +0.21 and &minus;0.08 to +0.50). Two heroines from different "
+            f"plays are more alike than two matched women at p {pf(R3['p'])} (p = 0.008 before), and cluster {K4} holds "
+            f"{R4['k4']} of them against {R4['k4_exp']:.1f} expected (4.3), p = 0.115 (0.122). The sample of 200 gender tags named in part 8 "
+            "was read before the correction. All 73 gender tags that the corrected role lists give were read since: 70 "
+            "are right and 3 are wrong (the scanned role list runs on into the next line). No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Neither. A rule applied to the catalogue finds {n_case}
 heroines in male disguise in {n_play} plays. They sit inside the region of women's parts, not
@@ -469,6 +482,7 @@ Viola and Bellario share a cluster in the recorded run and in none of five refit
 positive result remains: two heroines from different plays are more alike than two matched
 women ({R3['obs']:.3f} against {R3['exp']:.3f}, p {pf(R3['p'])}). Moll Cutpurse, who wears
 men's clothes openly, is the one who sits among the men.</div>
+{C.records_note(NOTE, now=("(p = 0.115)",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ29 (status OPEN):</b> "Where do cross-dressed heroines sit? Between gendered regions,

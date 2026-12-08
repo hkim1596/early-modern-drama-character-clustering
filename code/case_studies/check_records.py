@@ -3,6 +3,14 @@
 Builds docs/case-studies/record_check.csv. No page. Nothing in the data, the metadata or
 the site is changed by this script; it only reports.
 
+State since site version 1.8.0 (PROVENANCE_LOG Entry 022, approved by Heejin on
+2026-12-08): the 23 texts of check 1 take their own record when the table is loaded
+(data/catalogue_record_corrections.json, applied by utils.apply_record_corrections). The
+table itself, as stage 04 wrote it, is unchanged, and checks 1 to 6 read it WITHOUT the
+correction, so that they still show what was wrong and why. Check 7 then tests the
+correction. The other findings (checks 2, 3, 4 and 6) are recorded only; nothing is
+corrected for them.
+
 Why it exists
   Case study RQ31 looked for plays that are in the corpus in two texts and found two texts
   with the title "The Vision of Delight" whose speakers are different (Delight, Fancy and
@@ -42,6 +50,13 @@ Checks
   6. no record Clustered texts without a role list for which the DEEP file names an entry
                that the match file holds, joined to another text (another printing of
                the work). Texts with a number in the author field are left out (check 3).
+  7. corrected The file of corrections is what the source files give
+               (code/build_record_corrections.py builds it again and compares); it lists
+               the 23 texts of check 1 and no other; with it, the table as the site and
+               the case studies load it gives every one of the 23 texts the title, first
+               performance, roles and plot of its own row in the DEEP file; the counts of
+               the trial of check 5 are the counts of the loaded table; clusters and the
+               set of clustered parts are the same with and without the correction.
 
 Usage:  python code/case_studies/check_records.py
 """
@@ -51,6 +66,8 @@ import collections
 import re
 import warnings
 import zlib
+
+import json
 
 import numpy as np
 import pandas as pd
@@ -118,7 +135,8 @@ def printings(t=None):
 
 def main():
     warnings.filterwarnings("ignore")
-    t, sp, names = C.load()
+    t, sp, names = C.load(corrected=False)         # the table as stage 04 wrote it (checks 1 to 6)
+    C._ROLE_CACHE.clear()                          # empties the cache of role lists (not needed since it is kept by text id and list)
     deep = pd.read_excel(C.config.DATA_DIR / "deep_tcp_british_drama.xlsx", dtype=str).fillna("")
     match = pd.read_excel(C.config.DATA_DIR / "british_drama_matched_manual.xlsx", dtype=str).fillna("")
     deep["k"], match["k"] = norm_number(deep["brit_drama_number"]), norm_number(match["brit_drama_number"])
@@ -191,7 +209,8 @@ def main():
             ev += f"; in the role list of entry {k_here}: {true:.0%}"
         shares.append((tcp, own, true))
         out.append(row("record of another work", tcp, f"The match file gives entry {k} ({deep_by_tcp.item_title[right_id]}) the text id {tcp}; "
-                       f"the DEEP file gives {right_id}. The text carries the first performance, genre, company, roles and plot of entry {k}.",
+                       f"the DEEP file gives {right_id}. In the table as stage 04 wrote it, the text carries the first performance, genre, "
+                       f"company, roles and plot of entry {k}.",
                        ev, k, what))
     wrong_record = [r["text"] for r in out if r["kind"] == "record of another work"]
     assert len(wrong_record) == 16 and sum(x.startswith("A72473") for x in wrong_record) == 13
@@ -210,7 +229,8 @@ def main():
     for tcp in left_bare:
         here = deep_by_tcp.loc[tcp]
         out.append(row("no record: its entry is joined to another text", tcp, f"Entry {here.k} ({here.item_title}) belongs to this text by the DEEP file; "
-                       f"the match file joins it to another text id, so this text has no first performance, genre, roles or plot.",
+                       f"the match file joins it to another text id, so in the table as stage 04 wrote it this text has no first performance, "
+                       f"genre, roles or plot.",
                        "ids compared", here.k, f"first performance {here.date_first_performance}"))
 
     # ---- 2. speakers
@@ -267,6 +287,9 @@ def main():
     assert misfit == ["A04638", "A07240", "A12143", "A13345"], misfit
     cl = lambda ids: int(P.clustered[[i for i in ids if i in P.index]].sum())
     D = pd.DataFrame(out).astype(str)
+    fixed = D.kind.isin(["record of another work", "no record: its entry is joined to another text"])
+    D["status"] = np.where(fixed, "corrected when the table is loaded, since site version 1.8.0 (PROVENANCE_LOG Entry 022)",
+                           "recorded only; nothing is corrected")
     D.to_csv(C.OUT_DIR / "record_check.csv", index=False)
     assert D.kind.value_counts().to_dict() == {
         "record of another work": 16, "two texts with the same speeches": 12, "no record: its entry is joined to another text": 7,
@@ -294,7 +317,7 @@ def main():
     for tcp in texts23:
         k = deep_by_tcp.k[tcp]
         trial.loc[trial.TCP == tcp, "roles"] = entry.roles[k] if k in entry.index else np.nan
-    C._ROLE_CACHE.clear()                          # the cache of role lists is kept by text id
+    C._ROLE_CACHE.clear()                          # empties the cache of role lists (not needed since it is kept by text id and list)
     C.add_roles(trial)
     C._ROLE_CACHE.clear()
 
@@ -346,6 +369,54 @@ def main():
     print("left out, number in the author field of the DEEP file:", ragged)
     assert set(left_bare) <= set(could) and len(could) == 25 and len(others) == 18 and cl(others) == 182
     assert len(folio) == 7 and cl(folio) == 129, folio
+
+    # ---- 7. the correction of the 23 texts, applied when the table is loaded (PROVENANCE_LOG Entry 022)
+    import build_record_corrections as B
+    built = json.loads(json.dumps(B.build()))                  # made again from the source files
+    stored = json.loads(C.RECORDS.read_text(encoding="utf-8"))
+    assert stored == built, "data/catalogue_record_corrections.json is not what the source files give"
+    assert sorted(stored["corrections"]) == sorted(texts23), "the file lists other texts than the 23 of check 1"
+    tc = C.load()[0].copy()                                    # the table as the site and the case studies load it
+    C._ROLE_CACHE.clear()
+    C.add_roles(tc)
+    C._ROLE_CACHE.clear()
+    assert (tc.character_id.values == t.character_id.values).all()
+    assert (tc.cluster.values == t.cluster.values).all() and (tc.clustered.values == t.clustered.values).all()
+    assert np.array_equal(tc.x.values, t.x.values, equal_nan=True) and np.array_equal(tc.y.values, t.y.values, equal_nan=True)
+    rest = ~tc.TCP.isin(texts23).values
+    for c in t.columns:                                        # every other text is as it was
+        a, b = t[c][rest], tc[c][rest]
+        assert ((a == b) | (a.isna() & b.isna())).all(), c
+    fills = json.load(open(C.config.DATA_DIR / "manual_metadata_fills.json", encoding="utf-8"))["fills"]
+    with_fill = [x for x in texts23 if (fills.get(x) or {}).get("title")]
+    assert len(with_fill) == 10                                # their titles were approved in Entry 005 and stay
+    squeeze = lambda v: re.sub(r"\s+", " ", str(v)).strip()
+    for tcp in texts23:
+        d, r = deep_by_tcp.loc[tcp], tc[tc.TCP == tcp].iloc[0]
+        assert r.title == (fills[tcp]["title"] if tcp in with_fill else d.item_title), tcp
+        assert str(r.date_first_performance) == d.date_first_performance and r.authors_display == d.authors_display, tcp
+        y = re.search(r"\d{4}", d.date_first_performance)
+        assert y is not None and int(r.yg) == int(y.group()), tcp
+        if d.k in entry.index:
+            e = entry.loc[d.k]
+            assert r["roles"] == e["roles"] and r["plot"] == squeeze(e["plot"]), tcp
+            assert r["Stage Directions and Speech Prefixes"] == e["Stage Directions and Speech Prefixes"], tcp
+            assert r.genre == d.genre_brit_display and r.company == d.company_first_performance_brit_display, tcp
+        else:                                                  # not in the catalogue: no roles, no plot; genre of the DEEP row
+            assert pd.isna(r["roles"]) and pd.isna(r["plot"]) and r.genre == d.genre_annals_display and r.company == "Unacted", tcp
+    assert matched(tc, texts23) == then23 and matched(tc) == then_all
+    titles_new = sorted(x for x in texts23 if tc.title[tc.TCP == x].iloc[0] != t.title[t.TCP == x].iloc[0])
+    assert len(titles_new) == 13 and all(x.startswith("A72473") for x in titles_new) and cl(titles_new) == 67
+    dated_new = [x for x in texts23 if pd.isna(P.yg[x])]
+    assert sorted(dated_new) == left_bare                     # the 7 texts without a record had no date in the case studies
+    year_moves = {x: (int(P.yg[x]), int(tc.yg[tc.TCP == x].iloc[0])) for x in wrong_record
+                  if int(P.yg[x]) != int(tc.yg[tc.TCP == x].iloc[0])}
+    assert len(year_moves) == 14 and sorted(x for x, (a, b) in year_moves.items() if a // 10 != b // 10) == sorted(off), year_moves
+    print("correction: the file agrees with the source files; 23 texts;", len(titles_new), "titles change (", cl(titles_new), "parts );",
+          len(with_fill), "titles of Entry 005 stay;", len(dated_new), "texts get a date of first performance;",
+          len(year_moves), "of the 16 get another year, 2 of them another decade")
+    print("correction, loaded table: matched to a role line", matched(tc, texts23)[0], "of", cl(texts23),
+          "| with a gender", sum(matched(tc, texts23)[1:]), "| all clustered parts with a gender", sum(matched(tc)[1:]))
     return locals()
 
 

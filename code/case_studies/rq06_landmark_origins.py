@@ -69,6 +69,8 @@ def load():
                        low_memory=False)
     emb = np.load(config.DATA_DIR / "embeddings.npy").astype(np.float32)
     t = pd.read_csv(config.DATA_DIR / "cluster_xy_table__archetype.csv", low_memory=False)
+    from utils import apply_record_corrections  # catalogue records of 23 texts (PROVENANCE_LOG Entry 022)
+    apply_record_corrections(t, config.DATA_DIR / "catalogue_record_corrections.json")
     assert (t.character_id.values == docs.character_id.values).all(), "row order differs"
 
     logw = np.log10(docs["n_words"].clip(lower=1)).values
@@ -362,6 +364,40 @@ def main():
     edges = [(r.lineage, r.later, r.earlier, r.rank_play_adjusted, r.rank_unadjusted,
               r.n_candidates) for r in R.itertuples()]
 
+    # the table as published before 8 December 2026 (its csv): earlier characters, the two ranks, the result
+    BEFORE = {('A68727::SHYLOCK', 'A06991::BARABAS'): (1571, 17, 2, 'recovered in one measure only'),
+              ('A07074::MALEVOLE', 'A11954.32::HAMLET'): (2515, 453, 1, 'recovered in one measure only'),
+              ('A07074::MALEVOLE', 'A11954.10::JAQUES'): (2515, 1140, 333, 'not recovered'),
+              ('A13843::VINDICE', 'A07074::MALEVOLE'): (2947, 625, 3, 'recovered in one measure only'),
+              ('A14872::BOSOLA', 'A07074::MALEVOLE'): (4105, 1067, 13, 'recovered in one measure only'),
+              ('A11954.32::HAMLET', 'A04942::HIERONIMO'): (2111, 115, 22, 'near the top (within 5%)'),
+              ('A18596::HOFFMAN', 'A04942::HIERONIMO'): (2242, 34, 3, 'recovered in one measure only'),
+              ('A13843::VINDICE', 'A04942::HIERONIMO'): (2947, 2114, 191, 'not recovered'),
+              ('A13843::VINDICE', 'A11954.32::HAMLET'): (2947, 25, 2, 'recovered in both measures'),
+              ('A11262::LOCRINE', 'A07004.1::TAMBURLAINE'): (1403, 105, 30, 'near the top (within 5%)'),
+              ('A11262::HUMBER', 'A07004.1::TAMBURLAINE'): (1403, 58, 29, 'near the top (within 5%)'),
+              ('A06184::SULLA', 'A07004.1::TAMBURLAINE'): (634, 10, 6, 'recovered in one measure only'),
+              ('A06184::MARIUS', 'A07004.1::TAMBURLAINE'): (634, 30, 10, 'near the top (within 5%)'),
+              ('A68727::SHYLOCK', 'A15519::GERONTUS'): (1571, 1, 1, 'recovered in both measures'),
+              ('A07074::MALEVOLE', 'A04648::MACILENTE'): (2515, 3, 2, 'recovered in both measures'),
+              ('A01839::SELIMUS', 'A07004.1::TAMBURLAINE'): (4343, 1, 7, 'recovered in both measures')}
+    NOW = {(r.later, r.earlier): (int(r.n_candidates), int(r.rank_play_adjusted), int(r.rank_unadjusted), r.result)
+           for r in R.itertuples()}
+    assert list(NOW) == list(BEFORE) and all(NOW[k][3] == BEFORE[k][3] for k in NOW), "a result changed"
+    moved = {k: (BEFORE[k][:3], NOW[k][:3]) for k in NOW if NOW[k] != BEFORE[k]}
+    assert len(moved) == 5 and sorted(v[1][0] - v[0][0] for v in moved.values()) == [9, 11, 12, 12, 12], moved
+    assert sorted((v[0][1], v[1][1]) for v in moved.values() if v[0][1] != v[1][1]) == [(625, 627), (1067, 1069), (2114, 2123)]
+    assert all(v[0][2] == v[1][2] for v in moved.values())
+    # the figures typed in the finding
+    assert NOW[("A68727::SHYLOCK", "A15519::GERONTUS")][:3] == (1571, 1, 1)
+    assert NOW[("A07074::MALEVOLE", "A04648::MACILENTE")][1:3] == (3, 2)
+    assert NOW[("A11954.32::HAMLET", "A04942::HIERONIMO")][:3] == (2111, 115, 22)
+    from common import records_note
+    NOTE = ("The dates of the corrected texts enter this page through the counts of earlier characters. Five rows of "
+            "the table count 9 to 12 more earlier characters than before, and in three of them the play-adjusted rank "
+            "moved (625 to 627, 1,067 to 1,069 and 2,114 to 2,123). No unadjusted rank moved, and every result in the "
+            "table is the same.")
+
     body = f"""
 <div class="wrap cs">
 <nav class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Case studies</a> › RQ6</nav>
@@ -376,6 +412,7 @@ closest of 1,571 earlier characters to <b>Shylock</b> in both measures, and Jons
 <b>Macilente</b> (1599) is third and second closest to Marston's <b>Malevole</b>. The earlier finding that Hieronimo is Hamlet's
 closest ancestor does not hold in the current run: Hieronimo now ranks 22nd of 2,111 in the
 unadjusted measure and 115th in the play-adjusted one.</div>
+{records_note(NOTE)}
 
 <p>Each number on this page is marked {tag('rec')} when the site already shows it,
 {tag('new')} when it was computed for this case study by

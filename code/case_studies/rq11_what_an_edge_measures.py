@@ -83,6 +83,20 @@ def main():
                      list(A.ratio) + list(W.ratio), ref=1, ref_label="chance = 1", fmt="{:.2f}",
                      marks=set(range(len(A))))
 
+    # the ratios on the page as published before 8 December 2026 (its csv)
+    BEFORE = {('adj', 'same author'): 1.5934, ('adj', 'same company'): 1.33, ('adj', 'same genre'): 1.3899, ('adj', 'within 10 years'): 1.1434, ('raw', 'same author'): 4.3585, ('raw', 'same company'): 2.3119, ('raw', 'same genre'): 2.2274, ('raw', 'within 10 years'): 1.431}
+    now_ = {(r.space, r.control): r.ratio for r in R.itertuples()}
+    assert list(now_) == list(BEFORE)
+    assert max(abs(now_[k] - v) for k, v in BEFORE.items() if k[0] == "adj") < 0.025
+    assert max(abs(now_[k] - v) for k, v in BEFORE.items() if k[0] == "raw" and k[1] != "same author") < 0.04
+    assert f"{W.loc['same author', 'ratio']:.2f}" == "4.45" and int(A.loc["within 10 years", "edges"]) == 6087
+    assert (R.ci_low > 1).all()                                                       # "each preference is real"
+    NOTE = ("The author, company, genre and date at the two ends of an edge come from the catalogue records. "
+            f"{int(A.loc['within 10 years', 'edges']):,} edges have a date at both ends, where 6,030 had. No ratio in the "
+            "play-adjusted space moved by more than 0.02. In the unadjusted space the ratio for a shared author is "
+            f"{W.loc['same author', 'ratio']:.2f} (4.36 before), so the finding prints 4.5 where it printed 4.4, and "
+            "the other three moved by less than 0.04. Every interval still lies above 1. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> In the play-adjusted space, a character's nearest earlier
 character shares its author {A.loc['same author', 'observed']:.0%} of the time (chance
@@ -96,6 +110,7 @@ genre convention are therefore not the main thing an edge measures. They cannot 
 for the rest either, because the controls that would separate borrowing from convention
 (shared sources) are not yet in the data. The unadjusted space leans further toward shared
 author (ratio {W.loc['same author', 'ratio']:.1f}).</div>
+{C.records_note(NOTE, now=("(ratio 4.5)",))}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ11 (status OPEN):</b> "Indebtedness, or Stoll's 'kinship, not indebtedness'? Can

@@ -260,6 +260,24 @@ def main():
     low3 = ", ".join(f"{short(a)} {e:.1f}" for a, e in zip(Bs.author[:3], Bs.effn[:3]))
     pos = int((PA["diff"] > 0).sum())
 
+    # the readings of the register's six pairings, as published before 8 December 2026
+    assert [r[-1] for r in reg_rows] == ["not reproduced", "same direction, not secure", "not reproduced",
+                                         "same direction, not secure", "not reproduced", "same direction, not secure"]
+    shir = R[R.author == "Shirley, James"].iloc[0]
+    assert (f"{shir.p:.3f}", f"{shir.p_d:.3f}", n_same, f"{obs5:+.4f}", f"{obs5 / sd_pair:.2f}") == ("0.003", "0.041", 1870, "+0.0033", "0.24")
+    assert int(sig.sum()) == 0 and p_v < 0.001            # "no single pairing passes correction"; "above chance"
+    chap = B[B.author.str.startswith("Chapman")].iloc[0].top[0]       # (cluster, lift, p, n, significant, decade lift, p within decades)
+    assert (int(chap[0]), f"{chap[6]:.3f}") == (13, "0.048"), chap
+    NOTE = ("The authors of this study come from the site's author field, which did not change, so the lifts are the "
+            "same. The dates changed, and with them the checks made within decades: for example, the p of Shirley "
+            f"with high-style leads within decades is {shir.p_d:.3f}, where it was 0.057, and its reading (same "
+            "direction, not secure) is the same. In the table of each author's clusters one other p within decades "
+            f"moved across 0.05: that of Chapman's first cluster is {chap[6]:.3f}, where it was 0.051; no statement "
+            "of the page rests on it. The comparison of plays dated within ten years of each other has "
+            f"{n_same:,} same-author pairs, where it had 1,764 (difference {obs5:+.4f}, which is {obs5 / sd_pair:.2f} of "
+            "the standard deviation across play pairs; before +0.0037 and 0.26). The reading of each of the "
+            "register's six pairings is the same. No reading changed.")
+
     body = f"""
 <div class="finding"><b>Finding.</b> Authors differ in their mix of character types, but only a
 little. The link between author and cluster is above chance (Cramér's V {V:.3f} against
@@ -271,6 +289,7 @@ strongest is {short(b_author)} with {clink(names, b_k)} (×{L[best]:.1f}). None 
 signatures the register recorded from the July 2026 run is secure on the current partition.
 Shirley and high-style leads comes nearest (×{float(R[R.author == 'Shirley, James'].lift.iloc[0]):.1f});
 Marlowe's kings and Randolph's conjurers are not reproduced.</div>
+{C.records_note(NOTE)}
 
 <h2>1. Question and claim</h2>
 <p><b>RQ17 (status EVIDENCE, to be re-verified on the current partition):</b> "Do author

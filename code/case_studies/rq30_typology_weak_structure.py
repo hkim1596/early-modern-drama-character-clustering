@@ -596,7 +596,11 @@ def main():
     holds = {nm: I[(nm, "core")]["pt"]["diff"] > 0 and I[(nm, "core")]["lo"] > 0 for nm in ("gender", "rank")}
     t3 = "holds" if all(holds.values()) else "mixed" if any(holds.values()) else "fails"
     assert holds == {"gender": False, "rank": True} and t3 == "mixed"
-    assert I[("gender", "core")]["lo"] > -0.01 and I[("gender", "core")]["pos"] > 0.95
+    # wording: for gender the interval "includes zero" and most half-samples give a difference above zero
+    assert I[("gender", "core")]["lo"] < -0.005 and I[("gender", "core")]["hi"] > 0.1 and I[("gender", "core")]["pos"] > 0.95
+    # the note at the top of the page names these figures (the published page had -0.002 to 0.157 and 97.6%)
+    assert (round(I[("gender", "core")]["lo"], 3), round(I[("gender", "core")]["hi"], 3)) == (-0.012, 0.144)
+    assert round(100 * I[("gender", "core")]["pos"], 1) == 95.9
     # the first run: resamples with repeats
     f3 = r["t3"]
     assert f3["rank"]["rep_in"][0] > f3["rank"]["inside"]          # the fault that showed
@@ -615,7 +619,7 @@ def main():
     for nm in ("gender", "rank"):
         P = r["picks"][nm]
         picks[nm] = dict(mean=float(P[:, 2].mean()), reach=int((P[:, 2] >= f3[nm]["diff"]).sum()))
-    assert picks["rank"]["reach"] == 0 and 0 < picks["gender"]["reach"] < 0.05 * N_PICK
+    assert picks["rank"]["reach"] <= 1 and 0 < picks["gender"]["reach"] < 0.05 * N_PICK
     cm = {}
     for nm in ("gender", "rank"):
         d = r["half"][nm]["core"][:, 2] - r["half"][nm]["typical"][:, 2]
@@ -701,6 +705,15 @@ def main():
     core_tab = table(["Core", "Parts", "Site clusters of its members (number)", "Women, men (where known)",
                       "Most frequent rank (of those known)", "The four members most often with the rest"], core_rows, num=(0, 1))
     g3, r3 = I[("gender", "core")], I[("rank", "core")]
+    # Corrected catalogue records (Entry 022). Figures "before" are those of the page published in version 1.7.0.
+    assert (f3["gender"]["n_in"] + f3["gender"]["n_out"], f3["rank"]["n_in"] + f3["rank"]["n_out"]) == (3228, 2664)
+    records_note = C.records_note(
+        "Gender is now read for 3,228 parts (3,156 before) and rank for 2,664 (2,610 before). The cores do not use the "
+        "catalogue and are the same. In test 3 the interval of the difference for gender now runs from "
+        f"{sg(g3['lo'])} to {sg(g3['hi'])} (&minus;0.002 to 0.157 before), and {pct(g3['pos'], 1)} of the half-samples give a "
+        "difference above zero (97.6% before). The page had said that the two further conditions were missed "
+        "&ldquo;both narrowly&rdquo;. Those words are taken out of the finding and the verdict, because the miss for gender "
+        "is larger than it was. Test 3 stays mixed and the rating stays weak.")
     reg = ("Low-silhouette regimes are the norm for humanities embedding spaces &mdash; can "
            "consensus-cores-over-refits be argued as a general method, with this corpus as the demonstration?")
     body = f"""
@@ -712,11 +725,12 @@ least 90% of 50 refits (cores) and leaves every other part unplaced. The real sp
 {n_cores} cores with {n_in:,} parts ({pct(real.in_core)}). The made-up spaces have one to four
 cores with under 1% of their parts. The cores stay whole when 15 clusters are asked for and are
 cut into smaller pieces at 40. They tell a part's rank better than the unplaced parts do. Two
-further conditions fixed in advance are not met, both narrowly. For gender the interval of the
-difference reaches zero. In a second representation of the same text,
+further conditions fixed in advance are not met. For gender the interval of the
+difference includes zero. In a second representation of the same text,
 {pct(p5['whole'][('core', 0.5)])} of the pairs of parts in one core stay together in at least
 half of the refits, where the rule asked for more than half of the pairs. The result also depends on the line of 90%. What this evidence supports is a
 list of {n_cores} groups that leaves four parts in five unplaced.</div>
+{records_note}
 
 <h2>1. Question and claim</h2>
 <p>RQ30 (status EVIDENCE, "method emerging"): "{reg}"</p>
@@ -781,7 +795,7 @@ interval is the figure plus and minus 1.96 times the standard deviation of the h
 values. The kind of interval was chosen before the half-samples were run. The change matters.
 With the first method the interval of the difference excluded zero for both labels (gender
 {f3['gender']['rep_diff'][0]:.3f} to {f3['gender']['rep_diff'][1]:.3f}, rank
-{f3['rank']['rep_diff'][0]:.3f} to {f3['rank']['rep_diff'][1]:.3f}). With the second it reaches
+{f3['rank']['rep_diff'][0]:.3f} to {f3['rank']['rep_diff'][1]:.3f}). With the second it includes
 zero for gender.</p>
 <p><b>Added after the results were seen.</b> Nine additions, each marked "not fixed in advance"
 where it stands: other lines for a tie; random picks as a second check on test 3; the difference
@@ -1020,12 +1034,12 @@ a smaller and less secure typology than the register expected.</p>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: all {n:,} clustered parts; cores by a rule that does not use the site's division"),
     ("Tests fixed before they were run", "Six tests and the rating rule, yes. The interval of tests 3 and 4(b) was changed after the first run, as part 3 says. Eight additions are marked"),
-    ("Result clear of chance", f"Test 1: 20 made-up spaces for agreement, 4 for cores, the real space above all of them. Test 3: intervals from {N_HALF:,} half-samples of plays; clear for rank, on the line for gender"),
+    ("Result clear of chance", f"Test 1: 20 made-up spaces for agreement, 4 for cores, the real space above all of them. Test 3: intervals from {N_HALF:,} half-samples of plays; clear for rank; for gender the interval includes zero"),
     ("Stable across clustering runs", f"The cores are made from 50 runs. They stay whole at 15 clusters and are cut at 40. At a line of 80% the ties join {o80['real']['largest']:,} parts into one group"),
     ("The same in another representation", f"In part: {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors. The share is {pct(ln['near'])} for pairs of similar length and {pct(ln['far'])} for pairs that differ more (not fixed in advance). The unadjusted space was not tested"),
     ("Engages named criticism", "Bradbrook and Doran, quoted with pages; two papers on the method"),
     ("Sources checked", "Bradbrook and Doran on the page, for RQ1 and RQ4. The two papers on the method on the publishers' pages; one sentence of an abstract is quoted. The register and the log read again"),
-], (verdict, f"Test 1 holds clearly. Neither of the two further conditions is met, both narrowly: for gender the interval of the difference reaches zero ({sg(g3['lo'])} to {sg(g3['hi'])}), and {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors, where the rule asked for more than half. The rule fixed in advance gives &ldquo;promising&rdquo; when one of the two fails and has no line for both. It had been decided before the tests were run to give the lower rating in a case that the rule did not cover; that decision is not in the committed header, so only the rule itself can be checked there. With either condition met the rating would be promising."))}
+], (verdict, f"Test 1 holds clearly. Neither of the two further conditions is met: for gender the interval of the difference includes zero ({sg(g3['lo'])} to {sg(g3['hi'])}), and {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors, where the rule asked for more than half. The rule fixed in advance gives &ldquo;promising&rdquo; when one of the two fails and has no line for both. It had been decided before the tests were run to give the lower rating in a case that the rule did not cover; that decision is not in the committed header, so only the rule itself can be checked there. With either condition met the rating would be promising."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>
