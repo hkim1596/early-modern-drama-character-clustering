@@ -887,3 +887,24 @@ def ancestor_graph(t, sp, space="adj", k=10):
     T["n_earlier"] = nE
     cache[key] = (T, top, ok, S, valid)
     return cache[key]
+
+
+def backward_counts(S, valid, k=10):
+    """The follower count of ancestor_graph() turned round in time (RQ25). For each
+    character: how many EARLIER characters have it among their k nearest LATER characters
+    of other plays (children), and the same count if every earlier character chose its k
+    at random among its later characters (expected). An earlier part cannot imitate a
+    later one, so this count shows what a follower count records apart from imitation.
+    S, valid: as returned by ancestor_graph()."""
+    later_ok = valid.T
+    S2 = np.where(later_ok, S, -9)
+    top = np.argsort(-S2, 1)[:, :k]
+    ok = np.take_along_axis(S2, top, 1) > -9
+    nL = later_ok.sum(1)
+    ch = np.zeros(len(S))
+    ex = np.zeros(len(S))
+    for i in range(len(S)):
+        ch[top[i][ok[i]]] += 1
+        if nL[i]:
+            ex[later_ok[i]] += min(k, nL[i]) / nL[i]
+    return ch, ex
