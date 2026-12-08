@@ -732,6 +732,7 @@ cluster {clink(names, 0)}; score {sc('A11954.4::POMPEY'):+.1f}</cite></blockquot
 cluster {clink(names, 5)}; score {sc('A11954.4::CLAUDIO'):+.1f}</cite></blockquote>
 </div>
 {C.QUOTE_NOTE}
+{C.SLASH_NOTE}
 <p><b>Low end</b> of the tragicomedies ({n_low} characters in the lowest tenth;
 {", ".join(f"{int(v_)} in {clink(names, int(k))}" for k, v_ in low_cl.head(2).items())}):
 {", ".join(who(t, c_) for c_ in low_end.character_id)}.</p>

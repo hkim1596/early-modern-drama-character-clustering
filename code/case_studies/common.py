@@ -716,6 +716,7 @@ QUOTE_NOTE = ("<p class='muted'>Play quotations follow the corpus text (EEBO-TCP
               "transcription, with the project's modernised spelling), which is the text the "
               "speech space was built from. Words split at a line end in the transcription are "
               "rejoined and capitals are normalised; nothing else is changed.</p>")
+SLASH_NOTE = "<p class='muted'>In the quotations a slash marks the start of a new line of verse.</p>"
 
 
 def speech(t, cid, n_words=60, start=None, contains=None):

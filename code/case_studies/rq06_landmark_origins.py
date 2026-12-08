@@ -491,7 +491,7 @@ Turk</i> (corpus text, TCP A01839; the corpus reads "I mou", cut at the line end
 project's modernised spelling), which is the text the speech space was built from. Words
 split at a line end in the transcription are rejoined (for example "Nam cion" as "nation",
 "Toad rers" as "toderers") and capitals are normalised; nothing else is changed. Act and
-scene are given for orientation.</p>
+scene are given for orientation. A slash marks the start of a new line of verse.</p>
 
 <h2>6. Criticism</h2>
 <blockquote>"It was familiar to the audience from earlier plays, including the <i>Three
