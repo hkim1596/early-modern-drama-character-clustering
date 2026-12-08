@@ -762,7 +762,9 @@ def main():
     published(3, "Leading parts are as typical as other parts of the same length")
     published(4, "the strongest organizing facet is gender")
     published(5, "32 of 47 are above their cluster's median typicality")
-    published(10, "the shape alone cannot tell the transmission mechanisms apart")
+    published(7, "Correction, 8 December 2026", "Lowered from promising on 8 December 2026")
+    published(10, "the shape alone cannot tell the transmission mechanisms apart", "What the star shape shows")
+    published(20, "Correction, 8 December 2026", "24th and 48th among his 1,785")
     published(11, "Each preference is real but small")
     published(12, "every cluster has at least six members in every decade from the 1580s to the 1630s",
               "8 Martial kings & Roman gravity 1.02")
