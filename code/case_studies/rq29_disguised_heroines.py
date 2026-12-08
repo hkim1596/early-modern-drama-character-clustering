@@ -704,7 +704,8 @@ alike than other women's parts of the same genre and length. Their average lies 
 young and constant women of cluster {K4}.</li>
 <li><b>The whole part is one vector.</b> A heroine's speeches in disguise and out of it are
 pooled. Whether she speaks differently as Cesario than as Viola cannot be asked of these data;
-it needs a vector for each scene or speech (RQ34 to RQ37, not yet testable).</li>
+it needs a vector for each scene or speech (<a href="rq34-change-within-a-play.html">RQ34</a> to
+<a href="rq37-imitators-and-classification.html">RQ37</a>, not yet testable).</li>
 <li><b>The kind of role.</b> Matched women share genre and length, not role. Many disguised
 heroines are young lovers and leads of a love plot, and the matched women include mothers,
 queens and bawds. The likeness among the heroines may belong to the young woman in love and

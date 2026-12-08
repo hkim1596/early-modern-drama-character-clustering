@@ -797,8 +797,149 @@ def published(name, *phrases) -> None:
 
 
 def wrong_records() -> set:
-    """The texts whose catalogue record is wrong in some part (the check made for RQ31,
-    record_check.csv)."""
+    """The texts whose catalogue record is still wrong in some part: the check made for RQ31
+    (record_check.csv) found 4 texts that carry the role list and plot of an unrelated entry
+    and 4 whose role list does not fit their speakers. They were recorded and not corrected.
+    (The 23 texts of the other two kinds have their own record since site version 1.8.0.)"""
     rec = pd.read_csv(C.OUT_DIR / "record_check.csv")
-    return set(rec[rec.kind.isin(["record of another work", "catalogue number of another entry",
-                                  "role list does not fit the speakers"])].text)
+    kinds = ["catalogue number of another entry", "role list does not fit the speakers"]
+    assert rec.status[rec.kind.isin(kinds)].str.startswith("recorded only").all()
+    assert rec.status[rec.kind.isin(["record of another work", "no record: its entry is joined to another text"])
+                      ].str.startswith("corrected when the table is loaded").all()
+    return set(rec[rec.kind.isin(kinds)].text)
+
+
+# ----------------------------------------------------------------------
+# Texts that are not wholly in English (found after the first runs; not fixed in advance)
+# ----------------------------------------------------------------------
+ENGLISH_MIN, OTHER_MIN_PIECES = 0.30, 5
+
+
+def other_language() -> dict:
+    """Texts whose speeches are not, or not wholly, in English. Found after the tests of RQ34 to
+    RQ37 had been run, when the parts with the largest steps (RQ35) were read: the text of
+    Hercules Furens (A11911, 1561) prints Seneca's Latin with the English translation, and its
+    parts hold both; Pedantius (A09214) is a Latin comedy.
+
+    The rule, made after that was seen: of the word forms of a piece of 200 words, the share
+    that is among the 200 commonest forms of the corpus. In English the share is high (0.43 or
+    more for 99.5% of the pieces); a piece is counted as not English under 0.30, and a text as
+    not wholly in English if it has at least 5 such pieces. Returns dict(share: for every word
+    piece; low: the pieces under the line; texts: {text id: (pieces under the line, pieces)};
+    elsewhere: the number of pieces under the line in other texts, and of those texts)."""
+    if "other" not in _MEM:
+        pc = word_pieces()
+        o = ordered()
+        common = set(forms())
+        share = np.zeros(len(pc.owner))
+        for i, (r, a, b) in enumerate(zip(pc.owner, pc.a, pc.b)):
+            toks = [w.lower() for w in TOKEN.findall(" ".join(o["words"][r][a:b]))]
+            share[i] = np.mean([w in common for w in toks]) if toks else 1.0
+        low = share < ENGLISH_MIN
+        tcp = np.asarray(o["tcp"])[pc.owner]
+        n_low = pd.Series(low).groupby(tcp).sum()
+        n_all = pd.Series(low).groupby(tcp).size()
+        texts = {k: (int(n_low[k]), int(n_all[k])) for k in sorted(n_low.index[n_low >= OTHER_MIN_PIECES])}
+        rest = n_low[(n_low > 0) & (n_low < OTHER_MIN_PIECES)]
+        _MEM["other"] = dict(share=share, low=low, texts=texts, elsewhere=(int(rest.sum()), int(len(rest))),
+                             q005=float(np.percentile(share, 0.5)), n_low=int(low.sum()), n=len(low))
+    return _MEM["other"]
+
+
+# ----------------------------------------------------------------------
+# The table as it was when the tests were first run
+# ----------------------------------------------------------------------
+FIRST_RUNS = "8 December 2026"
+
+
+def first_joined():
+    """The site's table as it was first joined, with the role line and the gender of every
+    part: the table on which the tests of RQ34 to RQ37 were first run, half an hour before the
+    correction of the catalogue records of 23 texts was approved (PROVENANCE_LOG Entry 022).
+    The scripts make their tests on the corrected records and, with this table, once more as
+    they were first made, so that a page can say where the two differ."""
+    if "t0" not in _MEM:
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            t0, _, _ = C.load(corrected=False)
+        t, _, _ = C.load()
+        assert (t0.character_id.values == t.character_id.values).all() and (t0.clustered.values == t.clustered.values).all()
+        assert (t0.cluster.values == t.cluster.values).all() and (t0.n_words.values == t.n_words.values).all()
+        _MEM["t0"] = C.add_roles(t0)
+    return _MEM["t0"]
+
+
+def first_runs_note(what: str) -> str:
+    """The paragraph of a page on the first runs of its tests. `what` says where the tests on
+    the table as first joined differ from those on the corrected records."""
+    return (f"<p><b>The first runs and the corrected catalogue records.</b> The tests were first run on {FIRST_RUNS}, "
+            f"directly after the rules had been committed, on the project's table as it then was. Later the same day the "
+            f"catalogue records of 23 texts were corrected (<a href=\"record_check.csv\">record_check.csv</a>; "
+            f"PROVENANCE_LOG Entry 022). Every figure on this page is from the corrected records, and no rule was changed "
+            f"between the two. So that the two can be compared, the script makes the tests once more on the table as it "
+            f"was first joined. {what}</p>")
+
+
+# ----------------------------------------------------------------------
+# Speeches without a speech prefix (found while RQ37 was written; not fixed in advance)
+# ----------------------------------------------------------------------
+PREFIX_SCRIPT = "code/case_studies/check_speech_prefixes.py"
+
+
+def prefix_check() -> dict:
+    """What the check of the speeches without a speech prefix found (check_speech_prefixes.py;
+    its header gives the rule and its limits). In a text printed in the classical way the
+    first speech of a scene has no prefix: the scene is headed by the names of the persons in
+    it, and the first person named speaks. The table of the project gives such a speech to
+    whoever spoke last before it, and it leaves out what stands before the first prefix of a
+    file or outside its speech elements.
+
+    Read from the two files that the check writes. Returns dict(
+      E, D    speech_prefix_speeches.csv (one row for each speech concerned) and
+              speech_prefix_check.csv (one row for each text)
+      M       the speeches stored under a part that the heading of their scene does not name
+      Z       the speeches that a heading gives to a part of the text but that are in no part
+      held    by part: the words of speeches of M in its stored text
+      lacks   by part: the words of speeches of M and Z that the heading gives to it
+      parts   the clustered parts that hold such a speech or lack one
+      texts   the texts that have a speech of M or of Z
+      K       the module of the check)."""
+    if "prefix" not in _MEM:
+        import check_speech_prefixes as K
+        E, D = pd.read_csv(K.OUT_SPEECHES), pd.read_csv(K.OUT)
+        E["same"] = E.same.map({True: True, False: False, "True": True, "False": False})
+        M, Z = K.misplaced(E), K.in_no_part(E)
+        t, _, _ = C.load()
+        cl = set(t.character_id[t.clustered.values])
+        held = M.groupby("received_by").words.sum()
+        lacks = pd.concat([M, Z]).groupby("heading_names").words.sum()
+        d = dict(E=E, D=D, M=M, Z=Z, held=held, lacks=lacks, K=K, parts=(set(held.index) | set(lacks.index)) & cl,
+                 texts=set(M.text) | set(Z.text))
+        # the figures that the check itself asserts when it writes the files
+        assert (len(E), len(D)) == (880 + 73 + 1326, 557)
+        assert (len(M), int(M.words.sum()), int(M.text.nunique())) == (508, 37278, 46)
+        assert (len(Z), int(Z.words.sum()), int(Z.text.nunique())) == (511, 64936, 119)
+        assert (len(d["parts"]), len(d["texts"])) == (461, 137)
+        _MEM["prefix"] = d
+    return _MEM["prefix"]
+
+
+def prefix_note(what: str = "") -> str:
+    """The paragraph on the speeches without a speech prefix, for the pages that do not set the
+    finding out. `what` says what the page did about it."""
+    p = prefix_check()
+    M, Z = p["M"], p["Z"]
+    return (f"<p><b>What was found.</b> In a text printed in the classical way (the folios of Ben "
+            f"Jonson, translations of Terence and Seneca) the first speech of a scene has no speech prefix: the scene is "
+            f"headed by the names of the persons in it, and the first person named speaks. The table of the project gives "
+            f"such a speech to whoever spoke last before it. It also leaves out what stands before the first speech "
+            f"prefix of a text file or outside its speech elements. This was found while "
+            f"<a href=\"rq37-imitators-and-classification.html\">RQ37</a> was written, after the tests of this page had "
+            f"been run; part 4 of that page sets it out. A check (<code>check_speech_prefixes.py</code>) estimates that "
+            f"{len(M):,} speeches ({int(M.words.sum()):,} words) are stored under a part that the heading of their scene "
+            f"does not name, and that {len(Z):,} speeches ({int(Z.words.sum()):,} words) which a heading gives to a part "
+            f"are in no part. {len(p['parts']):,} of the 6,466 clustered parts hold such a speech of another part or lack "
+            f"one of their own (<a href=\"speech_prefix_check.csv\">speech_prefix_check.csv</a>, "
+            f"<a href=\"speech_prefix_speeches.csv\">speech_prefix_speeches.csv</a>). The table was not changed. "
+            f"{what}</p>")

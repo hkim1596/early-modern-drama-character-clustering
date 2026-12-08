@@ -1640,6 +1640,360 @@ research questions". It closes item 10 of section 7.
 - No vector, no cluster and no value of the recorded run changed. The metadata of 23 texts
   changed as approved, on loading.
 
+## Entry 023 — 2026-12-08: case studies RQ34–RQ37 (strand I), all "not yet testable"; three findings about the stored text of the parts recorded (nothing changed); site v1.9.0 (Heejin's request; presentation and new analysis only)
+
+First part of batch 7 of "Make case studies for all of research questions": strand I of the
+register, "Change within a play" (RQ34 to RQ37). The register text of RQ34 to RQ53 is in
+Heejin's file `RESEARCH_QUESTIONS.md` (added there at his request on 2026-12-07). The file
+is not in the repository and was not changed.
+
+- State of the four studies. All four questions are about pieces of a part, and the site
+  has one vector for each part. Vectors for pieces have to be made with the embedding
+  model. The model could not be run where the studies were made, because the site from
+  which it is downloaded cannot be reached from there. So all four pages are rated "not yet
+  testable", by a rule that each script fixed in advance. Each page reports beside the
+  rating what could be measured without the model: the frequencies of the 200 commonest
+  word forms (the list of RQ31) in pieces of 200 words, and for RQ37 the site's own vectors
+  of whole parts. Those figures do not rate the questions.
+- The run that is needed. `code/case_studies/rq34_piece_embed.py` makes the piece vectors on
+  the machine that made the site's embeddings. From `code/`:
+  `python case_studies/rq34_piece_embed.py`. It should take about ten minutes after the model
+  is loaded. It writes one file, `data/rq34_piece_embeddings.npz` (about 200 MB; a local file
+  like the embeddings, too large for the repository), and changes no other file. Before it
+  loads the model it puts every part in the order of the play and compares a checksum of
+  each text with `docs/case-studies/play_order.csv`; if one differs it stops. After the run
+  it checks itself: for the parts whose stored text is already in the order of the play, the
+  mean of the new windows must give the site's vector again (cosine of at least 0.99 for at
+  least 95% of them). The four studies make the same check when they read the file, and do
+  not use a file that fails it. Its option `--check-only` makes the comparison of the texts
+  without the model; that was run and passed. The rest of the script was tried with a
+  stand-in for the model. With the file in the data folder each of the four scripts makes
+  its tests in the site's space, sets its rating by its rule and rebuilds its page. No rule
+  and no line of the analysis changes for that. The one file serves all four studies. See
+  item 15 of section 7.
+- Rules fixed before the tests. Commit `9bbaeac32` (2026-12-08; in `main` since the merge
+  of Entry 022) holds the headers of the four scripts: the pieces, the measures, the tests,
+  the checks, the named characters with the pages of the critics who name them, and the
+  rating rules. It also holds `playorder.py`, `pieces.py`, the server script and
+  `docs/case-studies/play_order.csv`. It was made before any test had been run on the real
+  texts in any representation. Commit `04541247d` (also in `main` since Entry 022) holds
+  unfinished page code of RQ34 and page helpers. Before the rules were fixed the code had
+  been tried on made-up vectors only: when the environment variable `RQ34_PIECES` names a
+  file of such vectors, the word frequencies are made up as well, so that no real result
+  can be seen, and the pages go to a scratch folder. What had been seen before the rules
+  were fixed is stated in each header and on each page.
+- What the trials on made-up vectors changed before the rules were fixed. (1) A measure of
+  movement "against what the other parts of the play say at the same points" needs its
+  floor from random orders made in every part of the play at once; with a floor made in one
+  part only, parts moved where nothing but chance was in the vectors. (2) A rating rule
+  must not give "promising" to a null result that is stable when the measure has not been
+  shown to tell the named characters apart; the rule of RQ34 gives "weak" there. (3) A
+  score that depends on the length of a part where nothing but chance is in the vectors
+  makes a test of two named lists unfair when the lists differ in length (the test of RQ35
+  came out below 0.05 in 8% of such trials). RQ35 therefore uses the step share: the share
+  of 1,000 random orders of a part's own pieces that give a smaller score. (4) In the
+  site's space the pieces of a part spread wider the nearer the part lies to the rest of
+  its play, whatever the part says (in the trial, rank correlation -0.44 between the spread
+  and the length of the play mean that is subtracted). RQ36 and RQ37 therefore have a check
+  that holds the distance from the play equal, and read the spread without clusters from
+  the unadjusted vectors. (5) Pieces of twice the size must be exact pairs of neighbouring
+  pieces, with an odd last piece left out. The test that compares labelled parts with the
+  other parts of their own plays (`pieces.within_play_test`) came out below 0.05 in 4 to 6%
+  of 300 trials in which short parts were noisier than long ones.
+- **Finding 1: the stored text of a part is not in the order of the play.** Stage 01 builds
+  the text of a part from the speeches printed under each form of its speech prefix: first
+  all the speeches under one form, then all those under the next, in the order of the column
+  `raw_names`. Inside one form the speeches follow the play; across forms they do not. The
+  stored text is in the order of the play for 3,566 of the 9,638 parts, for 301 of the 2,867
+  parts of 1,000 words or more, and for 229 of the 2,407 parts measured in RQ34. Hamlet's
+  speeches are printed under six forms of his prefix; his stored text runs to "The rest is
+  silence." and then goes on with the speeches printed under the other forms, and its last
+  words are "Mother, mother, mother.", which he says at 0.61 of the way through the play.
+  `code/case_studies/playorder.py` reads the place of every speech from the TEI files and
+  puts each part in the order of the play. Joined again prefix by prefix, the speeches it
+  reads give the output of stage 01 exactly, for all 557 texts. The order of every part is
+  in `docs/case-studies/play_order.csv`. Two things on the site use the stored order: the
+  "Full speech" on a character page, and the windows of 1,024 tokens that stage 03 cut for
+  the embedding, so that a window can hold speeches from different points of a play. The
+  vector of a part is a mean over all its windows, so the effect on it is expected to be
+  small; the server run will measure it (the pages will then give the cosine between the
+  mean of the new windows and the site's vector for the parts whose words had to be moved).
+  The four studies cut every piece from the text in the order of the play. Nothing in the
+  data, the vectors or the character pages was changed. See item 16 of section 7.
+- RQ34 (do characters change in the course of a play, and is change rare outside
+  Shakespeare?). Measured with word frequencies, 2,407 clustered parts of six pieces or
+  more. Test 1: 24.5% of the parts differ between their first and their last third by more
+  than random orders of their pieces give (5% by chance), and 13.5% when what the other
+  parts of the play say at the same points is taken out. Test 2: parts in Shakespeare's
+  plays do not move more than parts in other plays (p = 0.90 and 0.88): "not supported".
+  Test 3: parts in tragedies move more than parts in comedies (p = 0.0015 in the plain
+  measure, 0.043 in the local one; 0.042 with 100,000 shuffles): "supported" by the rule,
+  with the local value near the line. Test 4: the eight characters that Bradbrook, Doran
+  and Bloom name as changing lie higher than the fourteen named as unchanged, not clear of
+  chance (p = 0.10): not borne out. Test 5 (the largest part of each play): "not
+  supported".
+- RQ35 (when a part changes, is the change gradual or sudden?). With word frequencies, 844
+  clustered parts of twelve pieces or more, of which 324 move by the test of RQ34. Test 1:
+  44 are read as sudden, 58 as gradual and 222 cannot be read either way; among the 102
+  that can be read 43.1% are sudden (95% interval 33.3% to 52.8%): "no prevailing shape".
+  Test 2: the characters that Bradbrook and Doran name as reversed and those that
+  Richardson, Bradbrook and Doran name as developing are not told apart (mean step share
+  0.54 against 0.53, p = 0.48). Four of the ten named as reversed and one of the six named
+  as developing are too short to be measured.
+- RQ36 (are female roles built from a sequence of conventional positions?). The register's
+  measures need clusters for pieces and cannot be made yet. With word frequencies, inside
+  the 220 plays that have measured women's and men's parts (348 and 692 parts): the pieces
+  of a woman's part differ from one another a little more than those of a man's part of
+  the same length (difference in the spread V +14.8, which is 3.5% of the mean; 95%
+  interval +6.3 to +24.0; p = 0.0025). Whether neighbouring pieces are more alike than
+  distant ones does not differ (p = 0.17). Three of the four parts that Sinfield names
+  (Desdemona, Cressida, Othello) are in First Folio texts without a catalogue record, so
+  they have no gender by the rule; they are described and do not count in the comparison.
+- RQ37 (do characters who imitate others resist classification?). The list: clustered parts
+  whose line in the catalogue's roles has one of the phrases of RQ29's pattern for a pose,
+  a disguise or an alias (268 parts), or the word "parasite" (16; one part has both): 283
+  parts in 157 plays. Test W, with the site's vectors of whole parts, inside plays and at
+  equal length: the margin between the nearest and the second nearest cluster centre
+  differs by +0.0020 (95% interval -0.005 to +0.009; p = 0.56), the fit to the part's own
+  cluster by -0.0011 (p = 0.84), the steadiness over the 50 refits of RQ30 by -0.0010
+  (p = 0.91): "no difference found". The intervals exclude a difference of more than 12% of
+  the mean margin, 4% of the mean fit and 6% of the mean steadiness. In word frequencies
+  the pieces of a listed part differ from one another as much as those of the other parts
+  of its play (p = 0.60). The register's hand list (Mosca, Face, Brainworm, Vindice) is
+  described: four parts are not a test.
+- The first runs and the corrected catalogue records. The tests were first run on
+  2026-12-08, directly after commit `9bbaeac32`, on the table as it then was. Later the same
+  day the catalogue records of 23 texts were corrected (Entry 022). The pages report the
+  tests on the corrected records, and no rule was changed between the two. So that the two
+  can be compared, each script makes its tests once more on the table as first joined
+  (`pieces.first_joined`), and each page says where the two differ. Run again in that way,
+  the first runs are reproduced: every figure of RQ34, RQ35 and RQ36 is the same, and so is
+  every figure of RQ37 as shown. The margin and the fit of RQ37 differ from the first run in
+  the seventh significant digit, because the two runs were made with different numbers of
+  processor threads (see "A limit of reproduction" below); every p is identical. One reading
+  differs between the two tables. RQ34, test 3: on the table as first joined the local
+  measure gave p = 0.052 and the reading by the rule was "in part"; on the corrected records
+  it gives p = 0.043 and the reading is "supported"; with 100,000 shuffles the two values
+  are 0.048 and 0.042. On both tables the difference in the local measure stands near the
+  line, and the page says so. RQ35 reads no catalogue record. In RQ36 the correction gives a
+  gender to more parts (376 women's and 994 men's parts for 368 and 975; +14.8 for +14.6,
+  p = 0.0025 on both). In RQ37 it gives four more parts a line that the list rule takes (283
+  listed parts in 157 plays for 279 in 155; the difference in margin +0.0020, p = 0.56, for
+  +0.0025, p = 0.48).
+- **Finding 2: two texts of the clustered set are not wholly in English.** The three moving
+  parts with the largest step in RQ35 were read after the tests had been run. All three are
+  in *Hercules Furens* (A11911, 1561), which prints Seneca's Latin together with the English
+  translation; the table holds both as the speeches of one part, the Latin before the
+  English, and the step is the change of language. A rule made after that reading
+  (`pieces.other_language`): of the word forms of a piece of 200 words, the share that is
+  among the 200 commonest forms of the corpus is above 0.42 for 99.5% of the 42,321 pieces;
+  a piece counts as not English under 0.30, and a text as not wholly in English with five
+  such pieces or more. Two texts meet it: *Pedantius* (A09214), a Latin comedy (all 103
+  pieces; 11 clustered parts), and *Hercules Furens* (36 of 110 pieces; 6 clustered parts).
+  Elsewhere 14 pieces in eight texts are under the line (Latin verses in civic
+  entertainments, the French of Catherine in *Henry the Fifth*). The tests of the rules
+  keep these parts, because they are clustered parts of the site. Each page gives its test
+  again without the two texts; no reading changes. In RQ34 the six measured parts of
+  *Hercules Furens* all lie in the highest quarter of their band in the plain measure, and
+  six of the 26 parts in the row of Seneca in its table of dramatists are parts of this
+  text (mean +39.7 with them, +23.8 without; highest either way). Nothing was changed. See
+  item 17 of section 7.
+- **Finding 3: speeches without a speech prefix are stored under the wrong part, or under
+  none.** Found while RQ37 was written: the speech in which Mosca praises the parasite
+  (*Volpone*, 3.1) was looked for in the stored text of his part, to quote it, and was
+  found in the part of Corvino. Cause: `extract_speeches` in `code/01_build_corpus.py` reads
+  the speech elements of a text file in order and gives a speech without a prefix to the
+  last prefix read. In a text printed in the classical way (Jonson's folios; translations
+  of Terence, Seneca, Guarini and Tasso) a scene is headed by the names of the persons in
+  it, and the first speech has no prefix, because the first person named speaks it. Stage
+  01 gives that speech to whoever spoke last in the scene before. It also drops a speech
+  that stands before the first prefix of a file, and it does not read lines that stand
+  outside a speech element.
+  `code/case_studies/check_speech_prefixes.py` (new; read-only; about two minutes) counts
+  the three kinds for every text and writes `docs/case-studies/speech_prefix_check.csv`
+  (one row for each text) and `speech_prefix_speeches.csv` (one row for each speech
+  concerned). Every figure below is asserted in the script.
+  (a) Speech elements without a prefix, given to the last prefix read: 880 speeches, 77,012
+  words, 147 texts. Of them 593 open a division of the file and 36 follow a list of names
+  inside a division. For these 629 the heading is compared with the part that received the
+  speech: the heading names another part for 508 (37,278 words, 46 texts), the same part
+  for 37, no part or two equally for 77, and for 7 the last prefix has no part in the
+  table. The other 251 follow another stage direction or another speech, and nothing is
+  concluded about them.
+  (b) Speech elements before the first prefix of a file, dropped: 73 speeches, 14,397
+  words, 56 texts. The first speech of *Volpone* is one (229 words).
+  (c) Lines outside any speech element, in a division of the file that has speeches: 1,326
+  blocks, 162,646 words, 281 texts; 905 blocks (95,287 words) are in scenes, acts or plays
+  without divisions. In masques much of this is description. In some files the first
+  speech of a scene is transcribed so (the quarto of *The Alchemist*, *Supposes*, the Seneca
+  translations).
+  By this estimate 508 speeches (37,278 words, 46 texts) are stored under a part that does
+  not speak them, and 511 speeches (64,936 words, 119 texts) that a heading gives to a part
+  are in no part: 29 of kind (b), 475 of kind (c), and the 7 of kind (a) whose last prefix
+  has no part. Among the speeches in no part are the soliloquy that opens *Richard the
+  Third* in the Folio text (A11954.23; 309 words) and the first speech of *Volpone*. 165
+  clustered parts hold a speech of another part (56 of them for a tenth of their words or
+  more) and 400 lack a speech of their own (158); 461 of the 6,466 clustered parts are of
+  one kind or the other. 137 texts have such a speech, 113 of them with clustered parts.
+  370 of the 508 speeches are in texts of Jonson. Mosca's stored part holds 299 words of
+  other persons and lacks 494 of his own; Brainworm's holds 633 (561 are a soliloquy of
+  Knowell), which is 19.7% of it, and lacks 342; Face's lacks 129.
+  How far the estimate can be trusted. It is a rule of thumb and not an edition; the header
+  of the script gives the rule in full. Three checks. The 72 speeches that open a scene of
+  *Volpone* (39) or of the folio *Every Man in His Humour* (33) were read one by one, the
+  heading beside the first words of the speech: in each, the part that the rule names
+  speaks the speech (no edition was collated). *Every Man Out of His Humour* is in the
+  corpus in the folio text and in a quarto that prints a prefix before every speech: of the
+  30 speeches that the folio headings give to a part, 2 are too short to look up, 1 is
+  found in two parts of the quarto, and each of the other 27 is found in the quarto in the
+  part that the rule names. Rows of about twenty other texts were read in samples. That
+  reading changed the rule three times before the figures were fixed. (1) A speech without
+  a prefix that follows a stage direction in the middle of a scene (an entrance, a song, a
+  letter that is read) was at first judged by that direction; the speaker differs from case
+  to case, so these speeches are now counted and nothing is concluded about them. (2) The
+  first name of a heading is read up to the first comma, semicolon or colon, or up to the
+  first full stop that ends a word of four letters or more (headings such as "MOSCA.
+  VOLPONE." divide the names by full stops); and a list of names inside a division counts
+  only in a text that has three or more of them, because a single name before a speech can
+  be the name signed under a letter that has just been read (*The Devil's Charter*).
+  (3) Lines outside a speech element were added as a third kind, and a heading that names a
+  group ("THE SENATE") or begins with a word such as "Song" or "Exeunt" is left unmatched.
+  Two counts were corrected after that. Seven speeches whose last prefix has no part in the
+  table had been counted as stored under another part; they are in no part (508 and 511,
+  where the progress list of the work had first said 515 and 504). And the rows of
+  *Volpone* and *Every Man in His Humour* that were read number 72, not 71 as first
+  counted. Known errors: where a text prints its title or a long direction before the first
+  speech of a division, the part named may not be the speaker; a name can be matched to a
+  part with a like name. The counts are too low rather than too high: where a heading fits
+  no part nothing is concluded, and a speech that follows an entrance in the middle of a
+  scene is not counted (Hieronimo's "Vindicta mihi" in *The Spanish Tragedy*, 330 words
+  outside any speech element, is in no part and is not among the 511).
+  What it means for the site. Some character pages show speeches of another person under
+  "Full speech", and some lack speeches that are among the best known of the part. The
+  vectors of the parts concerned were made from those texts. Nothing was changed: to give
+  such speeches to the part that the heading names would change the texts of parts, their
+  vectors and the clusters, which is a new run and Heejin's decision. See item 18 of
+  section 7.
+- The four studies and the speeches without a prefix. Each page has a note and gives its
+  tests again without the parts that hold or lack such a speech, and again without every
+  text that has one (with the means of the bands of length taken again). RQ35, RQ36 and
+  RQ37: no reading changes (RQ35: 43.7% and 39.5% sudden among the decided, "no prevailing
+  shape" both times; RQ36: V +16.3, p = 0.0005, and +17.5, p = 0.0015; RQ37: every p above
+  0.48). RQ34: test 2 reads "not supported" each time. Test 3 reads "supported" without the
+  282 measured parts concerned (p = 0.0025 and 0.036). Without the 113 texts concerned (634
+  of the 2,407 measured parts) it reads "not supported" (p = 0.095 in the plain measure,
+  0.085 with 100,000 shuffles; 0.45 in the local one). That step is severe: it removes 26%
+  of the measured parts, and in 33 of the 113 texts the speeches concerned hold less than
+  1% of the words. In the texts that have such a speech the difference between tragedy and
+  comedy is larger (+21.8) than in the others (+7.8). Whether that comes from the speeches
+  in the wrong place or from the kind of text these are, the check cannot say. The finding
+  of the page says that the reading rests in part on those texts. Four of the fourteen
+  characters named as unchanged in test 4 hold or lack such a speech (Mosca, Volpone, Face,
+  Mammon); without them the lists are not borne out either (p = 0.21).
+- Additions that were not fixed in advance. Each is marked "not fixed in advance" on its
+  page and listed in the header of its script. RQ34: for a p between 0.02 and 0.10, the
+  shuffle made again 100,000 times with another seed, given beside the p of the rule; a
+  table of the word forms that change most in the named parts that move; tests 2 and 3
+  without the eight texts whose catalogue record is still wrong (item 13 of section 7),
+  without the two texts not wholly in English, and without the parts and texts of finding
+  3. RQ35: two courses drawn (Lear and Edward II, chosen after the tests by a stated rule);
+  test 1 without the two texts and without the parts and texts of finding 3; a note that
+  the reading of a course and the step share are two measures and differ for one named
+  part (the Duchess of Malfi). RQ36: how much of the spread comes from counting words in
+  pieces of 200 (the words of every part dealt at random among its pieces, three seeds):
+  most of the difference between women's and men's parts is there when the words are dealt
+  at random (+8.9 to +9.6 of the +14.8), so it comes from which words women's parts use;
+  what the order of the words adds is larger for women's parts by +5.3 to +5.9, with p
+  from 0.063 to 0.096 in the three runs, near the line and above it. Also the parts that
+  Sinfield names in word frequencies, and the comparison without the two texts and without
+  the parts and texts of finding 3. RQ37: the list read by hand (the 16 lines with
+  "parasite", every eleventh of the 268 lines of the first rule, and the four lines that
+  the correction of the records added): in 2 of 16, 1 of 25 and 1 of 4 the words belong to
+  the next person on the scanned list. The list was not corrected by hand. Also test W
+  without the two texts, a look at the eight texts whose role list is known to be wrong,
+  and the checks of finding 3.
+- Statements of the fixed headers that proved wrong in part. They are corrected in notes
+  under the rules, and the rules stand as fixed. RQ35: of the daughters of Theophilus in
+  *The Virgin Martyr*, one is a clustered part (373 words) and one is not (124 words); both
+  are far too short to be measured. RQ37: "Face and Brainworm have no line in the
+  catalogue's roles". The catalogue does have a line for Face; in the scanned list the
+  project's matching does not find it, so the table gives him none, and the line would not
+  meet the list rule either. Brainworm has no line because the folio text of *Every Man in
+  His Humour* (A04632.1) has no catalogue record in the table. RQ36 and RQ37: the numbers
+  of parts given in the headers are those of the table as first joined.
+- The state after the server run, tried before the run. The lines of each script that
+  make the page when the piece vectors exist had run only with made-up word frequencies.
+  They were run once more with the real results of everything else joined to the results
+  that made-up vectors gave for the model's pieces, into a scratch folder, and the four
+  pages of that state were read. Three faults were found and corrected: a page with more
+  than sixteen tables stopped the script of RQ34; a sentence of RQ34 compared two
+  differences by their sign and read wrongly when both were negative; and the section of
+  RQ35 on the two texts named the parts with the largest step in the site's space where it
+  meant those in word frequencies. No figure of the present pages was touched by this.
+- Quotations. The 24 block quotations from criticism on the four pages (Bradbrook, pp. 58,
+  61, 62; Doran, pp. 253, 256, 257; Bloom, p. 281; Sinfield, pp. 53, 54, 56; Fallon,
+  "Formal Men", *JEMCS* 21.2 (2021), pp. 30, 39, 43; Richardson, *Essays*, fifth edition
+  (1797), pp. 35-36, 68; Montagu, *Essay* (edition of 1772), p. 112) were compared with the
+  text of the PDF files in the References folder, and with a new reading of the page image
+  where the file has a poor text layer or none (Bradbrook, Doran, Montagu). Every
+  difference is a fault of the character recognition. Quotations from the plays are
+  asserted against the corpus text by the scripts; where the passage is stored under
+  another part (Mosca's in Corvino's, Brainworm's in Kitely's) the page says so.
+- Figures. RQ34: one bar chart. RQ35: one bar chart and two courses. RQ36 and RQ37: one
+  chart each of the differences with their 95% intervals (RQ37: the three differences of
+  test W as a percentage of the mean of each measure, so that they stand on one scale).
+  `common.line_svg` has a new argument `xstep` (which places of the horizontal axis are
+  numbered); the default keeps every earlier figure as it was.
+- Other changes to code. `code/case_studies/pieces.py`: `other_language()`,
+  `first_joined()`, `first_runs_note()`, `prefix_check()` and `prefix_note()`.
+  `code/07_generate_site.py`: four entries in the list of case studies (strand I);
+  SITE_VERSION 1.9.0. RQ27 and RQ29 each named RQ36 (RQ34 to RQ37) as "not yet testable";
+  those numbers are now links to the new pages, and no word of either page changed. RQ26
+  counts the published case studies, so its counts change: 37 studies in place of 33, a
+  row for strand I, and five studies rated "not yet testable" in place of one.
+- RQ25 and RQ26 otherwise stand as they are. Four of the seven propositions that RQ25 counts
+  as "cannot be tested yet" (3, 6, 20 and 32) need a vector for each scene of a part. The
+  piece vectors of item 15 are for pieces of 256 tokens, not for scenes, and they do not
+  exist yet.
+- All pages regenerated in one run: stage 07, the record check, the check of the speech
+  prefixes, the 37 case-study scripts (each from start to end) and stage 06. All 41 steps
+  ended without error. Of the 6,529 pages published before, 6,525 have the same text as
+  before and differ only in the version in the top bar (RQ27 also in the link named above;
+  the Map also in an element id that the plotting library draws at random, as in every run).
+  Four differ otherwise: the landing page ("Read 37 case studies"), the index of the case
+  studies (the count of the ratings and the new group), RQ26 (the counts above) and RQ29
+  (the two links). No published data file changed. After the run the running times stated in
+  part 10 of RQ34, RQ36 and RQ37 were corrected to those measured in it, and the three
+  scripts were run again: nothing else on the pages changed, and the data files of RQ34 and
+  RQ36 came out the same byte for byte (for RQ37 see the next paragraph). The 2,328 links of
+  the case-study pages were checked. The new group of the index and the changed table of
+  RQ26 were viewed in the light and the dark theme, and the figures of the four new pages
+  when each page was built.
+- A limit of reproduction, found in the rebuild (nothing changed). The table
+  `rq37_parts.csv` came out with seven rounded values different in the fourth decimal place
+  (four margins and three fits, in 6,466 rows) between the run with four processor threads
+  and the run with two. The page was the same byte for byte. The cause is not in RQ37. Every
+  case study takes the play-adjusted space from `common.load`, which computes it with the
+  functions of stage 04 in 32-bit numbers, and the linear-algebra library sums in another
+  order when the number of threads differs. Checked directly: with one, two and four threads
+  the unit vectors are the same, and the adjusted space differs in all 9,638 rows, by less
+  than 0.0000002 in any coordinate. Test W of RQ37 on the table as first joined gives a
+  difference in margin of 0.002541975 with two threads and 0.002541976 with four, which are
+  the two values of the first run and of the later runs; every p is the same. So a figure
+  that rests on the adjusted space can differ in the seventh significant digit from one run
+  or machine to another, and a rounded value in a data file can differ in its last place. It
+  is also the cause of the value of `rq23_lead_and_cast.csv` that was noted in Entries 020
+  to 022: RQ23 writes −0.1023 with two threads and −0.1024 with four (run both ways to
+  confirm; the published file was put back). No reading rests on a digit of that size. The
+  committed table of RQ37 is that of the run with two threads, which is the run that built
+  the page. A trial that made the last product of RQ37 in 64-bit numbers still left one such
+  value, because the space itself differs; the trial was not kept. See item 19 of section 7.
+- Files read: the TEI files of the corpus, the table and the embeddings; for the
+  quotations, the PDF files of the References folder. Nothing was written to Heejin's
+  folders.
+- No vector, no cluster, no value of the recorded run and no metadata changed. The two
+  checks are read-only, and the case-study scripts write only to `docs/case-studies/`.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
@@ -1691,3 +2045,35 @@ research questions". It closes item 10 of section 7.
 14. Gender and rank tags that the rules get wrong (Entry 022: 3 of 73 new gender tags, 13 of
    57 new rank tags). They are left as the rules give them. A logged list of corrected tags
    would need approval.
+15. Run of `code/case_studies/rq34_piece_embed.py` on the GPU server (Entry 023). Not run.
+   It can be run in the same session as the control run of item 11. Its result file
+   `data/rq34_piece_embeddings.npz` (about 200 MB) is a local file like the embeddings.
+   When it is in the data folder, the scripts of RQ34 to RQ37 set their ratings by their
+   rules.
+16. The stored text of a part is joined speech prefix by speech prefix, not in the order of
+   the play (Entry 023, finding 1). The "Full speech" of a character page and the windows
+   that stage 03 embedded follow that order. For Heejin to decide: whether the character
+   pages should print a part in the order of the play (a change of presentation;
+   `docs/case-studies/play_order.csv` holds the order), and whether a later run should
+   embed the parts in the order of the play (a new run). Nothing was changed.
+17. Two texts of the clustered set are not wholly in English (Entry 023, finding 2):
+   *Pedantius* (A09214; a Latin comedy; 11 clustered parts) and *Hercules Furens* (A11911;
+   Seneca's Latin with the English translation; 6 clustered parts). For Heejin to decide:
+   whether they stay in the clustered set. To take them out would change the clustered set
+   and the clusters (a new run). Nothing was changed.
+18. Speeches without a speech prefix (Entry 023, finding 3). By the estimate of
+   `code/case_studies/check_speech_prefixes.py`, 508 speeches are stored under a part that
+   does not speak them and 511 are in no part; 461 of the 6,466 clustered parts are
+   concerned. For Heejin to decide: whether stage 01 should give a speech that opens a
+   scene to the first person named in the heading, keep a speech that stands before the
+   first prefix of a file, and read lines outside speech elements. That would change the
+   texts of parts, their vectors and the clusters (a new run), and the rule would first
+   have to be checked on more texts than here. Nothing was changed.
+19. Reproduction to the last digit (Entry 023). The play-adjusted space is computed in
+   32-bit numbers, and its seventh significant digit depends on the number of processor
+   threads; a rounded value of a data file can differ in its last place from one run to
+   another (seven of 6,466 rows of `rq37_parts.csv`; one value of `rq23_lead_and_cast.csv`).
+   For Heejin to decide: whether `common.load` should compute the space with one thread, or
+   in 64-bit numbers, so that every run writes the same values. Either would change a few
+   last digits of the published data files once, and every case study would be run again.
+   Nothing was changed.

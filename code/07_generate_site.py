@@ -388,7 +388,10 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.8.0  2026-12-08  catalogue records of 23 texts corrected on loading (approved by Heejin
 #                      Kim, Entry 022); every case study computed again, with a dated note on
 #                      each page that changed; Methods page: paragraph on the correction
-SITE_VERSION = "1.8.0"
+#   1.9.0  2026-12-08  case studies RQ34-RQ37 (strand I, change within a play), all rated
+#                      "not yet testable" until the piece vectors are made; three findings
+#                      about the stored text of the parts recorded (Entry 023)
+SITE_VERSION = "1.9.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -606,6 +609,40 @@ CASE_STUDIES = [
                 "earlier part 42% of the time; the list of the parts with the most followers "
                 "changes little.",
      "script": "code/case_studies/rq33_survival_and_lost_plays.py"},
+    {"slug": "rq34-change-within-a-play", "rq": "RQ34", "strand": "I", "verdict": "not yet testable",
+     "title": "Do characters change in the course of a play, and is change rare outside Shakespeare?",
+     "summary": "The direct test needs vectors for pieces of a part; the run that makes them is "
+                "prepared. Found without it: the project's table stores a part speech prefix by "
+                "speech prefix, not in the order of the play. With word frequencies, 24.5% of "
+                "2,407 parts differ between their first and their last third. Parts in "
+                "Shakespeare's plays do not move more than others (p = 0.90). Parts in tragedies "
+                "move more than parts in comedies (p = 0.0015), but not when every text with a "
+                "misplaced speech is left out (p = 0.095).",
+     "script": "code/case_studies/rq34_change_within_a_play.py"},
+    {"slug": "rq35-drift-or-reversal", "rq": "RQ35", "strand": "I", "verdict": "not yet testable",
+     "title": "When a part changes, is the change gradual or sudden?",
+     "summary": "The direct test needs vectors for pieces of a part. With word frequencies: of "
+                "324 parts that move between their beginning and their end, 44 are read as "
+                "sudden, 58 as gradual and 222 cannot be read either way, so neither shape "
+                "prevails. The characters that Bradbrook and Doran name as reversed are not told "
+                "apart from those named as developing (p = 0.48).",
+     "script": "code/case_studies/rq35_drift_or_reversal.py"},
+    {"slug": "rq36-sequence-of-positions", "rq": "RQ36", "strand": "I", "verdict": "not yet testable",
+     "title": "Are female roles built from a sequence of conventional positions?",
+     "summary": "The direct test needs vectors for pieces of a part. With word frequencies: the "
+                "pieces of a woman's part differ from one another a little more than those of a "
+                "man's part of the same length in the same play (3.5% of the mean spread, "
+                "p = 0.0025). Most of that comes from which words women's parts use, not from "
+                "where the words stand.",
+     "script": "code/case_studies/rq36_sequence_of_positions.py"},
+    {"slug": "rq37-imitators-and-classification", "rq": "RQ37", "strand": "I", "verdict": "not yet testable",
+     "title": "Do characters who imitate others resist classification?",
+     "summary": "The direct test needs vectors for pieces of a part. Measured without it: the 283 "
+                "parts that the catalogue describes as posing, disguised or parasites are placed "
+                "in a cluster as surely as the other parts of their plays (p = 0.56). While the "
+                "page was written a defect of the project's table was found: 508 speeches are "
+                "stored under another part and 511 are in no part.",
+     "script": "code/case_studies/rq37_imitators_and_classification.py"},
 ]
 
 
