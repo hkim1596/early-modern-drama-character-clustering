@@ -1108,7 +1108,7 @@ prediction is half met: women's parts are spread across as wide a range as men's
 also form a region of their own, because the whole range is displaced toward the subjects of
 marriage, kin and household. The indirect test of Belsey's claim finds nothing: women's parts
 do not stand between clusters more than men's. The direct test needs a vector for each scene
-(<b>RQ36</b>, not yet testable). Tragedy does not give women's parts a smaller share of the
+(<a href="rq36-sequence-of-positions.html"><b>RQ36</b></a>, not yet testable). Tragedy does not give women's parts a smaller share of the
 words than comedy; history does.</p>
 
 <h2>7. Evidence</h2>

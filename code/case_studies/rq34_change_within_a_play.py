@@ -99,6 +99,31 @@ What had been seen before the rules were fixed
   The numbers of parts and pieces by length, counted with a stand-in for the tokenizer. The
   order of the stored text (playorder.py). The pages of the readings. No movement of any
   part in any representation.
+
+Notes added after the first runs (8 December 2026). No rule above was changed.
+  1. The tests were first run directly after the rules were committed, on the table as it was
+     first joined. Later the same day the catalogue records of 23 texts were corrected
+     (PROVENANCE_LOG Entry 022); the correction changes the decade or the genre of some parts,
+     which tests 2, 3 and 5 use. The page reports the tests on the corrected records. The
+     script makes them once more on the table as first joined (pieces.first_joined) and the
+     page says where the two differ.
+  2. Addition, not fixed in advance: where the p of test 2, 3 or 5 lies between 0.02 and 0.10,
+     the shuffle is made again 100,000 times with another seed and that p is given beside the
+     p of the rule. The reading by the rule uses the 2,000 shuffles fixed above.
+  3. Further additions, not fixed in advance; each is marked so on the page.
+     (a) A table of the word forms that change most in the named parts that move
+         (forms_that_change), to show what the measure responds to.
+     (b) Tests 2 and 3 without the eight texts whose catalogue record is still wrong
+         (pieces.wrong_records).
+     (c) Tests 2 and 3 without the two texts that are not wholly in English
+         (pieces.other_language; found while the results of RQ35 were read). In the parts of
+         Hercules Furens (1561) the Latin stands before the English, so their movement in the
+         plain measure is the change of language.
+     (d) Tests 2, 3 and 4 without the parts, and tests 2 and 3 without the texts, that have a
+         speech without a speech prefix in the wrong part or in no part (pieces.prefix_check;
+         found while RQ37 was written). Four of the parts named as unchanged are among them
+         (Volpone, Mosca, Face, Mammon).
+     For (c) and (d) the means of the bands of length are taken again (tests_without).
 """
 from __future__ import annotations
 
@@ -116,6 +141,7 @@ import playorder as P
 
 SLUG = "rq34-change-within-a-play"
 MIN_PIECES, N_ORDERS, N_SHUFFLE, N_DEAL = 6, 1000, 2000, 10000
+N_LONG, NEAR = 100000, (0.02, 0.10)     # addition: a p near the line is estimated again with more shuffles
 MIN_AUTHOR = 20
 SHAKESPEARE = "Shakespeare, William"
 CHANGERS = [
@@ -154,11 +180,13 @@ def label_test(value, label, T, mask=None, seed=34):
     """Test 2 or 3 on the rows of T: (difference, mean of the shuffles, p, effect, parts with
     the label, plays with the label)."""
     m = np.ones(len(T), dtype=bool) if mask is None else np.asarray(mask)
-    obs, mu, p = Q.play_shuffle_test(np.asarray(value)[m], np.asarray(label)[m], T.TCP.values[m],
-                                     T.decade.values[m], n_shuffle=N_SHUFFLE, seed=seed)
+    args = (np.asarray(value)[m], np.asarray(label)[m], T.TCP.values[m], T.decade.values[m])
+    obs, mu, p = Q.play_shuffle_test(*args, n_shuffle=N_SHUFFLE, seed=seed)
     lab = np.asarray(label)[m]
+    # addition (note 2 of the header): a p near the line, estimated again with more shuffles
+    p_long = Q.play_shuffle_test(*args, n_shuffle=N_LONG, seed=seed + 1000)[2] if NEAR[0] <= p <= NEAR[1] else None
     return dict(diff=obs, null=mu, p=p, effect=obs - mu, n=int(lab.sum()),
-                plays=int(T.TCP[m][lab].nunique()), n_other=int((~lab).sum()))
+                plays=int(T.TCP[m][lab].nunique()), n_other=int((~lab).sum()), p_long=p_long)
 
 
 def state(r):
@@ -191,11 +219,15 @@ def named_test(pct, is_changer, seed=34):
     return float(obs), float((1 + (null >= obs - 1e-12).sum()) / (1 + N_DEAL))
 
 
-def family(pc, X, singles, t, name):
-    """Tests 1 to 5 for one kind of piece, with the plain and the local measure of movement."""
+def family(pc, X, singles, t, name, moves=None):
+    """Tests 1 to 5 for one kind of piece, with the plain and the local measure of movement.
+    moves: the two tables of movement from an earlier call. The movement of a part uses no
+    catalogue record, so the tests can be made again with another table without measuring
+    the parts again."""
     rows = np.flatnonzero(t.clustered.values & (pc.n_of >= MIN_PIECES))
-    A = Q.movement_all(pc, X, rows, N_ORDERS)
-    B = Q.local_movement_all(pc, X, rows, singles, N_ORDERS)
+    A, B = moves if moves is not None else (Q.movement_all(pc, X, rows, N_ORDERS),
+                                            Q.local_movement_all(pc, X, rows, singles, N_ORDERS))
+    assert (A.index.values == rows).all() and (B.index.values == rows).all()
     T = t.loc[rows, ["character_id", "TCP", "title", "author", "genre", "yg", "n_words"]].copy()
     T["row"] = rows
     T["n"] = A.n.values
@@ -208,7 +240,7 @@ def family(pc, X, singles, t, name):
     T["shak"] = [SHAKESPEARE in a for a in T.authors]
     T["gc"] = T.genre.map(C.genre_class)
     T = T.reset_index(drop=True)
-    r = dict(name=name, T=T, n=len(T), plays=int(T.TCP.nunique()), thin=float((B.thin.values > 0).mean()),
+    r = dict(name=name, T=T, moves=(A, B), n=len(T), plays=int(T.TCP.nunique()), thin=float((B.thin.values > 0).mean()),
              alone=int((B.others.values <= 0).sum()))
     # test 1
     r["t1"] = dict(plain=float((T.p <= 0.05).mean()), local=float((T.pl <= 0.05).mean()),
@@ -313,7 +345,10 @@ def compute():
     one, fifth1 = Q.one_piece_parts(wp)
     R = dict(t=t, names=names, wp_n=len(wp.owner), wp_parts=int((wp.n_of > 0).sum()),
              made_up=Q.made_up(), order=order_facts(t, wp))
-    R["words"] = family(wp, Z, (one, fifth1, Q.whole_part_word_vectors(one)), t, "words")
+    singles = (one, fifth1, Q.whole_part_word_vectors(one))
+    R["words"] = family(wp, Z, singles, t, "words")
+    # the same tests on the table as first joined (note 1 of the header)
+    R["first"] = None if Q.made_up() else family(wp, Z, singles, Q.first_joined(), "words", moves=R["words"]["moves"])
     mp = Q.load_model_pieces()
     R["file"] = None if mp is None else dict(settings=mp["settings"], check=mp["check"], void=mp["void"],
                                              n_pieces=len(mp["pieces"].owner), n_windows=len(mp["windows"].owner))
@@ -408,6 +443,20 @@ def forms_that_change(wp, Z, row, show=4):
     return [one(j) for j in order[:show]], [one(j) for j in order[::-1][:show]]
 
 
+def tests_without(r, drop):
+    """Tests 2 and 3, in the plain and in the local measure, as if the rows of r["T"] marked in
+    `drop` were not in the corpus: they are left out, and the means of the bands of length are
+    taken again. Not fixed in advance (note 3 of the header). With nothing dropped it gives the
+    fixed tests again."""
+    T = r["T"][~np.asarray(drop)].reset_index(drop=True)
+    Gc, Glc = centre(T.G, T.band.values), centre(T.Gl, T.band.values)
+    tc = T.gc.isin(["Tragedy", "Comedy"]).values
+    trag = (T.gc == "Tragedy").values
+    t2 = (label_test(Gc, T.shak, T), label_test(Glc, T.shak, T))
+    t3 = (label_test(Gc, trag, T, tc), label_test(Glc, trag, T, tc))
+    return dict(n=len(T), t2=t2, t3=t3, t2_read=reading(*t2), t3_read=reading(*t3))
+
+
 def main():
     import re
     R = compute()
@@ -437,8 +486,10 @@ def main():
     assert "Come, for England. Mother, mother, mother. Generated automatically" in ham_page
     assert ham_page.index("The rest is silence.") < ham_page.index("Mother, mother, mother.")
     wrong = Q.wrong_records()
-    assert len(wrong) == 24
-    Q.published("rq31-representing-character", "texts whose catalogue record is wrong in some part")
+    assert len(wrong) == 8
+    Q.published("rq31-representing-character", "The other 8 texts are left as they are: 4 carry the role list and plot of an "
+                "unrelated catalogue entry, and 4 have a role list that does not fit their speakers.",
+                "The other fields of these eight records were not checked for this study.")
     n_shak_plays = int(t[t.clustered & pd.Series([SHAKESPEARE in C.author_names(a) for a in t.author], index=t.index)].TCP.nunique())
     assert n_shak_plays == 38
 
@@ -456,6 +507,15 @@ def main():
         def rows_label(pair, first):
             return [[lab, f"{x['n']:,}", f"{x['plays']:,}", f"{x['n_other']:,}", sg(x["diff"], d), sg(x["null"], d),
                      pv(x["p"]), WHERE[state(x)]] for lab, x in zip(("Plain", "Local"), pair)]
+
+        def near(pair):
+            bits = [f"{pv(x['p_long'])} in the {lab} measure, where {N_SHUFFLE:,} shuffles gave {pv(x['p'])}"
+                    for lab, x in zip(("plain", "local"), pair) if x.get("p_long") is not None]
+            if not bits:
+                return ""
+            return (f"<p>{nf} A p near 0.05 that rests on {N_SHUFFLE:,} shuffles is uncertain by about 0.01 either way. "
+                    f"With {N_LONG:,} shuffles and another seed the p is {join(bits)}. The reading by the rule keeps to "
+                    f"the {N_SHUFFLE:,} shuffles; the longer run says how near to the line it stands.</p>")
 
         rows4 = []
         for x in nm.itertuples():
@@ -504,10 +564,12 @@ place.</p>
 by Shakespeare&rdquo; was moved among whole plays inside decades of first performance {N_SHUFFLE:,} times; p is
 two-sided, on the distance from the mean of the shuffles.</p>
 <p><b>Reading by the rule: {r['t2_read']}.</b> {T2_SENTENCE[r['t2_read']]}</p>
+{near(r["t2"])}
 
 <h3>{head}Test 3. Tragedy against comedy</h3>
 {table(["Measure", "Parts in tragedies", "Tragedies", "Parts in comedies", "Mean centred G: tragedies minus comedies", "Mean of the shuffles", "p", "Against the shuffles"], rows_label(r["t3"], False), num=(1, 2, 3, 4, 5, 6))}
 <p><b>Reading by the rule: {r['t3_read']}.</b> {T3_SENTENCE[r['t3_read']]}</p>
+{near(r["t3"])}
 
 <h3>{head}Test 4. The characters that the readings name</h3>
 {table(["Part", "Named as", "Source", "Pieces", "G: plain", "p of the part", "Share of its band with a smaller G", "G: local", "p of the part", "Share of its band"], rows4, num=(3, 4, 5, 6, 7, 8, 9))}
@@ -521,6 +583,7 @@ part of its band.</p>
 {table(["Measure", "Largest parts of Shakespeare's plays", "Plays", "Largest parts of other plays", "Mean centred G: his minus the others", "Mean of the shuffles", "p", "Against the shuffles"], rows_label(r["t5"], True), num=(1, 2, 3, 4, 5, 6))}
 <p><b>Reading by the rule: {r['t5_read']}.</b> Only the part with the most words in each play is counted here
 ({lead_n['n']} parts of Shakespeare's plays against {lead_n['n_other']} of other plays).</p>
+{near(r["t5"])}
 
 <h3>{head}By dramatist and by decade</h3>
 {table(["Dramatist", "Parts", "Plays", "Parts that move", "Mean centred G: plain", "Local"], rows_au, num=(1, 2, 3, 4, 5))}
@@ -547,6 +610,186 @@ performance.</p>"""
     assert not any(SHAKESPEARE in a for a in main_fam["T"].authors[main_fam["T"].TCP.isin(wrong)])
     shak_no_genre = int((W["T"].shak & W["T"].gc.isna()).sum())
     shak_trag = int((W["T"].shak & (W["T"].gc == "Tragedy")).sum())
+
+    # ---------------- two texts not wholly in English; speeches without a speech prefix
+    # (not fixed in advance; note 3 of the header). Made for the representation that the page
+    # reads its tests from: the site's space when the piece vectors exist, word frequencies now.
+    other, PX = Q.other_language(), Q.prefix_check()
+    Tm = main_fam["T"]
+    dm = 4 if Mo is not None else 1
+    in_other = Tm.TCP.isin(list(other["texts"])).values
+    in_parts = Tm.character_id.isin(PX["parts"]).values
+    in_texts = Tm.TCP.isin(PX["texts"]).values
+    v_all = tests_without(main_fam, np.zeros(len(Tm), dtype=bool))
+    assert all(abs(v_all[k_][i]["diff"] - main_fam[k_][i]["diff"]) < 1e-9 and v_all[k_][i]["p"] == main_fam[k_][i]["p"]
+               for k_ in ("t2", "t3") for i in (0, 1))                  # with nothing dropped: the fixed tests again
+    v_other, v_parts, v_texts = (tests_without(main_fam, m_) for m_ in (in_other, in_parts, in_texts))
+    cnt = lambda k_: count[k_] if k_ < len(count) else f"{k_:,}"
+    VHEAD = ["", "Parts", "Test 2, plain measure: Shakespeare minus the others", "p", "Test 2, local measure", "p",
+             "Reading of test 2", "Test 3, plain measure: tragedies minus comedies", "p", "Test 3, local measure", "p",
+             "Reading of test 3"]
+
+    def vrow(label, v):
+        cells = [label, f"{v['n']:,}"]
+        for key in ("t2", "t3"):
+            for x in v[key]:
+                cells += [sg(x["diff"], dm), pv(x["p"])]
+            cells.append(v[key + "_read"])
+        return cells
+
+    def long_note(variants):
+        bits = [f"{tname}, {mname} measure, {lab}: {pv(x['p_long'])}"
+                for lab, v in variants for key, tname in (("t2", "test 2"), ("t3", "test 3"))
+                for x, mname in zip(v[key], ("plain", "local")) if x.get("p_long") is not None]
+        return (f" Where a p lies between {NEAR[0]:.2f} and {NEAR[1]:.2f}, {N_LONG:,} shuffles with another seed give: "
+                f"{'; '.join(bits)}." if bits else "")
+
+    def reads_sentence(tname, key, variants):
+        rs = [v[key + "_read"] for _, v in variants]
+        if len(set(rs)) == 1:
+            return f"{tname} reads &ldquo;{rs[0]}&rdquo; in {'both rows' if len(rs) == 2 else 'all ' + count[len(rs)] + ' rows'}."
+        return f"{tname} reads " + join([f"&ldquo;{r_}&rdquo; {lab}" for (lab, _), r_ in zip(variants, rs)]) + "."
+
+    # the two texts
+    hf, ped = Tm[Tm.TCP == "A11911"], Tm[Tm.TCP == "A09214"]
+    wp_w, low = Q.word_pieces(), np.asarray(other["low"])
+    lat_first = all(bool(low[wp_w.rows(int(r_))].any()) and bool((np.sort(low[wp_w.rows(int(r_))])[::-1] == low[wp_w.rows(int(r_))]).all())
+                    for r_ in hf.row)
+    high = int((hf.pct >= 0.75).sum())
+    SENECA = "Seneca, Lucius Annaeus"
+    is_sen = np.array([SENECA in a for a in Tm.authors])
+    sen_all, sen_rest = Tm[is_sen], Tm[is_sen & (Tm.TCP != "A11911").values]
+    au_rows = main_fam["authors"]
+    sen_line = ""
+    if SENECA in [a for a, *_ in au_rows] and len(hf) and len(sen_rest):
+        top_other = max(x[4] for x in au_rows if x[0] != SENECA)
+        m_all, m_rest = float(sen_all.Gc.mean()), float(sen_rest.Gc.mean())
+        place = (" The row stands highest in the table with them and without them." if min(m_all, m_rest) > top_other else
+                 " With them the row stands highest in the table; without them it does not." if m_all > top_other else "")
+        sen_line = (f" {count[len(hf)].capitalize()} of the {len(sen_all)} parts in the row of Seneca in the table of dramatists are "
+                    f"parts of this text. With them the mean centred G of the row is {sg(m_all, dm)}; without them it is "
+                    f"{sg(m_rest, dm)} ({len(sen_rest)} parts).{place}")
+    var_o = [("with all parts", v_all), ("without the two texts", v_other)]
+    lang_line = ((f"In each measured part of <i>Hercules Furens</i> the pieces in Latin stand before the pieces in English, so "
+                  f"the first third of the part and the last differ in language. ") if lat_first and len(hf) else "") + (
+                 f"In the plain measure {'all ' + count[len(hf)] if high == len(hf) else count[high] + ' of the ' + count[len(hf)]} "
+                 f"have a larger G than three quarters of the parts of their band." if len(hf) else "") + (
+                 " For these parts the measure registers the change of language and not a change in the character."
+                 if lat_first and len(hf) and high * 2 >= len(hf) else "")
+    other_html = f"""
+<h3>Two texts that are not wholly in English {nf}</h3>
+<p>Two texts of the corpus hold Latin: <i>Pedantius</i> is a Latin comedy, and the text of <i>Hercules Furens</i>
+(1561) prints Seneca's Latin with the English translation. They were found after the tests of this page had been
+run (<a href="rq35-drift-or-reversal.html">RQ35</a>, part 4, gives the rule that finds them). {cnt(int(in_other.sum())).capitalize()} of their
+parts are measured here: {cnt(len(ped))} of <i>Pedantius</i> and {cnt(len(hf))} of <i>Hercules Furens</i>. {lang_line}{sen_line}</p>
+{table(VHEAD, [vrow("All parts (the tests as fixed)", v_all), vrow(f"Without the {int(in_other.sum())} measured parts of the two texts", v_other)], num=(1, 2, 3, 4, 5, 7, 8, 9, 10))}
+<p class="muted">The means of the bands of length are taken again without the parts left out.{long_note(var_o)}</p>
+<p>{reads_sentence("Test 2", "t2", var_o)} {reads_sentence("Test 3", "t3", var_o)} The tests of the rule keep these parts,
+because they are clustered parts of the site.</p>"""
+
+    # the speeches without a speech prefix
+    held_x, lacks_x = PX["held"], PX["lacks"]
+    texts_m = sorted(set(Tm.TCP[in_texts]))
+    D_x = PX["D"].set_index("text")
+    conc = (D_x.words_heading_names_another + D_x.words_in_no_part_heading_names_a_part) / D_x.words_of_the_text
+    small = int((conc.loc[texts_m] < 0.01).sum())
+
+    def genre_means(mask):
+        k_ = Tm[mask]
+        tr, co = k_[k_.gc == "Tragedy"], k_[k_.gc == "Comedy"]
+        return float(tr.Gc.mean()), len(tr), float(co.Gc.mean()), len(co)
+
+    g_in, g_out = genre_means(in_texts), genre_means(~in_texts)
+    nm_x = main_fam["named"]
+    touched = [c for c in nm_x.character_id if c in PX["parts"]]
+    keep_n = ~nm_x.character_id.isin(PX["parts"]).values
+    is_ch = (nm_x.named == "changer").values
+    t4_wo = (named_test(nm_x.pct.values[keep_n], is_ch[keep_n])
+             if is_ch[keep_n].sum() >= 2 and (~is_ch[keep_n]).sum() >= 2 else None)
+
+    def what_of(c):
+        h_, l_ = int(held_x.get(c, 0)), int(lacks_x.get(c, 0))
+        bits = ([f"holds {h_:,} words of other parts"] if h_ else []) + ([f"lacks {l_:,} {'' if h_ else 'words '}of its own"] if l_ else [])
+        return f"{fix(C.short(t, c))} (the stored part {' and '.join(bits)})"
+
+    var_p = [("with all parts", v_all), ("without the parts", v_parts), ("without the texts", v_texts)]
+    named_line = ""
+    if touched:
+        kinds_t = set(nm_x.named[~keep_n])
+        as_ = (", all named as unchanged" if kinds_t == {"unchanged"} else ", all named as changing" if kinds_t == {"changer"} else "")
+        named_line = (f"<p><b>The named parts of test 4.</b> {count[len(touched)].capitalize()} of the {len(nm_x)} named parts hold such a "
+                      f"speech or lack one{as_}: {join([what_of(c) for c in touched])}. The values of these parts describe stored "
+                      f"texts that are not wholly theirs.")
+        t4m = main_fam["t4"]
+        if t4_wo is not None and t4m is not None:
+            same4 = (t4_wo[1] < 0.05) == (t4m[0][1] < 0.05)
+            named_line += (f" Without them the difference between the two lists is {sg(t4_wo[0], 2)} (p = {pv(t4_wo[1])}) in the "
+                           f"plain measure; with them it is {sg(t4m[0][0], 2)} (p = {pv(t4m[0][1])}). "
+                           + (f"The lists are {'borne out' if t4m[0][1] < 0.05 else 'not borne out'} either way."
+                              if same4 else "The reading of test 4 changes."))
+        named_line += "</p>"
+    d_in, d_out = g_in[0] - g_in[2], g_out[0] - g_out[2]
+    wider = d_in > d_out > 0
+    cmp_line = ("The difference between tragedy and comedy is larger in the texts that have such a speech than in the others."
+                if wider else
+                "The difference between tragedy and comedy is smaller in the texts that have such a speech than in the others."
+                if d_out > d_in > 0 else "")
+    changed = [key for key in ("t2", "t3") if len({v[key + "_read"] for _, v in var_p}) > 1]
+    cannot = ("Whether the two groups of texts differ because of the speeches in the wrong place or because of the kind of "
+              "text these are, this check cannot say. The reading that changes should be taken as resting in part on the "
+              "texts that have such a speech." if changed else "")
+    prefix_html = f"""
+<h3>Speeches without a speech prefix {nf}</h3>
+{Q.prefix_note()}
+<p><b>What it means for the tests of this page.</b> {int(in_parts.sum())} of the {len(Tm):,} measured parts hold such a
+speech of another part or lack one of their own. {int(in_texts.sum())} measured parts are in the {len(texts_m)} texts that
+have such a speech. That is the wider circle, and it matters for the local measure, which reads what the other
+parts of a play say at the same points: a speech stored under the wrong part touches the local measure of every
+part of that play. Tests 2 and 3 were made again without the parts, and again without the texts.</p>
+{table(VHEAD, [vrow("All parts (the tests as fixed)", v_all),
+               vrow(f"Without the {int(in_parts.sum())} measured parts that hold or lack such a speech", v_parts),
+               vrow(f"Without every text that has such a speech ({int(in_texts.sum())} measured parts)", v_texts)], num=(1, 2, 3, 4, 5, 7, 8, 9, 10))}
+<p class="muted">The means of the bands of length are taken again without the parts left out.{long_note(var_p)}</p>
+<p>{reads_sentence("Test 2", "t2", var_p)} {reads_sentence("Test 3", "t3", var_p)} To leave out the texts is a severe step:
+it removes {pct(in_texts.mean(), 0)} of the measured parts, and in {small} of the {len(texts_m)} texts the speeches concerned
+hold less than 1% of the words. In the texts that have such a speech, the parts in tragedies have a mean centred G
+of {sg(g_in[0], dm)} ({g_in[1]} parts) and the parts in comedies of {sg(g_in[2], dm)} ({g_in[3]} parts), a difference of
+{sg(d_in, dm)}; in the other texts the two means are {sg(g_out[0], dm)} ({g_out[1]} parts) and {sg(g_out[2], dm)} ({g_out[3]} parts),
+a difference of {sg(d_out, dm)}. The means are centred as in the test as fixed. {cmp_line} {cannot}</p>
+{named_line}"""
+    stored_bits = []
+    for tname, key in (("test 2", "t2"), ("test 3", "t3")):
+        a_, b_, c_ = (v[key + "_read"] for _, v in var_p)
+        if b_ != a_:
+            stored_bits.append(f"without the parts that hold or lack such a speech, {tname} reads &ldquo;{b_}&rdquo; "
+                               f"(p = {pv(v_parts[key][0]['p'])} in the plain measure)")
+        if c_ != a_:
+            stored_bits.append(f"without every text that has such a speech, {tname} reads &ldquo;{c_}&rdquo; "
+                               f"(p = {pv(v_texts[key][0]['p'])} in the plain measure)")
+    if not stored_bits:
+        stored_tail = "Tests 2 and 3 read the same without the parts and without the texts concerned."
+    elif all(b_.startswith("without every text") for b_ in stored_bits):
+        stored_tail = "Tests 2 and 3 read the same without the parts concerned; " + join(stored_bits) + "."
+    else:
+        stored_tail = join(stored_bits) + "."
+        stored_tail = stored_tail[0].upper() + stored_tail[1:]
+    stored_line = "The project's table stores some speeches under the wrong part or under none (part 4). " + stored_tail
+    if not trial and Mo is None:
+        assert (int(in_other.sum()), len(ped), len(hf), high, lat_first) == (10, 4, 6, 6, True)
+        assert (len(sen_all), len(sen_rest)) == (26, 20) and "stands highest in the table with them and without them" in sen_line
+        assert (int(in_parts.sum()), int(in_texts.sum()), len(texts_m), small) == (282, 634, 113, 33)
+        assert [v["t2_read"] for v in (v_all, v_other, v_parts, v_texts)] == ["not supported"] * 4
+        assert [v["t3_read"] for v in (v_all, v_other, v_parts, v_texts)] == ["supported", "supported", "supported", "not supported"]
+        assert v_parts["t3"][0]["p"] < 0.01 and v_parts["t3"][1]["p"] < 0.05
+        assert 0.05 < v_texts["t3"][0]["p"] < 0.15 and v_texts["t3"][1]["p"] > 0.3 and v_texts["t3"][0]["diff"] > 0
+        assert min(x["p"] for v in (v_other, v_parts, v_texts) for x in v["t2"]) > 0.5
+        assert wider and d_in > d_out + 10 and changed == ["t3"]
+        assert [C.short(t, c) for c in touched] == ["Mosca", "Volpone", "Face", "Mammon"] and set(nm_x.named[~keep_n]) == {"unchanged"}
+        assert (int(held_x.get("A04632.6::VOLPONE", 0)), int(lacks_x.get("A04632.6::VOLPONE", 0))) == (852, 484)
+        assert (int(lacks_x.get("A04636::FACE", 0)), int(lacks_x.get("A04636::MAMMON", 0))) == (129, 224)
+        assert t4_wo[1] > 0.05 and main_fam["t4"][0][1] > 0.05 and t4_wo[0] > 0
+        assert stored_line.endswith("without every text that has such a speech, test 3 reads &ldquo;not supported&rdquo; "
+                                    f"(p = {pv(v_texts['t3'][0]['p'])} in the plain measure).")
 
     # ---------------- what a movement in word frequencies is made of (not fixed in advance)
     forms_html = ""
@@ -596,8 +839,35 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
     frames = ([movement_rows(Mo, "site's space", 6)] if Mo is not None else []) + [movement_rows(W, "word frequencies", 3)]
     pd.concat(frames).to_csv(OUT / "rq34_movement.csv", index=False, lineterminator="\n")
 
-    # ---------------- sentences that depend on the state of the piece vectors
+    # ---------------- the first runs, on the table as first joined
     w1, w2, w3, w4 = W["t1"], W["t2"], W["t3"], W["t4"]
+    F = R["first"]
+    first_html = ""
+    if F is not None:
+        f2, f3, f5 = F["t2"], F["t3"], F["t5"]
+        assert F["t1"] == w1 and F["t4"] == w4 and F["n"] == W["n"]
+        assert F["t2_read"] == W["t2_read"] == "not supported" and F["t5_read"] == W["t5_read"] == "not supported"
+        assert (F["t3_read"], W["t3_read"]) == ("in part", "supported")
+        assert f3[0]["p"] < 0.01 and 0.05 <= f3[1]["p"] < 0.06 and 0.04 < f3[1]["p_long"] < 0.05
+        assert (F["undated"], W["undated"]) == (171, 151)
+        assert (f3[0]["n"], f3[0]["plays"], f3[0]["n_other"]) == (510, 101, 990)
+        assert (w3[0]["n"], w3[0]["plays"], w3[0]["n_other"]) == (519, 102, 998)
+        first_html = Q.first_runs_note(
+            f"Tests 1 and 4 use no catalogue record and are the same on both tables. Tests 2, 3 and 5 use the decade of "
+            f"first performance, and test 3 the genre. On the table as first joined, {F['undated']} of the measured parts "
+            f"had no year of first performance ({W['undated']} now), and test 3 compared {f3[0]['n']} parts in "
+            f"{f3[0]['plays']} tragedies with {f3[0]['n_other']} parts in comedies ({w3[0]['n']} in {w3[0]['plays']} with "
+            f"{w3[0]['n_other']} now). Tests 2 and 5 read &ldquo;not supported&rdquo; on both tables (test 2: p = "
+            f"{pv(f2[0]['p'])} and {pv(f2[1]['p'])} then, {pv(w2[0]['p'])} and {pv(w2[1]['p'])} now). <b>The reading of "
+            f"test 3 differs.</b> On the table as first joined the local measure gave p = {pv(f3[1]['p'])}, just above "
+            f"the line, and the reading by the rule was &ldquo;in part&rdquo;. On the corrected records it gives p = "
+            f"{pv(w3[1]['p'])}, just below the line, and the reading is &ldquo;supported&rdquo;. With {N_LONG:,} shuffles "
+            f"the two values are {pv(f3[1]['p_long'])} and {pv(w3[1]['p_long'])}. The two tables therefore differ less "
+            f"than the two readings suggest: on both, parts in tragedies move more than parts in comedies in the plain "
+            f"measure (p = {pv(f3[0]['p'])} then, {pv(w3[0]['p'])} now), and in the local measure the difference stands "
+            f"near the line.")
+
+    # ---------------- sentences that depend on the state of the piece vectors
     nmw = W["named"]
     n_ch, n_un = int((nmw.named == "changer").sum()), int((nmw.named == "unchanged").sum())
     words_line = (
@@ -606,13 +876,15 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
         f"pieces would give (5% is expected by chance), and {pct(w1['local'])} do so when what the other parts of the play "
         f"say at the same points is taken out. Parts in Shakespeare's plays do not move more than parts in other plays "
         f"(p = {pv(w2[0]['p'])} and {pv(w2[1]['p'])}). Parts in tragedies move more than parts in comedies "
-        f"(p = {pv(w3[0]['p'])}), but not clearly so once the change of the whole play is taken out (p = {pv(w3[1]['p'])}). "
+        f"(p = {pv(w3[0]['p'])}); once the change of the whole play is taken out, the difference stands near the line "
+        f"(p = {pv(w3[1]['p'])}). "
         f"The {count[n_ch]} characters that Bradbrook, Doran and Bloom name as changing lie higher than the "
         f"{count[n_un]} they name as unchanged, but the difference is not clear of chance (p = {pv(w4[0][1])})."
     ) if not trial else "The word frequencies on this trial page are made up."
     if not trial:
-        assert W["t2_read"] == "not supported" and W["t3_read"] == "in part" and w4[0][1] >= 0.05 and w4[0][0] > 0
-        assert w3[0]["p"] < 0.05 <= w3[1]["p"] and min(w2[0]["p"], w2[1]["p"]) > 0.5
+        assert W["t2_read"] == "not supported" and W["t3_read"] == "supported" and w4[0][1] >= 0.05 and w4[0][0] > 0
+        assert w3[0]["p"] < 0.01 and NEAR[0] <= w3[1]["p"] < 0.05 and NEAR[0] <= w3[1]["p_long"] < 0.05
+        assert min(w2[0]["p"], w2[1]["p"]) > 0.5
     rating = R["rating"]
     if Mo is None:
         state_line = ("The run that makes them is prepared and should take about ten minutes on the project's server"
@@ -620,14 +892,14 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
         finding = (
             f"The register asks whether a character's speech moves through the site's space between the start and the "
             f"end of its part. That cannot be tested yet: the site has one vector for each part, and the question needs "
-            f"vectors for pieces of a part. {state_line}; until then the rating is &ldquo;not yet testable&rdquo;. Two things "
+            f"vectors for pieces of a part. {state_line}; until then the rating is &ldquo;not yet testable&rdquo;. Three things "
             f"were found without the model. (1) The project's table stores the text of a part speech prefix by speech "
             f"prefix, not in the order of the play. The stored text is in the order of the play for {o['all_in']:,} of the "
             f"{o['all_n']:,} parts, and for {o['in_order']} of the {o['n']:,} parts long enough to be measured here. "
             f"Hamlet's stored text, and the &ldquo;Full speech&rdquo; on his character page, ends with &ldquo;Mother, "
             f"mother, mother.&rdquo;, which he says a little past the middle of the play. This study puts every part back "
             f"in the order of the play before it measures anything. (2) {words_line} These figures describe the commonest "
-            f"words. They are not the site's space and they do not rate the question.")
+            f"words. They are not the site's space and they do not rate the question. (3) {stored_line}")
         verdict_text = (
             "By the rule fixed in advance: the question is about the site's space, and "
             + ("no vector for a piece of a part exists yet. " if file is None else f"the file of piece vectors cannot be used ({esc(file['void'])}). ")
@@ -648,7 +920,7 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
             f"changing {'move more than' if m4 and m4[0][1] < 0.05 else 'are not told apart from'} those they name as "
             f"unchanged (p = {pv(m4[0][1]) if m4 else 'not measured'}). The text of a part is stored speech prefix by "
             f"speech prefix and not in the order of the play ({o['all_in']:,} of {o['all_n']:,} parts are in order); "
-            f"every part was put back in the order of the play before it was cut into pieces.")
+            f"every part was put back in the order of the play before it was cut into pieces. {stored_line}")
         why = ("the measure tells the named characters apart" if valid else "the measure does not tell the named characters apart")
         why += (" and test 2 comes out the same in the site's space, in the local measure and in both checks" if stable
                 else " and test 2 does not come out the same in the site's space, the local measure and both checks")
@@ -747,6 +1019,7 @@ a stand-in for the model's way of cutting text. The order of the stored text (pa
 readings. No movement of any part had been computed in any representation. The code was tried on made-up
 vectors only; while those were in use the word frequencies were replaced by made-up numbers as well. The rules
 were committed to the repository (commit {Q.RULES_COMMIT}) before the first test on the real texts.</p>
+{first_html}
 
 <h2>2. Route through the site</h2>
 <p><b>Character pages.</b> A character page prints the whole part under the heading &ldquo;Full speech&rdquo;.
@@ -811,17 +1084,20 @@ otherwise: a measure that does not tell the named characters apart cannot show t
 {order_html}
 {results}
 
-<h3>Without the texts whose catalogue record is wrong {nf}</h3>
+<h3>Without the texts whose catalogue record is still wrong {nf}</h3>
 <p>The check of the catalogue records made for <a href="rq31-representing-character.html">RQ31</a>
-(<a href="record_check.csv">record_check.csv</a>) found {len(wrong)} texts whose record is wrong in some part, so
-that their author, date or genre may be those of another work. {cw['n']} of the measured parts are in those
-texts; none of the texts is credited to Shakespeare. Without them, test 2 gives a difference of
-{sg(cw['t2']['diff'], 4 if Mo is not None else 1)} (p = {pv(cw['t2']['p'])}) and test 3 a difference of
+(<a href="record_check.csv">record_check.csv</a>) found {count[len(wrong)]} texts whose record is still wrong in some
+part: four carry the role list and the plot of an unrelated entry, and four have a role list that does not fit
+their speakers. They were recorded and not corrected, and their other fields were not checked. {cw['n']} of the
+measured parts are in those texts; none of the texts is credited to Shakespeare. Without them, test 2 gives a
+difference of {sg(cw['t2']['diff'], 4 if Mo is not None else 1)} (p = {pv(cw['t2']['p'])}) and test 3 a difference of
 {sg(cw['t3']['diff'], 4 if Mo is not None else 1)} (p = {pv(cw['t3']['p'])}), both in the plain measure.</p>
+{other_html}
+{prefix_html}
 
 <h2>5. Characters</h2>
 <p>The named characters are listed in test 4 of part 4, each with a link to its page. {'Read as single parts with word frequencies: Lear, Edward II, Falstaff in <i>1 Henry IV</i> and the Duchess of Malfi are among the parts of their length that move most (shares of 0.84 to 0.90), which is what Bradbrook, Doran and Bloom say of them. Hamlet moves by the test of his own part, but no more than the middle part of his band; Macbeth and Lady Macbeth are near the middle, and Falstaff in <i>2 Henry IV</i> is low. Of the characters named as unchanged, Volpone and Face are low, as Bloom and Doran say; Mosca, Sir Epicure Mammon, Olivia, Viola and Sir Toby move by the test of their own parts.' if not trial else ''}
-A value for one part is unstable, and these readings of single parts are not tests.</p>
+{('The stored text of ' + join([fix(C.short(t, c)) for c in touched]) + ' holds speeches of other parts or lacks speeches of its own (part 4). ') if touched else ''}A value for one part is unstable, and these readings of single parts are not tests.</p>
 {forms_html}
 
 <h2>6. Criticism</h2>
@@ -866,6 +1142,9 @@ test 3; {shak_trag} are counted as parts in tragedies.</p>
 <p><b>The order of the text.</b> Every measure here is made on the text put back in the order of the play. The
 pairing of the stored words with the speeches of the TEI files is exact for the parts whose words did not have to
 be moved and nearly exact for the others; <code>playorder.py</code> reports how many words it pairs.</p>
+<p><b>The stored text.</b> {stored_line} The texts concerned are those printed without a speech prefix at the
+head of a scene, and those in which speeches stand outside the speech elements of the file; part 4 gives the
+figures and says what the check can and cannot show.</p>
 <p><b>What was not tested.</b> Whether the movement found is a change of the character and not of its situation.
 Whether a part moves in the site's space{' (the piece vectors do not exist yet)' if Mo is None else ' for reasons other than those named above'}.
 Parts shorter than six pieces, which are most parts of the corpus.</p>
@@ -873,7 +1152,7 @@ Parts shorter than six pieces, which are most parts of the corpus.</p>
 <h2>9. Strength of the case</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: the {W['n']:,} clustered parts of six pieces or more; the named characters are taken from the three readings, with pages"),
-    ("Tests fixed before they were run", f"Yes: tests 1 to 5, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. Two additions are marked"),
+    ("Tests fixed before they were run", f"Yes: tests 1 to 5, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),
     ("Result clear of chance", (f"With word frequencies: test 1, yes ({pct(w1['plain'])} of parts move against 5% by chance); test 2, no difference (p = {pv(w2[0]['p'])}); test 3, p = {pv(w3[0]['p'])} in the plain measure and {pv(w3[1]['p'])} in the local one; test 4, p = {pv(w4[0][1])}" if not trial else "Made-up numbers") + ("" if Mo is None else f". In the site's space: test 2, p = {pv(m2[0]['p'])}; test 4, p = {pv(m4[0][1]) if m4 else 'not measured'}")),
     ("Stable across clustering runs", "No test uses the clusters"),
     ("The same in both spaces", "Not yet known: the site's space cannot be tested until the piece vectors exist" if Mo is None else f"Test 2 against its shuffles in the site's space, the local measure, pieces of twice the size and the unadjusted vectors: {join(R['states'])}"),
@@ -884,7 +1163,7 @@ Parts shorter than six pieces, which are most parts of the corpus.</p>
 <h2>10. Reproduction and sources</h2>
 <ul>
 <li>Script: <code>code/case_studies/rq34_change_within_a_play.py</code> (with <code>common.py</code>,
-<code>pieces.py</code> and <code>playorder.py</code>). About one minute with word frequencies. It reads the TEI
+<code>pieces.py</code> and <code>playorder.py</code>). About two minutes with word frequencies. It reads the TEI
 files, both tables of speeches and <a href="play_order.csv">play_order.csv</a>, and writes nothing to the data
 folder.</li>
 <li>Order of the text: <code>code/case_studies/playorder.py</code> writes <a href="play_order.csv">play_order.csv</a>
@@ -900,7 +1179,8 @@ in Elizabethan Drama</i> (Madison: University of Wisconsin Press, 1954), pp. 256
 </ul>"""
     part4 = body[body.index("<h2>4. Results"):body.index("<h2>5. Characters")]
     n_fig = part4.count('<div class="fig">')
-    body = body.replace("@TAB@", count[part4.count("<table")]).replace("@FIG@", "one figure" if n_fig == 1 else f"{count[n_fig]} figures")
+    in_words = lambda k_: count[k_] if k_ < len(count) else str(k_)
+    body = body.replace("@TAB@", in_words(part4.count("<table"))).replace("@FIG@", "one figure" if n_fig == 1 else f"{in_words(n_fig)} figures")
     if trial:
         C.OUT_DIR = OUT
     C.page(SLUG, "Do characters change in the course of a play, and is change rare outside Shakespeare?", "RQ34", body, "RQ34")

@@ -1,0 +1,361 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ37 · Do characters who imitate others resist classification? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.9.0, 2026-12-08">v1.9.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ37</nav><h1>Do characters who imitate others resist classification?</h1><p class='lede'>Case study · research question RQ37 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq37_imitators_and_classification.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> The register asks whether parasites, disguisers and intriguers show the widest spread of pieces across the site's clusters. That cannot be tested yet: a cluster is a region of the model's space, and a piece of a part can be given a cluster only when there are vectors for pieces. The run that makes them is prepared (see RQ34) and should take about ten minutes on the project's server; until then the rating is &ldquo;not yet testable&rdquo;. Two things can be measured now, and neither finds a difference. The catalogue's lists of roles say of 283 clustered parts that the character poses as someone, is disguised or adopts an alias, or is a parasite. As wholes, these parts are placed in a cluster of the site as surely as the other parts of their own plays: the margin between the nearest and the second nearest cluster centre differs by +0.002 (95% interval &minus;0.005 to +0.009; p = 0.56), and neither the fit to their own cluster nor the steadiness of their company over 50 refits differs (p = 0.84 and 0.91). In the frequencies of the commonest words, the pieces of a listed part differ from one another as much as those of the other parts of its play (p = 0.60). Of the four parts that the register names, Mosca and Brainworm fit their clusters less well than most parts of their length, Face better than most, and Vindice lies near the middle; four parts are not a test. The list is imperfect: it rests on scanned role lists, in a sample of 25 of its lines one belongs to another person, it cannot find intriguers, and it misses Face. While this page was written a defect of the project's table was found. In texts printed without a speech prefix at the head of a scene, the first speech is stored under whoever spoke last: Mosca's speech in praise of the parasite is in the part of Corvino. A check estimates 508 speeches stored under another part and 511 that are in no part (part 4). Nothing was changed, and the tests read the same without the parts concerned.</div>
+
+<h2>1. Question and claim</h2>
+<p>RQ37 (status OPEN): &ldquo;Do parasites, disguisers and intriguers show the widest spread of chunks across clusters?&rdquo;</p>
+<p><b>The readings.</b> The register takes the question from three readings, quoted in part 6. Samuel Fallon
+writes about the &ldquo;characters&rdquo; of the years around 1600, the portraits of social types in the
+character books and the stage figures made in the same way. He reads them as parody: to describe a person as a
+type is to show a habit that runs like a machine. Against the persons described so he sets figures who take up
+types and put them off again, and whose &ldquo;elasticity&rdquo; escapes description. Mosca, the parasite of
+<i>Volpone</i>, is one of them. M. C. Bradbrook names, among the conventions of the Elizabethan stage,
+&ldquo;the dissociation of character in disguise&rdquo;. Elizabeth Montagu sets Shakespeare's characters against
+those of other dramatists, which are &ldquo;formed entirely of one passion&rdquo; and move &ldquo;like a piece
+of clock-work&rdquo;. The register infers that elastic figures should have the widest spread inside a part and
+Montagu's clock-work figures the narrowest. It names four parts to look at: Mosca, Face, Brainworm and
+Vindice.</p>
+<p><b>Claim tested:</b> the pieces of the parts of parasites, disguisers and intriguers are spread over more
+clusters of the site than the pieces of other parts of the same length. <b>Counts for it:</b> a wider spread in
+the listed parts than in the other parts of the same plays, which the checks repeat. <b>Counts against it:</b> no
+difference, or a narrower spread.</p>
+<p><b>Two questions in one.</b> &ldquo;Resist classification&rdquo; can mean that the speech of such a part
+changes its kind from scene to scene, which is what the register's question about pieces asks. It can also mean
+that the part as a whole lies between the kinds, so that no cluster holds it well. The second can be tested now
+with the site's own vectors (test W of part 3); the first needs vectors for pieces.</p>
+<p><b>The piece vectors do not exist yet.</b> The script that makes them is written (<code>code/case_studies/rq34_piece_embed.py</code>). It needs the embedding model, and the model could not be run where this study was made: that environment cannot reach the site from which the model is downloaded, and the project's embeddings are made on a server with a graphics card. On that machine the script is run from the folder <code>code/</code> as <code>python case_studies/rq34_piece_embed.py</code>. It should take about ten minutes after the model is loaded. Before it loads the model it puts every part in the order of the play and compares a checksum of each text with <a href="play_order.csv">play_order.csv</a>; if one differs it stops. It writes one file, <code>rq34_piece_embeddings.npz</code> (about 200 MB), to the data folder and changes no other file. Its option <code>--check-only</code> makes the comparison of the texts without the model; that was run here and passed, and the rest of the script was tried with a stand-in for the model. With the file in the data folder, the script of this page makes the tests in the site's space, sets the rating by the rule of part 3 and rebuilds the page. No rule and no line of the analysis changes for that.</p>
+<p><b>What had been seen before the rules were fixed.</b> The lines of the catalogue for the four parts of the
+hand list. How many role lines hold each of some fifty words for kinds of person (parasite 16, flatterer 9,
+trickster 4 and so on), from which the list rule was chosen. The numbers of listed parts. That for 96.2% of the
+clustered parts the cluster on the site is the cluster whose centre is nearest. The published results of
+<a href="rq29-disguised-heroines.html">RQ29</a> (heroines in male disguise sit inside the region of women's
+parts) and <a href="rq30-typology-weak-structure.html">RQ30</a> (how far refits of the clustering agree). No margin, fit or
+steadiness of any listed part, and no piece of any part in any representation. The code of test W had been tried
+only with the label dealt at random among the clustered parts. The rules were committed to the repository
+(commit 9bbaeac32) before the first test with the real list.</p>
+<p><b>The first runs and the corrected catalogue records.</b> The tests were first run on 8 December 2026, directly after the rules had been committed, on the project's table as it then was. Later the same day the catalogue records of 23 texts were corrected (<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 022). Every figure on this page is from the corrected records, and no rule was changed between the two. So that the two can be compared, the script makes the tests once more on the table as it was first joined. The correction gives four more parts a line that the rule takes (Satan (The Devil Is an Ass), Sir Hugh (A Tale of a Tub), Hilts (A Tale of a Tub) and Metaphor (A Tale of a Tub)): 279 listed parts in 155 plays then, 283 in 157 now. On the table as first joined the difference in margin was +0.0025 (p = 0.48); it is +0.0020 (p = 0.56) now. For fit, p was 0.88 and is 0.84; for steadiness, 0.98 and 0.91. In word frequencies the difference in V was &minus;2.6 (p = 0.60) and is &minus;2.6 (p = 0.60). No reading differs.</p>
+
+<h2>2. Route through the site</h2>
+<p><b><a href="../cluster_evidence.html">Cluster pages</a> and the
+<a href="../interactive_clusters__archetype.html">Map</a>.</b> The site gives every part one cluster and one
+point. <a href='../characters/A04632_6_MOSCA.html'>Mosca <span class='muted'>(Volpone, or The Fox, 1606)</span></a> is in <a href='../cluster_17.html'>cluster 17, Intriguers &amp; schemers</a> (typicality 0.27); <a href='../characters/A04636_FACE.html'>Face <span class='muted'>(The Alchemist, 1610)</span></a> in <a href='../cluster_20.html'>cluster 20, Conjurers, witches &amp; physicians</a> (typicality 0.43); <a href='../characters/A04632_1_BRAINWORM.html'>Brainworm <span class='muted'>(Every Man in His Humour)</span></a> in
+<a href='../cluster_14.html'>cluster 14, Law &amp; judgment</a> (typicality 0.22); <a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a> in <a href='../cluster_01.html'>cluster 1, Wives, widows &amp; intimate counsel</a> (typicality 0.40).</p>
+<p><b>Character pages</b> give the cluster of a part and its <i>Typicality</i>, the cosine between the part and
+the centre of its cluster. This page calls that figure the fit. Nothing on the site says how near the part lies
+to a second cluster, whether it would stay with the same parts if the clusters were made again, or whether its
+first scenes and its last would fall in the same cluster. The character page also prints the whole part as the
+project's table stores it. For Mosca and for Brainworm that text holds speeches of other persons and lacks some
+of their own (part 4).</p>
+<p><b>Who poses, who is a parasite.</b> The site has no such field. The catalogue's list of roles has a line for
+most parts, and the line often says so: &ldquo;MOSCA, Volpone’s servant and parasite, a young man; also called Signor Mosca and Master Mosca; in the beast-fable, a flesh-fly&rdquo;.</p>
+<p><b>Files of this study:</b> <a href="rq37_parts.csv">rq37_parts.csv</a> (one row for each clustered part:
+whether the rule lists it, its measures as a whole part, the spread of its pieces in word frequencies, and the
+words that the check of part 4 finds in the wrong place). <a href="speech_prefix_check.csv">speech_prefix_check.csv</a>
+and <a href="speech_prefix_speeches.csv">speech_prefix_speeches.csv</a> (the check of the speeches without a
+speech prefix: one row for each text, and one for each speech).</p>
+
+<h2>3. Case selection rule</h2>
+<p>All of this part was fixed before any test was run (the header of the script, commit 9bbaeac32). One
+sentence of it was wrong and is corrected at the end of this part.</p>
+<p><b>Listed parts.</b> The site's clustered parts whose own line in the catalogue's list of roles says that the
+character poses as someone, is disguised as someone or adopts an alias (the pattern of
+<a href="rq29-disguised-heroines.html">RQ29</a>), or calls the character a parasite. <b>Hand list of the
+register:</b> Mosca, Face, Brainworm, Vindice; described one by one. <b>Intriguers:</b> no line of the catalogue
+has the word, and none has &ldquo;schemer&rdquo; or &ldquo;plotter&rdquo;, so that part of the question rests on
+the hand list alone. <b>Montagu's characters of one passion:</b> no list of them can be made from the catalogue.
+Not tested.</p>
+<p><b>Test W (whole parts, now).</b> For every clustered part, in the site's space. <i>Margin:</i> the cosine to
+the nearest cluster centre minus the cosine to the second nearest; a small margin says that the part lies between
+two clusters. <i>Fit:</i> the cosine to the centre of its own cluster. <i>Steadiness:</i> over the 50 refits of
+RQ30 (k-means, 25 clusters, seeds 1 to 50), the share of the other members of its cluster on the site that are in
+its cluster in the refit, averaged over the refits; a small value says that the part changes company from one
+fit to the next. Each measure is taken minus its mean over the clustered parts in the same tenth of length.
+Listed parts against the other clustered parts of their own plays: in each play that has both, the mean of the
+listed parts minus the mean of the others, the plays averaged with the weight n1 &times; n0 / (n1 + n0); the
+label dealt again among the parts of each play 2,000 times; two-sided p. Reading, from the margin:
+&ldquo;listed parts are harder to place&rdquo; (below 0, p below 0.05), &ldquo;easier to place&rdquo; (above 0, p
+below 0.05), otherwise &ldquo;no difference found&rdquo;. Fit and steadiness are reported beside it.</p>
+<p><b>Piece test (when the piece vectors exist).</b> Parts of at least 6 pieces; the cluster of a piece
+and the bands of length as in <a href="rq36-sequence-of-positions.html">RQ36</a> and
+<a href="rq34-change-within-a-play.html">RQ34</a>. <i>S, spread over clusters:</i> the chance that two pieces of
+the part lie in different clusters. <i>V, spread without clusters:</i> the mean squared distance of a piece from
+the mean of the part. Each is taken minus its mean over the measured parts in the same band. Listed parts against
+the other measured parts of their plays, as in test W. Reading, from S: &ldquo;listed parts are spread
+wider&rdquo; (above 0, p below 0.05), &ldquo;spread less&rdquo; (below 0, p below 0.05), otherwise &ldquo;no
+difference found&rdquo;. <b>Checks:</b> that a piece can be given a cluster at all; the test (a) with pieces of
+twice the size and (b) with each measure taken minus its mean over the parts of the same band and the same fifth
+of distance from the play. The reason for (b) is given in RQ36, part 3; V is to be read from the unadjusted
+vectors.</p>
+<p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check; test W
+is reported but does not set the rating, because the register asks about the pieces. Then: weak if the clusters
+of pieces are not usable; strong if they are usable and the reading from S is a difference that both checks
+repeat; promising if the test or check (a) finds a difference, but not all three; weak if neither finds one.
+<b>With word frequencies (now):</b> V of the listed parts against the others, as in the piece test.</p>
+<p><b>A correction.</b> The header of the script said that Face and Brainworm have no line in the catalogue's
+roles. For Face that is not exact. The catalogue has a line for him: &ldquo;Captain Face, Subtle’s associate; alias Jeremy, Lovewit’s butler and housekeeper; significantly younger than Subtle; also called Zephyrus, Lungs, Puff, Ulen Spiegel, Don Face, and Monsieur Caution&rdquo;. In the
+scanned text of that list the line begins with one word to a line, and the name is not in capitals as the names
+of the other roles are. The project's matching of parts to lines does not find it, and so the project's table
+gives Face no line. The line would not meet the rule either, because &ldquo;alias
+Jeremy&rdquo; is not among the phrases of the pattern. Brainworm has no line because his text, the folio text of
+<i>Every Man in His Humour</i>, has no catalogue record in the project's table. The rule and the list were not
+changed.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<p><b>Order of the text.</b> The table of the project stores the text of a part speech prefix by speech prefix, not in the order of the play. Every piece on this page is cut from the text put back in the order of the play (<code>playorder.py</code>; the order of every part is in <a href="play_order.csv">play_order.csv</a>). The finding is set out in <a href="rq34-change-within-a-play.html">RQ34</a>, part 4.</p>
+<p>No piece has a cluster yet, so the piece test of part 3 cannot be made. Two things can be measured now, and they are reported here: test W, which uses the site's own vectors for whole parts, and the spread of the pieces in word frequencies.</p>
+
+<h3>The listed parts</h3>
+<p>283 clustered parts in 157 plays meet the rule: 268 by its first half (the line says
+that the character poses as someone, is disguised as someone or adopts an alias) and 16 by its second
+(the line calls the character a parasite). One part meets both, <a href='../characters/A09134_PEDANTE.html'>Pedante <span class='muted'>(Fedele and Fortunia (Two Italian Gentlemen), 1584)</span></a>.
+184 of the listed parts are six word pieces or longer, in 124 plays.</p>
+
+<h3>The list read by hand <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p>The catalogue's lists of roles reach the project as scanned text, and a line sometimes runs on into the line of
+the next person. The words that the rule finds are then that person's. To see how often this happens, lines were
+read after the tests had been run.</p>
+<table><tr><th>Lines read</th><th class='num'>Lines</th><th class='num'>The words are the part's own</th><th>The words belong to the next person on the list</th></tr><tr><td>Every line that has the word &ldquo;parasite&rdquo;</td><td class='num'>16</td><td class='num'>14</td><td>Castilio (Antonio and Mellida): the parasite is Forobosco; Peridure (Nobody and Somebody): the parasite is Sycophant</td></tr><tr><td>Every eleventh line of the first rule, in the order of the table</td><td class='num'>25</td><td class='num'>24</td><td>Ferris (The Two Maids of More-Clacke): it is Touch who poses as someone</td></tr><tr><td>The four lines that the correction of the records added</td><td class='num'>4</td><td class='num'>3</td><td>Satan (The Devil Is an Ass): it is Pug who takes another identity</td></tr></table>
+<p>In each of these cases the person whose words they are is a clustered part that has no line of its own in the
+project's table, so the rule takes the wrong part and misses the right one. A fifth case was met in the play of
+Face: Mammon is a listed part, because his line runs on into Surly's, and it is Surly who poses as a Spanish
+count. One line of the sample, that of Cytheris in <i>Poetaster</i>, says that she &ldquo;adopts the role of Pallas
+at the banquet&rdquo;: a part in a game, not a disguise. One wrong line in a sample of 25 suggests that
+about 11 of the 268 lines of the first rule are of this kind; the sample is too small to say more
+exactly. The list was not corrected by hand. A wrong line puts an ordinary part among the listed parts and leaves
+a disguiser among the others. That makes the two groups more alike and works against finding a difference.</p>
+<h3>Test W. Are the listed parts harder to place as wholes?</h3>
+<table><tr><th>Measure of a whole part, in the site's space</th><th class='num'>Listed parts: mean</th><th class='num'>Other clustered parts: mean</th><th class='num'>Listed minus the other parts of the same plays, at equal length</th><th class='num'>95% interval</th><th class='num'>p</th></tr><tr><td>Margin: cosine to the nearest cluster centre minus cosine to the second nearest</td><td class='num'>0.0736</td><td class='num'>0.0746</td><td class='num'>+0.0020</td><td class='num'>&minus;0.0050 to +0.0089</td><td class='num'>0.56</td></tr><tr><td>Fit: cosine to the centre of the part's own cluster</td><td class='num'>0.3561</td><td class='num'>0.3537</td><td class='num'>&minus;0.0011</td><td class='num'>&minus;0.0151 to +0.0125</td><td class='num'>0.84</td></tr><tr><td>Steadiness: share of its cluster on the site that is with it in a refit, mean of 50 refits</td><td class='num'>0.3357</td><td class='num'>0.3362</td><td class='num'>&minus;0.0010</td><td class='num'>&minus;0.0205 to +0.0180</td><td class='num'>0.91</td></tr></table>
+<p class="muted">The 6,466 clustered parts; 283 are listed. The means are over all clustered parts. The
+comparison is made inside the 157 plays that have listed parts and other clustered parts (283 listed and
+2,134 other parts); each measure is taken minus its mean over the clustered parts in the same tenth of length.
+p: the label dealt again among the parts of each play 2,000 times, two-sided. Interval: whole plays drawn
+again 2,000 times.</p>
+<div class="fig"><svg viewBox='0 0 640 100' class='intervals' role='img'><line x1='110.0' x2='110.0' y1='6' y2='62' class='grid'/><text x='110.0' y='75' font-size='10' text-anchor='middle' class='faint'>-10</text><line x1='203.2' x2='203.2' y1='6' y2='62' class='grid'/><text x='203.2' y='75' font-size='10' text-anchor='middle' class='faint'>-5</text><line x1='296.4' x2='296.4' y1='6' y2='62' class='grid'/><text x='296.4' y='75' font-size='10' text-anchor='middle' class='faint'>0</text><line x1='389.6' x2='389.6' y1='6' y2='62' class='grid'/><text x='389.6' y='75' font-size='10' text-anchor='middle' class='faint'>5</text><line x1='482.8' x2='482.8' y1='6' y2='62' class='grid'/><text x='482.8' y='75' font-size='10' text-anchor='middle' class='faint'>10</text><line x1='576.0' x2='576.0' y1='6' y2='62' class='grid'/><text x='576.0' y='75' font-size='10' text-anchor='middle' class='faint'>15</text><line x1='296.4' x2='296.4' y1='4' y2='62' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='296.4' y='95' font-size='10' text-anchor='middle'>no difference</text><text x='102' y='20.8' font-size='11' text-anchor='end'>Margin</text><line x1='171.7' x2='519.0' y1='17.0' y2='17.0' class='ci'/><circle cx='345.8' cy='17.0' r='4' class='pt ring'><title>Margin: +2.7% (-6.7% to +11.9%)</title></circle><text x='525.0' y='20.5' font-size='10' class='faint halo'>+2.7%</text><text x='102' y='38.8' font-size='11' text-anchor='end'>Fit</text><line x1='216.9' x2='362.1' y1='35.0' y2='35.0' class='ci'/><circle cx='290.5' cy='35.0' r='4' class='pt ring'><title>Fit: -0.3% (-4.3% to +3.5%)</title></circle><text x='368.1' y='38.5' font-size='10' class='faint halo'>-0.3%</text><text x='102' y='56.8' font-size='11' text-anchor='end'>Steadiness</text><line x1='183.0' x2='396.2' y1='53.0' y2='53.0' class='ci'/><circle cx='291.1' cy='53.0' r='4' class='pt ring'><title>Steadiness: -0.3% (-6.1% to +5.4%)</title></circle><text x='402.2' y='56.5' font-size='10' class='faint halo'>-0.3%</text></svg></div>
+<p class="muted">The three differences of the table (listed parts minus the other parts of the same plays, at equal
+length), each as a percentage of the mean of its measure over all clustered parts, so that the three can stand on
+one scale. Each line is the 95% interval of the table. Every interval crosses the dashed line: none of the three
+measures shows a difference.</p>
+<p><b>Reading by the rule (from the margin): no difference found.</b> For 96.2% of the clustered parts
+the cluster on the site is the cluster whose centre is nearest, so the margin says by how much the part's own
+cluster stands ahead of the next. The listed parts do not lie nearer to a second cluster than the other parts of
+their plays. They do not fit their own cluster less well, and their company does not change more from one fit to
+the next. The intervals are narrow. Set against the mean of each measure over all clustered parts, they exclude a
+difference of more than 12% of the mean margin, 4% of the mean fit and
+6% of the mean steadiness, in either direction.</p>
+<h3>Word frequencies. Do the pieces of listed parts differ more from one another?</h3>
+<table><tr><th>Measure</th><th class='num'>Listed parts: mean</th><th class='num'>Other measured parts: mean</th><th class='num'>Listed minus the other parts of the same plays, at equal length</th><th class='num'>95% interval</th><th class='num'>p</th><th class='num'>The same with the distance from the play held equal</th><th class='num'>p</th></tr><tr><td>V, spread without clusters: mean squared distance of a piece from the mean of the part</td><td class='num'>426.9</td><td class='num'>428.8</td><td class='num'>&minus;2.6</td><td class='num'>&minus;12.2 to +7.7</td><td class='num'>0.60</td><td class='num'>&minus;2.9</td><td class='num'>0.61</td></tr></table>
+<p class="muted">2,407 clustered parts of six word pieces or more; 184 are listed. The
+comparison is made inside the 123 plays that have measured parts of both kinds (183 listed and
+620 other parts); V is taken minus its mean over the measured parts in the same band of length. p and interval
+as in test W. The distance from the play is defined for the site's space; it is held equal here only because the
+fixed code does so for every representation.</p>
+<p>Each piece of 200 words is described by how often it uses each of the 200 commonest word forms of the corpus.
+By that measure the pieces of a listed part differ from one another as much as the pieces of the other parts of
+its play: the difference in V is &minus;2.6, which is 0.6% of the mean V
+of all measured parts, with p = 0.60. <a href="rq36-sequence-of-positions.html">RQ36</a> (part 4) shows that
+most of V in word frequencies comes from counting words in pieces of 200. That was not separated here, because
+there is no difference to explain.</p>
+<h3>The four parts of the register's hand list</h3>
+<table><tr><th>Part</th><th>Source</th><th>Listed by the rule</th><th class='num'>Words</th><th>Cluster on the site</th><th>Second nearest cluster</th><th class='num'>Margin</th><th class='num'>Share of its tenth with a smaller margin</th><th class='num'>Fit</th><th class='num'>Share with a smaller fit</th><th class='num'>Steadiness</th><th class='num'>Share with a smaller steadiness</th></tr><tr><td><a href='../characters/A04632_6_MOSCA.html'>Mosca <span class='muted'>(Volpone, or The Fox, 1606)</span></a></td><td>the register; Fallon, p. 43</td><td>yes</td><td class='num'>6,642</td><td><a href='../cluster_17.html'>17 Intriguers &amp; schemers</a></td><td><a href='../cluster_02.html'>2 Allegory, Nature &amp; pageant voices</a></td><td class='num'>0.043</td><td class='num'>0.36</td><td class='num'>0.266</td><td class='num'>0.16</td><td class='num'>0.162</td><td class='num'>0.10</td></tr><tr><td><a href='../characters/A04636_FACE.html'>Face <span class='muted'>(The Alchemist, 1610)</span></a></td><td>the register</td><td>no</td><td class='num'>7,988</td><td><a href='../cluster_20.html'>20 Conjurers, witches &amp; physicians</a></td><td><a href='../cluster_13.html'>13 Attendant courtiers &amp; citizens</a></td><td class='num'>0.109</td><td class='num'>0.78</td><td class='num'>0.427</td><td class='num'>0.68</td><td class='num'>0.427</td><td class='num'>0.71</td></tr><tr><td><a href='../characters/A04632_1_BRAINWORM.html'>Brainworm <span class='muted'>(Every Man in His Humour)</span></a></td><td>the register</td><td>no</td><td class='num'>3,220</td><td><a href='../cluster_14.html'>14 Law &amp; judgment</a></td><td><a href='../cluster_03.html'>3 Citizens, tradesfolk &amp; neighbors</a></td><td class='num'>0.060</td><td class='num'>0.52</td><td class='num'>0.216</td><td class='num'>0.07</td><td class='num'>0.248</td><td class='num'>0.27</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td>the register</td><td>yes</td><td class='num'>7,279</td><td><a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a></td><td><a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a></td><td class='num'>0.059</td><td class='num'>0.51</td><td class='num'>0.397</td><td class='num'>0.59</td><td class='num'>0.247</td><td class='num'>0.26</td></tr></table>
+<p class="muted">Whole parts in the site's space. All four are in the longest tenth of the clustered parts
+(647 parts), and for each the cluster on the site is the cluster whose centre is nearest. Fit is the figure
+that a character page calls Typicality.</p>
+<table><tr><th>Part</th><th class='num'>Word pieces</th><th>Band of length</th><th class='num'>Parts in the band</th><th class='num'>V</th><th class='num'>Share of its band with a smaller V</th></tr><tr><td><a href='../characters/A04632_6_MOSCA.html'>Mosca <span class='muted'>(Volpone, or The Fox, 1606)</span></a></td><td class='num'>33</td><td>21 or more</td><td class='num'>216</td><td class='num'>408.6</td><td class='num'>0.40</td></tr><tr><td><a href='../characters/A04636_FACE.html'>Face <span class='muted'>(The Alchemist, 1610)</span></a></td><td class='num'>40</td><td>21 or more</td><td class='num'>216</td><td class='num'>384.0</td><td class='num'>0.22</td></tr><tr><td><a href='../characters/A04632_1_BRAINWORM.html'>Brainworm <span class='muted'>(Every Man in His Humour)</span></a></td><td class='num'>16</td><td>13 to 20</td><td class='num'>482</td><td class='num'>414.9</td><td class='num'>0.49</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td class='num'>37</td><td>21 or more</td><td class='num'>216</td><td class='num'>415.2</td><td class='num'>0.47</td></tr></table>
+<p class="muted">The spread of the pieces in word frequencies.</p>
+<p>Described, not tested. Face stands above the middle of the parts of his length in all three measures of the
+whole part: his margin is larger than that of 78% of them, his fit than that of
+68% and his steadiness than that of 71%. Vindice is near the middle in
+margin and fit (51% and 59%) and lower in steadiness (26%).
+Mosca and Brainworm fit their clusters less well than most parts of their length: Mosca's fit is larger than that
+of 16% of them and his steadiness than that of 10%; Brainworm's fit is
+larger than that of 7%. In word frequencies none of the four has a wide spread of pieces: each
+lies below the middle of its band of length.</p>
+<p>So two of the four parts are placed less surely than most parts, one more surely, and one about as surely.
+That is no test of the register's claim. The four were named because a reader found them elastic, a value for a
+single part is unstable, and the stored text of Mosca and of Brainworm is not wholly their own, as the next
+section shows.</p>
+<h3>Speeches without a speech prefix <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p><b>How it was found.</b> The speech in which Mosca praises the parasite (<i>Volpone</i>, 3.1; quoted in part 5)
+was looked for in the stored text of his part, to quote it on this page. It is not there. It is in the part of
+Corvino. Brainworm's speech on his disguise is in the part of Kitely.</p>
+<p><b>Why.</b> Jonson's folio prints his plays in the classical way. A scene is headed by the names of the
+persons in it, and the first speech has no speech prefix, because the first person named speaks it. Scene 1 of
+Act 3 is headed &ldquo;MOSCA.&rdquo; and the speech follows without a prefix. Translations of Terence, Seneca,
+Guarini and Tasso are printed in the same way. The first stage of the project's pipeline
+(<code>code/01_build_corpus.py</code>) reads the speech elements of a text file in order and gives a speech
+without a prefix to the last prefix read, which at the start of a scene is whoever spoke last in the scene
+before: at the end of Act 2 that is Corvino. The same stage drops a speech that stands before the first prefix of
+a file, and it does not read lines that stand outside a speech element.</p>
+<table><tr><th>What the check counts</th><th class='num'>Speeches</th><th class='num'>Words</th><th class='num'>Texts</th></tr><tr><td>Speech elements without a speech prefix. Stage 01 gives each to the last prefix read</td><td class='num'>880</td><td class='num'>77,012</td><td class='num'>147</td></tr><tr><td>&emsp;of them: the speech opens a scene or follows a list of names, and the heading names another part than the one that received it (stored under another part)</td><td class='num'>508</td><td class='num'>37,278</td><td class='num'>46</td></tr><tr><td>&emsp;the heading names a part, and the last prefix has no part in the table (in no part)</td><td class='num'>7</td><td class='num'>170</td><td class='num'>6</td></tr><tr><td>&emsp;the heading names the part that received the speech (stage 01 was right)</td><td class='num'>37</td><td class='num'>1,515</td><td class='num'>18</td></tr><tr><td>&emsp;the heading names no part of the text, or two equally well (nothing is concluded)</td><td class='num'>77</td><td class='num'>8,834</td><td class='num'>32</td></tr><tr><td>&emsp;the speech follows another stage direction or another speech (nothing is concluded)</td><td class='num'>251</td><td class='num'>29,215</td><td class='num'>107</td></tr><tr><td>Speech elements before the first speech prefix of the file. Stage 01 drops them</td><td class='num'>73</td><td class='num'>14,397</td><td class='num'>56</td></tr><tr><td>Lines outside any speech element, in a division of the file that has speeches. Stage 01 does not read them</td><td class='num'>1,326</td><td class='num'>162,646</td><td class='num'>281</td></tr><tr><td>&emsp;of them in scenes, acts and plays without divisions</td><td class='num'>905</td><td class='num'>95,287</td><td class='num'>194</td></tr><tr><td>In no part, though a heading gives the speech to a part of the text (from the three kinds together)</td><td class='num'>511</td><td class='num'>64,936</td><td class='num'>119</td></tr></table>
+<p class="muted">From <a href="speech_prefix_speeches.csv">speech_prefix_speeches.csv</a>, written by
+<code>check_speech_prefixes.py</code>; the header of that script gives the rule in full. The corpus has 557 texts,
+and the parts of the project's table hold 8,523,521 words. The heading of a speech is the row of headings
+and stage directions directly before it; its first name is matched to the parts of the text by its letters. For
+lines outside a speech element the question is asked only in a scene, an act or a play without divisions, where
+such lines are speech; in a masque much of what stands outside the speech elements is description.</p>
+<p>By this estimate 508 speeches (37,278 words, in 46 texts) are stored under a part that
+does not speak them, and 511 speeches (64,936 words, in 119 texts) that a heading
+gives to a part are in no part. 370 of the 508 are in texts of Jonson: the texts of the three
+volumes of his works that the corpus has (text ids that begin A04632, A04633 and A72473) and three plays printed
+singly. Among the speeches
+in no part are
+the first speech of <i>Volpone</i> (&ldquo;Good morning to the day; and, next, my gold&rdquo;, 229 words) and,
+in the Folio text of <i>Richard the Third</i>, the soliloquy that opens the play (309 words): its lines stand
+outside any speech element of the file. 165 clustered parts hold a speech of another part, 56 of
+them for a tenth of their words or more. 400 lack a speech of their own; for 158 of them the
+missing words come to a tenth or more of the words they have. 461 of the 6,466 clustered parts are of one
+kind or the other, in
+113 texts. Against the whole table the words are few
+(1.2% of its words); in the texts concerned they are not.</p>
+<table><tr><th>Text</th><th>Title in the project's table</th><th class='num'>Speeches stored under another part</th><th class='num'>Their words</th><th class='num'>Words of the text in the table</th><th class='num'>Share</th></tr><tr><td>A02284</td><td><i>Il Pastor Fido, or The Faithful Shepherd</i></td><td class='num'>28</td><td class='num'>5,027</td><td class='num'>35,583</td><td class='num'>14.1%</td></tr><tr><td>A11911</td><td><i>Hercules Furens (Mad Hercules) (Seneca&#x27;s First Tragedy)</i></td><td class='num'>12</td><td class='num'>2,878</td><td class='num'>21,534</td><td class='num'>13.4%</td></tr><tr><td>A04632.3</td><td><i>Cynthia&#x27;s Revels, or The Fountain of Self-Love</i></td><td class='num'>26</td><td class='num'>2,705</td><td class='num'>33,706</td><td class='num'>8.0%</td></tr><tr><td>A04640</td><td><i>Catiline His Conspiracy</i></td><td class='num'>22</td><td class='num'>2,332</td><td class='num'>27,777</td><td class='num'>8.4%</td></tr><tr><td>A04633.2</td><td><i>The Devil Is an Ass</i></td><td class='num'>29</td><td class='num'>1,895</td><td class='num'>27,347</td><td class='num'>6.9%</td></tr><tr><td>A04632.6</td><td><i>Volpone, or The Fox</i></td><td class='num'>36</td><td class='num'>1,792</td><td class='num'>25,649</td><td class='num'>7.0%</td></tr><tr><td>A03496</td><td><i>Technogamia, or The Marriages of the Arts</i></td><td class='num'>21</td><td class='num'>1,764</td><td class='num'>31,789</td><td class='num'>5.5%</td></tr><tr><td>A13611</td><td><i>Andria (The Woman from Andros)</i></td><td class='num'>23</td><td class='num'>1,516</td><td class='num'>16,476</td><td class='num'>9.2%</td></tr><tr><td>A04645</td><td><i>Epicene, or The Silent Woman</i></td><td class='num'>21</td><td class='num'>1,439</td><td class='num'>25,589</td><td class='num'>5.6%</td></tr><tr><td>A04632.7</td><td>no title in the project's table</td><td class='num'>24</td><td class='num'>1,428</td><td class='num'>28,306</td><td class='num'>5.0%</td></tr></table>
+<p class="muted">The ten texts with the most words stored under another part. Every text is in
+<a href="speech_prefix_check.csv">speech_prefix_check.csv</a>.</p>
+<p><b>How far the estimate can be trusted.</b> It is a rule of thumb and not an edition. Three things were done
+to check it. The 72 speeches that open a scene of <i>Volpone</i> or of <i>Every Man in His Humour</i> were read
+one by one, the heading beside the first words of the speech: in each, the part that the rule names is the
+speaker of that speech in the play (no edition was collated). <i>Every Man Out of His Humour</i> is in the corpus
+twice, in the folio text and in a quarto that prints a prefix before every speech. Of the 30 speeches that
+the folio headings give to a part, 2 are too short to look up and 1 is found in two parts of the
+quarto; each of the other 27 is found in one part of the quarto, and it is the part that the rule names.
+Rows of about twenty other texts were read in samples, and that reading changed the rule several times before
+the figures were fixed; the project's log records each change. Two kinds of error are known. Where a text prints its title or a long direction before the
+first speech of a division, the part named may not be the speaker. A name can be matched to a part with a like
+name. The counts are too low rather than too high: where a heading fits no part nothing is concluded, and a
+speech that follows an entrance in the middle of a scene is not counted at all. Hieronimo's &ldquo;Vindicta
+mihi&rdquo; in <i>The Spanish Tragedy</i> (330 words) is such a speech: its lines stand outside any
+speech element, after the direction for his entrance, and are in no part.</p>
+<table><tr><th>Part of the hand list</th><th class='num'>Words of the stored part</th><th class='num'>Words of other persons in it</th><th class='num'>Share of the part</th><th class='num'>Words of its own stored under another part</th><th class='num'>Words of its own in no part</th></tr><tr><td><a href='../characters/A04632_6_MOSCA.html'>Mosca <span class='muted'>(Volpone, or The Fox, 1606)</span></a></td><td class='num'>6,642</td><td class='num'>299 (5 speeches)</td><td class='num'>4.5%</td><td class='num'>494 (12 speeches)</td><td class='num'>0</td></tr><tr><td><a href='../characters/A04636_FACE.html'>Face <span class='muted'>(The Alchemist, 1610)</span></a></td><td class='num'>7,988</td><td class='num'>0</td><td class='num'></td><td class='num'>0</td><td class='num'>129 (9 speeches)</td></tr><tr><td><a href='../characters/A04632_1_BRAINWORM.html'>Brainworm <span class='muted'>(Every Man in His Humour)</span></a></td><td class='num'>3,220</td><td class='num'>633 (5 speeches)</td><td class='num'>19.7%</td><td class='num'>342 (2 speeches)</td><td class='num'>0</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td class='num'>7,279</td><td class='num'>0</td><td class='num'></td><td class='num'>0</td><td class='num'>0</td></tr></table>
+<p class="muted">From the rows of the check that open a scene. Songs and letters in the middle of a scene are not
+counted here.</p>
+
+<p><b>What it means for the tests of this page.</b> Of the 283 listed parts, 19 hold such a speech of
+another part or lack one of their own (five hold one, 17 lack one), and 50 are in
+the 137 texts that have such a speech. Test W and the comparison in word frequencies were made again
+without those parts, and again without those texts, with the means of the tenths and bands of length taken
+again.</p>
+<table><tr><th></th><th class='num'>Margin: listed minus others</th><th class='num'>p</th><th class='num'>Fit</th><th class='num'>p</th><th class='num'>Steadiness</th><th class='num'>p</th><th>Listed parts, in plays</th><th class='num'>V in word frequencies</th><th class='num'>p</th><th>Listed parts, in plays</th></tr><tr><td>All parts (the test as fixed)</td><td class='num'>+0.0020</td><td class='num'>0.56</td><td class='num'>&minus;0.0011</td><td class='num'>0.84</td><td class='num'>&minus;0.0010</td><td class='num'>0.91</td><td>283 in 157</td><td class='num'>&minus;2.6</td><td class='num'>0.60</td><td>183 in 123</td></tr><tr><td>Without the 461 clustered parts that hold or lack such a speech</td><td class='num'>+0.0009</td><td class='num'>0.78</td><td class='num'>&minus;0.0018</td><td class='num'>0.79</td><td class='num'>&minus;0.0044</td><td class='num'>0.62</td><td>264 in 147</td><td class='num'>&minus;2.2</td><td class='num'>0.70</td><td>167 in 113</td></tr><tr><td>Without every text that has such a speech (1,642 clustered parts)</td><td class='num'>+0.0028</td><td class='num'>0.49</td><td class='num'>+0.0016</td><td class='num'>0.81</td><td class='num'>&minus;0.0017</td><td class='num'>0.87</td><td>233 in 127</td><td class='num'>&minus;3.1</td><td class='num'>0.61</td><td>146 in 95</td></tr></table>
+
+<p>No reading changes. For the four parts of the hand list the matter is different, because a value for one
+part depends on the words of that part. Mosca's stored part holds 299 words of other
+persons (4.5% of it) and lacks 494 of his own, among them the speech in praise of the
+parasite. Brainworm's stored part holds 633 words of other persons
+(19.7% of it), of which 561 are a soliloquy of Knowell, and lacks 342
+of his own. Face's part holds no speech of another and lacks 129 words that are in
+no part. The low fit of Brainworm in the table above may be owed in part to the fifth of his stored text that is
+not his. That cannot be settled without embedding the parts again.</p>
+<p><b>Nothing was changed.</b> The project's table, its vectors and the site are as they were. To give these
+speeches to the parts that the headings name would change the text of several hundred parts, and with it their
+vectors and the clusters. That is a decision for the owner of the project; it is recorded as an open item in the
+project's log (PROVENANCE_LOG, Entry 023).</p>
+<h3>Two texts that are not wholly in English, and eight with a wrong role list <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p>Two texts of the corpus hold Latin (<a href="rq35-drift-or-reversal.html">RQ35</a>, part 4, gives the rule that
+finds them). One listed part is in them: Tyrophagus, the parasite of the Latin comedy <i>Pedantius</i>
+(804 words; too short for the pieces). Without the two texts, test W gives a difference in margin of
++0.0020 (p = 0.55), and for fit and steadiness p = 0.81 and
+0.83; the difference in V is &minus;3.0 (p = 0.55). No reading changes.</p>
+<p>The eight texts whose role list is known to be wrong (<a href="record_check.csv">record_check.csv</a>; they
+were recorded and not corrected) hold no listed part.</p>
+
+<h2>5. Characters</h2>
+<p>The four parts of the register's hand list, each with words of its own on what it is doing. The passages are
+given as the corpus text has them.</p>
+<p><b>Mosca</b> is the only one of the four who is called a parasite, and he says what a parasite is. His
+account is of the figure that Fallon describes: one who can be anywhere and can be anyone.</p>
+<blockquote>Success hath made me wanton. I could skip / Out of my skin, now, Like a subtle snake, / I am so limber. Oh! Your Parasite / Is a most precious thing, dropped from above, / Not bred amongst clods, and clot-poules, here on earth. / I muse, the mystery was not made a science, / It is so liberally professed!<cite>Mosca, alone (<i>Volpone</i>, 3.1). In the project's table the speech is in the part of Corvino</cite></blockquote><blockquote>But your fine, elegant rascal, that can rise, / And stoop (almost together) Like and arrow; / Shoot through the air, as nimbly as a star; / Turn short, as does a swallow; and be here, / And there, and here, and yonder, all at once; / Present to any humour, all occasion; / And change a visor, swifter, then a thought!<cite>Mosca, later in the same speech</cite></blockquote>
+<p>In the project's table both passages are in the part of Corvino, and Mosca's character page does not have
+them (part 4).</p>
+<p><b>Vindice</b> enters the court of <i>The Revenger's Tragedy</i> as Piato, a pander; the catalogue's line for
+him records the alias. He marks the change in words.</p>
+<blockquote>I&#x27;ll quickly turn into another.<cite>Vindice to his brother, before he puts on his disguise (<i>The Revenger's Tragedy</i>, Act 1)</cite></blockquote><blockquote>What brother? am I far enough from my self?<cite>Vindice, when he comes back in disguise (Act 1)</cite></blockquote>
+<p><b>Brainworm</b>, the servant of <i>Every Man in His Humour</i>, takes one disguise after another. His first
+speech in disguise speaks of the change as a kind of making.</p>
+<blockquote>&#x27;Slid, I cannot choose but laugh, to see myself translated thus, from a poor creature to a creator; for now must I create and intolerable sort of lies, or my present profession looses the grace<cite>Brainworm, alone, disguised as a soldier (<i>Every Man in His Humour</i>, 2.4). In the project's table the speech is in the part of Kitely</cite></blockquote>
+<p><b>Face</b> goes by several names in <i>The Alchemist</i>: Captain Face to the customers, Lungs as the
+alchemist's servant, and Jeremy, the butler of the house. Twice he speaks of one of these as of another
+person.</p>
+<blockquote>Here&#x27;s one from Captain Face, Sir, / Desires you meet him i&#x27;the Temple-Church, / Some half hour hence, and upon earnest business.<cite>Face, as the alchemist's servant, to Surly (<i>The Alchemist</i>, 2.3): he brings a message from Captain Face, who is himself</cite></blockquote><blockquote>No Lungs / Nor Lights ha&#x27;beene seen here these three weeks, Sir, / Within these doors, upon my word.<cite>Face, as Jeremy the butler, before Mammon and Surly (5.3). Lungs is one of his names as the alchemist's servant</cite></blockquote>
+<p class='muted'>Play quotations follow the corpus text (EEBO-TCP transcription, with the project's modernised spelling), which is the text the speech space was built from. Words split at a line end in the transcription are rejoined and capitals are normalised; nothing else is changed.</p>
+<p class='muted'>In the quotations a slash marks the start of a new line of verse.</p>
+<p>What these passages have in common is that the speaker talks about changing. That is not the same as a change
+in how he talks. Mosca's praise of the parasite is one long speech in one manner. Whether the parts of such
+figures move between kinds of speech is what the piece test will measure; that they say they change is no
+evidence for it.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>The second half considers a kind of character that threatens to break apart this explanation of what character does&mdash;a kind defined precisely by its aptitude for parody. In treating the kinds that character articulates as fundamentally alienable and endlessly manipulable, such parodic subjects aim for an elasticity that eludes and dissolves characterization. At this limit point lies the Formal Man, who, in being a version of everyone, turns out to be no one at all: &ldquo;a Negative.&rdquo;<cite>Samuel Fallon, &ldquo;Formal Men: On Parody and Character&rdquo;, <i>Journal for Early Modern Cultural Studies</i> 21.2 (2021), p. 30</cite></blockquote>
+<blockquote>Parody points out the typicality that inhabits each individual&mdash;it reminds us that we are, as Kockelman would have it, composites of social kinds&mdash;but it also insists that to be reduced to type is to become a machine. This diagnosis of mechanical rigidity in turn discloses, as its opposite, a conviction that meaningful selfhood consists in elasticity&mdash;in the flexibility that enables one to inhabit types without being possessed by them.<cite>Fallon, p. 39</cite></blockquote>
+<p>Fallon's two terms are the object of parody, a person reduced to a type and so to a mechanism, and the subject
+of parody, who can put types on and off. The Formal Man of the first passage is a character of John Earle's.
+The register's question takes the second term and asks whether it can be seen in the spread of a part.</p>
+<blockquote>A similar combination of implication and impunity, and a similar determination not to be read, mark Mosca, the &ldquo;parasite&rdquo; who serves, represents, and feeds on Jonson's Volpone.<cite>Fallon, p. 43</cite></blockquote>
+<blockquote>In designating him a parasite, Jonson aligns Mosca with a stock figure of Plautine and Terentian comedy&mdash;the parasite was a servant and a schemer&mdash;and one whose influence appears as well in the zanni of the commedia dell'arte.<cite>Fallon, p. 43</cite></blockquote>
+<p>The second of these sentences bears on the list rule. Fallon's elastic figure is, in the play's own word, a
+stock figure: the parasite of Roman comedy. A stock figure is a type. If Mosca's speech is that of the type, the
+measure may place him well and find his pieces close together, and Fallon's reading would not be touched by
+that: his elasticity is a matter of what Mosca does with the other persons of the play, and the speech space
+measures how a part speaks.</p>
+<blockquote>These reversals are, however, so frankly artificial that there is no point in dwelling on their lack of verisimilitude. They are closely related to other conventions, such as the dissociation of character in disguise; and in the case of Vindice's mother, there may be another explanation.<cite>M. C. Bradbrook, <i>Themes and Conventions of Elizabethan Tragedy</i> (1935), p. 62</cite></blockquote>
+<p>Bradbrook is writing about sudden reversals of character, and she sets disguise beside them as a convention
+of the same kind: the person in disguise need not be in keeping with the person without it. For the question
+this suggests that the part of a disguiser may hold two kinds of speech, one for each person. Vindice is her
+example in the same sentence, though for his mother's reversal and not for his own disguise.</p>
+<blockquote>This is the more astonishing as the author has not confined himself like all other dramatic writers to a certain theatrical character; which, formed entirely of one passion, presents to us always the Patriot, the Lover, or the Conqueror. These, still turning on the same hinge, describe, like a piece of clock-work, a regular circle of movements. In human nature, of which Shakespear's characters are a just imitation, every passion is controlled and forced into many deviations by various incidental dispositions and humours. The operations of this complicated machine are far more difficult to trace, than the steady undeviating line of the artificial character formed on one simple principle.<cite>Elizabeth Montagu, <i>An Essay on the Writings and Genius of Shakespear</i> (1769; edition of 1772), p. 112</cite></blockquote>
+<p>Montagu is praising the second part of <i>Henry the Fourth</i> for keeping its persons like themselves, and
+she sets against Shakespeare's mixed characters the character of one passion, whose line is steady. The
+register reads this as a prediction: such characters should have the narrowest spread. The catalogue offers no
+way to list them, and this was not tested.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: nine tables and one figure. The measures of every clustered part: <a href="rq37_parts.csv">rq37_parts.csv</a>. The check
+of the speeches without a speech prefix: <a href="speech_prefix_check.csv">speech_prefix_check.csv</a> and
+<a href="speech_prefix_speeches.csv">speech_prefix_speeches.csv</a>. The order of every part:
+<a href="play_order.csv">play_order.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<p><b>The answer on this evidence.</b> Not settled. The register asks about the pieces of a part in the clusters of the site, and that test waits for the piece vectors. What can be measured now does not support the claim: as wholes, the parts that the catalogue describes as posing, disguised or parasites are placed in a cluster as surely as the other parts of their plays, and in word frequencies their pieces are no further apart.</p>
+<p><b>What the list can find.</b> The rule reads one line of a role list for each part. It finds the persons of
+whom the catalogue says that they pose, are disguised or use an alias, and those it calls parasites. A line of
+this kind does not say for how much of the play the pose lasts: a part that is disguised for one scene is listed
+beside a part that is disguised throughout. A long disguise and a short one are not told apart, and that works
+against finding a difference. The rule cannot find intriguers. It misses persons whose line has run into the
+line before, and it lists a few persons for another's pose (part 4). In <i>The Alchemist</i> it lists Subtle and
+Mammon and misses Face, Surly and Dol.</p>
+<p><b>What test W measures.</b> Margin, fit and steadiness say how a part as a whole lies among the cluster
+centres. They do not say how its pieces are spread. A part can move between two kinds of speech and still, as a
+whole, lie close to one centre; and a part can lie between two centres because all of its speech is of a mixed
+kind. Test W answers the second of the two questions of part 1 and not the register's.</p>
+<p><b>The site's name for a cluster.</b> Mosca's cluster is named &ldquo;Intriguers &amp; schemers&rdquo;. To take
+the members of that cluster as the intriguers of the question would be circular for test W, which asks how well
+parts fit their clusters, and it was not done.</p>
+<p><b>The stored text.</b> In texts printed in the classical way some speeches are stored under another part or
+under none (part 4). The tests of this page read the same without the parts and without the texts concerned. The
+values of single parts are another matter: those of Mosca and Brainworm describe stored texts that are not wholly
+theirs.</p>
+<p><b>Length.</b> The listed parts are longer than other parts: among the clustered parts the median listed part
+has 1,543 words and the median of the others 677. The measures of a whole part vary with its length: the mean margin is 0.086 in the shortest tenth of the clustered parts and 0.072 in the longest, and the mean fit 0.338 and 0.376. So every comparison is made at equal
+length (inside tenths of length for whole parts, inside bands for pieces) and inside plays. Inside a tenth the
+parts still differ in length.</p>
+<p><b>What was not tested.</b> The spread of pieces over the clusters of the site (the piece vectors do not exist yet).
+Intriguers, except through the hand list. Montagu's characters of one passion. Whether a disguised person speaks
+differently in disguise and out of it: the catalogue does not say which speeches are spoken in disguise.</p>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: the 283 clustered parts whose line in the catalogue's roles meets the rule. The rule is imperfect: of 25 lines read as a sample, one belongs to another person; intriguers cannot be listed</td></tr><tr><td>Tests fixed before they were run</td><td>Yes: test W, the piece test, the checks and the rating rule were committed (commit 9bbaeac32) before any test was run with the real list. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>Test W: margin, p = 0.56; fit, p = 0.84; steadiness, p = 0.91. Word frequencies: V, p = 0.60. No difference found; the intervals are narrow</td></tr><tr><td>Stable across clustering runs</td><td>For whole parts, steadiness is itself a measure over 50 refits. For pieces: not yet known, because no piece has a cluster</td></tr><tr><td>The same in both spaces</td><td>Not yet known: the pieces cannot be tested in the site's space until the piece vectors exist</td></tr><tr><td>Engages named criticism</td><td>Yes: Fallon, Bradbrook and Montagu, quoted with pages; the register's four parts are described one by one</td></tr><tr><td>Sources checked</td><td>Fallon, pp. 30, 39 and 43, Bradbrook, p. 62, and Montagu, p. 112, read again on the page on 8 December 2026. The register read again</td></tr></table><p><b>Verdict:</b> <span class='verdict v-weak'>not yet testable</span> By the rule fixed in advance: the question is about the pieces of a part in the clusters of the site, and no vector for a piece of a part exists yet. Test W and the comparison in word frequencies are reported beside the rating and cannot set it. When the piece vectors have been made and pass their check, the script sets the rating by the rule of part 3: weak if a piece cannot be given a cluster; strong if the listed parts differ in spread and both checks repeat it; promising or weak otherwise.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq37_imitators_and_classification.py</code> (with <code>common.py</code>,
+<code>pieces.py</code>, <code>playorder.py</code> and the pattern of <code>rq29_disguised_heroines.py</code>).
+About one minute. It writes nothing to the data folder.</li>
+<li>The check of the speeches without a speech prefix: <code>code/case_studies/check_speech_prefixes.py</code>, about two minutes; it reads
+the text files and the project's table and changes neither. This page reads the two files that it writes.</li>
+<li>Piece vectors: <code>code/case_studies/rq34_piece_embed.py</code>, on the machine that made the site's embeddings; see
+<a href="rq34-change-within-a-play.html">RQ34</a>. The same file serves RQ34 to RQ37.</li>
+<li>Criticism: Samuel Fallon, &ldquo;Formal Men: On Parody and Character&rdquo;, <i>Journal for Early Modern
+Cultural Studies</i> 21.2 (2021), pp. 26&ndash;53. M. C. Bradbrook, <i>Themes and Conventions of Elizabethan
+Tragedy</i> (Cambridge: Cambridge University Press, 1935; reprint of 1966), p. 62. Elizabeth Montagu, <i>An Essay
+on the Writings and Genius of Shakespear</i> (London, 1769; the edition of 1772), p. 112.</li>
+<li>Register: RESEARCH_QUESTIONS.md, RQ37, read on 8 December 2026.</li>
+</ul></div></body></html>

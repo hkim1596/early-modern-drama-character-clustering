@@ -1,0 +1,255 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ36 · Are female roles built from a sequence of conventional positions? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.9.0, 2026-12-08">v1.9.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ36</nav><h1>Are female roles built from a sequence of conventional positions?</h1><p class='lede'>Case study · research question RQ36 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq36_sequence_of_positions.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> The register asks whether women's parts cross between the site's clusters more often than men's parts of the same size, and along recurring routes. That cannot be tested yet: a cluster is a region of the model's space, and a piece of a part can be given a cluster only when there are vectors for pieces. The run that makes them is prepared (see RQ34) and should take about ten minutes on the project's server; until then the rating is &ldquo;not yet testable&rdquo;. Word frequencies can say less than the register asks: only whether the pieces of women's parts differ more from one another than the pieces of men's parts. They do, by a little. Inside the 220 plays that have measured parts of both, the spread of a woman's part is larger than that of a man's part of the same length by +14.8, which is 3.5% of the mean spread (95% interval +6.3 to +24.0; p = 0.0025). A check added afterwards shows that most of this difference is still there when the words of each part are dealt at random among its pieces, so it comes from which words women's parts use and not from where the words stand. What the order of the words adds is not clearly larger for women's parts (p from 0.063 to 0.096 in three runs, near the line of 0.05 and above it). Whether neighbouring pieces are more alike than distant ones does not differ between women's and men's parts (p = 0.17). Of the four parts that Sinfield names, Desdemona, Cressida and Othello are in texts without a catalogue record and so have no gender by the rule; they are described and do not count in the comparison. These figures describe the commonest words. They are not the site's space and they do not rate the question. Some speeches are stored under the wrong part or under none (part 4). The comparison of women's with men's parts reads the same without the parts and without the texts concerned.</div>
+
+<h2>1. Question and claim</h2>
+<p>RQ36 (status OPEN): &ldquo;Do female parts cross between clusters more often than male parts of the same size, and along recurring routes?&rdquo;</p>
+<p><b>The readings.</b> The register takes the question from Alan Sinfield, quoted in part 6. Sinfield argues that
+Desdemona is not one continuous person: she is &ldquo;a disjointed sequence of positions that women are
+conventionally supposed to occupy&rdquo;, first the bold lover, then the nagging spouse, at last the wife who
+submits. He sets her against Othello, whose changes the play shows in detail. Following Janet Adelman, he finds a
+similar pattern in Cressida, and he argues that the usual account of Lady Macbeth presumes the same sequence.
+Bradbrook, in a sentence the register adds, divides the women of Elizabethan drama into two kinds. The register
+infers that Sinfield's claim implies more switching between clusters in women's parts.</p>
+<p><b>Claim tested:</b> the speech of a woman's part crosses between the site's clusters more often than the
+speech of a man's part of the same size, and the crossings follow recurring routes. <b>Counts for it:</b> more
+switching in women's parts than in men's parts of the same plays; routes that run one way more often than chance
+gives. <b>Counts against it:</b> no difference in switching, or more of it in men's parts; no recurring
+routes.</p>
+<p><b>What a switch of cluster is, and what it is not.</b> Sinfield's positions are roles that a culture assigns
+to women: the bold lover, the nagging wife, the patient victim. A cluster of the site is a region of speech that
+the model found, without any such list. A part whose pieces fall in different clusters speaks in different ways
+at different points. That may be a change of position in Sinfield's sense, and it may be a change of scene, of
+the person addressed or of the matter in hand. The study measures how often the speech of a part changes its
+kind, and does not claim that a kind of speech is a position.</p>
+<p><b>The piece vectors do not exist yet.</b> The script that makes them is written (<code>code/case_studies/rq34_piece_embed.py</code>). It needs the embedding model, and the model could not be run where this study was made: that environment cannot reach the site from which the model is downloaded, and the project's embeddings are made on a server with a graphics card. On that machine the script is run from the folder <code>code/</code> as <code>python case_studies/rq34_piece_embed.py</code>. It should take about ten minutes after the model is loaded. Before it loads the model it puts every part in the order of the play and compares a checksum of each text with <a href="play_order.csv">play_order.csv</a>; if one differs it stops. It writes one file, <code>rq34_piece_embeddings.npz</code> (about 200 MB), to the data folder and changes no other file. Its option <code>--check-only</code> makes the comparison of the texts without the model; that was run here and passed, and the rest of the script was tried with a stand-in for the model. With the file in the data folder, the script of this page makes the tests in the site's space, sets the rating by the rule of part 3 and rebuilds the page. No rule and no line of the analysis changes for that.</p>
+<p><b>What had been seen before the rules were fixed.</b> The numbers of parts long enough to be measured and how
+many of them the gender rule takes. That Desdemona, Cressida and Othello have no line in the catalogue's roles,
+because their texts have no catalogue record, so that they are described in test 3 and do not count in test 1.
+Sinfield's pages. The published results of <a href="rq27-female-roles.html">RQ27</a> (women's parts form a region
+of their own, and it is not narrower than that of men's parts). Two trials on made-up vectors, from which checks
+(a) and (b) of part 3 were taken. No piece of any part had been measured in any representation. The rules were
+committed to the repository (commit 9bbaeac32) before the first test on the real texts.</p>
+<p><b>The first runs and the corrected catalogue records.</b> The tests were first run on 8 December 2026, directly after the rules had been committed, on the project's table as it then was. Later the same day the catalogue records of 23 texts were corrected (<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 022). Every figure on this page is from the corrected records, and no rule was changed between the two. So that the two can be compared, the script makes the tests once more on the table as it was first joined. The correction gives a line in the roles, and so a gender by the rule, to more parts. On the table as first joined, 368 of the measured parts were women's and 975 men's, in 216 plays with both; on the corrected records 376 and 994, in 220 plays. The difference in V was +14.6 (p = 0.0025) then and is +14.8 (p = 0.0025) now; for J, p was 0.24 then and is 0.17 now. No reading differs.</p>
+
+<h2>2. Route through the site</h2>
+<p><b><a href="../cluster_evidence.html">Cluster pages</a> and the
+<a href="../interactive_clusters__archetype.html">Map</a>.</b> The site gives every part one cluster and one
+point. The cluster of <a href='../characters/A11954_31_LADY_MACBETH.html'>Lady Macbeth <span class='muted'>(Macbeth, 1606)</span></a>, for example, is <a href='../cluster_17.html'>cluster 17, Intriguers &amp; schemers</a> (typicality 0.21).
+Nothing on the site shows whether the first scenes of a part and its last scenes would fall in the same
+cluster.</p>
+<p><b>Character pages</b> print the whole part, in the order in which the table stores it, which is not the order
+of the play (<a href="rq34-change-within-a-play.html">RQ34</a>, part 4). Desdemona's page shows it: in the text
+printed there, her last words in the play are followed by speeches from an earlier scene (part 5).</p>
+<p><b>Gender</b> is not a field of the site. It is read from the part's own line in the catalogue's list of
+roles, by the rule of <a href="rq27-female-roles.html">RQ27</a>: 993 of the 6,466 clustered parts are
+women's by that rule and 2,235 men's.</p>
+<p><b>File of this study:</b> <a href="rq36_spread.csv">rq36_spread.csv</a> (one row for each measured part: its
+gender by the rule, its number of pieces and its measures; for word frequencies also V_dealt, the dealt spread of
+part 4 as the mean of the three runs, and V_order, V minus that).</p>
+
+<h2>3. Case selection rule</h2>
+<p>All of this part was fixed before any test was run (the header of the script, commit 9bbaeac32).</p>
+<p><b>Pieces, the site's space, bands of length:</b> as in <a href="rq34-change-within-a-play.html">RQ34</a>.
+<b>Cluster of a piece:</b> the cluster of the site whose centre is nearest to the piece in the site's space.
+<b>Parts measured:</b> the site's clustered parts of at least 6 pieces. <b>Women's and men's parts:</b>
+those whose own line in the catalogue's list of roles has a gendered word (the rule of RQ27). Parts without such a
+line count for neither.</p>
+<p><b>Measures of a part.</b> <i>A, switching:</i> the share of neighbouring pieces that lie in different
+clusters. <i>S, spread over clusters:</i> the chance that two pieces of the part lie in different clusters; if
+the order of the pieces did not matter, A would equal S on average. <i>O, order:</i> A minus S; below 0, the part
+stays in one cluster for a run of pieces and then leaves it, which is what &ldquo;a sequence of
+positions&rdquo; describes. <i>B, beginning and end:</i> 1 if the cluster nearest to the mean of the first third
+of the pieces is another than that nearest to the mean of the last third. <i>V, spread without clusters:</i> the
+mean squared distance of a piece from the mean of the part. <i>J:</i> the mean squared distance between
+neighbouring pieces divided by that between all pairs of pieces; 1 on average if the order does not matter.
+&ldquo;Of the same size&rdquo;: each measure is taken minus its mean over the measured parts in the same band of
+length (6 to 8 pieces, 9 to 12, 13 to 20 and 21 or more).</p>
+<p><b>Test 1.</b> Women's against men's parts inside plays: in each play that has measured parts of both, the mean
+A of the women's parts minus that of the men's; the plays are averaged with the weight n1 &times; n0 / (n1 + n0).
+Chance: the two labels dealt again among the parts of each play, 2,000 times; two-sided p. Reading:
+&ldquo;women's parts switch more&rdquo; (above 0, p below 0.05), &ldquo;men's parts switch more&rdquo; (below 0,
+p below 0.05), otherwise &ldquo;no difference found&rdquo;. The same comparison is reported for S, O, B, V and J;
+these do not enter the rating. <b>Test 2.</b> Recurring routes: the route of a part runs from the cluster of its
+beginning to the cluster of its end, where the two differ. One-way share, with the direction of every part
+reversed at random 2,000 times for chance; &ldquo;recurring routes&rdquo; if p is below 0.05. Made for
+women's and for men's parts. <b>Test 3.</b> The parts that Sinfield names: Desdemona (p. 53), Cressida (p. 54),
+Lady Macbeth (p. 56), and Othello, whom he sets against Desdemona (p. 53). Described, not tested. <b>By
+decade:</b> mean A of women's and of men's parts. Described.</p>
+<p><b>Checks.</b> First, that a piece can be given a cluster at all: the share of pieces that fall in the cluster
+of their own part must be at least twice what it would be if the clusters of the pieces had nothing to do with
+the parts. Then test 1 again (a) with pieces of twice the size and (b) with each measure taken minus its mean over
+the parts of the same band and the same fifth of distance from the play. The reason for (b): in the site's space
+a piece is the direction in which it differs from the other parts of its play, so the pieces of a part that
+differs little from the rest of its play point more widely, whatever the part says. Two trials on made-up
+vectors showed the effect and showed that (b) removes it for the measures on clusters; for V a small difference
+remained, so V is also reported with the unadjusted vectors and is to be read from those.</p>
+<p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check. Then:
+weak if the clusters of pieces are not usable; strong if they are usable and test 1 finds a difference that both
+checks repeat; promising if test 1 or check (a) finds a difference, but not all three; weak if neither finds
+one. <b>With word frequencies (now):</b> V and J only, women's against men's parts as in test 1. This is not the
+register's test.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<p><b>Order of the text.</b> The table of the project stores the text of a part speech prefix by speech prefix, not in the order of the play. Every piece on this page is cut from the text put back in the order of the play (<code>playorder.py</code>; the order of every part is in <a href="play_order.csv">play_order.csv</a>). The finding is set out in <a href="rq34-change-within-a-play.html">RQ34</a>, part 4.</p>
+<p>No piece has a cluster yet, so the measures on clusters (A, S, O and B of part 3) and tests 2 and 3 cannot be made. The comparison below uses word frequencies, the only representation of a piece that exists now: each piece of 200 words is described by how often it uses each of the 200 commonest word forms of the corpus. It has the two measures that need no clusters, V and J.</p><h3>Word frequencies. Spread and order without clusters</h3>
+<table><tr><th>Measure</th><th class='num'>Women's parts: mean</th><th class='num'>Men's parts: mean</th><th class='num'>Women's minus men's, inside plays</th><th>95% interval</th><th class='num'>p</th><th class='num'>The same with the distance from the play held equal</th><th class='num'>p</th></tr><tr><td>V, spread without clusters: mean squared distance of a piece from the mean of the part</td><td class='num'>446.1</td><td class='num'>425.9</td><td class='num'>+14.8</td><td>+6.3 to +24.0</td><td class='num'>0.0025</td><td class='num'>+15.1</td><td class='num'>0.002</td></tr><tr><td>J, neighbouring pieces against all pairs of pieces</td><td class='num'>0.9393</td><td class='num'>0.9421</td><td class='num'>&minus;0.0046</td><td>&minus;0.0113 to +0.0023</td><td class='num'>0.17</td><td class='num'>&minus;0.0045</td><td class='num'>0.17</td></tr></table>
+<p class="muted">2,407 clustered parts of six pieces or more; 376 are women's parts and 994 men's by the gender rule, and the others have no line in the catalogue's roles or no gendered word in it. The comparison is made inside the 220 plays that have measured parts of both (348 women's and 692 men's parts); each measure is taken minus its mean over the measured parts in the same band of length. p: the two labels dealt again among the parts of each play 2,000 times, two-sided. Interval: whole plays drawn again 2,000 times. The distance from the play is defined for the site's space; it is held equal here
+only because the fixed code does so for every representation.</p>
+<p><b>What the table shows.</b> The pieces of a woman's part differ from one another a little more than the pieces of
+a man's part of the same length in the same play: the difference in V is +14.8, which is 3.5%
+of the mean V of all measured parts (428.7), with p = 0.0025. J does not differ (p = 0.17):
+in women's and in men's parts alike, neighbouring pieces are a little more alike than pieces far apart (J is
+0.94 on average, and below 1 for 91% of the measured parts).</p>
+
+<h3>How much of the spread comes from counting <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p>A piece of 200 words gives only a rough count of the 200 commonest forms. Two pieces of the same part therefore
+differ a good deal by counting alone, and by how much depends on which forms the part uses. To see how much, the
+words of every part were dealt at random among its pieces 20 times, and the spread was measured again. That
+dealt spread is 358.8 on average, 84% of the mean V. What remains, V minus
+the dealt spread, is what the order of the words in the part adds (69.9 on average).</p>
+<table><tr><th>Seed of the deals</th><th class='num'>Dealt spread: women's minus men's, inside plays</th><th class='num'>p</th><th class='num'>What the order adds: women's minus men's</th><th class='num'>95% interval</th><th class='num'>p</th></tr><tr><td>36</td><td class='num'>+9.2</td><td class='num'>0.002</td><td class='num'>+5.6</td><td class='num'>&minus;0.5 to +12.4</td><td class='num'>0.077</td></tr><tr><td>37</td><td class='num'>+9.6</td><td class='num'>0.0015</td><td class='num'>+5.3</td><td class='num'>&minus;1.2 to +12.1</td><td class='num'>0.096</td></tr><tr><td>38</td><td class='num'>+8.9</td><td class='num'>0.0015</td><td class='num'>+5.9</td><td class='num'>&minus;0.5 to +12.7</td><td class='num'>0.063</td></tr></table>
+<p class="muted">The same comparison as in the table above, for the two parts of V; the two differences add up to
+the difference in V. The deals are random, so the check was made three times with different seeds.</p>
+<div class="fig"><svg viewBox='0 0 640 100' class='intervals' role='img'><line x1='292.0' x2='292.0' y1='6' y2='62' class='grid'/><text x='292.0' y='75' font-size='10' text-anchor='middle' class='faint'>-5</text><line x1='339.3' x2='339.3' y1='6' y2='62' class='grid'/><text x='339.3' y='75' font-size='10' text-anchor='middle' class='faint'>0</text><line x1='386.7' x2='386.7' y1='6' y2='62' class='grid'/><text x='386.7' y='75' font-size='10' text-anchor='middle' class='faint'>5</text><line x1='434.0' x2='434.0' y1='6' y2='62' class='grid'/><text x='434.0' y='75' font-size='10' text-anchor='middle' class='faint'>10</text><line x1='481.3' x2='481.3' y1='6' y2='62' class='grid'/><text x='481.3' y='75' font-size='10' text-anchor='middle' class='faint'>15</text><line x1='528.7' x2='528.7' y1='6' y2='62' class='grid'/><text x='528.7' y='75' font-size='10' text-anchor='middle' class='faint'>20</text><line x1='576.0' x2='576.0' y1='6' y2='62' class='grid'/><text x='576.0' y='75' font-size='10' text-anchor='middle' class='faint'>25</text><line x1='339.3' x2='339.3' y1='4' y2='62' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='339.3' y='95' font-size='10' text-anchor='middle'>no difference</text><text x='284' y='20.8' font-size='11' text-anchor='end'>V, the spread of the pieces of a part</text><line x1='398.9' x2='566.2' y1='17.0' y2='17.0' class='ci'/><circle cx='479.6' cy='17.0' r='4' class='pt ring'><title>V, the spread of the pieces of a part: +14.8 (+6.3 to +24.0)</title></circle><text x='572.2' y='20.5' font-size='10' class='faint halo'>+14.8</text><text x='284' y='38.8' font-size='11' text-anchor='end'>Of that: the dealt spread (which words are used)</text><line x1='378.4' x2='477.1' y1='35.0' y2='35.0' class='ci'/><circle cx='426.5' cy='35.0' r='4' class='pt ring'><title>Of that: the dealt spread (which words are used): +9.2 (+4.1 to +14.5)</title></circle><text x='483.1' y='38.5' font-size='10' class='faint halo'>+9.2</text><text x='284' y='56.8' font-size='11' text-anchor='end'>Of that: what the order of the words adds</text><line x1='334.3' x2='456.6' y1='53.0' y2='53.0' class='ci'/><circle cx='392.4' cy='53.0' r='4' class='pt ring'><title>Of that: what the order of the words adds: +5.6 (-0.5 to +12.4)</title></circle><text x='462.6' y='56.5' font-size='10' class='faint halo'>+5.6</text></svg></div>
+<p class="muted">Women's parts minus men's parts of the same length, inside plays, in word frequencies. Each line is a
+95% interval (whole plays drawn again 2,000 times). The second and third rows are the two parts of V in the first of
+the three runs of the deals (seed 36); they add up to the first row. An interval that crosses the dashed
+line includes no difference.</p>
+<p>Most of the difference between women's and men's parts is in the dealt spread (+8.9 to +9.6
+of the +14.8). The dealt spread depends only on how often a part as a whole uses each word form, and
+not on where the words stand. So most of the difference comes from which words women's parts use. What the order
+of the words adds is larger for women's parts by +5.3 to +5.9. For that difference p is
+0.063 to 0.096 in the three runs, and every interval includes zero. Those values are near the line
+of 0.05 and above it: the word frequencies do not show that women's parts change more from one stretch of the
+play to the next than men's parts do, and they do not exclude it. The check was added after the comparison had
+been run, when its result called for an explanation.</p>
+
+<h3>The parts that Sinfield names, in word frequencies <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<table><tr><th>Part</th><th>Source</th><th>Counts in the test</th><th class='num'>Pieces</th><th class='num'>V</th><th class='num'>Share of its band with a smaller V</th><th class='num'>What the order adds (three runs)</th><th class='num'>Share of its band with a smaller value</th><th class='num'>J</th><th class='num'>Share of its band with a smaller J</th></tr><tr><td><a href='../characters/A11954_34_DESDEMONA.html'>Desdemona <span class='muted'>(Othello, the Moor of Venice, 1604)</span></a></td><td>Sinfield, p. 53</td><td>no line in the roles</td><td class='num'>14</td><td class='num'>470.9</td><td class='num'>0.83</td><td class='num'>105.3 to 109.0</td><td class='num'>0.85 to 0.87</td><td class='num'>0.96</td><td class='num'>0.67</td></tr><tr><td><a href='../characters/A11954_25_CRESSIDA.html'>Cressida <span class='muted'>(Troilus and Cressida, 1602)</span></a></td><td>Sinfield, p. 54</td><td>no line in the roles</td><td class='num'>11</td><td class='num'>542.7</td><td class='num'>0.94</td><td class='num'>161.2 to 168.9</td><td class='num'>0.95 to 0.96</td><td class='num'>0.94</td><td class='num'>0.46</td></tr><tr><td><a href='../characters/A11954_31_LADY_MACBETH.html'>Lady Macbeth <span class='muted'>(Macbeth, 1606)</span></a></td><td>Sinfield, p. 56</td><td>yes: female</td><td class='num'>10</td><td class='num'>501.7</td><td class='num'>0.88</td><td class='num'>110.1 to 112.8</td><td class='num'>0.86 to 0.87</td><td class='num'>0.88</td><td class='num'>0.11</td></tr><tr><td><a href='../characters/A11954_34_OTHELLO.html'>Othello <span class='muted'>(Othello, the Moor of Venice, 1604)</span></a></td><td>Sinfield, p. 53</td><td>no line in the roles</td><td class='num'>32</td><td class='num'>431.9</td><td class='num'>0.61</td><td class='num'>65.7 to 71.5</td><td class='num'>0.43 to 0.49</td><td class='num'>0.93</td><td class='num'>0.35</td></tr></table>
+<p class="muted">The rule describes these parts by the clusters of their pieces, which do not exist yet. This table
+gives what word frequencies have for them. What the order adds is V minus the dealt spread of the part; the deals
+are random, so the lowest and the highest of the three runs are given. Three of the four parts are in texts
+without a catalogue record, so they have no line in the roles and do not count in the comparison above.</p>
+<p>For the three women's parts, what the order of the words adds is larger than for 85% to 96% of the parts in the same band of length. For Othello it is larger than for 43% to 49%. That is what Sinfield's reading of these parts would lead one to expect. It is no test of his claim: he chose the three parts because he found them discontinuous, a value for one part is unstable, and four parts cannot show what women's parts in general are like.</p>
+
+<h3>Without the two texts that are not wholly in English <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p>Two texts of the corpus hold Latin: <i>Pedantius</i> is a Latin comedy, and the text of <i>Hercules Furens</i>
+prints Seneca's Latin with the English translation (<a href="rq35-drift-or-reversal.html">RQ35</a>, part 4, gives
+the rule that finds them). Four of their measured parts have a gender by the rule,
+all in <i>Hercules Furens</i> (Megara, Amphitryon, Lycus and Hercules). With the two texts left out
+and the means of the bands taken again, the difference in V is +15.4 (p = 0.0005; 219
+plays).</p>
+<p>The eight texts whose role list is known to be wrong (<a href="record_check.csv">record_check.csv</a>; they were
+recorded and not corrected) do not enter the comparison: none of their measured parts has a gender by the
+rule.</p>
+
+<h3>By decade</h3>
+<table><tr><th>Decade of first performance</th><th class='num'>Women's parts</th><th class='num'>Mean V</th><th class='num'>Men's parts</th><th class='num'>Mean V</th></tr><tr><td>1560s</td><td class='num'>13</td><td class='num'>401.4</td><td class='num'>44</td><td class='num'>439.2</td></tr><tr><td>1580s</td><td class='num'>21</td><td class='num'>435.4</td><td class='num'>42</td><td class='num'>404.4</td></tr><tr><td>1590s</td><td class='num'>44</td><td class='num'>459.3</td><td class='num'>170</td><td class='num'>436.3</td></tr><tr><td>1600s</td><td class='num'>109</td><td class='num'>456.4</td><td class='num'>262</td><td class='num'>438.3</td></tr><tr><td>1610s</td><td class='num'>57</td><td class='num'>462.1</td><td class='num'>154</td><td class='num'>424.3</td></tr><tr><td>1620s</td><td class='num'>44</td><td class='num'>442.0</td><td class='num'>118</td><td class='num'>404.2</td></tr><tr><td>1630s</td><td class='num'>76</td><td class='num'>425.0</td><td class='num'>162</td><td class='num'>414.8</td></tr></table><p class="muted">Decades with at least ten measured parts of each. V as measured, not centred by length. Described, not tested.</p>
+
+<h3>Speeches without a speech prefix <span class='status s-new'>new count</span> <span class='muted'>not fixed in advance</span></h3>
+<p><b>What was found.</b> In a text printed in the classical way (the folios of Ben Jonson, translations of Terence and Seneca) the first speech of a scene has no speech prefix: the scene is headed by the names of the persons in it, and the first person named speaks. The table of the project gives such a speech to whoever spoke last before it. It also leaves out what stands before the first speech prefix of a text file or outside its speech elements. This was found while <a href="rq37-imitators-and-classification.html">RQ37</a> was written, after the tests of this page had been run; part 4 of that page sets it out. A check (<code>check_speech_prefixes.py</code>) estimates that 508 speeches (37,278 words) are stored under a part that the heading of their scene does not name, and that 511 speeches (64,936 words) which a heading gives to a part are in no part. 461 of the 6,466 clustered parts hold such a speech of another part or lack one of their own (<a href="speech_prefix_check.csv">speech_prefix_check.csv</a>, <a href="speech_prefix_speeches.csv">speech_prefix_speeches.csv</a>). The table was not changed. </p>
+<p><b>What it means for the tests of this page.</b> 282 of the 2,407 measured parts hold such a speech of
+another part or lack one of their own; 40 of them are women's parts and 98 men's parts by the gender
+rule. 634 measured parts are in the 113 texts that have such a speech. The comparison of women's with
+men's parts was made again without the parts, and again without the texts, with the means of the bands of length
+taken again.</p>
+<table><tr><th>Measure</th><th class='num'>All parts (the test as fixed): women's minus men's</th><th class='num'>p</th><th class='num'>Plays</th><th class='num'>Without the parts that hold or lack such a speech</th><th class='num'>p</th><th class='num'>Plays</th><th class='num'>Without every text that has such a speech</th><th class='num'>p</th><th class='num'>Plays</th></tr><tr><td>V, spread without clusters: mean squared distance of a piece from the mean of the part</td><td class='num'>+14.8</td><td class='num'>0.0025</td><td class='num'>220</td><td class='num'>+16.3</td><td class='num'>0.0005</td><td class='num'>195</td><td class='num'>+17.5</td><td class='num'>0.0015</td><td class='num'>157</td></tr><tr><td>J, neighbouring pieces against all pairs of pieces</td><td class='num'>&minus;0.0046</td><td class='num'>0.17</td><td class='num'>220</td><td class='num'>&minus;0.0050</td><td class='num'>0.16</td><td class='num'>195</td><td class='num'>&minus;0.0030</td><td class='num'>0.43</td><td class='num'>157</td></tr></table>
+<p class="muted">Plays: the plays that still have measured women's and men's parts.</p>
+<p>No reading changes: every difference that is clear of chance (p below 0.05) with all parts is clear of chance, on the same side, without the parts and without the texts, and every difference that is not stays so. None of the four parts that Sinfield names holds such a speech or lacks one.</p>
+
+<h2>5. Characters</h2>
+<p>Sinfield's first case is <a href='../characters/A11954_34_DESDEMONA.html'>Desdemona <span class='muted'>(Othello, the Moor of Venice, 1604)</span></a>. Her part is 14 pieces of 200 words long. Sinfield quotes three
+passages for the three positions he names (pp. 52&ndash;53). They are given here as the corpus text has them, in
+the order of the play, with the piece in which each stands.</p>
+<blockquote>if I be left behind / A Moth of Peace, and he go to the War, / The Rites for why I love him, are bereft me<cite>Desdemona to the Senate (1.3). Sinfield quotes the passage for the bold Desdemona of the opening (p. 52). Piece 1 of 14</cite></blockquote>
+<blockquote>My Lord shall never rest, / I&#x27;ll watch him tame, and talk him out of patience; / His Bed shall seem a School, his Board a Shrift<cite>Desdemona to Cassio (3.3). Sinfield quotes it for the wife who tries to manage her husband, the position he calls the nagging spouse (pp. 52&ndash;53). Piece 3 of 14</cite></blockquote>
+<blockquote>those that do teach young Babes / Do it with gentle means, and easy tasks. / He might have chid me so: for in good faith / I am a Child to chiding.<cite>Desdemona to Iago, after Othello has abused her (4.2). Sinfield quotes it for her acquiescence; the last of his three positions is the Desdemona who submits (p. 53). Piece 10 of 14</cite></blockquote>
+<p class='muted'>Play quotations follow the corpus text (EEBO-TCP transcription, with the project's modernised spelling), which is the text the speech space was built from. Words split at a line end in the transcription are rejoined and capitals are normalised; nothing else is changed.</p>
+<p class='muted'>In the quotations a slash marks the start of a new line of verse.</p>
+<p>Sinfield quotes a modern edition, so his wording differs in places from the Folio text of the corpus
+(&ldquo;for which I love him&rdquo;, &ldquo;a child at chiding&rdquo;).</p>
+<p>Her last words in the play are in piece 14: &ldquo;No body: I my self, farewell: / Commend me to my kind Lord: o farewell.&rdquo; In the project's table the
+text of her part does not end there. After &ldquo;o farewell&rdquo; it goes on for another 105 words, with
+speeches that the play has in her second piece (&ldquo;What wouldst write of me, if thou shouldst praise me?&rdquo;),
+because the text is stored speech prefix by speech prefix. The pieces of this study are cut from the text in the
+order of the play.</p>
+<p>The three positions stand far apart in her part: in pieces 1, 3 and 10 of 14.
+Whether those pieces fall in different clusters of the site is what test 3 will show when the piece vectors exist; the pieces of that test are cut by the model's tokens and are numbered differently.
+A value for one part is unstable, and four named parts are not a test.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>Desdemona is a disjointed sequence of positions that women are conventionally supposed to occupy. The bold Desdemona of the opening romantic initiative is one possible position&mdash;we see it also in Rosalind in <i>As You Like It</i>, Jessica in <i>The Merchant of Venice</i>, Perdita in <i>The Winter's Tale</i>. The nagging spouse is another.<cite>Alan Sinfield, <i>Faultlines: Cultural Materialism and the Politics of Dissident Reading</i> (1992), p. 53</cite></blockquote>
+<blockquote>Desdemona has no character of her own; she is a convenience in the story of Othello, Iago, and Venice.<cite>Sinfield, p. 54</cite></blockquote>
+<p>These two passages are the claim. Sinfield's point is not that Desdemona changes. It is that her changes have
+no continuity, because each of her states is a position that the story of the men needs at that point. Just
+before the first passage he grants that a change like hers could be written as one continuous course, and he
+observes that the play writes such a course for Othello:</p>
+<blockquote>How this happens might be elaborated through action, dialogue, and soliloquy. It may not be easy, but Shakespeare is reckoned to be good at this sort of thing&mdash;in Othello's case, we may observe his changing attitudes in considerable detail.<cite>Sinfield, p. 53</cite></blockquote>
+<p>That is why the register's question compares women's parts with men's parts, and why test 3 sets Othello
+beside Desdemona.</p>
+<blockquote>Like Desdemona, Cressida is organized to suit her role in the story of the men. A character is not a character when she or he is needed to shore up a patriarchal representation.<cite>Sinfield, p. 54, after his account of Janet Adelman's reading of Cressida</cite></blockquote>
+<blockquote>In this way, virtually the same pattern is presumed for Lady Macbeth as for Desdemona: initial bold behavior is succeeded eventually by a reversion to &ldquo;feminine&rdquo; passivity, with an episode of nagging the husband in between.<cite>Sinfield, p. 56, on the account of Lady Macbeth that most commentators accept and Freud rejects</cite></blockquote>
+<p>Sinfield's three cases are all Shakespeare's. The register's question is wider than his claim: it asks about
+women's parts in general. A result for the whole corpus would therefore neither confirm nor refute what he says
+about three parts.</p>
+<blockquote>The women of Elizabethan drama may be divided into the chaste and the unchaste. It was a masculine drama, as befitted the predominantly masculine audience.<cite>M. C. Bradbrook, <i>Themes and Conventions of Elizabethan Tragedy</i> (1935), p. 58</cite></blockquote>
+<p>Bradbrook's sentence is about kinds of women, and not about change inside a part. It bears on the question in
+one way: if women's parts fall into few kinds, the positions between which a part can move are few as well.
+<a href="rq27-female-roles.html">RQ27</a> tested whether the region of women's parts is narrower than that of
+men's parts and did not find it.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: five tables and one figure. The measures of every measured part: <a href="rq36_spread.csv">rq36_spread.csv</a>. The
+order of every part: <a href="play_order.csv">play_order.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<p><b>The answer on this evidence.</b> Not settled. The register asks about the clusters of the site, and that test waits for the piece vectors. With word frequencies, the pieces of women&rsquo;s parts differ a little more from one another than those of men&rsquo;s parts, but most of that difference is there when the words are dealt at random among the pieces, and what the order of the words adds is not clearly larger for women&rsquo;s parts.</p>
+<p><b>The gender rule.</b> Gender is read from a word in the part's line of the catalogue's roles. Parts without
+a line, or without a gendered word in it, count for neither, and they are many: 1,037 of
+the 2,407 measured parts. The role lists are scanned text, and a line sometimes runs on into the next.
+Lysimachus, a captain in William Alexander's <i>The Alexandraean Tragedy</i>, is counted as a woman, because his
+line runs on into the line of Queen Olympias. Single tags were not corrected by hand. An error of this kind puts
+a man's part among the women's or a woman's part among the men's. That makes the two groups more alike and so
+works against finding a difference.</p>
+<p><b>The stored text.</b> Some speeches are stored under the wrong part or under none (part 4). The comparison of women's with men's parts reads the same without the parts and without the texts concerned. The figures are in part 4.</p>
+<p><b>Counting in small pieces.</b> In word frequencies most of the spread of a part comes from counting words in
+pieces of 200, and that share depends on which forms a part uses. The check in part 4 separates it from what
+the order of the words adds. The site's space does not count word forms, but a piece of 256 tokens is also a
+less exact description than a whole part, and how far that affects the measures on clusters will have to be
+judged from checks (a) and (b).</p>
+<p><b>Women's parts are shorter.</b> Among the clustered parts the median woman's part has 778 words and
+the median man's part 910; among the measured parts the women's have 10.1 pieces on average and
+the men's 12.0. A shorter part has fewer pieces, and the measures depend on the number of pieces. The
+comparison is made inside bands of length and inside plays. Inside a band the parts still differ in length, and
+no finer control was applied.</p>
+<p><b>Who is spoken to.</b> How much the speech of a part varies may depend on how many persons it speaks to and
+on whether those persons change from act to act. If women's parts differ from men's parts in that, a difference
+in spread could come from it. The measure does not separate this from a difference in how the part is
+written.</p>
+<p><b>Shakespeare's Folio texts.</b> Seven texts of the First Folio whose parts are in the
+clustered set have no catalogue record in the project's table, among them <i>Othello</i> and <i>Troilus and
+Cressida</i>. Their parts have no line in the roles, so three of Sinfield's four named parts are outside
+test 1.</p>
+<p><b>What was not tested.</b> Whether a cluster of the site corresponds to a position in Sinfield's sense.
+Whether the pieces of women's parts cross between clusters (the piece vectors do not exist yet).
+Parts shorter than six pieces, which are most of the clustered parts (4,059 of 6,466) and most of the
+women's parts among them (617 of 993).</p>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: the 2,407 clustered parts of six pieces or more, with gender by the rule of RQ27; the named parts are Sinfield's, with pages</td></tr><tr><td>Tests fixed before they were run</td><td>Yes: tests 1 to 3, the checks and the rating rule were committed (commit 9bbaeac32) before any test was run on the real texts. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>With word frequencies: V, p = 0.0025; the share of V that the order of the words adds, p from 0.063 to 0.096; J, p = 0.17</td></tr><tr><td>Stable across clustering runs</td><td>Not yet known: no piece has a cluster</td></tr><tr><td>The same in both spaces</td><td>Not yet known: the site's space cannot be tested until the piece vectors exist</td></tr><tr><td>Engages named criticism</td><td>Yes: Sinfield and Bradbrook, quoted with pages; Sinfield's named parts are test 3</td></tr><tr><td>Sources checked</td><td>Sinfield, pp. 52 to 56, and Bradbrook, p. 58, read again on the page on 8 December 2026. The register read again</td></tr></table><p><b>Verdict:</b> <span class='verdict v-weak'>not yet testable</span> By the rule fixed in advance: the question is about the clusters of the site, and no vector for a piece of a part exists yet. The comparison made with word frequencies is reported beside the rating and cannot set it. When the piece vectors have been made and pass their check, the script sets the rating by the rule of part 3: weak if a piece cannot be given a cluster; strong if women's and men's parts differ in switching and both checks repeat it; promising or weak otherwise.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq36_sequence_of_positions.py</code> (with <code>common.py</code>,
+<code>pieces.py</code> and <code>playorder.py</code>). About two minutes with word frequencies. It writes nothing
+to the data folder.</li>
+<li>Piece vectors: <code>code/case_studies/rq34_piece_embed.py</code>, on the machine that made the site's embeddings; see
+<a href="rq34-change-within-a-play.html">RQ34</a>. The same file serves RQ34 to RQ37.</li>
+<li>Criticism: Alan Sinfield, <i>Faultlines: Cultural Materialism and the Politics of Dissident Reading</i>
+(Berkeley: University of California Press, 1992), pp. 52&ndash;56. M. C. Bradbrook, <i>Themes and Conventions of
+Elizabethan Tragedy</i> (Cambridge: Cambridge University Press, 1935; reprint of 1966), p. 58.</li>
+<li>Register: RESEARCH_QUESTIONS.md, RQ36, read on 8 December 2026.</li>
+</ul></div></body></html>

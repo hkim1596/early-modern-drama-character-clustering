@@ -829,9 +829,10 @@ def hist_svg(values, marks=(), w=640, h=140, bins=40, lo=None, hi=None,
     return "".join(p)
 
 
-def line_svg(series: dict, w=640, h=230, ylab="", xlab="", fmt="{:.2f}"):
+def line_svg(series: dict, w=640, h=230, ylab="", xlab="", fmt="{:.2f}", xstep=20):
     """Simple line chart. series: {label: (xs, ys)}; up to 4 series. Each line is named at its
-    right-hand end; names that would collide are moved apart and joined to their line."""
+    right-hand end; names that would collide are moved apart and joined to their line. With
+    more than 12 places on the horizontal axis, every xstep-th is numbered."""
     xs_all = np.concatenate([np.asarray(v[0], float) for v in series.values()])
     ys_all = np.concatenate([np.asarray(v[1], float) for v in series.values()])
     x0, x1 = xs_all.min(), xs_all.max()
@@ -849,7 +850,7 @@ def line_svg(series: dict, w=640, h=230, ylab="", xlab="", fmt="{:.2f}"):
                  f"<text x='{L - 5}' y='{Y(yv) + 3.5:.1f}' font-size='10' text-anchor='end' "
                  f"class='faint'>{lab}</text>")
     for xv in np.unique(np.asarray(xs_all)):
-        if len(np.unique(xs_all)) <= 12 or int(xv) % 20 == 0:
+        if len(np.unique(xs_all)) <= 12 or int(xv) % xstep == 0:
             p.append(f"<text x='{X(xv):.1f}' y='{h - B + 14}' font-size='10' text-anchor='middle' "
                      f"class='faint'>{int(xv)}</text>")
     ends = []
