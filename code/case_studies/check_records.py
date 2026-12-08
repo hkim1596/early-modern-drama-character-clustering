@@ -34,6 +34,14 @@ Checks
                words (modern-spelling text, lower case, letters only; one run in four is
                sampled by a fixed rule). These are two printings of one work, or texts
                that print the same speeches.
+  5. trial     For the 23 texts of check 1 (16 with the record of another work, 7 without
+               a record): how many of their clustered parts are matched to a line of the
+               role list now, and how many would be if each text had the role list of the
+               entry that the DEEP file names for it. The trial is made on a copy in
+               memory. Nothing is written.
+  6. no record Clustered texts without a role list for which the DEEP file names an entry
+               that the match file holds, joined to another text (another printing of
+               the work). Texts with a number in the author field are left out (check 3).
 
 Usage:  python code/case_studies/check_records.py
 """
@@ -157,12 +165,19 @@ def main():
     # one entry (1584) names a text of an earlier printing that the DEEP file lists under another number
     shifted = {k: v for k, v in shifted.items() if k.split(".")[0] in {x.split(".")[0] for x in v[1]}}
     assert len(shifted) == 17, len(shifted)
+    # how far the text id of the match file is from the id the DEEP file gives, in items of the volume
+    steps = collections.Counter()
+    for tcp, (k, right_ids) in shifted.items():
+        right_id = [x for x in right_ids if x.split(".")[0] == tcp.split(".")[0]][0]
+        steps[(tcp.split(".")[0], int(tcp.split(".")[1]) - int(right_id.split(".")[1]))] += 1
+    # Jonson's two volumes: one item too high. Alexander's volume: one and two items too low.
+    assert dict(steps) == {("A04633", 1): 2, ("A72473", 1): 13, ("A16527", -1): 1, ("A16527", -2): 1}, steps
     for tcp, (k, right_ids) in sorted(shifted.items()):
         here = deep_by_tcp.loc[tcp] if tcp in deep_by_tcp.index else None
         right_id = [x for x in right_ids if x.split(".")[0] == tcp.split(".")[0]][0]
         e = entry.loc[k]
         if tcp not in P.index:
-            out.append(row("record joined to another text", tcp, f"The match file gives entry {k} ({deep_by_tcp.item_title[right_id]}) the text id {tcp}; "
+            out.append(row("entry joined to a text id that does not exist", tcp, f"The match file gives entry {k} ({deep_by_tcp.item_title[right_id]}) the text id {tcp}; "
                            f"there is no such text. The DEEP file gives {right_id}.", "ids compared", k, f"{right_id} has no record"))
             continue
         ws = rare(tcp)
@@ -181,7 +196,7 @@ def main():
     left_bare = sorted({[x for x in v[1] if x.split(".")[0] == k.split(".")[0]][0] for k, v in shifted.items()} - set(shifted))
     for tcp in left_bare:
         here = deep_by_tcp.loc[tcp]
-        out.append(row("record joined to the next text", tcp, f"Entry {here.k} ({here.item_title}) belongs to this text by the DEEP file; "
+        out.append(row("no record: its entry is joined to another text", tcp, f"Entry {here.k} ({here.item_title}) belongs to this text by the DEEP file; "
                        f"the match file joins it to another text id, so this text has no first performance, genre, roles or plot.",
                        "ids compared", here.k, f"first performance {here.date_first_performance}"))
 
@@ -241,8 +256,8 @@ def main():
     D = pd.DataFrame(out).astype(str)
     D.to_csv(C.OUT_DIR / "record_check.csv", index=False)
     assert D.kind.value_counts().to_dict() == {
-        "record of another work": 16, "two texts with the same speeches": 12, "record joined to the next text": 7,
-        "role list does not fit the speakers": 4, "catalogue number of another entry": 4, "record joined to another text": 1}
+        "record of another work": 16, "two texts with the same speeches": 12, "no record: its entry is joined to another text": 7,
+        "role list does not fit the speakers": 4, "catalogue number of another entry": 4, "entry joined to a text id that does not exist": 1}
     assert cl(wrong_record) == 117 and cl([x for x in wrong_record if x.startswith("A72473")]) == 67
     kinds = D.kind.value_counts()
     print(kinds.to_string())
@@ -254,6 +269,67 @@ def main():
     print("catalogue number of another entry:", bad_number, "| clustered parts:", cl(bad_number))
     print("role list does not fit:", misfit, "| clustered parts:", cl(misfit))
     print("pairs of texts with the same speeches:", len(pr), "| texts:", len({x for a, b, s in pr for x in (a, b)}))
+
+    # ---- 5. trial: the role list of the entry that the DEEP file names, on a copy in memory
+    texts23 = sorted(wrong_record) + left_bare
+    assert len(texts23) == 23 and cl(texts23) == 174
+    C.add_roles(t)
+    trial = t.drop(columns=["role_line", "role_match", "gender"]).copy()
+    for tcp in texts23:
+        k = deep_by_tcp.k[tcp]
+        trial.loc[trial.TCP == tcp, "roles"] = entry.roles[k] if k in entry.index else np.nan
+    C._ROLE_CACHE.clear()                          # the cache of role lists is kept by text id
+    C.add_roles(trial)
+    C._ROLE_CACHE.clear()
+
+    def matched(tt, ids=None):
+        c = tt[tt.clustered & tt.TCP.isin(ids)] if ids is not None else tt[tt.clustered]
+        return int(c.role_line.notna().sum()), int((c.gender == "male").sum()), int((c.gender == "female").sum())
+
+    now23, then23, now_all, then_all = matched(t, texts23), matched(trial, texts23), matched(t), matched(trial)
+    assert now23 == (2, 1, 0) and then23 == (128, 49, 24), (now23, then23)
+    assert now_all == (4655, 2187, 969) and then_all == (4781, 2235, 993), (now_all, then_all)
+    no_entry = [tcp for tcp in texts23 if deep_by_tcp.k[tcp] not in entry.index]
+    assert no_entry == ["A72473.21", "A72473.24"], no_entry
+    print("trial, 23 texts, 174 clustered parts: matched to a role line", now23[0], "->", then23[0],
+          "| with a gender", now23[1] + now23[2], "->", then23[1] + then23[2], f"({then23[1]} male, {then23[2]} female)")
+    print("trial, all 6,466 clustered parts: matched to a role line", now_all[0], "->", then_all[0],
+          "| with a gender", now_all[1] + now_all[2], "->", then_all[1] + then_all[2])
+    print("texts of the 23 whose entry is not in the match file:", no_entry)
+    # genre and company of the record now joined, against the DEEP file's row for the text itself
+    g_now, c_now = t.groupby("TCP", sort=False).genre.first(), t.groupby("TCP", sort=False).company.first()
+    same_kind = [tcp for tcp in wrong_record if C.genre_class(g_now[tcp]) == C.genre_class(deep_by_tcp.genre_brit_display[tcp])]
+    print("of the 16, genre of the same kind as the text's own entry:", len(same_kind),
+          "| others:", [(tcp, g_now[tcp], deep_by_tcp.genre_brit_display[tcp]) for tcp in wrong_record if tcp not in same_kind])
+    print("company now and by the DEEP file:", [(tcp, c_now[tcp], deep_by_tcp.company_first_performance_brit_display[tcp]) for tcp in wrong_record
+                                                 if c_now[tcp] != deep_by_tcp.company_first_performance_brit_display[tcp]])
+    assert len(same_kind) == 12
+    assert (g_now["A72473.24"], c_now["A72473.24"], int(P.clustered["A72473.24"])) == ("Comedy", "Queen Henrietta Maria's Men", 14)
+    assert (c_now["A72473.23"], deep_by_tcp.company_first_performance_brit_display["A72473.23"], int(P.clustered["A72473.23"])) == \
+        ("King's Men", "Queen Henrietta Maria's Men", 17)
+
+    # ---- 6. clustered texts without a role list whose entry, by the DEEP file, is in the match file
+    def same_title(tcp, k):
+        a = [w for w in tokens(deep_by_tcp.item_title[tcp]) if len(w) >= 4]
+        b = [w for w in tokens(entry.title[k]) if len(w) >= 4]
+        return any(x.startswith(y) or y.startswith(x) for x in a for y in b)
+
+    empty = P.roles.fillna("").astype(str).str.strip() == ""
+    bare_all = [tcp for tcp in P.index if P.clustered[tcp] > 0 and empty[tcp]]
+    assert len(bare_all) == 58 and cl(bare_all) == 555, (len(bare_all), cl(bare_all))
+    named = [tcp for tcp in bare_all if tcp in deep_by_tcp.index and deep_by_tcp.k[tcp] in entry.index]
+    # a row of the DEEP file with a number in the author field carries the number of another entry (check 3)
+    ragged = [tcp for tcp in named if re.fullmatch(r"\d+(\.0)?", str(deep_by_tcp.authors_display[tcp]).strip())]
+    could = [tcp for tcp in named if tcp not in ragged]
+    assert ragged == ["A07979"] and [tcp for tcp in named if not same_title(tcp, deep_by_tcp.k[tcp])] == ragged, ragged
+    others = sorted(set(could) - set(left_bare))
+    folio = [x for x in others if x.startswith("A11954.")]
+    print("clustered texts without a role list:", len(bare_all), "| parts:", cl(bare_all))
+    print("of these, the DEEP file names an entry that the match file holds, with a title word in common:", len(could),
+          "| the 7 of check 1 and", len(others), "others, parts:", cl(others), "| First Folio texts among them:", len(folio), "parts:", cl(folio))
+    print("left out, number in the author field of the DEEP file:", ragged)
+    assert set(left_bare) <= set(could) and len(could) == 25 and len(others) == 18 and cl(others) == 182
+    assert len(folio) == 7 and cl(folio) == 129, folio
     return locals()
 
 
