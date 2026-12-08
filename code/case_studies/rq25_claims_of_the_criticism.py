@@ -804,6 +804,20 @@ def main():
     # shown with the word divided at a line end rejoined, and the name in its usual form in brackets
     q_sj2 = q_sj2.replace("be cause", "because").replace("Fall staff", "[Falstaff]")
     assert "I have my Doll, my concubine" in docs_text(SJ)
+    # The corpus text of the priest's part also holds two stage directions and one speech of
+    # another speaker. The page says so (added 8 December 2026, before publication).
+    SJ_EXTRA = ["enter the Irish man with his master slain.", "The Irish man falls to rifle his master.",
+                "Alas poe mester, S. Rishard Lee, be saint Patrick is rob and cut thy trote, for dee shame, and "
+                "die money, and dee gold ring, be me truly is love thee well, but now dow be kill thee, be shit "
+                "ten kanaue."]
+    for x in SJ_EXTRA:
+        assert x in docs_text(SJ), x
+    sj_extra_words = sum(len(x.split()) for x in SJ_EXTRA)
+    sj_words = int(T.loc[T.character_id == SJ, "n_words"].iloc[0])
+    assert sj_words == len(docs_text(SJ).split())
+    all_text = C._CACHE["speech"].reindex(T.character_id).fillna("").astype(str)
+    n_exeunt = int(all_text.str.contains(r"\bexeunt\b", case=False, regex=True).sum())
+    print(f"Sir John: {sj_extra_words} of {sj_words} words are not his; 'exeunt' in {n_exeunt} of {len(T)} parts")
     assert "how canst thou tell he has been a thief?" in docs_text("A08469::HENRY V")
 
     name = lambda cid: C.short(t, cid)
@@ -1152,6 +1166,9 @@ def main():
     numword = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine",
                10: "ten", 21: "twenty-one", 20: "twenty", 22: "twenty-two"}
     yr = lambda tcp: int(t[t.TCP == tcp].year.iloc[0])
+    # TCP A11954 is the First Folio; for seven of its texts the table's year is the year of performance
+    assert all(c.startswith("A11954.") for c in (F3, "A11954.32::HAMLET", "A11954.28::JULIET", "A11954.23::RICHARD"))
+    assert yr("A07009") == 1604
 
     body = f"""
 <div class="finding"><b>Finding.</b> The project's survey drew thirty-three propositions from
@@ -1235,8 +1252,9 @@ Shakespeare's plays are the 38 that the site's author field credits to him witho
 mark; <i>Edward III</i> and <i>Arden of Faversham</i> are counted with the other authors'
 plays, as in {rq(17)} and {rq(18)}.</p>
 <p><b>Texts and dates.</b> The Falstaff of <i>The Merry Wives</i>, Hamlet, Juliet and Richard
-III are read in the text of {yr('A11954.3')}; Faustus in the text of {yr('A07009')}. Dates are
-of first performance, from the catalogue. All parts named here have {RES['top_tenth_from']:,}
+III are read in the text of the First Folio (1623); Faustus in the text of {yr('A07009')}.
+Dates are of first performance, as the project table gives them from the catalogue. All parts
+named here have {RES['top_tenth_from']:,}
 words or more, except Julia ({V['A11954.2::JULIA']['words']:,}), and so belong to the longest
 tenth of the {n:,} clustered parts; "for its length" places a value among the
 {RES['n_top_tenth']} parts of that tenth (Julia among the parts of the tenth below).</p>
@@ -1508,6 +1526,13 @@ of <i>2 Henry IV</i> is the {ordinal(R29c[(F1, F2)]['rank_adj'])}.</p>
 between the two sentences how he can tell. For the name the corpus text reads "Fall
 staff".</cite></blockquote>
 {C.QUOTE_NOTE}
+<p class="muted">The corpus text of the priest's part ({sj_words:,} words) also holds two stage
+directions ("{SJ_EXTRA[0]}" and "{SJ_EXTRA[1]}") and one speech of the Irishman
+({len(SJ_EXTRA[2].split())} words, beginning "Alas poe mester"), which it does not separate
+from the priest's speeches: {sj_extra_words} words in all, {sj_extra_words / sj_words:.0%} of
+the part. They are in the vector for Sir John. Stage directions that stand inside a speech are
+in the corpus text of other parts as well: the word "exeunt" occurs in the text of
+{n_exeunt:,} of the {len(T):,} clustered parts. The corpus is left as it stands.</p>
 <p>A reading, not a test. The priest of Wrotham takes purses on the highway, keeps a companion
 called Doll, and names Falstaff as the man who led the King into robbery. The play sets him
 beside Falstaff, and the numbers find the likeness in his speech. The Falstaff of <i>The Merry

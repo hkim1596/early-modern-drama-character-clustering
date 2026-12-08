@@ -397,10 +397,13 @@ def main():
     n_hand = int((L.how != "rule").sum())
     n_clusters = int((obs_cl > 0).sum())
     order = L.sort_values("g", ascending=False)
-    labels = [f"{C.short(t, r.cid)} ({stitle(r.title)[:24]})" for r in order.itertuples()] + ["Moll Cutpurse (added by name)"]
+    # row labels: the name and the title, the title cut at the end of a word where the two are too long
+    labels = [f"{C.short(t, r.cid)} ({C.fit(stitle(r.title), 39 - len(C.short(t, r.cid)))})"
+              for r in order.itertuples()] + ["Moll Cutpurse (added by name)"]
     vals = list(order.g.values) + [moll["g"]]
     conc_marks = {k for k, f in enumerate(order.form.values) if f == "concealed"}
-    fig_axis = C.bars_svg(labels, vals, fmt="{:.2f}", ref=1.0, ref_label="average female part (1)", marks=conc_marks)
+    fig_axis = C.bars_svg(labels, vals, fmt="{:.2f}", ref=1.0, ref_label="average female part (1)", marks=conc_marks,
+                          left=270)
     fig_coh = C.hist_svg(n_coh, marks=[(R3["exp"], f"matched women, mean {R3['exp']:.3f}"),
                                        (R3["obs"], f"the heroines {R3['obs']:.3f}")],
                          lo=min(float(n_coh.min()), R3["obs"]) - 0.005, hi=max(float(n_coh.max()), R3["obs"]) + 0.005,

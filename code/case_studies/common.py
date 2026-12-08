@@ -526,7 +526,8 @@ def tag(kind):
 
 
 def table(header, rows, num=()):
-    out = ["<table><tr>" + "".join(f"<th>{h}</th>" for h in header) + "</tr>"]
+    out = ["<table><tr>" + "".join(
+        f"<th class='num'>{h}</th>" if i in num else f"<th>{h}</th>" for i, h in enumerate(header)) + "</tr>"]
     for row in rows:
         out.append("<tr>" + "".join(
             f"<td class='num'>{c}</td>" if i in num else f"<td>{c}</td>"
@@ -576,12 +577,25 @@ def _nice_ticks(lo: float, hi: float, n: int = 5):
     return np.arange(t0, t1 + step / 2, step), dec
 
 
+def fit(text, n: int) -> str:
+    """text cut to at most n characters at the end of a word, with an ellipsis."""
+    text = str(text)
+    if len(text) <= n:
+        return text
+    cut = text[:max(1, n - 1)]
+    if " " in cut:
+        cut = cut[:cut.rindex(" ")]
+    return cut.rstrip(" ,;:") + "\u2026"
+
+
 def bars_svg(labels, values, w=640, bar_h=18, fmt="{:.2f}", ref=None, ref_label="",
-             marks=None):
+             marks=None, left=230):
     """Horizontal bar chart. marks: set of indexes drawn in the accent colour.
-    If any value is below zero, bars are drawn to the left and right of a zero line."""
+    If any value is below zero, bars are drawn to the left and right of a zero line.
+    left: the width kept for the row labels. A value label that would stand on the
+    reference line is moved to the far side of it."""
     marks = marks or set()
-    left, right = 230, 70
+    right = 70
     h = bar_h * len(labels) + 30
     signed = min(values) < 0
     if signed:
@@ -602,6 +616,11 @@ def bars_svg(labels, values, w=640, bar_h=18, fmt="{:.2f}", ref=None, ref_label=
             x, tx, anchor = sx(v), sx(v) - 4, " text-anchor='end'"
         else:
             x, tx, anchor = zero, sx(v) + 4, ""
+        if ref is not None:                      # keep the value clear of the reference line
+            tw_ = _tw(fmt.format(v), 10)
+            a_, b_ = (tx - tw_, tx) if v < 0 else (tx, tx + tw_)
+            if a_ - 5 < sx(ref) < b_ + 5:
+                tx = sx(ref) - 5 if v < 0 else sx(ref) + 5
         rects.append(f"<text x='{left - 6}' y='{ty}' font-size='11' text-anchor='end'>{esc(lab)}</text>"
                      f"<rect x='{x:.1f}' y='{y + 2}' width='{max(0.5, abs(sx(v) - zero)):.1f}' "
                      f"height='{bar_h - 5}' class='{cls}'><title>{esc(lab)}: {fmt.format(v)}</title></rect>")
