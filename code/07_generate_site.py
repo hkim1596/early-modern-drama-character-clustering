@@ -383,7 +383,9 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.4.1  2026-12-08  RQ16: author count corrected (28 of 52 boy-company plays)
 #   1.5.0  2026-12-08  case studies RQ17-RQ24 (strands D and E)
 #   1.6.0  2026-12-08  case studies RQ25-RQ29 (strands F and G); RQ7, RQ10 and RQ20 corrected
-SITE_VERSION = "1.6.0"
+#   1.7.0  2026-12-08  case studies RQ30-RQ33 (strand H); Methods page: sentence on canonical
+#                      protagonists reworded (approved by Heejin Kim, Entry 021)
+SITE_VERSION = "1.7.0"
 SITE_VERSION_DATE = "2026-12-08"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -571,6 +573,35 @@ CASE_STUDIES = [
                 "the women's and the men's, and in no region of their own. Moll Cutpurse is the "
                 "one who sits among the men.",
      "script": "code/case_studies/rq29_disguised_heroines.py"},
+    {"slug": "rq30-typology-weak-structure", "rq": "RQ30", "strand": "H", "verdict": "weak",
+     "title": "What is a defensible typology when cluster structure is weak?",
+     "summary": "A division of all 6,466 parts into 25 kinds cannot be defended. Groups that "
+                "stay together in 90% of 50 refits can be defended in part: 21 groups hold 19% "
+                "of the parts, and four parts in five are left unplaced.",
+     "script": "code/case_studies/rq30_typology_weak_structure.py"},
+    {"slug": "rq31-representing-character", "rq": "RQ31", "strand": "H", "verdict": "strong",
+     "title": "How should dramatic character be represented computationally?",
+     "summary": "Three representations of the same speeches find different neighbours. The "
+                "site's vectors are the better guide to what kind of part a part is (gender, "
+                "rank, genre); the frequencies of common words are the better guide to who "
+                "wrote it.",
+     "script": "code/case_studies/rq31_representing_character.py"},
+    {"slug": "rq32-canon-leakage", "rq": "RQ32", "strand": "H", "verdict": "not yet testable",
+     "title": "How much canon leakage survives name masking?",
+     "summary": "The direct test needs one run of the embedding model, which is prepared. "
+                "Measured without it: the masking removes 99.75% of the capitalised names of a "
+                "play's own speakers and leaves other names at about 2.8 per 1,000 words. The "
+                "parts of a Shakespeare play find each other more often than shared words "
+                "explain, but so do those of Lyly, Dekker, Fletcher and Jonson.",
+     "script": "code/case_studies/rq32_canon_leakage.py"},
+    {"slug": "rq33-survival-and-lost-plays", "rq": "RQ33", "strand": "H", "verdict": "promising",
+     "title": "How do survival bias and lost plays distort genealogies?",
+     "summary": "Wiggins's catalogue lists 2,560 works for 1533 to 1636. A text survives for "
+                "45% of the entries that could be read, and the corpus holds 18% of all the "
+                "works listed. When plays are removed at those rates, a part keeps its nearest "
+                "earlier part 42% of the time; the list of the parts with the most followers "
+                "changes little.",
+     "script": "code/case_studies/rq33_survival_and_lost_plays.py"},
 ]
 
 
@@ -1932,7 +1963,8 @@ read as a hard Theophrastan pigeonhole.</p>
 <p><b>Typicality.</b> Cosine similarity between a character and its cluster's centroid
 in the processed space. High = close to the heart of the register; low = a blend of
 several regions. It measures representativeness, never quality or importance — canonical
-protagonists are often <em>low</em>-typicality blends.</p>
+protagonists are found at both ends of the scale
+(<a href="case-studies/rq03-stockness-canonicity.html">case study RQ3</a>).</p>
 
 <p><b>Three year bases.</b> (1) <em>Catalogued year</em> — the year in the DEEP/TCP
 catalogue record, largely the <em>print</em> year: used by the historical-profile strip

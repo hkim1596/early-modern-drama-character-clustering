@@ -1,0 +1,340 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ30 · What is a defensible typology when cluster structure is weak? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.7.0, 2026-12-08">v1.7.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ30</nav><h1>What is a defensible typology when cluster structure is weak?</h1><p class='lede'>Case study · research question RQ30 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq30_typology_weak_structure.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> A division of all 6,466 parts into 25 kinds cannot be
+defended. Refits of the clustering agree with one another at 0.29; made-up spaces that
+have the overall shape of the real space and no types in them reach 0.18 to 0.21. A
+stricter rule can be defended in part. It keeps only groups of parts that share a cluster in at
+least 90% of 50 refits (cores) and leaves every other part unplaced. The real space has
+21 cores with 1,222 parts (19%). The made-up spaces have one to four
+cores with under 1% of their parts. The cores stay whole when 15 clusters are asked for and are
+cut into smaller pieces at 40. They tell a part's rank better than the unplaced parts do. Two
+further conditions fixed in advance are not met, both narrowly. For gender the interval of the
+difference reaches zero. In a second representation of the same text,
+47% of the pairs of parts in one core stay together in at least
+half of the refits, where the rule asked for more than half of the pairs. The result also depends on the line of 90%. What this evidence supports is a
+list of 21 groups that leaves four parts in five unplaced.</div>
+
+<h2>1. Question and claim</h2>
+<p>RQ30 (status EVIDENCE, "method emerging"): "Low-silhouette regimes are the norm for humanities embedding spaces &mdash; can consensus-cores-over-refits be argued as a general method, with this corpus as the demonstration?"</p>
+<p><b>Claim tested:</b> where one division into clusters cannot be trusted, the groups that
+come back in nearly every refit are a typology that can be defended. <b>Counts for it:</b> such
+groups are found in the real space and not in spaces without types; they agree with facts about
+the parts that the space was not built from; they come back when the number of clusters or the
+representation of the text is changed. <b>Counts against it:</b> spaces without types give as
+many; the groups carry no more of the outside facts than other parts; they are gone when the
+representation is changed.</p>
+<p><b>The state of the method in the project.</b> The register gives as evidence for RQ30 that
+the "consensus-core decision" is "already adopted for the typology". The project's log lists
+consensus clustering under "Proposed but NOT implemented" (PROVENANCE_LOG, section 7, item 3),
+and the site shows one k-means division (25 clusters, seed 42). The cores are computed here for
+the first time. This study changes nothing on the site.</p>
+<p><b>The method under test.</b> k-means with 25 clusters is run 50 times on the 6,466 clustered
+parts in the site's space, each time from another starting point. Two parts are <i>tied</i> if
+they are in the same cluster in at least 90% of the 50 refits. A <i>core</i> is a group of at
+least ten parts connected by ties. A part in no core is a <i>border part</i>. The rule does not
+use the site's own division, so it can be applied to any space.</p>
+<p><b>What had been seen before the tests were fixed.</b> The published figures of
+<a href="rq01-types-or-continuum.html">RQ1</a>: silhouette 0.02; five refits agree with the
+site's division at 0.27 to 0.32; a member keeps on average 32% of its cluster-mates; four
+clusters hold together and four do not. While the running time of a refit was measured, one refit
+was compared with the site's division (0.32) and with a refit on 100 principal components
+(0.29). Nothing had been computed about cores, about spaces without types, about outside labels
+or about the whole-document vectors.</p>
+
+<h2>2. Route through the site</h2>
+<p><b><a href="../methods.html">Methods page</a>:</b> the silhouette and refit figures of the
+recorded run.</p>
+<p><b><a href="rq01-types-or-continuum.html">RQ1</a>:</b> the bar chart of the stability of
+each cluster across five refits. The clusters at the top of that chart are the clusters with the
+most core parts here (rank correlation 0.81 over the 25 clusters).</p>
+<p><b>Cluster pages:</b> each roster is sorted by typicality. The top of a roster is not the
+same thing as a core: of the core parts, 52% are among the equally many most typical
+members of their clusters (part 4, test 4).</p>
+<p><b><a href="rq30_cores.csv">rq30_cores.csv</a>:</b> every core part with the number of its
+core. To use a part as a member of a kind, look for it in this file first. A part that is not in
+the file is a border part: its cluster on the site is one of several it could have had.</p>
+<p><b>Character pages:</b> the nearest parts of a border part are still its nearest parts. What
+is not secure for a border part is the cluster and its name.</p>
+
+<h2>3. Case selection rule</h2>
+<p>All 6,466 clustered parts; none was chosen by hand. The refits, the tie, the core, the two
+kinds of made-up space, the two outside labels, the six tests and the rating rule were written
+into the script and committed before any test was run. Gender is read for
+3,156 parts and rank for
+2,610, both from the part's line in the Wiggins catalogue
+(the rules of <a href="rq27-female-roles.html">RQ27</a> and
+<a href="rq28-service-and-genre.html">RQ28</a>). In part 5 the members shown for a core are the
+four that share a cluster with the other members most often; the six single parts are the ones
+used in <a href="rq33-survival-and-lost-plays.html">RQ33</a>.</p>
+<p><b>Changed after the first run.</b> The rule for test 3 asks for "an interval from resampling
+plays" and does not say how. The first run drew plays with repeats. With this measure that is
+wrong: a part that is drawn twice raises the measure, and the group that is not cut down to the
+size of the other keeps more repeated parts. The fault showed in the output: for rank the
+interval for core parts (0.209 to 0.275) did not
+contain the figure itself (0.199). The intervals on this page come from
+1,000 half-samples of the plays: half of the plays are drawn without repeats, and the
+interval is the figure plus and minus 1.96 times the standard deviation of the half-sample
+values. The kind of interval was chosen before the half-samples were run. The change matters.
+With the first method the interval of the difference excluded zero for both labels (gender
+0.020 to 0.182, rank
+0.063 to 0.149). With the second it reaches
+zero for gender.</p>
+<p><b>Added after the results were seen.</b> Nine additions, each marked "not fixed in advance"
+where it stands: other lines for a tie; random picks as a second check on test 3; the difference
+between core parts and the most typical members; what a core is made of; the 50% line in test
+5; the cores of the whole-document space; the comparison with RQ1; the agreement over ten
+refits; length in the second representation.</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<h3>Test 1. Spaces without types</h3>
+<p>A made-up space keeps the spread of the real space along each of its principal directions and
+has no types in it. In the first kind each direction is filled with normal noise. In the second
+the real values of each direction are shuffled among the parts, each direction by itself. Each
+made-up space is clustered in the same way as the real one.</p>
+<table><tr><th>Space</th><th class='num'>Spaces</th><th class='num'>Agreement between five refits (adjusted Rand index)</th><th class='num'>Between ten refits</th><th class='num'>Cores</th><th class='num'>Parts in a core</th><th class='num'>Largest core</th></tr><tr><td>The real space</td><td class='num'>1</td><td class='num'>0.294</td><td class='num'>0.294</td><td class='num'>21</td><td class='num'>18.9%</td><td class='num'>142</td></tr><tr><td>Normal noise, 10 spaces</td><td class='num'>10</td><td class='num'>0.181 to 0.209</td><td class='num'></td><td class='num'></td><td class='num'></td><td class='num'></td></tr><tr><td>&nbsp;&nbsp;Normal noise, space 1 (50 refits)</td><td class='num'>1</td><td class='num'>0.194</td><td class='num'>0.189</td><td class='num'>3</td><td class='num'>0.7%</td><td class='num'>20</td></tr><tr><td>&nbsp;&nbsp;Normal noise, space 2 (50 refits)</td><td class='num'>1</td><td class='num'>0.203</td><td class='num'>0.195</td><td class='num'>4</td><td class='num'>0.8%</td><td class='num'>15</td></tr><tr><td>Shuffled components, 10 spaces</td><td class='num'>10</td><td class='num'>0.184 to 0.209</td><td class='num'></td><td class='num'></td><td class='num'></td><td class='num'></td></tr><tr><td>&nbsp;&nbsp;Shuffled components, space 1 (50 refits)</td><td class='num'>1</td><td class='num'>0.201</td><td class='num'>0.206</td><td class='num'>1</td><td class='num'>0.2%</td><td class='num'>11</td></tr><tr><td>&nbsp;&nbsp;Shuffled components, space 2 (50 refits)</td><td class='num'>1</td><td class='num'>0.196</td><td class='num'>0.194</td><td class='num'>1</td><td class='num'>0.3%</td><td class='num'>18</td></tr></table>
+<p class="muted">Agreement between ten refits: not fixed in advance; it shows that the figure
+for five refits does not depend on which five.</p>
+<div class="fig"><svg viewBox='0 0 640 84' class='bars' role='img'><text x='294' y='20' font-size='11' text-anchor='end'>The real space</text><rect x='300.0' y='10' width='270.0' height='13' class='m1'><title>The real space: 0.29</title></rect><text x='294' y='38' font-size='11' text-anchor='end'>Normal noise: 10 spaces (0.18 to 0.21)</text><rect x='300.0' y='28' width='176.2' height='13' class='bin'><title>Normal noise: 10 spaces (0.18 to 0.21): 0.19</title></rect><text x='294' y='56' font-size='11' text-anchor='end'>Shuffled components: 10 spaces (0.18 to 0.21)</text><rect x='300.0' y='46' width='181.1' height='13' class='bin'><title>Shuffled components: 10 spaces (0.18 to 0.21): 0.20</title></rect><text x='574.0' y='20' font-size='10' class='faint halo'>0.29</text><text x='480.2' y='38' font-size='10' class='faint halo'>0.19</text><text x='485.1' y='56' font-size='10' class='faint halo'>0.20</text></svg></div>
+<p class="muted">Agreement between five refits of one space. 1 would mean the same division
+every time; 0 is what unrelated divisions give.</p>
+<div class="fig"><svg viewBox='0 0 640 120' class='bars' role='img'><text x='294' y='20' font-size='11' text-anchor='end'>The real space</text><rect x='300.0' y='10' width='270.0' height='13' class='m1'><title>The real space: 18.9%</title></rect><text x='294' y='38' font-size='11' text-anchor='end'>Normal noise, space 1</text><rect x='300.0' y='28' width='9.5' height='13' class='bin'><title>Normal noise, space 1: 0.7%</title></rect><text x='294' y='56' font-size='11' text-anchor='end'>Normal noise, space 2</text><rect x='300.0' y='46' width='11.0' height='13' class='bin'><title>Normal noise, space 2: 0.8%</title></rect><text x='294' y='74' font-size='11' text-anchor='end'>Shuffled components, space 1</text><rect x='300.0' y='64' width='2.4' height='13' class='bin'><title>Shuffled components, space 1: 0.2%</title></rect><text x='294' y='92' font-size='11' text-anchor='end'>Shuffled components, space 2</text><rect x='300.0' y='82' width='4.0' height='13' class='bin'><title>Shuffled components, space 2: 0.3%</title></rect><text x='574.0' y='20' font-size='10' class='faint halo'>18.9%</text><text x='313.5' y='38' font-size='10' class='faint halo'>0.7%</text><text x='315.0' y='56' font-size='10' class='faint halo'>0.8%</text><text x='306.4' y='74' font-size='10' class='faint halo'>0.2%</text><text x='308.0' y='92' font-size='10' class='faint halo'>0.3%</text></svg></div>
+<p class="muted">Share of the parts in a core (50 refits).</p>
+<p>The real space is above every made-up space on both measures, so test 1 holds. The two
+measures do not say the same thing. On agreement between refits the made-up spaces reach about
+two thirds of the real figure (0.19 on average against 0.29):
+k-means returns partly the same division of any cloud of this shape, with or without types. A
+figure such as "refits agree at 0.3" is therefore weak evidence of types. On cores the difference
+is large: 19% of the parts against less than 1%.</p>
+<p><b>Other lines for a tie</b> (not fixed in advance).</p>
+<table><tr><th>Two parts are tied if together in at least</th><th class='num'>Real space: cores</th><th class='num'>Parts in a core</th><th class='num'>Largest core</th><th class='num'>Four made-up spaces: cores</th><th class='num'>Parts in a core</th><th class='num'>Largest core</th></tr><tr><td>80%</td><td class='num'>11</td><td class='num'>49.0%</td><td class='num'>2,159</td><td class='num'>19 to 26</td><td class='num'>11.2% to 15.5%</td><td class='num'>109 to 186</td></tr><tr><td>90% (the rule)</td><td class='num'>21</td><td class='num'>18.9%</td><td class='num'>142</td><td class='num'>1 to 4</td><td class='num'>0.2% to 0.8%</td><td class='num'>11 to 20</td></tr><tr><td>95%</td><td class='num'>11</td><td class='num'>5.0%</td><td class='num'>73</td><td class='num'>0</td><td class='num'>0.0%</td><td class='num'>0</td></tr></table>
+<p>The real space is above the made-up spaces at each line. The list of cores is not the same
+at each line. At 80% the ties join 2,159 parts into one group, which is of
+no use as a kind, and the made-up spaces also give cores. At 95% 11 cores
+remain with 5% of the parts. The number of cores and the share of
+parts in them are results of the line of 90% that was fixed in advance, and of the smallest size
+of ten.</p>
+
+<h3>Test 2. What the cores are</h3>
+<p>21 cores, of 10 to 142 parts, hold 1,222 of the 6,466 parts
+(18.9%). The table of the cores is in part 5. In 14 of the
+21 cores at least nine members in ten belong to one site cluster; the other
+seven lie across three or four site clusters.
+Seven site clusters are the main cluster of no core (<a href='../cluster_08.html'>8 Martial kings &amp; Roman gravity</a>, <a href='../cluster_09.html'>9 Boon companions &amp; bluff banter</a>, <a href='../cluster_12.html'>12 Wooers, gallants &amp; courtly love-talk</a>, <a href='../cluster_16.html'>16 Errand servants &amp; brief parts</a>, <a href='../cluster_17.html'>17 Intriguers &amp; schemers</a>, <a href='../cluster_21.html'>21 Old fathers &amp; plain counsel</a>, <a href='../cluster_23.html'>23 Gulls, fops &amp; laughing-stocks</a>). One site cluster
+has no core part at all (<a href='../cluster_21.html'>21 Old fathers &amp; plain counsel</a>) and one has a single core part
+(<a href='../cluster_12.html'>12 Wooers, gallants &amp; courtly love-talk</a>).</p>
+<div class="fig"><svg viewBox='0 0 640 480' class='bars' role='img'><text x='324' y='20' font-size='11' text-anchor='end'>6 Battlefield messengers &amp; soldiers (139 of 277)</text><rect x='330.0' y='10' width='240.0' height='13' class='bin'><title>6 Battlefield messengers &amp; soldiers (139 of 277): 50%</title></rect><text x='324' y='38' font-size='11' text-anchor='end'>0 Clowns, beggars &amp; street sellers (132 of 317)</text><rect x='330.0' y='28' width='199.2' height='13' class='bin'><title>0 Clowns, beggars &amp; street sellers (132 of 317): 42%</title></rect><text x='324' y='56' font-size='11' text-anchor='end'>5 Romantic leads (high style) (102 of 281)</text><rect x='330.0' y='46' width='173.6' height='13' class='bin'><title>5 Romantic leads (high style) (102 of 281): 36%</title></rect><text x='324' y='74' font-size='11' text-anchor='end'>20 Conjurers, witches &amp; physicians (82 of 236)</text><rect x='330.0' y='64' width='166.2' height='13' class='bin'><title>20 Conjurers, witches &amp; physicians (82 of 236): 35%</title></rect><text x='324' y='92' font-size='11' text-anchor='end'>13 Attendant courtiers &amp; citizens (85 of 253)</text><rect x='330.0' y='82' width='160.7' height='13' class='bin'><title>13 Attendant courtiers &amp; citizens (85 of 253): 34%</title></rect><text x='324' y='110' font-size='11' text-anchor='end'>18 Chronicle statesmen &amp; prelates (74 of 242)</text><rect x='330.0' y='100' width='146.2' height='13' class='bin'><title>18 Chronicle statesmen &amp; prelates (74 of 242): 31%</title></rect><text x='324' y='128' font-size='11' text-anchor='end'>22 Ghosts, curses &amp; horror voices (69 of 228)</text><rect x='330.0' y='118' width='144.7' height='13' class='bin'><title>22 Ghosts, curses &amp; horror voices (69 of 228): 30%</title></rect><text x='324' y='146' font-size='11' text-anchor='end'>14 Law &amp; judgment (69 of 248)</text><rect x='330.0' y='136' width='133.1' height='13' class='bin'><title>14 Law &amp; judgment (69 of 248): 28%</title></rect><text x='324' y='164' font-size='11' text-anchor='end'>24 Gods, cupids &amp; celestial agents (49 of 180)</text><rect x='330.0' y='154' width='130.2' height='13' class='bin'><title>24 Gods, cupids &amp; celestial agents (49 of 180): 27%</title></rect><text x='324' y='182' font-size='11' text-anchor='end'>11 Tosspots &amp; tavern railers (69 of 262)</text><rect x='330.0' y='172' width='126.0' height='13' class='bin'><title>11 Tosspots &amp; tavern railers (69 of 262): 26%</title></rect><text x='324' y='200' font-size='11' text-anchor='end'>1 Wives, widows &amp; intimate counsel (74 of 307)</text><rect x='330.0' y='190' width='115.3' height='13' class='bin'><title>1 Wives, widows &amp; intimate counsel (74 of 307): 24%</title></rect><text x='324' y='218' font-size='11' text-anchor='end'>15 Devils, vices &amp; grotesques (55 of 245)</text><rect x='330.0' y='208' width='107.4' height='13' class='bin'><title>15 Devils, vices &amp; grotesques (55 of 245): 22%</title></rect><text x='324' y='236' font-size='11' text-anchor='end'>8 Martial kings &amp; Roman gravity (50 of 272)</text><rect x='330.0' y='226' width='87.9' height='13' class='bin'><title>8 Martial kings &amp; Roman gravity (50 of 272): 18%</title></rect><text x='324' y='254' font-size='11' text-anchor='end'>9 Boon companions &amp; bluff banter (40 of 267)</text><rect x='330.0' y='244' width='71.7' height='13' class='bin'><title>9 Boon companions &amp; bluff banter (40 of 267): 15%</title></rect><text x='324' y='272' font-size='11' text-anchor='end'>17 Intriguers &amp; schemers (32 of 245)</text><rect x='330.0' y='262' width='62.5' height='13' class='bin'><title>17 Intriguers &amp; schemers (32 of 245): 13%</title></rect><text x='324' y='290' font-size='11' text-anchor='end'>7 Pedants, satyrs &amp; Latin wit (20 of 276)</text><rect x='330.0' y='280' width='34.7' height='13' class='bin'><title>7 Pedants, satyrs &amp; Latin wit (20 of 276): 7%</title></rect><text x='324' y='308' font-size='11' text-anchor='end'>10 Mourners, mothers &amp; doleful voices (18 of 266)</text><rect x='330.0' y='298' width='32.4' height='13' class='bin'><title>10 Mourners, mothers &amp; doleful voices (18 of 266): 7%</title></rect><text x='324' y='326' font-size='11' text-anchor='end'>16 Errand servants &amp; brief parts (13 of 245)</text><rect x='330.0' y='316' width='25.4' height='13' class='bin'><title>16 Errand servants &amp; brief parts (13 of 245): 5%</title></rect><text x='324' y='344' font-size='11' text-anchor='end'>19 Grieving nobles &amp; tragicomic sufferers (12 of 238)</text><rect x='330.0' y='334' width='24.1' height='13' class='bin'><title>19 Grieving nobles &amp; tragicomic sufferers (12 of 238): 5%</title></rect><text x='324' y='362' font-size='11' text-anchor='end'>2 Allegory, Nature &amp; pageant voices (11 of 293)</text><rect x='330.0' y='352' width='18.0' height='13' class='bin'><title>2 Allegory, Nature &amp; pageant voices (11 of 293): 4%</title></rect><text x='324' y='380' font-size='11' text-anchor='end'>4 Constant hearts &amp; virtuous ladies (10 of 287)</text><rect x='330.0' y='370' width='16.7' height='13' class='bin'><title>4 Constant hearts &amp; virtuous ladies (10 of 287): 3%</title></rect><text x='324' y='398' font-size='11' text-anchor='end'>23 Gulls, fops &amp; laughing-stocks (7 of 218)</text><rect x='330.0' y='388' width='15.4' height='13' class='bin'><title>23 Gulls, fops &amp; laughing-stocks (7 of 218): 3%</title></rect><text x='324' y='416' font-size='11' text-anchor='end'>3 Citizens, tradesfolk &amp; neighbors (9 of 288)</text><rect x='330.0' y='406' width='14.9' height='13' class='bin'><title>3 Citizens, tradesfolk &amp; neighbors (9 of 288): 3%</title></rect><text x='324' y='434' font-size='11' text-anchor='end'>12 Wooers, gallants &amp; courtly love-talk (1 of 262)</text><rect x='330.0' y='424' width='1.8' height='13' class='bin'><title>12 Wooers, gallants &amp; courtly love-talk (1 of 262): 0%</title></rect><text x='324' y='452' font-size='11' text-anchor='end'>21 Old fathers &amp; plain counsel (0 of 233)</text><rect x='330.0' y='442' width='0.5' height='13' class='bin'><title>21 Old fathers &amp; plain counsel (0 of 233): 0%</title></rect><line x1='420.4' x2='420.4' y1='4' y2='462' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='420.4' y='475' font-size='10' text-anchor='middle'>all parts: 19%</text><text x='574.0' y='20' font-size='10' class='faint halo'>50%</text><text x='533.2' y='38' font-size='10' class='faint halo'>42%</text><text x='507.6' y='56' font-size='10' class='faint halo'>36%</text><text x='500.2' y='74' font-size='10' class='faint halo'>35%</text><text x='494.7' y='92' font-size='10' class='faint halo'>34%</text><text x='480.2' y='110' font-size='10' class='faint halo'>31%</text><text x='478.7' y='128' font-size='10' class='faint halo'>30%</text><text x='467.1' y='146' font-size='10' class='faint halo'>28%</text><text x='464.2' y='164' font-size='10' class='faint halo'>27%</text><text x='460.0' y='182' font-size='10' class='faint halo'>26%</text><text x='449.3' y='200' font-size='10' class='faint halo'>24%</text><text x='441.4' y='218' font-size='10' class='faint halo'>22%</text><text x='425.4' y='236' font-size='10' class='faint halo'>18%</text><text x='425.4' y='254' font-size='10' class='faint halo'>15%</text><text x='396.5' y='272' font-size='10' class='faint halo'>13%</text><text x='368.7' y='290' font-size='10' class='faint halo'>7%</text><text x='366.4' y='308' font-size='10' class='faint halo'>7%</text><text x='359.4' y='326' font-size='10' class='faint halo'>5%</text><text x='358.1' y='344' font-size='10' class='faint halo'>5%</text><text x='352.0' y='362' font-size='10' class='faint halo'>4%</text><text x='350.7' y='380' font-size='10' class='faint halo'>3%</text><text x='349.4' y='398' font-size='10' class='faint halo'>3%</text><text x='348.9' y='416' font-size='10' class='faint halo'>3%</text><text x='335.8' y='434' font-size='10' class='faint halo'>0%</text><text x='334.0' y='452' font-size='10' class='faint halo'>0%</text></svg></div>
+<p class="muted">Share of the members of each site cluster that are in a core, with the
+numbers. Dashed line: all parts.</p>
+<p><b>What a core is made of</b> (not fixed in advance). A core is a chain. Two of its members
+need not be tied to each other: of the pairs of parts in one core,
+14% are tied directly and 96% are together in
+at least half of the refits. 4,812 parts (74%) have no tie with any
+other part, and 432 have a tie and are in no group of ten. Core parts are not
+shorter or longer than border parts (median 717 words against
+699). The largest part of a play is a core part as often as any other part:
+in 92 of the 494 plays with clustered parts (19%).</p>
+<p><b>Comparison with RQ1</b> (not fixed in advance). RQ1 measured for each site cluster the
+share of cluster-mates that a member keeps in five refits. Over the 25 clusters that figure and
+the share of members in a core rise together (rank correlation 0.81). Three of the
+four clusters that RQ1 called stable are the three with the largest share of core parts
+(<a href='../cluster_06.html'>6 Battlefield messengers &amp; soldiers</a>, <a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a>, <a href='../cluster_05.html'>5 Romantic leads (high style)</a>). The fourth, <a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a>, is in place
+11 of 25.</p>
+
+<h3>Test 3. Do the cores carry more of the outside labels?</h3>
+<p>The measure says how much of a label the site cluster of a part tells: 0 if knowing the
+cluster says nothing about the label, 1 if it fixes the label (the mutual information of cluster
+and label, divided by the entropy of the label). It is computed among core parts and among border
+parts, at equal numbers. "With labels shuffled" is the same figure when
+the labels are shuffled among the parts of the group; it shows what the measure gives by chance
+at this number of parts.</p>
+<table><tr><th>Label</th><th class='num'>Parts in each group</th><th class='num'>Core parts</th><th class='num'>With labels shuffled</th><th class='num'>The other parts</th><th class='num'>With labels shuffled</th><th class='num'>Difference</th><th class='num'>Interval</th><th class='num'>Half-samples with a difference above zero</th></tr><tr><td>Gender</td><td class='num'>567</td><td class='num'>0.196</td><td class='num'>0.038</td><td class='num'>0.118</td><td class='num'>0.035</td><td class='num'>0.078</td><td class='num'>&minus;0.002 to 0.157</td><td class='num'>97.6%</td></tr><tr><td>Rank</td><td class='num'>528</td><td class='num'>0.199</td><td class='num'>0.059</td><td class='num'>0.121</td><td class='num'>0.062</td><td class='num'>0.079</td><td class='num'>0.038 to 0.120</td><td class='num'>99.8%</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 118' class='intervals' role='img'><line x1='290.0' x2='290.0' y1='6' y2='80' class='grid'/><text x='290.0' y='93' font-size='10' text-anchor='middle' class='faint'>-0.05</text><line x1='347.2' x2='347.2' y1='6' y2='80' class='grid'/><text x='347.2' y='93' font-size='10' text-anchor='middle' class='faint'>0.00</text><line x1='404.4' x2='404.4' y1='6' y2='80' class='grid'/><text x='404.4' y='93' font-size='10' text-anchor='middle' class='faint'>0.05</text><line x1='461.6' x2='461.6' y1='6' y2='80' class='grid'/><text x='461.6' y='93' font-size='10' text-anchor='middle' class='faint'>0.10</text><line x1='518.8' x2='518.8' y1='6' y2='80' class='grid'/><text x='518.8' y='93' font-size='10' text-anchor='middle' class='faint'>0.15</text><line x1='576.0' x2='576.0' y1='6' y2='80' class='grid'/><text x='576.0' y='93' font-size='10' text-anchor='middle' class='faint'>0.20</text><line x1='347.2' x2='347.2' y1='4' y2='80' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='347.2' y='113' font-size='10' text-anchor='middle'>no difference</text><text x='282' y='20.8' font-size='11' text-anchor='end' font-weight='600'>Gender: core parts and border parts</text><line x1='344.8' x2='527.1' y1='17.0' y2='17.0' class='ci'/><circle cx='436.0' cy='17.0' r='4' class='m1 ring'><title>Gender: core parts and border parts: 0.078 (-0.002 to 0.157)</title></circle><text x='533.1' y='20.5' font-size='10' class='faint halo'>0.078</text><text x='282' y='38.8' font-size='11' text-anchor='end' font-weight='600'>Rank: core parts and border parts</text><line x1='390.3' x2='484.6' y1='35.0' y2='35.0' class='ci'/><circle cx='437.5' cy='35.0' r='4' class='m1 ring'><title>Rank: core parts and border parts: 0.079 (0.038 to 0.120)</title></circle><text x='490.6' y='38.5' font-size='10' class='faint halo'>0.079</text><text x='282' y='56.8' font-size='11' text-anchor='end'>Gender: most typical members and the rest</text><line x1='323.8' x2='492.9' y1='53.0' y2='53.0' class='ci'/><circle cx='408.4' cy='53.0' r='4' class='pt ring'><title>Gender: most typical members and the rest: 0.053 (-0.020 to 0.127)</title></circle><text x='498.9' y='56.5' font-size='10' class='faint halo'>0.053</text><text x='282' y='74.8' font-size='11' text-anchor='end'>Rank: most typical members and the rest</text><line x1='335.2' x2='437.5' y1='71.0' y2='71.0' class='ci'/><circle cx='386.3' cy='71.0' r='4' class='pt ring'><title>Rank: most typical members and the rest: 0.034 (-0.011 to 0.079)</title></circle><text x='443.5' y='74.5' font-size='10' class='faint halo'>0.034</text></svg></div>
+<p class="muted">Difference in the measure between the two groups, with intervals from
+1,000 half-samples of the plays. Upper two rows: test 3. Lower two rows: test 4(b).</p>
+<p>For rank the cores carry more: 0.20 against 0.12,
+and the interval of the difference is clear of zero. For gender the two figures are nearly the same as for rank
+(0.20 against 0.12), but the difference is less
+certain: the interval runs from &minus;0.002 to 0.157, and 97.6% of
+the half-samples give a difference above zero. By the rule fixed in advance the cores "carry the
+types" only if the interval excludes zero for both labels. It does for one. Test 3 is
+mixed.</p>
+<p><b>Random picks</b> (not fixed in advance). Core parts are not spread evenly over the site
+clusters, and that alone could change the measure. In 1,000 random picks of as many members
+from each site cluster as it has core parts, the mean difference is
+0.001 for gender and 0.011 for rank.
+12 of the 1,000 picks reach the difference of the cores for gender
+and none for rank. This check
+treats parts of one play as independent, which they are not, so it is the weaker of the two
+checks.</p>
+
+<h3>Test 4. Cores and typicality</h3>
+<p>(a) Inside a site cluster, typicality puts a core part above a border part in
+75% of the pairs (50% is chance). (b) The same test as test 3 with the most typical
+members in place of the core parts:</p>
+<table><tr><th>Label</th><th class='num'>Parts in each group</th><th class='num'>Most typical members</th><th class='num'>With labels shuffled</th><th class='num'>The other parts</th><th class='num'>With labels shuffled</th><th class='num'>Difference</th><th class='num'>Interval</th><th class='num'>Half-samples with a difference above zero</th></tr><tr><td>Gender</td><td class='num'>563</td><td class='num'>0.177</td><td class='num'>0.036</td><td class='num'>0.123</td><td class='num'>0.036</td><td class='num'>0.053</td><td class='num'>&minus;0.020 to 0.127</td><td class='num'>90.5%</td></tr><tr><td>Rank</td><td class='num'>515</td><td class='num'>0.164</td><td class='num'>0.062</td><td class='num'>0.129</td><td class='num'>0.063</td><td class='num'>0.034</td><td class='num'>&minus;0.011 to 0.079</td><td class='num'>85.3%</td></tr></table>
+<p>By the rule fixed in advance the cores add nothing to typicality if (a) is above 90% and (b)
+gives the same figures as test 3. (a) is not above 90%, and 52% of the core parts are
+among the most typical members, so the two ways of choosing do not choose the same parts. On (b)
+the differences are smaller for the most typical members than for the core parts, and neither of
+their intervals is clear of zero. But the difference between the two ways of choosing is itself
+not secure (not fixed in advance: core parts minus most typical members, gender
+0.024, interval &minus;0.076 to 0.124; rank
+0.045, interval &minus;0.007 to 0.096). The test shows that
+cores are another selection than typicality. It does not show that they are the better
+one.</p>
+
+<h3>Tests 5 and 6. Another number of clusters, another representation</h3>
+<p>The pairs of parts that are in one core (54,902 pairs) are followed into other
+refits: with 15 and with 40 clusters in the site's space, and with 25 clusters on the
+whole-document vectors (one vector for the whole part, where the site uses the mean of the
+vectors of its pieces; the same text, model and adjustments). They are compared with the pairs
+of border parts that share a site cluster (570,749 pairs) and with all pairs.</p>
+<table><tr><th>Refits</th><th class='num'>Pairs in one core: together in at least 90%</th><th class='num'>in at least 50%</th><th class='num'>Pairs of border parts of one site cluster: at least 90%</th><th class='num'>at least 50%</th><th class='num'>All pairs of parts: at least 90%</th><th class='num'>at least 50%</th></tr><tr><td>15 clusters, 20 refits</td><td class='num'>53.9%</td><td class='num'>97.9%</td><td class='num'>3.3%</td><td class='num'>34.9%</td><td class='num'>0.6%</td><td class='num'>4.7%</td></tr><tr><td>40 clusters, 20 refits</td><td class='num'>3.5%</td><td class='num'>60.9%</td><td class='num'>0.06%</td><td class='num'>6.9%</td><td class='num'>0.01%</td><td class='num'>0.8%</td></tr><tr><td>Whole-document vectors, 25 clusters, 50 refits</td><td class='num'>6.4%</td><td class='num'>47.1%</td><td class='num'>0.4%</td><td class='num'>10.7%</td><td class='num'>0.2%</td><td class='num'>1.9%</td></tr><tr><td>For comparison: the 50 refits from which the cores were made</td><td class='num'>13.5%</td><td class='num'>95.9%</td><td class='num'>0.05%</td><td class='num'>15.8%</td><td class='num'>0.04%</td><td class='num'>1.7%</td></tr></table>
+<p class="muted">The 50% columns of the first two rows are not fixed in advance.</p>
+<div class="fig"><svg viewBox='0 0 640 138' class='bars' role='img'><text x='324' y='20' font-size='11' text-anchor='end'>15 clusters: pairs in one core</text><rect x='330.0' y='10' width='240.0' height='13' class='m1'><title>15 clusters: pairs in one core: 98%</title></rect><text x='324' y='38' font-size='11' text-anchor='end'>15 clusters: border pairs of one site cluster</text><rect x='330.0' y='28' width='85.5' height='13' class='bin'><title>15 clusters: border pairs of one site cluster: 35%</title></rect><text x='324' y='56' font-size='11' text-anchor='end'>40 clusters: pairs in one core</text><rect x='330.0' y='46' width='149.2' height='13' class='m1'><title>40 clusters: pairs in one core: 61%</title></rect><text x='324' y='74' font-size='11' text-anchor='end'>40 clusters: border pairs of one site cluster</text><rect x='330.0' y='64' width='16.9' height='13' class='bin'><title>40 clusters: border pairs of one site cluster: 7%</title></rect><text x='324' y='92' font-size='11' text-anchor='end'>Whole-document vectors: pairs in one core</text><rect x='330.0' y='82' width='115.5' height='13' class='m1'><title>Whole-document vectors: pairs in one core: 47%</title></rect><text x='324' y='110' font-size='11' text-anchor='end'>Whole-document vectors: border pairs of one site cluster</text><rect x='330.0' y='100' width='26.1' height='13' class='bin'><title>Whole-document vectors: border pairs of one site cluster: 11%</title></rect><line x1='452.6' x2='452.6' y1='4' y2='120' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='452.6' y='133' font-size='10' text-anchor='middle'>half</text><text x='574.0' y='20' font-size='10' class='faint halo'>98%</text><text x='419.5' y='38' font-size='10' class='faint halo'>35%</text><text x='483.2' y='56' font-size='10' class='faint halo'>61%</text><text x='350.9' y='74' font-size='10' class='faint halo'>7%</text><text x='457.6' y='92' font-size='10' class='faint halo'>47%</text><text x='360.1' y='110' font-size='10' class='faint halo'>11%</text></svg></div>
+<p class="muted">Share of pairs that are together in at least half of the refits. Dashed line:
+the half that the rating rule asks for in the whole-document vectors.</p>
+<p><b>Test 5.</b> With 15 clusters the cores stay whole: 98% of
+their pairs are together in at least half of the refits and 54% in
+at least 90%. With 40 clusters they are cut into smaller pieces:
+3.5% of the pairs are together in at least 90% of the refits and
+61% in at least half, against 7% of
+the pairs of border parts.</p>
+<p><b>Test 6.</b> On the whole-document vectors 47.1% of the
+pairs in one core are together in at least half of the refits, against
+11% of the pairs of border parts and
+2% of all pairs. The cores do not disappear, but fewer than half of
+their pairs stay together, and the rating rule asks for more than half. (Not fixed in advance: the whole-document space
+has its own cores, 25 of them with 25% of the parts, and its refits
+agree with one another at 0.33. 48% of the core parts of the
+site's space are core parts there.)</p>
+<p><b>Length in the second representation.</b> (Not fixed in advance; added on 8 December 2026,
+after <a href="rq31-representing-character.html">RQ31</a>.) The whole-document vectors keep
+more of the length of a part than the site's vectors do. After the same adjustments, the
+length of a part can be read from the first five principal components with an R&sup2; of
+0.49, against 0.15 in the site's space. The cores of the whole-document space are in
+large part classes of length: 83% of the variance in length among its core
+parts lies between its cores, against 21% for the cores of the site's space
+(length as the logarithm of the number of words). Test 6 follows this. Take the pairs of parts
+in one core of the site's space and divide them at their median difference in length, where
+the longer part has 2.1 times the words of the shorter. Of the pairs that differ
+less, 63% are together in at least half of the whole-document refits. Of the
+pairs that differ more, 32%. In the site's own refits the two figures are
+96% and 95%. So test 6, as it was fixed, mixes two
+things: whether the cores return in another representation, and how far that representation
+sorts parts by their length. The rating keeps to the rule as it was fixed. A second
+representation that does not carry length would be a fairer test. It was not made.</p>
+
+<h2>5. Characters</h2>
+<table><tr><th class='num'>Core</th><th class='num'>Parts</th><th>Site clusters of its members (number)</th><th>Women, men (where known)</th><th>Most frequent rank (of those known)</th><th>The four members most often with the rest</th></tr><tr><td class='num'>1</td><td class='num'>142</td><td><a href='../cluster_06.html'>6 Battlefield messengers &amp; soldiers</a> (136), 23 (5), 16 (1)</td><td>7, 43</td><td>royal, 18 of 52</td><td><a href='../characters/A14599_BEAUMONT.html'>Beaumont <span class='muted'>(The Valiant Scot, 1626)</span></a>; <a href='../characters/A15814_2_RUFFIAN.html'>2 Ruffian <span class='muted'>(Two Lamentable Tragedies, 1594)</span></a>; <a href='../characters/A04942_GENERAL.html'>General <span class='muted'>(The Spanish Tragedy (Hieronimo is Mad Again), 1587)</span></a>; <a href='../characters/A10730_RICHMOND.html'>Richmond <span class='muted'>(The True Tragedy of Richard the Third, 1591)</span></a></td></tr><tr><td class='num'>2</td><td class='num'>135</td><td><a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a> (131), 11 (3), 23 (1)</td><td>4, 45</td><td>servant, 35 of 79</td><td><a href='../characters/A06185_ADAM.html'>Adam <span class='muted'>(A Looking Glass for London and England, 1588)</span></a>; <a href='../characters/A06982_DISEASE.html'>Disease <span class='muted'>(Herod and Antipater, 1622)</span></a>; <a href='../characters/A07859_MOUSE.html'>Mouse <span class='muted'>(Mucedorus (and Amadine), 1590)</span></a>; <a href='../characters/A07975_TASTING.html'>Tasting <span class='muted'>(Microcosmus, 1637)</span></a></td></tr><tr><td class='num'>3</td><td class='num'>123</td><td><a href='../cluster_18.html'>18 Chronicle statesmen &amp; prelates</a> (72), 8 (46), 6 (3), 9 (2)</td><td>6, 59</td><td>royal, 32 of 58</td><td><a href='../characters/A07018_KENT.html'>Kent <span class='muted'>(Edward the Second, 1592)</span></a>; <a href='../characters/A06982_AUGUSTUS.html'>Augustus <span class='muted'>(Herod and Antipater, 1622)</span></a>; <a href='../characters/A11954_22_YORK.html'>York <span class='muted'>(3 Henry the Sixth, 1591)</span></a>; <a href='../characters/A12548_BASTARD.html'>Bastard <span class='muted'>(The Hector of Germany, or The Palsgrave, Prime Elector, 1614)</span></a></td></tr><tr><td class='num'>4</td><td class='num'>101</td><td><a href='../cluster_05.html'>5 Romantic leads (high style)</a> (101)</td><td>31, 36</td><td>royal, 21 of 52</td><td><a href='../characters/A18415_AURELIO.html'>Aurelio <span class='muted'>(May Day, 1602)</span></a>; <a href='../characters/A21159_PYTHIAS.html'>Pythias <span class='muted'>(Damon and Pithias, 1564)</span></a>; <a href='../characters/A02629_FERRANDO.html'>Ferrando <span class='muted'>(Sicily and Naples, or The Fatal Union)</span></a>; <a href='../characters/A12149_MUSIDORUS.html'>Musidorus <span class='muted'>(The Arcadia, 1640)</span></a></td></tr><tr><td class='num'>5</td><td class='num'>100</td><td><a href='../cluster_13.html'>13 Attendant courtiers &amp; citizens</a> (78), 9 (17), 8 (4), 5 (1)</td><td>16, 39</td><td>gentry, 13 of 49</td><td><a href='../characters/A13358_FERANDO.html'>Ferando <span class='muted'>(The Taming of a Shrew, 1592)</span></a>; <a href='../characters/A04640_SEMPRONIA.html'>Sempronia <span class='muted'>(Catiline His Conspiracy, 1611)</span></a>; <a href='../characters/A18426_IANTHE.html'>Ianthe <span class='muted'>(The Widow&#x27;s Tears, 1604)</span></a>; <a href='../characters/A72473_22_PALATE.html'>Palate <span class='muted'>(The Magnetic Lady)</span></a></td></tr><tr><td class='num'>6</td><td class='num'>92</td><td><a href='../cluster_20.html'>20 Conjurers, witches &amp; physicians</a> (54), 17 (32), 13 (5), 23 (1)</td><td>7, 33</td><td>servant, 11 of 42</td><td><a href='../characters/A11205_DELIA.html'>Delia <span class='muted'>(The Shepherds&#x27; Holiday, 1634)</span></a>; <a href='../characters/A11909_10_DEIANIRA.html'>Deianira <span class='muted'>(Hercules Oetaeus (Seneca&#x27;s Tenth Tragedy))</span></a>; <a href='../characters/A16527_3_PERDICCAS.html'>Perdiccas <span class='muted'>(The Alexandraean Tragedy, 1607)</span></a>; <a href='../characters/A19816_1_SELEUCUS.html'>Seleucus <span class='muted'>(Cleopatra, 1593)</span></a></td></tr><tr><td class='num'>7</td><td class='num'>84</td><td><a href='../cluster_15.html'>15 Devils, vices &amp; grotesques</a> (41), 11 (30), 16 (12), 0 (1)</td><td>2, 15</td><td>servant, 16 of 23</td><td><a href='../characters/A01353_TOM_COLLIER.html'>Tom Collier <span class='muted'>(Like Will to Like (Quoth the Devil to the Collier), 1568)</span></a>; <a href='../characters/A04633_1_URSULA.html'>Ursula <span class='muted'>(Bartholomew Fair, 1614)</span></a>; <a href='../characters/A07503_PLUMPORRIDGE.html'>Plumporridge <span class='muted'>(The Inner-Temple Masque, or The Masque of Heroes, 1619)</span></a>; <a href='../characters/A20062_SECOND_MADMAN.html'>Second Madman <span class='muted'>(1 The Honest Whore (1 The Converted Courtesan) (The Patient Man and the Honest Whore), 1604)</span></a></td></tr><tr><td class='num'>8</td><td class='num'>75</td><td><a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a> (74), 12 (1)</td><td>37, 9</td><td>servant, 15 of 41</td><td><a href='../characters/A07507_JEWELLER_S_WIFE.html'>Jeweller&#x27;s Wife <span class='muted'>(The Phoenix, 1604)</span></a>; <a href='../characters/B14290_CHLOE.html'>Chloe <span class='muted'>(Poetaster, or The Arraignment, 1601)</span></a>; <a href='../characters/A11909_7_NURSE.html'>Nurse <span class='muted'>(Medea (Seneca&#x27;s Seventh Tragedy))</span></a>; <a href='../characters/A07023_NURSE.html'>Nurse <span class='muted'>(Dido, Queen of Carthage, 1586)</span></a></td></tr><tr><td class='num'>9</td><td class='num'>66</td><td><a href='../cluster_22.html'>22 Ghosts, curses &amp; horror voices</a> (66)</td><td>9, 28</td><td>royal, 9 of 24</td><td><a href='../characters/A01502_PHILOSTRATUS.html'>Philostratus <span class='muted'>(Antonius (Antony), 1590)</span></a>; <a href='../characters/A06480_DAMNATION.html'>Damnation <span class='muted'>(All for Money, 1577)</span></a>; <a href='../characters/A68918_HORROR.html'>Horror <span class='muted'>(The Conflict of Conscience, 1572)</span></a>; <a href='../characters/A01773_SIR_MARTIN.html'>Sir Martin <span class='muted'>(The Hollander (Love&#x27;s Trial), 1636)</span></a></td></tr><tr><td class='num'>10</td><td class='num'>60</td><td><a href='../cluster_14.html'>14 Law &amp; judgment</a> (60)</td><td>2, 22</td><td>noble, 12 of 20</td><td><a href='../characters/A01253_JUDGE.html'>Judge <span class='muted'>(Imperiale)</span></a>; <a href='../characters/A09220_JUPITER.html'>Jupiter <span class='muted'>(The Arraignment of Paris, 1581)</span></a>; <a href='../characters/A18426_GOVERNOR.html'>Governor <span class='muted'>(The Widow&#x27;s Tears, 1604)</span></a>; <a href='../characters/A07251_CHARMI.html'>Charmi <span class='muted'>(The Fatal Dowry, 1619)</span></a></td></tr><tr><td class='num'>11</td><td class='num'>58</td><td><a href='../cluster_11.html'>11 Tosspots &amp; tavern railers</a> (35), 9 (21), 13 (2)</td><td>6, 25</td><td>servant, 8 of 28</td><td><a href='../characters/A15519_FRAUD.html'>Fraud <span class='muted'>(The Three Ladies of London, 1581)</span></a>; <a href='../characters/A20077_GWENTHIAN.html'>Gwenthian <span class='muted'>(Patient Grissel, 1600)</span></a>; <a href='../characters/A07077_HEROD.html'>Herod <span class='muted'>(Parasitaster, or The Fawn, 1604)</span></a>; <a href='../characters/A02070_ROBIN_HOOD.html'>Robin Hood <span class='muted'>(George a Green, the Pinner of Wakefield, 1590)</span></a></td></tr><tr><td class='num'>12</td><td class='num'>48</td><td><a href='../cluster_24.html'>24 Gods, cupids &amp; celestial agents</a> (48)</td><td>8, 16</td><td>royal, 3 of 8</td><td><a href='../characters/A06621_APOLLO.html'>Apollo <span class='muted'>(Midas, 1589)</span></a>; <a href='../characters/A03241_2_APOLLO.html'>Apollo <span class='muted'>(Apollo and Daphne, 1635)</span></a>; <a href='../characters/A06629_JUPITER.html'>Jupiter <span class='muted'>(The Woman in the Moon, 1593)</span></a>; <a href='../characters/A04824_TRAGEDIA.html'>Tragedia <span class='muted'>(The Conspiracy (Pallantus and Eudora), 1635)</span></a></td></tr><tr><td class='num'>13</td><td class='num'>32</td><td><a href='../cluster_20.html'>20 Conjurers, witches &amp; physicians</a> (28), 22 (3), 24 (1)</td><td>5, 4</td><td>commoner, 4 of 12</td><td><a href='../characters/A03189_MEDEA.html'>Medea <span class='muted'>(The Brazen Age (The Age of Brass), 1611)</span></a>; <a href='../characters/A02127_BUNGAY.html'>Bungay <span class='muted'>(Friar Bacon and Friar Bongay, 1589)</span></a>; <a href='../characters/A06589_GYPTES.html'>Gyptes <span class='muted'>(Endymion, the Man in the Moon, 1588)</span></a>; <a href='../characters/A12128_BONAMICO.html'>Bonamico <span class='muted'>(The Bird in a Cage (The Beauties), 1633)</span></a></td></tr><tr><td class='num'>14</td><td class='num'>20</td><td><a href='../cluster_07.html'>7 Pedants, satyrs &amp; Latin wit</a> (20)</td><td>1, 11</td><td>royal, 3 of 6</td><td><a href='../characters/A04648_CLOVE.html'>Clove <span class='muted'>(Every Man Out of His Humor, 1599)</span></a>; <a href='../characters/A20081_HORACE.html'>Horace <span class='muted'>(Satiromastix, or The Untrussing of the Humorous Poet, 1601)</span></a>; <a href='../characters/A07493_TUTOR.html'>Tutor <span class='muted'>(A Chaste Maid in Cheapside, 1613)</span></a>; <a href='../characters/A03255_SIR_BONIFACE.html'>Sir Boniface <span class='muted'>(The Wise Woman of Hogsdon, 1604)</span></a></td></tr><tr><td class='num'>15</td><td class='num'>18</td><td><a href='../cluster_10.html'>10 Mourners, mothers &amp; doleful voices</a> (18)</td><td>3, 6</td><td>commoner, 3 of 8</td><td><a href='../characters/A13345_NURSE.html'>Nurse <span class='muted'>(The Hog Hath Lost His Pearl, 1613)</span></a>; <a href='../characters/A11954_15_HENRY.html'>Henry <span class='muted'>(King John, 1591)</span></a>; <a href='../characters/A06589_GERON.html'>Geron <span class='muted'>(Endymion, the Man in the Moon, 1588)</span></a>; <a href='../characters/A11205_THYRSIS.html'>Thyrsis <span class='muted'>(The Shepherds&#x27; Holiday, 1634)</span></a></td></tr><tr><td class='num'>16</td><td class='num'>15</td><td><a href='../cluster_15.html'>15 Devils, vices &amp; grotesques</a> (14), 11 (1)</td><td>0, 5</td><td>noble, 2 of 6</td><td><a href='../characters/A04647_GIULIANO.html'>Giuliano <span class='muted'>(Every Man in His Humor, 1598)</span></a>; <a href='../characters/A08360_GWENARD.html'>Gwenard <span class='muted'>(Ferrex and Porrex (Gorboduc), 1565)</span></a>; <a href='../characters/A04206_ESAU.html'>Esau <span class='muted'>(Jacob and Esau, 1554)</span></a>; <a href='../characters/A07329_DEIPHILE.html'>Deiphile <span class='muted'>(Antigone, the Theban Princess, 1627)</span></a></td></tr><tr><td class='num'>17</td><td class='num'>12</td><td><a href='../cluster_14.html'>14 Law &amp; judgment</a> (9), 18 (2), 19 (1)</td><td>0, 2</td><td>gentry, 1 of 2</td><td><a href='../characters/A19182_JUDGE.html'>Judge <span class='muted'>(The Contention between Liberality and Prodigality, 1601)</span></a>; <a href='../characters/A12078_CAIUS.html'>Caius <span class='muted'>(The Fleer, 1606)</span></a>; <a href='../characters/A04632_6_AVOCATORI.html'>Avocatori <span class='muted'>(Volpone, or The Fox, 1606)</span></a>; <a href='../characters/A12030_KNIGHT.html'>Knight <span class='muted'>(A Yorkshire Tragedy, 1606)</span></a></td></tr><tr><td class='num'>18</td><td class='num'>11</td><td><a href='../cluster_19.html'>19 Grieving nobles &amp; tragicomic sufferers</a> (11)</td><td>4, 5</td><td>noble, 6 of 7</td><td><a href='../characters/A10407_PAMPHILUS.html'>Pamphilus <span class='muted'>(The Jealous Lovers, 1632)</span></a>; <a href='../characters/A12137_BEAUMONT.html'>Beaumont <span class='muted'>(The Gamester, 1633)</span></a>; <a href='../characters/A12145_BERINTHIA.html'>Berinthia <span class='muted'>(The Maid&#x27;s Revenge, 1626)</span></a>; <a href='../characters/A07248_MALEFORT.html'>Malefort <span class='muted'>(The Unnatural Combat, 1624)</span></a></td></tr><tr><td class='num'>19</td><td class='num'>10</td><td><a href='../cluster_03.html'>3 Citizens, tradesfolk &amp; neighbors</a> (9), 2 (1)</td><td>1, 2</td><td>servant, 1 of 2</td><td><a href='../characters/A11954_32_ROSENCRANTZ.html'>Rosencrantz <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a>; <a href='../characters/A12158_FABIO.html'>Fabio <span class='muted'>(The Young Admiral, 1633)</span></a>; <a href='../characters/A07525_DENMARK_HOUSE.html'>Denmark House <span class='muted'>(The World Tossed at Tennis, 1620)</span></a>; <a href='../characters/A11954_29_PAINTER.html'>Painter <span class='muted'>(Timon of Athens, 1607)</span></a></td></tr><tr><td class='num'>20</td><td class='num'>10</td><td><a href='../cluster_02.html'>2 Allegory, Nature &amp; pageant voices</a> (10)</td><td>0, 5</td><td>noble, 2 of 3</td><td><a href='../characters/A68655_VIRGILIANUS.html'>Virgilianus <span class='muted'>(Messalina, the Roman Empress, 1635)</span></a>; <a href='../characters/A11954_31_LORD.html'>Lord <span class='muted'>(Macbeth, 1606)</span></a>; <a href='../characters/A19976_DAMETAS.html'>Dametas <span class='muted'>(The Isle of Gulls, 1606)</span></a>; <a href='../characters/A04942_AMBASSADOR.html'>Ambassador <span class='muted'>(The Spanish Tragedy (Hieronimo is Mad Again), 1587)</span></a></td></tr><tr><td class='num'>21</td><td class='num'>10</td><td><a href='../cluster_04.html'>4 Constant hearts &amp; virtuous ladies</a> (10)</td><td>5, 3</td><td>royal, 2 of 6</td><td><a href='../characters/A03208_GAGE.html'>Gage <span class='muted'>(1 If You Know Not Me You Know Nobody, or The Troubles of Queen Elizabeth, 1604)</span></a>; <a href='../characters/A11152_OFFA.html'>Offa <span class='muted'>(A Shoemaker a Gentleman, 1608)</span></a>; <a href='../characters/A11954_22_LADY_GREY.html'>Lady Grey <span class='muted'>(3 Henry the Sixth, 1591)</span></a>; <a href='../characters/A07239_GIOVANNI.html'>Giovanni <span class='muted'>(The Great Duke of Florence, 1627)</span></a></td></tr></table>
+<p class="muted">"Site clusters of its members": the site cluster that holds most members is
+named; the others are given by number. Gender and rank are read from the catalogue line of a
+part and are known for about half of the parts. "Most often with the rest": the mean share of
+the 50 refits in which the part shares a cluster with each other member of the core.</p>
+<p>The five largest cores lie in the site clusters named for messengers and soldiers, clowns,
+statesmen, romantic leads and attendant courtiers. Core 2 has among its members
+Shakespeare's Touchstone, Dromio of Syracuse, Autolycus, Lance and Lavache. Core 3 lies
+across the clusters of chronicle statesmen and of martial kings; Brutus, Henry the Fifth and
+Hotspur are in it. In core 8, 37 of the 46 parts of
+known gender are women. Several cores are harder to describe from their members. The names of
+the site clusters were given to the clusters of one division and are not a description of the
+cores.</p>
+<table><tr><th>Part</th><th>Site cluster</th><th class='num'>Typicality</th><th class='num'>Parts tied to it</th><th>In a core?</th></tr><tr><td><a href='../characters/A68727_SHYLOCK.html'>Shylock <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a></td><td><a href='../cluster_14.html'>14 Law &amp; judgment</a></td><td class='num'>0.30</td><td class='num'>0</td><td>border part</td></tr><tr><td><a href='../characters/A07074_MALEVOLE.html'>Malevole <span class='muted'>(The Malcontent, 1604)</span></a></td><td><a href='../cluster_18.html'>18 Chronicle statesmen &amp; prelates</a></td><td class='num'>0.31</td><td class='num'>0</td><td>border part</td></tr><tr><td><a href='../characters/A11954_32_HAMLET.html'>Hamlet <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a></td><td><a href='../cluster_11.html'>11 Tosspots &amp; tavern railers</a></td><td class='num'>0.41</td><td class='num'>0</td><td>border part</td></tr><tr><td><a href='../characters/A01839_SELIMUS.html'>Selimus <span class='muted'>(The Raging Turk, or Bajazet the Second, 1618)</span></a></td><td><a href='../cluster_24.html'>24 Gods, cupids &amp; celestial agents</a></td><td class='num'>0.26</td><td class='num'>0</td><td>border part</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td><a href='../cluster_01.html'>1 Wives, widows &amp; intimate counsel</a></td><td class='num'>0.40</td><td class='num'>0</td><td>border part</td></tr><tr><td><a href='../characters/A11966_FALSTAFF.html'>Falstaff <span class='muted'>(1 Henry the Fourth, 1597)</span></a></td><td><a href='../cluster_00.html'>0 Clowns, beggars &amp; street sellers</a></td><td class='num'>0.31</td><td class='num'>0</td><td>border part</td></tr></table>
+<p class="muted">Examples, not a sample: the four landmark parts of
+<a href="rq06-landmark-origins.html">RQ6</a>, with Vindice and the Falstaff of <i>1 Henry
+IV</i>.</p>
+<p>None of the six is in a core, and none is tied to any other part: there is no part with
+which any of them shares a cluster in nine refits out of ten. Nothing follows from this about
+leading parts in general, since the largest part of a play is a core part as often as any other
+part. It does follow that a sentence such as "Hamlet belongs to the cluster of tosspots and
+tavern railers" reports one division out of many.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>"the system of rigidly defined types"<cite>M. C. Bradbrook, <i>Themes and
+Conventions of Elizabethan Tragedy</i>, p. 61</cite></blockquote>
+<blockquote>psychology gave dramatists "less … a set of rigid types than … a readily
+intelligible descriptive vocabulary"<cite>Madeleine Doran, <i>Endeavors of Art</i>,
+p. 230</cite></blockquote>
+<p><b>Predictions.</b> A system of rigidly defined types predicts that nearly every part has a
+fixed place. A descriptive vocabulary predicts shared features combined in many ways, with fixed
+kinds only here and there. Four parts in five have no fixed place, which is nearer to Doran.
+<a href="rq01-types-or-continuum.html">RQ1</a> reached the same reading from five refits; the
+cores say which parts are the exception. The two outside labels of test 3 are among the
+attributes of a person that Doran lists from the rhetorical tradition (p. 219, as used in
+<a href="rq04-organizing-axes.html">RQ4</a>): sex under nature, rank under fortune.</p>
+<p><b>The method.</b> Counting how often two items share a cluster over many runs is what Monti,
+Tamayo, Mesirov and Golub named consensus clustering. Their method runs the clustering again on
+resampled data; the method tested here runs it again from other starting points only.
+Şenbabaoğlu, Michailidis and Li tested consensus clustering on simulated data and report that
+it "is able to divide randomly generated unimodal data into apparently stable clusters for a
+range of K"; they recommend a test against simulated data with one centre that keep the
+correlations of the real data. Test 1 is a test of that kind. Its first half repeats their
+finding on this corpus: refits agree with one another in spaces without types too.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: five tables and five figures. Part 5: two tables. Every core part:
+<a href="rq30_cores.csv">rq30_cores.csv</a>. The real space and the 20 made-up spaces:
+<a href="rq30_null_worlds.csv">rq30_null_worlds.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<p><b>What can be defended.</b> Three statements, in falling order of strength.</p>
+<ol>
+<li><b>The space is not a cloud without types.</b> It has 21 groups that return in
+nearly every refit, with 19% of the parts; spaces of the same shape without
+types have almost none. This holds at each line for a tie that was tried.</li>
+<li><b>A list of cores with the rest left unplaced.</b> The cores stay whole at 15 clusters, are
+cut at 40, and tell rank better than the border parts do. The list depends on the line of 90%
+and on the smallest size of ten, and about half of it depends on the way a part is turned into
+one vector.</li>
+<li><b>Not: every part has one of 25 types.</b> 81% of the parts are in no
+core, and 74% have no other part that stays with them in nine refits out of
+ten.</li>
+</ol>
+<p><b>A dense region is not yet a type.</b> The made-up spaces are two ways of having no types.
+A space could have regions where parts lie closer together for another reason, such as a few
+formulas of speech that many short parts share, and the rule would report them as cores. Tests 3
+and 6 are the checks against this, and neither is fully passed.</p>
+<p><b>One algorithm.</b> All refits are k-means. Cores that return under k-means from many
+starting points may not return under another way of clustering. That was not tested.</p>
+<p><b>Half of the parts have no label.</b> Gender and rank are read for about half of the
+parts, and the rules that read them make mistakes
+(<a href="rq27-female-roles.html">RQ27</a>, <a href="rq28-service-and-genre.html">RQ28</a>).
+Test 3 says nothing about the parts without a catalogue line.</p>
+<p><b>The second representation is not independent, and it carries length.</b> The
+whole-document vectors come from the same text and the same model, and they sort parts by
+their length far more than the site's vectors do (test 6). A representation made in another
+way, such as counts of words (<a href="rq31-representing-character.html">RQ31</a>), would be a
+harder test.</p>
+<p><b>As a general method.</b> One corpus cannot show that a method is general. What can be
+carried to another corpus is the procedure: many refits; made-up spaces of the same shape; a list
+of cores with the share of items left unplaced; outside labels compared at equal numbers, with
+intervals from half-samples of whatever unit the items come in (here the play); other numbers of
+clusters and other lines for a tie; a second representation. On this corpus the procedure gives
+a smaller and less secure typology than the register expected.</p>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: all 6,466 clustered parts; cores by a rule that does not use the site's division</td></tr><tr><td>Tests fixed before they were run</td><td>Six tests and the rating rule, yes. The interval of tests 3 and 4(b) was changed after the first run, as part 3 says. Eight additions are marked</td></tr><tr><td>Result clear of chance</td><td>Test 1: 20 made-up spaces for agreement, 4 for cores, the real space above all of them. Test 3: intervals from 1,000 half-samples of plays; clear for rank, on the line for gender</td></tr><tr><td>Stable across clustering runs</td><td>The cores are made from 50 runs. They stay whole at 15 clusters and are cut at 40. At a line of 80% the ties join 2,159 parts into one group</td></tr><tr><td>The same in another representation</td><td>In part: 47% of the pairs in one core stay together on the whole-document vectors. The share is 63% for pairs of similar length and 32% for pairs that differ more (not fixed in advance). The unadjusted space was not tested</td></tr><tr><td>Engages named criticism</td><td>Bradbrook and Doran, quoted with pages; two papers on the method</td></tr><tr><td>Sources checked</td><td>Bradbrook and Doran on the page, for RQ1 and RQ4. The two papers on the method on the publishers' pages; one sentence of an abstract is quoted. The register and the log read again</td></tr></table><p><b>Verdict:</b> <span class='verdict v-weak'>weak</span> Test 1 holds clearly. Neither of the two further conditions is met, both narrowly: for gender the interval of the difference reaches zero (&minus;0.002 to 0.157), and 47% of the pairs in one core stay together on the whole-document vectors, where the rule asked for more than half. The rule fixed in advance gives &ldquo;promising&rdquo; when one of the two fails and has no line for both. It had been decided before the tests were run to give the lower rating in a case that the rule did not cover; that decision is not in the committed header, so only the rule itself can be checked there. With either condition met the rating would be promising.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq30_typology_weak_structure.py</code> (with
+<code>common.py</code>; the rank rule of <code>rq28_service_and_genre.py</code>; the landmark
+parts of <code>rq06_landmark_origins.py</code>). The first run makes 440 refits and takes about
+an hour; they are kept in <code>code/case_studies/.cache</code> and later runs take about a
+minute.</li>
+<li>Whole-document vectors: <code>data/embeddings_wholedoc.npy</code>, in the project's data
+folder and not in the repository.</li>
+<li>Criticism: M. C. Bradbrook, <i>Themes and Conventions of Elizabethan Tragedy</i> (Cambridge
+UP, 1935), p. 61. Madeleine Doran, <i>Endeavors of Art</i> (Wisconsin UP, 1954), pp. 219,
+230.</li>
+<li>Method: Stefano Monti, Pablo Tamayo, Jill Mesirov and Todd Golub, "Consensus Clustering: A
+Resampling-Based Method for Class Discovery and Visualization of Gene Expression Microarray
+Data", <i>Machine Learning</i> 52 (2003), 91&ndash;118. Yasin Şenbabaoğlu, George Michailidis
+and Jun Z. Li, "Critical Limitations of Consensus Clustering in Class Discovery", <i>Scientific
+Reports</i> 4 (2014), article 6207 (the sentence quoted is in the abstract). Both were read on
+the publishers' pages on 8 December 2026; neither is in the project's References folder.</li>
+<li>Register: RESEARCH_QUESTIONS.md, RQ30, read on 8 December 2026. Log: PROVENANCE_LOG.md,
+section 7, item 3.</li>
+</ul></div></body></html>

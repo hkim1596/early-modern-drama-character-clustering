@@ -1012,6 +1012,288 @@ Batch 5 of "Make case studies for all of research questions".
 
 ---
 
+## Entry 021 — 2026-12-08: case studies RQ30–RQ33 (strand H); Methods sentence on canonical protagonists reworded (approved); RQ26 updated; site v1.7.0 (Heejin's request; presentation and new analysis only)
+
+Batch 6 of "Make case studies for all of research questions".
+
+- New scripts and pages (each writes only to `docs/case-studies/`). The rules of all four
+  studies were committed before any test was run (commit `0d2ab4dbc`). The header of each
+  script says what had been seen before its rules were written, what was changed afterwards
+  and why, and what was added after the results. The page repeats it.
+  RQ30 `rq30_typology_weak_structure.py` (weak): a test of the method that the project's
+  notes of July 2026 call consensus cores. The clustering is fitted 50 times (k-means, k =
+  25, seeds 1 to 50). Two parts are tied if they share a cluster in at least 90% of the
+  fits, and a core is a connected group of at least 10 tied parts. The method is tested
+  against made-up spaces that have the overall shape of the real space and no types in
+  them, against two outside labels (gender and rank), against typicality, at k = 15 and k =
+  40, and in a second representation of the same text. Fits of the real space agree with
+  one another at 0.29 (adjusted Rand index), fits of the made-up spaces at 0.18 to 0.21.
+  The real space has 21 cores with 1,222 parts (19%); the made-up spaces have one to four
+  cores with under 1% of their parts. Cores tell a part's rank better than the other parts
+  do. For gender the interval of the difference reaches zero, and in the second
+  representation 47% of the pairs of one core stay together in at least half of the fits,
+  where the rule asked for more than half. Tables: `rq30_cores.csv`,
+  `rq30_null_worlds.csv`.
+  RQ31 `rq31_representing_character.py` (strong): three representations of the same
+  speeches (the site's vectors; one vector for the whole part; the frequencies of the 200
+  most frequent word forms), each unadjusted and play-adjusted, set against five facts that
+  none of them was built from (gender, rank, author, genre class, decade of first
+  performance). The site's vectors and the whole-part vectors share 4.8 of a part's ten
+  nearest parts after the play adjustment and 1.6 before it. A neighbour that only the
+  site's vectors find has more often the same gender, rank and genre as the part. A
+  neighbour that only the word frequencies find has more often the same author (18%
+  against 9% without the play adjustment). For decade the same holds with the word list
+  used and not with the list as first fixed. Table: `rq31_representations.csv`.
+  RQ32 `rq32_canon_leakage.py` (not yet testable): what the masking of stage 02 leaves in
+  the embedded text (test 1, counts); whether the parts of one play are each other's
+  nearest parts more often than their shared words explain, and whether that excess is
+  larger for Shakespeare's plays (test 2); whether plays with more names left have a
+  larger excess (test 3); and a control that embeds every part twice, with the names masked
+  and with the names left in (test 4). Test 4 is written and has not been run, because it
+  needs the embedding model (see "Could not be done" below). `rq32_control_embed.py` makes
+  that run. The rating rule, fixed in advance, gives "not yet testable" until the control
+  has been run. Tables: `rq32_name_residue.csv`, `rq32_play_signal.csv`,
+  `rq32_sample_read.csv`, `rq32_control_texts.csv`.
+  RQ33 `rq33_survival_and_lost_plays.py` (promising): the loss that Wiggins's catalogue
+  records, by period, kind of first production, company and genre; the corpus as a share of
+  what survives; the removal of whole plays at the catalogue's rates (200 removals for each
+  of four scenarios, in both spaces); what stands in for a removed predecessor; and dates
+  drawn inside their limits. The catalogue lists 2,560 works for 1533 to 1636. A text
+  survives for 45% of the 2,522 entries that could be read. The corpus holds 39% of the
+  works with a surviving text and 18% of all the works listed. With plays removed at the
+  catalogue's rates a part keeps its nearest earlier part 42% of the time, and the earliest
+  member of a cluster appears 13 years later on average. Tables: `rq33_further_loss.csv`,
+  `rq33_parse_check.csv`, and the counts `rq33_catalogue_counts.csv` and
+  `rq33_catalogue_tables.csv`.
+- The catalogue count (RQ33). `rq33_wiggins_parse.py` makes the two files of counts from
+  the text layer of the nine PDF volumes of Wiggins, *British Drama 1533–1642: A
+  Catalogue*, volumes I to IX (1533 to 1636), which are in `References/British Drama
+  Catalogue` on Heejin's computer and not in the repository. Volume X (1637 to 1642) is not
+  in the folder, so the count stops at 1636. An entry is counted by its first field: TEXT
+  (a text survives), EVIDENCE (lost) or EVIDENCE/TEXT (part survives). 2,560 entries:
+  1,137 TEXT, 1,380 EVIDENCE, 5 EVIDENCE/TEXT, and 38 whose heading could not be read. The
+  count was made a second time from the PDFs in an empty folder, by the one script, and
+  both files came out with the same checksums (sha256 `2cc245c9…bf1e2c` and
+  `e27c6fc4…9db879`, which the RQ33 script checks). The text layer is poor in places, and
+  entry numbers from the count are not exact everywhere, so the page publishes counts only
+  and makes no statement about a single entry without an image of the page. An entry
+  without the field ORIGINAL PRODUCTION is counted under "none read" even if its evidence
+  names Henslowe (volumes III and IV: 66 lost entries without the field, 21 of them naming
+  Henslowe).
+- Rules changed after they were committed. Each change is said on the page.
+  RQ30, the interval of tests 3 and 4(b). The rule says "an interval from resampling
+  plays" and does not say how. The first run resampled plays with repeats and cut the
+  larger group down inside each resample. With this measure that is wrong: a part that is
+  drawn twice raises the measure. The fault showed in the output (for rank the interval of
+  the figure for core parts, 0.209 to 0.275, did not contain the figure itself, 0.199). The
+  intervals now come from 1,000 half-samples of the plays, drawn without repeats. With the
+  first method the interval of the difference excluded zero for both labels; with the
+  second it reaches zero for gender. The first method is kept in the script.
+  RQ30, the rating. The rule had no line for the case that arose (test 1 holds and neither
+  of the two other conditions is met). The lower rating was given. That decision had been
+  made before the tests were run but was not in the committed header, and the page says so.
+  RQ31, the word list, changed before any test was run. The rule as fixed would have left
+  out ten common words that the text prints with a capital (I, I'll, lord, like, oh, king,
+  god, master, lady, gods) and no name. The list used is the 200 most frequent forms with
+  none left out. Tests 2, 4 and 5 were also run with the list as first fixed, and the page
+  gives those results and the rating they lead to.
+  RQ32, the control (test 4), amended before any control vector existed and before tests 2
+  and 3 were run (commits `57c62e8d2` and `f8c3a1976`). Every part is embedded and no
+  sample is drawn. The text with the names left in is built with stage 02's own repairs and
+  its removal of stage directions, so that the two versions differ only where a name was
+  masked; the script checks this word by word (131,691 places: 131,682 hold a placeholder,
+  8 differ only in a capital letter, and 1 is a masked place that the comparison could not
+  pair). The measures were restated for the new design.
+- Additions made after results were seen are listed in each header (RQ30 a to i; RQ31 a to
+  f; RQ32 a to m; RQ33 six additions) and are marked on the pages as not fixed in advance.
+- Checks by hand. RQ33: 50 catalogue entries drawn at random (seed 2026) were read against
+  the text of the page, and 19 of them against an image of the page. Lost or surviving: 50
+  of 50 agree. Year: 50 of 50 agree. Kind of first production: 25 right; 6 not read
+  although the page names a production; 6 put under "other" although the page names a
+  college, a town or a company of players; 13 read as none, with none in the text of the
+  page and no image looked at. The page reports the kind of production with that caution.
+  RQ32: 200 of the occurrences left under rule 1b were drawn at random (seed 327) and each
+  was read with the words around it: 104 names, 57 ordinary words, 18 titles, 9 errors of
+  the modern-spelling text, 9 broken words, 2 stage directions, 1 sacred word. The reading
+  is in the script (`SAMPLE_READ`) and in `rq32_sample_read.csv`, and the script checks
+  that the sample drawn is the sample that was read.
+- RQ32, results of the three tests that could be run. Stage 02 made 136,499 masks. Of the
+  capitalised occurrences of the names of a play's own speakers, 99.75% are removed
+  (81,504 before, 206 left). Other name-like words are left at 5.3 per 1,000 words (9.7 in
+  the cleaned text before the masking), and by the reading of 200 about half of those left
+  are names (about 23,500 places, 2.8 per 1,000 words). The nearest part of a part is a
+  part of its own play for 40% of the clustered parts in the unadjusted vectors, 35% in the
+  whole-part vectors, 29% in a baseline of word counts, and 15% in the site's play-adjusted
+  space. The excess over the baseline is 0.194 for Shakespeare's 38 plays and 0.092 for
+  the other 386 plays (p = 0.005); in the whole-part vectors the difference is half as
+  large (p = 0.20). Plays by Lyly, Dekker, Fletcher and Jonson have an excess of about the
+  same size, and *Hamlet* and *The Merchant of Venice* are two of Shakespeare's three plays
+  with the smallest excess, so the result does not show recognition of famous plays. Plays
+  with more names left do not have a larger excess (rank correlation −0.07, p = 0.17).
+- RQ32, a fault found by the script's own check, before publication. The first run of the
+  finished script from start to end stopped at an assertion on one pair of spellings. The
+  count of speaker names left in another spelling took, of two name words that fit a form
+  equally well, whichever Python read first from a set, and that order changes from run to
+  run. The name words are now read in alphabetical order. No total was affected, only
+  which of two names a place was counted under. The whole computation was then run twice
+  with different hash seeds and the 84 items of the result were compared: all are the
+  same.
+- RQ32, the code of test 4 was tried on made-up vectors, in a case that passes its check
+  and a case that fails it. The trial pages say that the vectors are made up and were
+  written outside the site (`RQ32_CONTROL`, `RQ32_TRIAL_OUT`). `rq32_control_embed.py
+  --check-only` was run here: it builds both texts for the 9,638 parts and both agree with
+  the checksums in `rq32_control_texts.csv`.
+- Check of the catalogue records (`check_records.py`, read-only; it writes
+  `docs/case-studies/record_check.csv` and asserts every count below). Found while RQ31 was
+  tested. `data/british_drama_matched_manual.xlsx` names the wrong item of a collected
+  volume for 17 entries: 13 in A72473 and 2 in A04633 one item too high, and 2 in A16527
+  too low. `data/deep_tcp_british_drama.xlsx` names the right item, and the speakers
+  of each text agree with it. As a result 16 texts carry the record (first performance,
+  genre, company, roles, plot) of another work of the same volume: 13 in A72473, A04633.3
+  (*The Staple of News* with the record of *The Devil Is an Ass*, 1616 for 1626), A16527.1
+  and A16527.3. They hold 117 clustered parts, 67 of them under a wrong title. 7 texts of
+  the same volumes have no record (57 clustered parts). In a trial made in memory, with the
+  right role lists 128 of the 174 parts match a line of the role list (2 now) and 73 have a
+  gender (1 now). Also recorded: 4 texts with the roles and plot of an unrelated entry
+  (A01052, A07970, A12130, A12151), 4 with a role list that is a fragment or belongs to
+  another entry (A04638, A07240, A12143, A13345), 12 pairs of clustered texts that print
+  the same speeches (20 texts, 81 parts), and 18 other clustered texts without a record
+  although the DEEP file names an entry that the match file holds for another printing (7
+  of them First Folio texts; 182 parts). The vectors do not use the catalogue. The step of
+  stage 04 that removes duplicate editions reads the titles, so a correction of the titles
+  at the source would change which texts are clustered; a correction applied when the
+  table is loaded (as in Entry 005) would not. Labels on published pages that are wrong for
+  this reason: RQ23 "Turf (The Magnetic Lady…, 1632)"; RQ7 "Townshead (News from the New
+  World, 1620)" and three parts "(The Staple of News, 1616)". **Nothing was changed.** A
+  report and a question were put to Heejin on 8 December 2026 (correct the records of the
+  23 texts by a logged list applied on loading; correct the titles only; or record only).
+  His answer is awaited (section 7, item 10). RQ31 and RQ32 say on their pages what the
+  wrong records can and cannot affect in their tests. RQ31 repeats its tests with texts
+  that print the same speeches counted as one play, and RQ32 repeats test 2 without the
+  one such pair that is in its comparison (the two texts of *Every Man in His Humour*).
+- Methods page reworded (approved). Section 7, item 9 proposed to replace "canonical
+  protagonists are often *low*-typicality blends" (label "Typicality") by "canonical
+  protagonists are found at both ends of the scale (case study RQ3)". The proposal was put
+  to Heejin on 8 December 2026 and he chose "Reword as proposed". The sentence is changed
+  in `code/07_generate_site.py`; "case study RQ3" is a link to that page. Item 9 is closed.
+- RQ26 page updated (first published in v1.6.0). (1) The fifth row of its table of
+  statements that later tests corrected, and the paragraph under the table, now say that
+  the Methods sentence was reworded on 8 December 2026. The script checks that the Methods
+  page has the new sentence and not the old one. (2) The page counts the published case
+  studies, so its counts change with this batch: 33 studies in place of 29, a row for
+  strand H, and a column for the rating "not yet testable". The page now names every rating
+  that occurs, gives the meaning of each rating in the words of the index page (the script
+  checks them against that page), and says that its counts are those of the site version
+  shown. (3) "Three results
+  of the last two strands" now reads "Three results of strands F and G", which is what was
+  meant.
+- `code/case_studies/common.py`: new shared helpers `kmeans_fits()` (k-means fits kept on
+  disk in `code/case_studies/.cache`, under a name made from a hash of the matrix and the
+  settings; the folder is in `.gitignore`) and `site_adjust()` (the play adjustment of
+  stage 04 applied to any matrix with one row for each part).
+- `code/07_generate_site.py`: four entries added to the case-study list (strand H); the
+  Methods sentence; SITE_VERSION 1.7.0.
+- All pages regenerated in one run: stage 07, the record check, the 33 case-study scripts
+  (each from start to end) and stage 06. Every script ended without error. Pages outside
+  `docs/case-studies/` change only in the version in the top bar, except the Methods page
+  (the sentence above), the landing page ("Read 33 case studies") and the Map (an element
+  id that the plotting library draws at random, as in every run). Of the 29 case-study
+  pages published before, 28 have the same text as before and differ only in the version
+  in the top bar; RQ26 differs by the changes above. The four new pages have the same text
+  as when each was first built, and all their data files came out the same byte for byte.
+  In the rebuild one value of `rq23_lead_and_cast.csv` came out as -0.1023 where the
+  published file has -0.1024 (the last place of a rounded number, as in Entry 020); the
+  published file is kept. The 2,086 links of the case-study pages were checked. The
+  changed part of the RQ26 page, the new group of the index and the Methods sentence were
+  viewed in the light and the dark theme, and the figures of the four new pages when each
+  page was built.
+- Data read that is not in the repository. `data/embeddings_wholedoc.npy`: one vector for
+  the whole of each part, from the same embedded text, model and instruction as the site's
+  vectors (9,638 rows; the control run of July 2026). It is in the project's data folder
+  on Heejin's computer. RQ30, RQ31 and RQ32 read it and stop if it is absent. The nine PDF
+  volumes of the catalogue (above).
+- Files read on Heejin's computer for this batch, read only: the nine volumes of the
+  catalogue; `Reports and Findings/RESEARCH_QUESTIONS.md`; `data/embeddings_wholedoc.npy`
+  in his copy of the repository; and the copy of the repository in `Backups` that holds the
+  run of May 2026, of which only the part ids and word counts were compared with the
+  current table (1,516 of its 12,630 part ids exist in the current table; it kept the names
+  but used the original spelling and an earlier assignment of speeches to speakers, so it
+  cannot serve as a control for RQ32). Nothing was written into his folders. Work files
+  were kept in a scratch folder of the session. Nothing is written to `data/`.
+- Sources read on the web on 8 December 2026 (none is in the References folder): Monti,
+  Tamayo, Mesirov and Golub, "Consensus Clustering", *Machine Learning* 52 (2003), 91–118;
+  Şenbabaoğlu, Michailidis and Li, "Critical Limitations of Consensus Clustering in Class
+  Discovery", *Scientific Reports* 4 (2014), article 6207 (the sentence quoted is in the
+  abstract); Burrows, "'Delta': a Measure of Stylistic Difference and a Guide to Likely
+  Authorship", *Literary and Linguistic Computing* 17.3 (2002), 267–287, with the
+  description of the measure taken from Hoover, "Testing Burrows's Delta", *LLC* 19.4
+  (2004), from p. 453; Chang, Cramer, Soni and Bamman, "Speak, Memory: An Archaeology of
+  Books Known to ChatGPT/GPT-4", *Proceedings of EMNLP 2023*, pp. 7312–7327
+  (https://aclanthology.org/2023.emnlp-main.453; the sentence quoted is in section 3.1).
+  Criticism read at the stated pages in the References folder: Bradbrook, *Themes and
+  Conventions of Elizabethan Tragedy*, p. 61; Doran, *Endeavors of Art*, pp. 219, 230;
+  Clemen, *The Development of Shakespeare's Imagery*, p. 120 (checked for RQ25); Wiggins,
+  *British Drama 1533–1642*, vol. I, pp. ix, xxi, xxiii, xxiv (printed roman page = PDF
+  page + 2).
+- Could not be done. The embedding model (`Alibaba-NLP/gte-Qwen2-1.5B-instruct`) could not
+  be run for RQ32. The host that serves the model is blocked from the environment in which
+  this work is done, and the virtual machine on Heejin's computer has 3 GB of memory. The
+  control therefore needs one run on the project's GPU server: `python
+  case_studies/rq32_control_embed.py` from `code/`. It embeds every part twice as stage 03
+  does and writes `data/rq32_control_embeddings.npz` (about 55 MB, 16-bit numbers). The run
+  of July 2026 embedded all parts in 5 m 15 s, so this run should take about eleven
+  minutes. When the file exists, `rq32_canon_leakage.py` runs test 4 and sets the rating.
+  Whether the file goes into the repository is Heejin's decision.
+- Observations, no action taken:
+  (1) Why names are left after the masking (RQ32). The step of stage 02 that looks for
+  further names (`Pipeline.ner_mask`) leaves a single word alone if the word is in the
+  corpus word list, which holds every lower-case form found five times or more. Frequent
+  names such as John, Harry and Thomas are in that list. Of the 4,293 name-like forms, 483
+  are in stage 02's own lists (33,158 occurrences in the cleaned text, 305 left after the
+  masking) and 3,709 are only in the word list (47,484 occurrences, 43,864 left).
+  (2) Speaker names in another spelling are not masked (RQ32): 8,992 places in 2,816 parts
+  of 434 of the 557 texts (Iohn and John 132, Antony and Anthony 116, Bourbon and Burbon
+  100, Antonio and Anthonio 100); 1,005 of them differ only in i and j, u and v or the
+  long s. 817 of the 22,835 name words that stage 02 collects contain the long s, which the
+  modern-spelling text does not use. The pattern for name words matches capitalised forms
+  only. "Jew" is masked as a nation while "Christian" is kept. This is what the second
+  masking round of section 7, item 3 would have to cover; it remains not implemented.
+  (3) Errors of the modern-spelling text (RQ32). The modern-spelling text that stage 02
+  reads (`speech_text` in `data/character_documents.csv.gz`) was set beside the
+  original-spelling text (`data/character_table_original.csv`) word by word, in the 4,244
+  parts where the two have the same number of words. The modern-spelling text has words
+  that are not in the plays. "Wertenberg" occurs 741 times, is left in the embedded text of
+  297 texts, and stands where the original has "wert" in 134 of 137 paired places.
+  "Actium" occurs 797 times and stands where the original has "action" in 186 of 190
+  paired places; stage 02 then masks it as a place, so that Hamlet's "Sute the Action to
+  the Word, the Word to the Action" is embedded as "Suit the that place to the Word, the
+  Word to the that place". "Beatrice" stands for "beat" in 87 of 101 paired places,
+  "Kenned" for "Kent" in 33 of 34, "Due" for "dew" in 56 of 56, "Flaviam" for "Flavia" in
+  29 of 29 and "Victoriam" for "Victoria" in 35 of 35. A further count, by
+  `code/case_studies/check_modern_spelling.py` (new, read-only, not used by any page),
+  found more cases of the same kind: "endue" where the original has "due" (184 of 189
+  paired places), "and" where it has "an" (2,847 of 37,230), "God" where it has "got" (338
+  of 1,963), "Hope's" where it has "hopes" (334 of 337) and "Fortune's" where it has
+  "fortunes" (362 of 365). These words are in the embedded text and so in the vectors. The
+  list is what was seen, not a full audit of the modern-spelling text. Nothing was changed.
+  (4) The register says that the "consensus-core decision" is "already adopted for the
+  typology". This log lists consensus clustering under "Proposed but NOT implemented"
+  (section 7, item 3). The RQ30 page reports both. `RESEARCH_QUESTIONS.md` is Heejin's file
+  and is not changed.
+  (5) The whole-part vectors keep more of the length of a part than the site's vectors
+  after the same adjustment: the first five principal components give the length with R²
+  0.49 against 0.15 (RQ30, RQ31).
+  (6) 102 of the 557 texts have no year of any kind, because they were not matched to a
+  record of the Database of Early English Playbooks. They hold 1,468 parts, 426 of them
+  clustered parts in 51 texts, which are on the Map and in the clusters and in no count
+  that uses time. 51 of the 102 have no title in the table (RQ33).
+  (7) Step 3 of the top-level `README.md` says "No chunking — every word of the speech
+  contributes". That describes the earlier whole-document run; the current run cuts a part
+  into pieces of 1,024 tokens and averages their vectors.
+- No data, value or computation of the recorded run changed.
+
+---
+
 ### 7. Open items requiring explicit approval before any action
 
 1. ~~§4e year imputation~~ — **resolved 2026-07-07: keep, with explicit note** (recorded
@@ -1025,6 +1307,8 @@ Batch 5 of "Make case studies for all of research questions".
    *2026-12-08 (Entry 019): a display fill for the 23 plays with a number in
    `authors_display` was put to Heejin, who decided to leave the metadata as it is. Not to
    be applied.*
+   *2026-12-08 (Entry 021): case study RQ32 counts what a second masking round would have
+   to cover, and case study RQ30 tests consensus cores as a method. Neither is implemented.*
 4. ~~Committing and pushing this log file~~ — **approved 2026-07-07**.
 5. ~~Cluster names for ids 2, 3, 4, 9, 10, 11, 12, 14, 16, 18, 19, 21, 22, 23~~ —
    **resolved 2026-07-10 (Entry 009): all fourteen approved by Heejin.**
@@ -1034,7 +1318,16 @@ Batch 5 of "Make case studies for all of research questions".
    deletion approved and executed** (F6; file list in the deleting commit).
 8. Stage 07 auto-pruning of stale character pages on each run — code change awaiting
    approval.
-9. Methods page, label "Typicality": the sentence "canonical protagonists are often
-   low-typicality blends" is not supported by case study RQ3 (Entry 020, observation 2).
-   Proposed rewording, not applied: "canonical protagonists are found at both ends of the
-   scale (case study RQ3)". Awaiting approval.
+9. ~~Methods page, label "Typicality": the sentence "canonical protagonists are often
+   low-typicality blends" is not supported by case study RQ3 (Entry 020, observation 2)~~ —
+   **resolved 2026-12-08 (Entry 021)**: Heejin chose "Reword as proposed". The sentence now
+   reads "canonical protagonists are found at both ends of the scale (case study RQ3)".
+10. Catalogue records of 23 texts in three collected volumes (A72473, A04633, A16527): 16
+   carry the record of another work of the same volume and 7 have no record (Entry 021;
+   `code/case_studies/check_records.py`, `docs/case-studies/record_check.csv`). Three
+   courses were put to Heejin on 2026-12-08: correct the records by a logged list applied
+   on loading, correct the titles only, or record only. Awaiting his decision. Nothing is
+   changed.
+11. Control run for case study RQ32 (`code/case_studies/rq32_control_embed.py`, on the GPU
+   server; Entry 021). Not run. Whether its result file `data/rq32_control_embeddings.npz`
+   (about 55 MB) is added to the repository is for Heejin to decide.

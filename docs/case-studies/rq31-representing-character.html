@@ -1,0 +1,340 @@
+<!doctype html><html lang='en'><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ31 · How should dramatic character be represented computationally? · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.7.0, 2026-12-08">v1.7.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ31</nav><h1>How should dramatic character be represented computationally?</h1><p class='lede'>Case study · research question RQ31 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq31_representing_character.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> Three representations of the same speeches find different
+neighbours, and where two of them differ each is right about something else. The site's vectors
+and vectors made from the whole part at once share 4.8 of a part's ten nearest parts
+after the play adjustment and 1.6 before it. The frequencies of the 200 most frequent
+word forms share 0.2 to 0.4 of ten with the site's vectors. A neighbour that
+only the site's vectors find has more often the same gender, rank and genre as the
+part. A neighbour that only the word frequencies find has more often the same author: without
+the play adjustment in 18% of cases against 9%. Adding the two measures
+raises agreement a little on gender, author and decade and not on rank or genre. On this evidence one space
+is not enough: of the two, the site's vectors are the better guide to what kind of part a part
+is, and word frequencies are the better guide to who wrote it. The register's own second facet,
+a description of each part written by a language model, does not exist yet and was not
+tested.</div>
+
+<h2>1. Question and claim</h2>
+<p>RQ31 (status EVIDENCE, "strategy adopted"): "One space, or multi-facet embeddings whose disagreements are signal?"</p>
+<p>The register records a design with three facets: (A) the speech of a part, cut into pieces
+and averaged, which it calls style; (B) a description of the part written by a language model
+from the masked speeches and the catalogue's plot and roles, which it calls function; (C)
+features of the part's place in the play. Facets B and C do not exist in the project data.
+<a href="rq08-style-vs-function.html">RQ8</a> used the catalogue's own description of each part
+in place of B. This study asks the question of three representations of the speech itself, two
+of which were already computed and one of which needs no model.</p>
+<p><b>Claim tested:</b> representations of the same parts disagree, and the disagreements are
+signal: each one is right about something that the other misses. <b>Counts for it:</b> the
+lists of nearest parts differ; on some outside facts the neighbours that only the first finds
+agree more often with the part, and on other facts the neighbours that only the second finds;
+adding the two does better than either. <b>Counts against it:</b> the lists are the same; or
+one representation is better on every fact, so that the other adds nothing.</p>
+<p><b>The three representations.</b> <i>Site's vectors</i>: the part is cut into pieces of
+1,024 tokens, the model turns each piece into a vector, and the vectors are averaged.
+<i>Whole-part vectors</i>: the model turns the whole part into one vector (the control run of
+July 2026; same model and instruction). <i>Word frequencies</i>: how often the part uses each of
+the 200 most frequent word forms of the corpus, as a share of its words, each form put on a
+common scale. Each is used as it stands (unadjusted) and after the site's play adjustment (each
+part minus the mean of the other parts of its play, the direction of length removed). The
+play-adjusted site's vectors are the site's space. Neighbours are always parts of other
+plays.</p>
+<p><b>What had been seen before the tests were fixed.</b> The note in the project's settings
+that in the first whole-part run the length of a part could be read from five principal
+components (R&sup2; 0.90). <a href="rq04-organizing-axes.html">RQ4</a>: in the site's space the
+ten nearest parts share a part's gender 67% of the time (chance 57%) and its rank 32% (chance
+21%). RQ8: speech and catalogue description hardly agree.
+<a href="rq11-what-an-edge-measures.html">RQ11</a>: nearest earlier parts share author, company
+and genre only a little above chance in the play-adjusted space. Nothing had been computed with
+the whole-part vectors or with word frequencies.</p>
+
+<h2>2. Route through the site</h2>
+<p><b>The <a href="../interactive_clusters__archetype.html">Map</a> and the
+<a href="../cluster_evidence.html">cluster pages</a>:</b> both are made from one representation,
+the site's vectors after the play adjustment. Parts that are near each other in that space tend
+to be drawn near each other on the Map and to fall in the same cluster. This study shows how far
+"near" depends on that choice: about half of a part's ten nearest parts are found again with
+whole-part vectors, and almost none with word frequencies.</p>
+<p><b>Case studies that follow the nearest earlier part</b>
+(<a href="rq06-landmark-origins.html">RQ6</a>, <a href="rq11-what-an-edge-measures.html">RQ11</a>,
+<a href="rq33-survival-and-lost-plays.html">RQ33</a>): their nearest parts are nearest in the
+site's space.</p>
+<p><b><a href="../methods.html">Methods page</a>:</b> the play adjustment and the length
+audit, which test 3 repeats for each representation.</p>
+<p><b><a href="rq04-organizing-axes.html">RQ4</a> and
+<a href="rq08-style-vs-function.html">RQ8</a>:</b> what the site's space follows (gender, rank)
+and what it does not (the catalogue's description of the part).</p>
+<p><b><a href="rq31_representations.csv">rq31_representations.csv</a>:</b> every figure of the
+five tests. The site shows one space only; the other two are not on the site.</p>
+
+<h2>3. Case selection rule</h2>
+<p>All 6,466 clustered parts. Five outside facts, none of them used to build a representation:
+gender and rank from the part's catalogue line (rules of
+<a href="rq27-female-roles.html">RQ27</a> and <a href="rq28-service-and-genre.html">RQ28</a>);
+the author, for plays with exactly one named author; the genre class of
+<a href="rq21-genre-from-cast.html">RQ21</a>; the decade of first performance.
+<i>Agreement</i> of a representation with a fact: for each part with the fact known, the share
+of its ten nearest parts (other plays, fact known) that have the same value; the mean over
+parts. Chance is the share to expect if the ten were drawn at random from the parts of other
+plays. Intervals come from 1,000 resamples of the plays. The representations, the facts,
+the five tests and the rating rule were committed before any test was run.
+22 plays with clustered characters have a number in place of the author's name in the site's metadata (plays by Ford, Marston, Nabbes, Chapman, Shirley and Middleton, and <i>Gorboduc</i>). They count for no author in this study. The metadata are left as they stand (PROVENANCE_LOG Entry 019).</p>
+<p><b>Changed before any test was run.</b> The rule for the word list left out a form "if more
+than half of its occurrences away from the start of a sentence are capitalised, which marks a
+name". A count of the word forms, made before any test, showed that the rule does not do that in
+the project's text. It would leave out ten common words that the text prints with a capital
+(I, I'll, lord, like, oh, king, god, master, lady, gods) and no name:
+by the pipeline's own masking of names, no form among the 400 most frequent is a name. (The
+modern-spelling text prints <i>Like</i> with a capital in 96% of the
+places away from the start of a sentence.) The list used is the 200 most frequent forms with
+none left out. Tests 2, 4 and 5 were also run with the list as first fixed, and the results are
+given at the end of part 4. The rating is the same with both lists.</p>
+<p><b>Added after the results were seen.</b> Six additions, each marked "not fixed in
+advance": what the length of a part alone tells about the five facts; how many neighbours test
+4 is about; the rating if an interval that only just excludes zero is not counted; the tests
+again with texts that print the same speeches counted as one play; agreement by the length of
+the part; the nearest part of six example parts in each space (part 5).</p>
+
+<h2>4. Results <span class='status s-new'>new count</span></h2>
+<h3>Test 1. Do the representations agree?</h3>
+<table><tr><th>Pair</th><th class='num'>Unadjusted: parts in common among the ten nearest</th><th class='num'>Rank correlation of the two similarities</th><th class='num'>Play-adjusted: parts in common</th><th class='num'>Rank correlation</th></tr><tr><td>Site's vectors and whole-part vectors</td><td class='num'>1.55</td><td class='num'>0.16</td><td class='num'>4.81</td><td class='num'>0.78</td></tr><tr><td>Site's vectors and word frequencies</td><td class='num'>0.43</td><td class='num'>0.19</td><td class='num'>0.19</td><td class='num'>0.18</td></tr><tr><td>Whole-part vectors and word frequencies</td><td class='num'>0.22</td><td class='num'>0.13</td><td class='num'>0.14</td><td class='num'>0.14</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 138' class='bars' role='img'><text x='324' y='20' font-size='11' text-anchor='end'>Unadjusted: site&#x27;s vectors and whole-part vectors</text><rect x='330.0' y='10' width='77.4' height='13' class='m1'><title>Unadjusted: site&#x27;s vectors and whole-part vectors: 1.55</title></rect><text x='324' y='38' font-size='11' text-anchor='end'>Unadjusted: site&#x27;s vectors and word frequencies</text><rect x='330.0' y='28' width='21.4' height='13' class='bin'><title>Unadjusted: site&#x27;s vectors and word frequencies: 0.43</title></rect><text x='324' y='56' font-size='11' text-anchor='end'>Unadjusted: whole-part vectors and word frequencies</text><rect x='330.0' y='46' width='10.8' height='13' class='bin'><title>Unadjusted: whole-part vectors and word frequencies: 0.22</title></rect><text x='324' y='74' font-size='11' text-anchor='end'>Play-adjusted: site&#x27;s vectors and whole-part vectors</text><rect x='330.0' y='64' width='240.0' height='13' class='m1'><title>Play-adjusted: site&#x27;s vectors and whole-part vectors: 4.81</title></rect><text x='324' y='92' font-size='11' text-anchor='end'>Play-adjusted: site&#x27;s vectors and word frequencies</text><rect x='330.0' y='82' width='9.3' height='13' class='bin'><title>Play-adjusted: site&#x27;s vectors and word frequencies: 0.19</title></rect><text x='324' y='110' font-size='11' text-anchor='end'>Play-adjusted: whole-part vectors and word frequencies</text><rect x='330.0' y='100' width='7.2' height='13' class='bin'><title>Play-adjusted: whole-part vectors and word frequencies: 0.14</title></rect><text x='411.4' y='20' font-size='10' class='faint halo'>1.55</text><text x='355.4' y='38' font-size='10' class='faint halo'>0.43</text><text x='344.8' y='56' font-size='10' class='faint halo'>0.22</text><text x='574.0' y='74' font-size='10' class='faint halo'>4.81</text><text x='343.3' y='92' font-size='10' class='faint halo'>0.19</text><text x='341.2' y='110' font-size='10' class='faint halo'>0.14</text></svg></div>
+<p class="muted">Parts that the two lists of ten nearest parts have in common, mean over the
+6,466 parts. Two lists drawn at random would share 0.015. The rank correlation is
+over 200,000 pairs of parts of different plays.</p>
+<p>The site's vectors and the whole-part vectors come from the same model and the same text.
+Unadjusted they share 1.6 of a part's ten nearest parts; after the play adjustment
+4.8. The word frequencies share less than one part in ten with either, in both
+settings. All six figures are several times what two lists drawn at random would share. So the
+nearest parts of a part depend on the representation: another representation of the same
+speeches gives another list.</p>
+
+<h3>Test 2. What does each one know?</h3>
+<table><tr><th>Fact</th><th class='num'>Parts with the fact known</th><th class='num'>Values</th><th class='num'>Chance</th><th class='num'>Unadjusted: site's vectors</th><th class='num'>whole-part vectors</th><th class='num'>word frequencies</th><th class='num'>Play-adjusted: site's vectors</th><th class='num'>whole-part vectors</th><th class='num'>word frequencies</th></tr><tr><td>Gender</td><td class='num'>3,156</td><td class='num'>2</td><td class='num'>57.4%</td><td class='num'><b>66.9%</b></td><td class='num'>65.1%</td><td class='num'>64.8%</td><td class='num'><b>66.3%</b></td><td class='num'>65.8%</td><td class='num'>64.5%</td></tr><tr><td>Rank</td><td class='num'>2,610</td><td class='num'>5</td><td class='num'>20.6%</td><td class='num'><b>34.8%</b></td><td class='num'>33.2%</td><td class='num'>30.2%</td><td class='num'><b>30.5%</b></td><td class='num'>30.4%</td><td class='num'>26.4%</td></tr><tr><td>Author</td><td class='num'>4,561</td><td class='num'>120</td><td class='num'>3.2%</td><td class='num'>11.7%</td><td class='num'>9.0%</td><td class='num'><b>18.8%</b></td><td class='num'>5.0%</td><td class='num'>5.0%</td><td class='num'><b>6.2%</b></td></tr><tr><td>Genre</td><td class='num'>5,911</td><td class='num'>16</td><td class='num'>22.4%</td><td class='num'><b>44.8%</b></td><td class='num'>40.7%</td><td class='num'>37.3%</td><td class='num'>28.8%</td><td class='num'><b>29.6%</b></td><td class='num'>26.8%</td></tr><tr><td>Decade</td><td class='num'>6,040</td><td class='num'>13</td><td class='num'>16.4%</td><td class='num'>25.6%</td><td class='num'>22.5%</td><td class='num'><b>27.3%</b></td><td class='num'>18.7%</td><td class='num'>18.8%</td><td class='num'><b>19.5%</b></td></tr></table>
+<p class="muted">Agreement: the share of the ten nearest parts with the same value. Bold: the
+highest of the three in that setting; it marks the highest figure, not a tested difference. The
+intervals are in the file.</p>
+<p>Every representation is above chance on every fact in both settings: the lower limit of each
+interval is above the chance level. Unadjusted, the site's vectors agree most with
+gender, rank and genre, and the word frequencies with author and decade. The play
+adjustment takes out what the parts of a play share, and author, genre and decade are the same
+for every part of a play. After it the figures for these three fall most of the way to chance:
+for author from 9&ndash;19% to
+5&ndash;6%, against a chance level of
+3%. After the adjustment the site's vectors and the whole-part vectors are
+within one point of each other on every fact.</p>
+
+<h3>Test 3. Length</h3>
+<table><tr><th>Space</th><th class='num'>R&sup2; of length from five principal components: all 9,638 parts</th><th class='num'>The 6,466 clustered parts</th></tr><tr><td>Site's vectors, unadjusted</td><td class='num'>0.78</td><td class='num'>0.46</td></tr><tr><td>Site's vectors, play-adjusted</td><td class='num'>0.35</td><td class='num'>0.15</td></tr><tr><td>Whole-part vectors, unadjusted</td><td class='num'>0.90</td><td class='num'>0.83</td></tr><tr><td>Whole-part vectors, play-adjusted</td><td class='num'>0.33</td><td class='num'>0.49</td></tr><tr><td>Word frequencies, unadjusted</td><td class='num'>0.12</td><td class='num'>0.10</td></tr><tr><td>Word frequencies, play-adjusted</td><td class='num'>0.00</td><td class='num'>0.01</td></tr></table>
+<p>The first column is the audit that the pipeline makes. For the site's vectors it gives the
+recorded figures again (0.78 before the adjustment,
+0.35 after), and for the whole-part vectors the figures that the
+project's settings record for its first run (0.90 and
+0.33). Word frequencies hold little of the length of a part. Among
+the clustered parts the whole-part vectors keep most of it after the adjustment:
+0.49, against 0.15 for the
+site's vectors.</p>
+<p><b>What length alone tells</b> (not fixed in advance). If the ten "nearest" parts are the
+ten of most nearly the same length, agreement is at chance for every fact:</p>
+<table><tr><th>Fact</th><th class='num'>Agreement by length alone</th><th class='num'>Chance</th></tr><tr><td>Gender</td><td class='num'>57.7%</td><td class='num'>57.4%</td></tr><tr><td>Rank</td><td class='num'>20.6%</td><td class='num'>20.6%</td></tr><tr><td>Author</td><td class='num'>3.4%</td><td class='num'>3.2%</td></tr><tr><td>Genre</td><td class='num'>23.6%</td><td class='num'>22.4%</td></tr><tr><td>Decade</td><td class='num'>16.6%</td><td class='num'>16.4%</td></tr></table>
+<p>So a representation does not gain agreement with these facts by holding length.</p>
+
+<h3>Test 4. Are the disagreements signal?</h3>
+<p>A neighbour "found only by" the first representation is one of a part's ten nearest in the
+first that is not among its hundred nearest in the second. Of a part's ten nearest by the
+site's vectors, 8.3 on average are not among its hundred nearest by word
+frequencies (9.1 after the play adjustment); in the other direction
+8.4 (9.1). The test is therefore about most of the neighbours
+(count not fixed in advance). The table gives the share of such neighbours that have the same
+value as the part. Site's vectors against word frequencies:</p>
+<table><tr><th>Fact</th><th class='num'>Unadjusted: found only by the site's vectors</th><th class='num'>only by the word frequencies</th><th class='num'>Difference</th><th class='num'>Interval</th><th class='num'>Play-adjusted: found only by the site's vectors</th><th class='num'>only by the word frequencies</th><th class='num'>Difference</th><th class='num'>Interval</th></tr><tr><td>Gender</td><td class='num'>65.4%</td><td class='num'>64.1%</td><td class='num'>+0.013</td><td class='num'>0.002 to 0.025</td><td class='num'>64.8%</td><td class='num'>63.4%</td><td class='num'>+0.014</td><td class='num'>0.0003 to 0.026</td></tr><tr><td>Rank</td><td class='num'>34.2%</td><td class='num'>30.3%</td><td class='num'>+0.039</td><td class='num'>0.024 to 0.055</td><td class='num'>30.8%</td><td class='num'>27.4%</td><td class='num'>+0.033</td><td class='num'>0.021 to 0.048</td></tr><tr><td>Author</td><td class='num'>9.3%</td><td class='num'>17.7%</td><td class='num'>&minus;0.083</td><td class='num'>&minus;0.107 to &minus;0.059</td><td class='num'>4.6%</td><td class='num'>5.8%</td><td class='num'>&minus;0.012</td><td class='num'>&minus;0.017 to &minus;0.008</td></tr><tr><td>Genre</td><td class='num'>43.3%</td><td class='num'>34.3%</td><td class='num'>+0.090</td><td class='num'>0.074 to 0.104</td><td class='num'>28.6%</td><td class='num'>26.5%</td><td class='num'>+0.021</td><td class='num'>0.013 to 0.029</td></tr><tr><td>Decade</td><td class='num'>23.8%</td><td class='num'>25.9%</td><td class='num'>&minus;0.020</td><td class='num'>&minus;0.033 to &minus;0.006</td><td class='num'>18.3%</td><td class='num'>19.1%</td><td class='num'>&minus;0.009</td><td class='num'>&minus;0.015 to &minus;0.003</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 226' class='intervals' role='img'><line x1='190.0' x2='190.0' y1='6' y2='188' class='grid'/><text x='190.0' y='201' font-size='10' text-anchor='middle' class='faint'>-0.15</text><line x1='254.3' x2='254.3' y1='6' y2='188' class='grid'/><text x='254.3' y='201' font-size='10' text-anchor='middle' class='faint'>-0.10</text><line x1='318.7' x2='318.7' y1='6' y2='188' class='grid'/><text x='318.7' y='201' font-size='10' text-anchor='middle' class='faint'>-0.05</text><line x1='383.0' x2='383.0' y1='6' y2='188' class='grid'/><text x='383.0' y='201' font-size='10' text-anchor='middle' class='faint'>0.00</text><line x1='447.3' x2='447.3' y1='6' y2='188' class='grid'/><text x='447.3' y='201' font-size='10' text-anchor='middle' class='faint'>0.05</text><line x1='511.7' x2='511.7' y1='6' y2='188' class='grid'/><text x='511.7' y='201' font-size='10' text-anchor='middle' class='faint'>0.10</text><line x1='576.0' x2='576.0' y1='6' y2='188' class='grid'/><text x='576.0' y='201' font-size='10' text-anchor='middle' class='faint'>0.15</text><line x1='383.0' x2='383.0' y1='4' y2='188' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='383.0' y='221' font-size='10' text-anchor='middle'>no difference</text><text x='182' y='20.8' font-size='11' text-anchor='end'>Unadjusted: gender</text><line x1='385.0' x2='415.4' y1='17.0' y2='17.0' class='ci'/><circle cx='400.2' cy='17.0' r='4' class='pt ring'><title>Unadjusted: gender: +0.013 (+0.002 to +0.025)</title></circle><text x='421.4' y='20.5' font-size='10' class='faint halo'>+0.013</text><text x='182' y='38.8' font-size='11' text-anchor='end'>Unadjusted: rank</text><line x1='414.3' x2='453.1' y1='35.0' y2='35.0' class='ci'/><circle cx='433.6' cy='35.0' r='4' class='pt ring'><title>Unadjusted: rank: +0.039 (+0.024 to +0.055)</title></circle><text x='459.1' y='38.5' font-size='10' class='faint halo'>+0.039</text><text x='182' y='56.8' font-size='11' text-anchor='end'>Unadjusted: author</text><line x1='245.4' x2='307.3' y1='53.0' y2='53.0' class='ci'/><circle cx='275.6' cy='53.0' r='4' class='pt ring'><title>Unadjusted: author: -0.083 (-0.107 to -0.059)</title></circle><text x='313.3' y='56.5' font-size='10' class='faint halo'>-0.083</text><text x='182' y='74.8' font-size='11' text-anchor='end'>Unadjusted: genre</text><line x1='478.5' x2='516.3' y1='71.0' y2='71.0' class='ci'/><circle cx='498.3' cy='71.0' r='4' class='pt ring'><title>Unadjusted: genre: +0.090 (+0.074 to +0.104)</title></circle><text x='522.3' y='74.5' font-size='10' class='faint halo'>+0.090</text><text x='182' y='92.8' font-size='11' text-anchor='end'>Unadjusted: decade</text><line x1='340.5' x2='375.5' y1='89.0' y2='89.0' class='ci'/><circle cx='357.1' cy='89.0' r='4' class='pt ring'><title>Unadjusted: decade: -0.020 (-0.033 to -0.006)</title></circle><text x='388.0' y='92.5' font-size='10' class='faint halo'>-0.020</text><text x='182' y='110.8' font-size='11' text-anchor='end'>Play-adjusted: gender</text><line x1='383.4' x2='416.3' y1='107.0' y2='107.0' class='ci'/><circle cx='400.5' cy='107.0' r='4' class='pt ring'><title>Play-adjusted: gender: +0.014 (+0.000 to +0.026)</title></circle><text x='422.3' y='110.5' font-size='10' class='faint halo'>+0.014</text><text x='182' y='128.8' font-size='11' text-anchor='end'>Play-adjusted: rank</text><line x1='409.7' x2='444.5' y1='125.0' y2='125.0' class='ci'/><circle cx='425.8' cy='125.0' r='4' class='pt ring'><title>Play-adjusted: rank: +0.033 (+0.021 to +0.048)</title></circle><text x='450.5' y='128.5' font-size='10' class='faint halo'>+0.033</text><text x='182' y='146.8' font-size='11' text-anchor='end'>Play-adjusted: author</text><line x1='360.7' x2='372.8' y1='143.0' y2='143.0' class='ci'/><circle cx='367.0' cy='143.0' r='4' class='pt ring'><title>Play-adjusted: author: -0.012 (-0.017 to -0.008)</title></circle><text x='388.0' y='146.5' font-size='10' class='faint halo'>-0.012</text><text x='182' y='164.8' font-size='11' text-anchor='end'>Play-adjusted: genre</text><line x1='400.2' x2='420.3' y1='161.0' y2='161.0' class='ci'/><circle cx='410.2' cy='161.0' r='4' class='pt ring'><title>Play-adjusted: genre: +0.021 (+0.013 to +0.029)</title></circle><text x='426.3' y='164.5' font-size='10' class='faint halo'>+0.021</text><text x='182' y='182.8' font-size='11' text-anchor='end'>Play-adjusted: decade</text><line x1='364.0' x2='379.3' y1='179.0' y2='179.0' class='ci'/><circle cx='371.5' cy='179.0' r='4' class='pt ring'><title>Play-adjusted: decade: -0.009 (-0.015 to -0.003)</title></circle><text x='388.0' y='182.5' font-size='10' class='faint halo'>-0.009</text></svg></div>
+<p class="muted">Difference between the two shares, with intervals from 1,000 resamples of
+plays. Right of the line: neighbours found only by the site's vectors agree more often. Left:
+neighbours found only by the word frequencies.</p>
+<p>In both settings the interval excludes zero for at least two facts and the differences do
+not all point one way, so by the rule fixed in advance the disagreements are signal. The
+neighbours that only the site's vectors find agree more often on
+gender, rank and genre; those that only the word frequencies find agree more often on
+author and decade. Unadjusted the differences are large for author
+(9% against 18%) and genre (43% against
+34%). After the play adjustment they are small, from
+0.9 to
+3.3 points, and one interval only just
+excludes zero (gender: lower limit 0.0003).</p>
+<p>The same table for the site's vectors against the whole-part vectors:</p>
+<table><tr><th>Fact</th><th class='num'>Unadjusted: found only by the site's vectors</th><th class='num'>only by the whole-part vectors</th><th class='num'>Difference</th><th class='num'>Interval</th><th class='num'>Play-adjusted: found only by the site's vectors</th><th class='num'>only by the whole-part vectors</th><th class='num'>Difference</th><th class='num'>Interval</th></tr><tr><td>Gender</td><td class='num'>65.1%</td><td class='num'>62.4%</td><td class='num'>+0.027</td><td class='num'>0.011 to 0.042</td><td class='num'>64.6%</td><td class='num'>67.5%</td><td class='num'>&minus;0.029</td><td class='num'>&minus;0.051 to &minus;0.005</td></tr><tr><td>Rank</td><td class='num'>34.7%</td><td class='num'>31.4%</td><td class='num'>+0.032</td><td class='num'>0.013 to 0.052</td><td class='num'>30.5%</td><td class='num'>31.2%</td><td class='num'>&minus;0.006</td><td class='num'>&minus;0.030 to 0.019</td></tr><tr><td>Author</td><td class='num'>12.2%</td><td class='num'>7.5%</td><td class='num'>+0.046</td><td class='num'>0.032 to 0.061</td><td class='num'>5.8%</td><td class='num'>6.7%</td><td class='num'>&minus;0.009</td><td class='num'>&minus;0.016 to &minus;0.001</td></tr><tr><td>Genre</td><td class='num'>46.0%</td><td class='num'>42.1%</td><td class='num'>+0.039</td><td class='num'>0.025 to 0.052</td><td class='num'>30.9%</td><td class='num'>34.9%</td><td class='num'>&minus;0.040</td><td class='num'>&minus;0.054 to &minus;0.023</td></tr><tr><td>Decade</td><td class='num'>25.8%</td><td class='num'>21.1%</td><td class='num'>+0.047</td><td class='num'>0.034 to 0.060</td><td class='num'>19.6%</td><td class='num'>18.6%</td><td class='num'>+0.010</td><td class='num'>&minus;0.001 to 0.021</td></tr></table>
+<p>Fewer neighbours are in question here (unadjusted 7.6 and 3.6
+of ten, play-adjusted 2.5 and 1.6), and the differences whose
+interval excludes zero point one way in each setting. Unadjusted, the neighbours that only the
+site's vectors find agree more often on all five facts. After the play adjustment, those that
+only the whole-part vectors find agree more often on gender, author and genre, by one to
+four points. By the rule this is not "signal" in the sense of test 4: in each setting one of the
+two is simply better where they differ, and it is not the same one in both.</p>
+
+<h3>Test 5. Does a combination know more?</h3>
+<p>The two similarities (site's vectors, word frequencies) are each put on a common scale and
+added, with equal weight and nothing tuned.</p>
+<table><tr><th>Fact</th><th class='num'>Unadjusted: site's vectors</th><th class='num'>word frequencies</th><th class='num'>the two added</th><th class='num'>Lead over the better one</th><th class='num'>Interval</th><th class='num'>Play-adjusted: site's vectors</th><th class='num'>word frequencies</th><th class='num'>the two added</th><th class='num'>Lead over the better one</th><th class='num'>Interval</th></tr><tr><td>Gender</td><td class='num'>66.9%</td><td class='num'>64.8%</td><td class='num'>67.6%</td><td class='num'>+0.007</td><td class='num'>0.0003 to 0.013</td><td class='num'>66.3%</td><td class='num'>64.5%</td><td class='num'>67.8%</td><td class='num'>+0.015</td><td class='num'>0.009 to 0.023</td></tr><tr><td>Rank</td><td class='num'>34.8%</td><td class='num'>30.2%</td><td class='num'>33.6%</td><td class='num'>&minus;0.012</td><td class='num'>&minus;0.020 to &minus;0.003</td><td class='num'>30.5%</td><td class='num'>26.4%</td><td class='num'>30.2%</td><td class='num'>&minus;0.004</td><td class='num'>&minus;0.011 to 0.003</td></tr><tr><td>Author</td><td class='num'>11.7%</td><td class='num'>18.8%</td><td class='num'>21.0%</td><td class='num'>+0.023</td><td class='num'>0.016 to 0.029</td><td class='num'>5.0%</td><td class='num'>6.2%</td><td class='num'>6.5%</td><td class='num'>+0.003</td><td class='num'>0.0003 to 0.006</td></tr><tr><td>Genre</td><td class='num'>44.8%</td><td class='num'>37.3%</td><td class='num'>42.7%</td><td class='num'>&minus;0.021</td><td class='num'>&minus;0.032 to &minus;0.011</td><td class='num'>28.8%</td><td class='num'>26.8%</td><td class='num'>28.7%</td><td class='num'>&minus;0.001</td><td class='num'>&minus;0.006 to 0.004</td></tr><tr><td>Decade</td><td class='num'>25.6%</td><td class='num'>27.3%</td><td class='num'>29.5%</td><td class='num'>+0.022</td><td class='num'>0.017 to 0.028</td><td class='num'>18.7%</td><td class='num'>19.5%</td><td class='num'>20.2%</td><td class='num'>+0.006</td><td class='num'>0.002 to 0.011</td></tr></table>
+<div class="fig"><svg viewBox='0 0 640 226' class='intervals' role='img'><line x1='190.0' x2='190.0' y1='6' y2='188' class='grid'/><text x='190.0' y='201' font-size='10' text-anchor='middle' class='faint'>-0.04</text><line x1='286.5' x2='286.5' y1='6' y2='188' class='grid'/><text x='286.5' y='201' font-size='10' text-anchor='middle' class='faint'>-0.02</text><line x1='383.0' x2='383.0' y1='6' y2='188' class='grid'/><text x='383.0' y='201' font-size='10' text-anchor='middle' class='faint'>0.00</text><line x1='479.5' x2='479.5' y1='6' y2='188' class='grid'/><text x='479.5' y='201' font-size='10' text-anchor='middle' class='faint'>0.02</text><line x1='576.0' x2='576.0' y1='6' y2='188' class='grid'/><text x='576.0' y='201' font-size='10' text-anchor='middle' class='faint'>0.04</text><line x1='383.0' x2='383.0' y1='4' y2='188' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='383.0' y='221' font-size='10' text-anchor='middle'>no lead over the better one</text><text x='182' y='20.8' font-size='11' text-anchor='end'>Unadjusted: gender</text><line x1='384.4' x2='446.5' y1='17.0' y2='17.0' class='ci'/><circle cx='415.0' cy='17.0' r='4' class='pt ring'><title>Unadjusted: gender: +0.007 (+0.000 to +0.013)</title></circle><text x='452.5' y='20.5' font-size='10' class='faint halo'>+0.007</text><text x='182' y='38.8' font-size='11' text-anchor='end'>Unadjusted: rank</text><line x1='285.3' x2='368.2' y1='35.0' y2='35.0' class='ci'/><circle cx='327.0' cy='35.0' r='4' class='pt ring'><title>Unadjusted: rank: -0.012 (-0.020 to -0.003)</title></circle><text x='388.0' y='38.5' font-size='10' class='faint halo'>-0.012</text><text x='182' y='56.8' font-size='11' text-anchor='end'>Unadjusted: author</text><line x1='461.0' x2='523.8' y1='53.0' y2='53.0' class='ci'/><circle cx='492.2' cy='53.0' r='4' class='pt ring'><title>Unadjusted: author: +0.023 (+0.016 to +0.029)</title></circle><text x='529.8' y='56.5' font-size='10' class='faint halo'>+0.023</text><text x='182' y='74.8' font-size='11' text-anchor='end'>Unadjusted: genre</text><line x1='229.9' x2='330.6' y1='71.0' y2='71.0' class='ci'/><circle cx='280.9' cy='71.0' r='4' class='pt ring'><title>Unadjusted: genre: -0.021 (-0.032 to -0.011)</title></circle><text x='336.6' y='74.5' font-size='10' class='faint halo'>-0.021</text><text x='182' y='92.8' font-size='11' text-anchor='end'>Unadjusted: decade</text><line x1='465.7' x2='517.1' y1='89.0' y2='89.0' class='ci'/><circle cx='490.0' cy='89.0' r='4' class='pt ring'><title>Unadjusted: decade: +0.022 (+0.017 to +0.028)</title></circle><text x='523.1' y='92.5' font-size='10' class='faint halo'>+0.022</text><text x='182' y='110.8' font-size='11' text-anchor='end'>Play-adjusted: gender</text><line x1='425.2' x2='492.0' y1='107.0' y2='107.0' class='ci'/><circle cx='457.6' cy='107.0' r='4' class='pt ring'><title>Play-adjusted: gender: +0.015 (+0.009 to +0.023)</title></circle><text x='498.0' y='110.5' font-size='10' class='faint halo'>+0.015</text><text x='182' y='128.8' font-size='11' text-anchor='end'>Play-adjusted: rank</text><line x1='327.9' x2='399.7' y1='125.0' y2='125.0' class='ci'/><circle cx='366.0' cy='125.0' r='4' class='pt ring'><title>Play-adjusted: rank: -0.004 (-0.011 to +0.003)</title></circle><text x='405.7' y='128.5' font-size='10' class='faint halo'>-0.004</text><text x='182' y='146.8' font-size='11' text-anchor='end'>Play-adjusted: author</text><line x1='384.6' x2='410.0' y1='143.0' y2='143.0' class='ci'/><circle cx='397.5' cy='143.0' r='4' class='pt ring'><title>Play-adjusted: author: +0.003 (+0.000 to +0.006)</title></circle><text x='416.0' y='146.5' font-size='10' class='faint halo'>+0.003</text><text x='182' y='164.8' font-size='11' text-anchor='end'>Play-adjusted: genre</text><line x1='354.6' x2='403.9' y1='161.0' y2='161.0' class='ci'/><circle cx='379.2' cy='161.0' r='4' class='pt ring'><title>Play-adjusted: genre: -0.001 (-0.006 to +0.004)</title></circle><text x='409.9' y='164.5' font-size='10' class='faint halo'>-0.001</text><text x='182' y='182.8' font-size='11' text-anchor='end'>Play-adjusted: decade</text><line x1='390.3' x2='436.9' y1='179.0' y2='179.0' class='ci'/><circle cx='413.8' cy='179.0' r='4' class='pt ring'><title>Play-adjusted: decade: +0.006 (+0.002 to +0.011)</title></circle><text x='442.9' y='182.5' font-size='10' class='faint halo'>+0.006</text></svg></div>
+<p class="muted">Lead of the two added over the better of the two alone, with intervals from
+1,000 resamples of plays.</p>
+<p>The combination helps on a fact if it is above both and the interval of its lead excludes
+zero. Unadjusted it helps on gender, author and decade; play-adjusted on
+gender, author and decade. On rank and genre it does not help: unadjusted it is below the
+site's vectors alone (the intervals exclude zero), and play-adjusted it is level with them. The
+gains are small, at most 2.3 points, and two of the six intervals only just exclude
+zero (gender unadjusted, lower limit 0.0003; author
+play-adjusted, 0.0003).</p>
+
+<h3>Additions and checks</h3>
+<p><b>Intervals on the line</b> (not fixed in advance). Three intervals above have a limit
+within 0.001 of zero (test 4: gender, play-adjusted; test 5: gender, unadjusted, and author,
+play-adjusted), and 1,000 resamples cannot tell such a limit from zero. If the three are counted as not excluding zero, test 4 still holds in
+both settings (play-adjusted: rank and genre against author and decade), the
+combination still helps on two facts in each (author and decade unadjusted;
+gender and decade play-adjusted), and the rating is the same.</p>
+<p><b>With the word list as first fixed</b> (ten capitalised forms left out). Test 4 holds in
+both settings, the combination helps on author and decade unadjusted and on
+gender, author and decade play-adjusted, and the rating is the same. One reading changes:
+in test 4 the difference on decade is no longer clear of zero in either setting. That word
+frequencies find neighbours by the same author does not depend on the list; that they find
+neighbours of the same decade more often than the site's vectors do depends on it.</p>
+<table><tr><th>Fact</th><th class='num'>Unadjusted: test 4, difference</th><th class='num'>Interval</th><th class='num'>Test 5, lead</th><th class='num'>Interval</th><th class='num'>Play-adjusted: test 4, difference</th><th class='num'>Interval</th><th class='num'>Test 5, lead</th><th class='num'>Interval</th></tr><tr><td>Gender</td><td class='num'>+0.022</td><td class='num'>0.010 to 0.033</td><td class='num'>+0.003</td><td class='num'>&minus;0.003 to 0.010</td><td class='num'>+0.018</td><td class='num'>0.005 to 0.030</td><td class='num'>+0.010</td><td class='num'>0.004 to 0.016</td></tr><tr><td>Rank</td><td class='num'>+0.055</td><td class='num'>0.040 to 0.071</td><td class='num'>&minus;0.019</td><td class='num'>&minus;0.028 to &minus;0.010</td><td class='num'>+0.040</td><td class='num'>0.028 to 0.054</td><td class='num'>&minus;0.007</td><td class='num'>&minus;0.015 to 0.0003</td></tr><tr><td>Author</td><td class='num'>&minus;0.085</td><td class='num'>&minus;0.108 to &minus;0.060</td><td class='num'>+0.023</td><td class='num'>0.018 to 0.029</td><td class='num'>&minus;0.010</td><td class='num'>&minus;0.015 to &minus;0.006</td><td class='num'>+0.004</td><td class='num'>0.001 to 0.006</td></tr><tr><td>Genre</td><td class='num'>+0.103</td><td class='num'>0.087 to 0.117</td><td class='num'>&minus;0.028</td><td class='num'>&minus;0.038 to &minus;0.018</td><td class='num'>+0.028</td><td class='num'>0.020 to 0.036</td><td class='num'>&minus;0.005</td><td class='num'>&minus;0.010 to &minus;0.0005</td></tr><tr><td>Decade</td><td class='num'>&minus;0.012</td><td class='num'>&minus;0.025 to 0.003</td><td class='num'>+0.024</td><td class='num'>0.019 to 0.030</td><td class='num'>&minus;0.004</td><td class='num'>&minus;0.010 to 0.003</td><td class='num'>+0.007</td><td class='num'>0.002 to 0.011</td></tr></table>
+<p><b>Texts that print the same speeches</b> (not fixed in advance). A check of the texts
+(<code>check_records.py</code>) found 12 pairs of clustered texts that share a
+quarter or more of their runs of four words. Some are two printings of one work, such as the two
+texts of <i>Every Man in His Humour</i>; others print the same speeches, such as the accounts
+of the royal entry of 1604. They are 20 texts with 81 of the 6,466 parts.
+In the tests above each text is a play of its own, and for 72 of
+these 81 parts the nearest part in the site's space is a part of a text with the
+same speeches. Tests 2, 4 and 5 were run again with such texts counted as one play
+(483 plays in place of 494). No share in the tables above moves by
+more than 0.1 point. Test 4 reads the same in both settings. In test 5 one of the
+intervals on the line now touches zero (gender, unadjusted: lower limit &minus;0.0001), so that
+the combination helps on author and decade unadjusted and on gender, author and decade
+play-adjusted. The rating is the same. The figures are in the file.</p>
+<p><b>By the length of the part</b> (not fixed in advance). Agreement of the site's vectors
+and of the word frequencies for the shortest, middle and longest third of the parts:</p>
+<table><tr><th>Fact</th><th>Setting</th><th class='num'>150 to 431 words: site's vectors</th><th class='num'>word frequencies</th><th class='num'>432 to 1,165 words: site's vectors</th><th class='num'>word frequencies</th><th class='num'>over 1,165 words: site's vectors</th><th class='num'>word frequencies</th></tr><tr><td>Gender</td><td>unadjusted</td><td class='num'>65.0%</td><td class='num'>62.4%</td><td class='num'>64.7%</td><td class='num'>62.8%</td><td class='num'>70.4%</td><td class='num'>68.3%</td></tr><tr><td>Gender</td><td>play-adjusted</td><td class='num'>64.5%</td><td class='num'>60.8%</td><td class='num'>66.2%</td><td class='num'>62.1%</td><td class='num'>67.5%</td><td class='num'>69.3%</td></tr><tr><td>Rank</td><td>unadjusted</td><td class='num'>31.4%</td><td class='num'>26.4%</td><td class='num'>35.7%</td><td class='num'>30.8%</td><td class='num'>36.2%</td><td class='num'>32.2%</td></tr><tr><td>Rank</td><td>play-adjusted</td><td class='num'>29.3%</td><td class='num'>22.6%</td><td class='num'>30.5%</td><td class='num'>26.7%</td><td class='num'>31.3%</td><td class='num'>28.7%</td></tr><tr><td>Author</td><td>unadjusted</td><td class='num'>10.5%</td><td class='num'>10.5%</td><td class='num'>10.9%</td><td class='num'>17.6%</td><td class='num'>13.6%</td><td class='num'>28.3%</td></tr><tr><td>Author</td><td>play-adjusted</td><td class='num'>4.5%</td><td class='num'>4.6%</td><td class='num'>4.6%</td><td class='num'>5.3%</td><td class='num'>5.9%</td><td class='num'>8.7%</td></tr><tr><td>Genre</td><td>unadjusted</td><td class='num'>37.2%</td><td class='num'>29.6%</td><td class='num'>45.5%</td><td class='num'>37.5%</td><td class='num'>51.8%</td><td class='num'>44.9%</td></tr><tr><td>Genre</td><td>play-adjusted</td><td class='num'>25.6%</td><td class='num'>23.5%</td><td class='num'>28.5%</td><td class='num'>26.4%</td><td class='num'>32.4%</td><td class='num'>30.6%</td></tr><tr><td>Decade</td><td>unadjusted</td><td class='num'>23.8%</td><td class='num'>23.1%</td><td class='num'>25.0%</td><td class='num'>26.7%</td><td class='num'>27.9%</td><td class='num'>32.0%</td></tr><tr><td>Decade</td><td>play-adjusted</td><td class='num'>17.8%</td><td class='num'>18.8%</td><td class='num'>18.4%</td><td class='num'>18.8%</td><td class='num'>19.8%</td><td class='num'>21.0%</td></tr></table>
+<p>Word frequencies gain more than the site's vectors from a longer part: unadjusted, from the
+shortest to the longest third their agreement on author rises by 17.8
+points (site's vectors 3.1) and on decade by
+8.8 (site's vectors 4.2). On author and on
+decade they are ahead of the site's vectors in the middle and the longest third and not in the
+shortest. For a part of under about 430 words, word frequencies tell no
+more about the author than the site's vectors do.</p>
+
+<h2>5. Characters</h2>
+<table><tr><th>Part</th><th>Nearest part: site's vectors</th><th>Whole-part vectors</th><th>Word frequencies</th><th class='num'>Ten nearest shared with whole-part vectors</th><th class='num'>With word frequencies</th></tr><tr><td><a href='../characters/A68727_SHYLOCK.html'>Shylock <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a></td><td><a href='../characters/A15519_GERONTUS.html'>Gerontus <span class='muted'>(The Three Ladies of London, 1581)</span></a> 0.40</td><td><a href='../characters/A15549_WILL_CRICKET.html'>Will Cricket <span class='muted'>(Wily Beguiled, 1602)</span></a> 0.34</td><td><a href='../characters/A11954_13_SIR_TOBY.html'>Sir Toby <span class='muted'>(Twelfth Night, or What You Will, 1601)</span></a> 0.37</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><a href='../characters/A07074_MALEVOLE.html'>Malevole <span class='muted'>(The Malcontent, 1604)</span></a></td><td><a href='../characters/A11954_24_SURREY.html'>Surrey <span class='muted'>(Henry the Eighth (All Is True), 1613)</span></a> 0.30</td><td><a href='../characters/A07240_CAMIOLA.html'>Camiola <span class='muted'>(The Maid of Honor, 1621)</span></a> 0.59</td><td><a href='../characters/A04633_1_KNOCKEM.html'>Knockem <span class='muted'>(Bartholomew Fair, 1614)</span></a> 0.36</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><a href='../characters/A11954_32_HAMLET.html'>Hamlet <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a></td><td><a href='../characters/A10495_3_TAILOR.html'>3 Tailor <span class='muted'>(The Rebellion, 1638)</span></a> 0.41</td><td><a href='../characters/A04942_HIERONIMO.html'>Hieronimo <span class='muted'>(The Spanish Tragedy (Hieronimo is Mad Again), 1587)</span></a> 0.68</td><td><a href='../characters/A11954_26_MENENIUS.html'>Menenius <span class='muted'>(Coriolanus, 1608)</span></a> 0.29</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td><a href='../characters/A01839_SELIMUS.html'>Selimus <span class='muted'>(The Raging Turk, or Bajazet the Second, 1618)</span></a></td><td><a href='../characters/A07004_1_TAMBURLAINE.html'>Tamburlaine <span class='muted'>(1 Tamburlaine the Great, 1587)</span></a> 0.29</td><td><a href='../characters/A06629_PANDORA.html'>Pandora <span class='muted'>(The Woman in the Moon, 1593)</span></a> 0.54</td><td><a href='../characters/A07217_TIMOCLEA.html'>Timoclea <span class='muted'>(The Turk (Muleasses the Turk), 1607)</span></a> 0.28</td><td class='num'>2</td><td class='num'>0</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td><a href='../characters/A01775_CORIMBA.html'>Corimba <span class='muted'>(The Lady&#x27;s Privilege)</span></a> 0.37</td><td><a href='../characters/A18421_CLERMONT.html'>Clermont <span class='muted'>(The Revenge of Bussy D&#x27;Ambois, 1610)</span></a> 0.62</td><td><a href='../characters/A16923_BARBARA.html'>Barbara <span class='muted'>(The Antipodes)</span></a> 0.32</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td><a href='../characters/A11966_FALSTAFF.html'>Falstaff <span class='muted'>(1 Henry the Fourth, 1597)</span></a></td><td><a href='../characters/A11954_36_GAOLER.html'>Gaoler <span class='muted'>(Cymbeline, King of Britain, 1609)</span></a> 0.30</td><td><a href='../characters/A11974_FALSTAFF.html'>Falstaff <span class='muted'>(2 Henry the Fourth, 1597)</span></a> 0.58</td><td><a href='../characters/A11974_FALSTAFF.html'>Falstaff <span class='muted'>(2 Henry the Fourth, 1597)</span></a> 0.41</td><td class='num'>2</td><td class='num'>1</td></tr></table>
+<p class="muted">Not fixed in advance. Examples, not a sample: the four landmark parts of
+<a href="rq06-landmark-origins.html">RQ6</a>, with Vindice and the Falstaff of <i>1 Henry
+IV</i>. Play-adjusted spaces; parts of other plays; the number after a name is the
+similarity.</p>
+<p>The table shows test 1 for single parts. For five of these six parts the ten nearest by word
+frequencies share no part with the ten nearest by the site's vectors; for the sixth they share
+one. In five of the six spaces the Falstaff of <i>2 Henry IV</i> is the nearest or the second
+nearest part to the Falstaff of <i>1 Henry IV</i>; in the sixth, the site's space, he is the
+17th. A sentence of the form "the nearest part to X is Y" is a sentence
+about one representation. Figures for a single part are examples; they are not stable.</p>
+
+<h2>6. Criticism</h2>
+<blockquote>In Hamlet, each character was given his own mode of speech, and from Hamlet to Antony
+and Cleopatra this discrimination of language applies to all tragedies until, in the romances,
+we find a notable modification of this technique&mdash;indeed, to a certain extent, a
+decline.<cite>Wolfgang Clemen, <i>The Development of Shakespeare's Imagery</i> (1951), p. 120</cite></blockquote>
+<p><b>What follows from it.</b> Clemen's sentence is about Shakespeare's tragedies from
+<i>Hamlet</i> on. The site rests on a wider form of the same idea: that a part can be known by
+its mode of speech. The sentence does not say what a mode of speech is made of, and the three
+representations are three answers. Word frequencies count how often a part uses the commonest
+words: small words such as <i>and</i>, <i>the</i>, <i>I</i>, <i>to</i> and <i>of</i>, and
+common words of the plays such as <i>love</i>, <i>king</i> and <i>death</i>. Authorship studies have used such counts since John Burrows's Delta measure, which compares
+texts by the frequencies of their most frequent words, each put on a common scale. The model's
+vectors are made by a language model from the text of the speeches; what they hold is not
+known in advance, and tests 2 and 4 are a way to find out. The results fit a difference between
+the two: word frequencies follow the writer more than the vectors do, and the vectors follow
+the kind of part (gender, rank, genre) more than word frequencies do.</p>
+<p><b>The register's names for the facets.</b> The register calls the site's vectors the
+"style" facet. On the five facts tested here they behave less like a measure of a writer's
+style than word frequencies do, and more like a measure of the kind of part. The register's
+"function" facet (B) is a different thing again: a description of what the part does in the
+plot. RQ8 found that speech hardly follows the catalogue's description.</p>
+<p><b>Limits that the survey of criticism states.</b> Two propositions recorded in
+<a href="rq25-claims-of-the-criticism.html">RQ25</a> apply to all three representations: what
+a character says differs from what the others say about the character (24, Goldman), and one
+vector for a part cannot hold the order of the speeches, the person addressed, what is left
+unsaid, or the actor's body (25). All three representations here are made of the part's own
+words and nothing else.</p>
+
+<h2>7. Evidence</h2>
+<p>Part 4: nine tables and three figures. Part 5: one table. Every figure with its interval:
+<a href="rq31_representations.csv">rq31_representations.csv</a>. The check of the texts:
+<a href="record_check.csv">record_check.csv</a>.</p>
+
+<h2>8. Result and other explanations</h2>
+<p><b>The answer on this evidence.</b> More than one space. A second representation that costs
+almost nothing to compute finds other neighbours than the site's space and is right about
+other things. For a question about the kind of part (gender, rank, genre), the model's vectors
+are the better instrument of the two. For a question about the writer, word frequencies are
+better, and the unadjusted space must be used, since the play adjustment removes most of what
+a play's parts share. A statement that two parts are alike holds for one representation and
+should name it.</p>
+<p><b>Printing and regularised spelling.</b> The word list includes forms such as <i>hath</i>
+and <i>has</i>, <i>does</i>, <i>o</i> and <i>oh</i>, <i>'tis</i> and <i>it's</i>. Their
+frequencies follow the date and may follow the printing house and the regularising of the
+spelling as well as the writer. That would raise the agreement of word frequencies with decade
+and author for a reason that has nothing to do with character. It was not tested.</p>
+<p><b>Wrong catalogue records.</b> The check of the texts made for this study
+(<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 021) also found
+24 texts whose catalogue record is wrong in some part: 16
+carry the first performance, genre and role list of another text in the same volume (13 of them
+its title too), 4 carry the role list and
+plot of an unrelated catalogue entry, and 4
+have a role list that does not fit their speakers. Nothing was changed for this study. These texts
+hold 235 of the 6,466 parts. Their effect on the five facts is small. Almost none of
+these parts has a gender or a rank in this study (1 and 0), since
+their names are not found in a wrong role list, so they count as unknown. The author is not
+affected: the other text in the same volume is by the same author. The decade of first
+performance is wrong for 27 parts.</p>
+<p><b>Facts about the play and facts about the part.</b> Author, genre and decade are the same
+for every part of a play. Gender and rank belong to the part; they are known for
+3,156 and 2,610 of the 6,466 parts. After the play
+adjustment the comparison on author, genre and decade is between small remainders.</p>
+<p><b>The combination.</b> The two similarities were added with equal weight. Another weighting
+might do better; none was tried, so that nothing is fitted to the facts it is tested on.</p>
+<p><b>Site's vectors and whole-part vectors.</b> The pipeline moved from whole-part vectors to
+pieces because the length of a part could be read from the whole-part vectors (note in the
+project's settings). That is still so (test 3). Unadjusted, the site's vectors agree more with
+all five facts (tests 2 and 4). After the play adjustment the two agree with the facts equally
+(test 2), and where they differ the whole-part vectors agree a little more often on
+gender, author and genre (test 4). Length alone tells nothing about the five facts. So
+for the site's space, which is play-adjusted, these five facts give no reason to prefer pieces
+to whole parts; the reason for pieces remains the length audit.</p>
+<p><b>What was not tested.</b> The register's second and third facets: a description of each
+part written by a language model, and features of the part's place in the play. Neither exists
+in the project data. The result here is about three representations of the same words.</p>
+
+<h2>9. Strength of the case</h2>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: all 6,466 clustered parts; five outside facts by rules of earlier studies</td></tr><tr><td>Tests fixed before they were run</td><td>Five tests and the rating rule, yes. The word list was changed before any test was run, as part 3 says, and the tests were run with both lists. Six additions are marked</td></tr><tr><td>Result clear of chance</td><td>Intervals from 1,000 resamples of plays. Test 4: the interval excludes zero for all five facts in both settings, for one of the ten only just. The rating does not depend on the intervals that only just exclude zero</td></tr><tr><td>Stable across clustering runs</td><td>No test uses the clusters</td></tr><tr><td>The same in both spaces</td><td>Test 4 holds unadjusted and play-adjusted. The differences are large unadjusted and small play-adjusted</td></tr><tr><td>Engages named criticism</td><td>Clemen, quoted with page; two propositions of the survey as stated limits; Burrows for the word frequencies</td></tr><tr><td>Sources checked</td><td>Clemen on the page, for RQ25. Burrows's article by its details and by a later description of its measure, not read itself. The register read again</td></tr></table><p><b>Verdict:</b> <span class='verdict v-strong'>strong</span> By the rule fixed in advance: test 4 holds in both settings, and the combination helps on at least two facts in both. The same with the word list as first fixed, with texts that print the same speeches counted as one play, and if intervals that only just exclude zero are not counted. Two cautions on what the rating covers. The gains from adding the two measures are small (2.3 points at most). And the study compares three representations of the same words; the register's own second and third facets were not tested.</p>
+
+<h2>10. Reproduction and sources</h2>
+<ul>
+<li>Script: <code>code/case_studies/rq31_representing_character.py</code> (with
+<code>common.py</code>; the rank rule of <code>rq28_service_and_genre.py</code>; the landmark
+parts of <code>rq06_landmark_origins.py</code>; the check of the texts in
+<code>check_records.py</code>, which is run first). About two minutes.</li>
+<li>Whole-part vectors: <code>data/embeddings_wholedoc.npy</code>, in the project's data folder
+and not in the repository. Word frequencies: computed by the script from the modern-spelling
+text in <code>data/character_documents.csv.gz</code>.</li>
+<li>The 200 word forms, most frequent first: and the i to of a you my in that not me for your be is with it but this his have he as will so all what him her thou shall no by thy then do are if now we sir or would they our at thee on good from their she come more which how love was may am well yet when here see let must them man one can there make i&#x27;ll should such know had lord like were us oh self hath why some these out upon did go never too say take where who does any up give think much men tell nor time great life heart most mine king thus god own made death ever though speak tis both nay art could pray o unto still before first into father it&#x27;s again sweet hear master cannot been fair hand day those leave true done look away lady whose other name fear very has long world two blood only whom son way heaven down old till might honour live nothing die best poor eyes thing while better night many hast little find wife since every soul hope keep faith without being place stand call friend.</li>
+<li>Criticism: Wolfgang Clemen, <i>The Development of Shakespeare's Imagery</i> (1951), p. 120
+(checked for RQ25). The project's survey of character criticism, propositions 24 and 25.</li>
+<li>Method: John Burrows, "'Delta': a Measure of Stylistic Difference and a Guide to Likely
+Authorship", <i>Literary and Linguistic Computing</i> 17.3 (2002), 267&ndash;287. Its details
+were checked on the web on 8 December 2026; the description of the measure is taken from David
+L. Hoover, "Testing Burrows's Delta", <i>Literary and Linguistic Computing</i> 19.4 (2004),
+from p. 453. Neither is in the project's References folder. Burrows's measure takes the mean of
+the absolute differences; this study uses the cosine.</li>
+<li>Register: RESEARCH_QUESTIONS.md, RQ31, read on 8 December 2026.</li>
+</ul></div></body></html>

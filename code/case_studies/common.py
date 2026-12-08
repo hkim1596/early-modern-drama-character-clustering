@@ -485,6 +485,43 @@ def refits(t, sp, seeds=(1, 2, 3, 4, 5)):
     return _CACHE[key]
 
 
+CACHE_DIR = Path(__file__).resolve().parent / ".cache"
+
+
+def kmeans_fits(X, k=25, seeds=(1, 2, 3, 4, 5), n_init=10):
+    """Cluster labels of k-means refits of the rows of X, one row of labels per seed (the
+    settings of refits() when k = 25). A fit takes several seconds and some studies need
+    hundreds, so each fit is kept on disk in code/case_studies/.cache (not part of the
+    repository), under a name made from a hash of X and the settings. Delete that folder to
+    compute every fit again."""
+    import hashlib
+    from sklearn.cluster import KMeans
+    X = np.ascontiguousarray(X, dtype=np.float32)
+    h = hashlib.sha1(X.tobytes()).hexdigest()[:16]
+    CACHE_DIR.mkdir(exist_ok=True)
+    out = []
+    for s in seeds:
+        f = CACHE_DIR / f"km_{h}_{X.shape[0]}x{X.shape[1]}_k{k}_n{n_init}_s{s}.npy"
+        if f.exists():
+            lab = np.load(f)
+        else:
+            lab = KMeans(n_clusters=k, n_init=n_init, random_state=s).fit_predict(X).astype(np.int16)
+            np.save(f, lab)
+        out.append(lab)
+    return np.vstack(out)
+
+
+def site_adjust(M):
+    """Any matrix with one row for each row of the table, adjusted as stage 04 adjusts the
+    site's vectors: rows put to unit length, each row minus the mean of the other parts of
+    its play, the length direction removed (LENGTH_DEFLATE_ROUNDS times), unit length again.
+    site_adjust(the site's embeddings) is the play-adjusted space."""
+    load()
+    plays, logw = _CACHE["plays"], _CACHE["logw"]
+    return c4.l2(c4.deflate_length(c4.loo_play_centering(c4.l2(np.asarray(M, dtype=np.float32)), plays),
+                                   logw, config.LENGTH_DEFLATE_ROUNDS))
+
+
 # ----------------------------------------------------------------------
 # HTML helpers
 # ----------------------------------------------------------------------
