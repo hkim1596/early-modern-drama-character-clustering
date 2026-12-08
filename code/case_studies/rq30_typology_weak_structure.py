@@ -118,6 +118,13 @@ Added after the results were seen (marked on the page; not fixed in advance)
   g. A comparison with the stability table of RQ1.
   h. The mean agreement over the pairs of the first ten refits, for the
      spaces that have 50.
+  i. Length in the second representation: how well the first five principal
+     components of each adjusted space give the length of a part (R-squared,
+     the measure of code/04_cluster.py), and test 6 again for the pairs of
+     one core whose two parts are of similar length and for the pairs whose
+     parts differ more (cut at the median difference in the logarithm of the
+     number of words). Added on 2026-12-08, after RQ31 had shown that the
+     whole-document vectors keep more of the length of a part.
 
 Rating when the rule is silent
   The rule has no line for "test 1 holds and neither of the other two
@@ -410,6 +417,20 @@ def compute():
             cw = cores(Ck, len(seeds))
             r["whole"] = dict(agreement5=mean_ari(Lk[:5]), both=float(((cw > 0) & inside).sum() / inside.sum()),
                               **core_stats(cw))
+            # addition i: length in the two adjusted spaces, and test 6 by the difference in length of a pair
+            logw = np.log(T.n_words.values.astype(float))
+            dl = np.abs(logw[:, None] - logw[None, :])
+            cut = float(np.median(dl[same_core]))
+            near, far = same_core & (dl <= cut), same_core & (dl > cut)
+            lw_core = logw[cw > 0]
+            r["length"] = dict(cut=cut, ratio=float(np.exp(cut)), n_near=int(near.sum()), n_far=int(far.sum()),
+                               near=pair_share(Ck, len(seeds), near, 0.5), far=pair_share(Ck, len(seeds), far, 0.5),
+                               near_site=pair_share(Cn, R, near, 0.5), far_site=pair_share(Cn, R, far, 0.5),
+                               r2_site=float(C.c4.length_r2(X, logw)), r2_whole=float(C.c4.length_r2(Xw, logw)),
+                               # how far the cores of each space sort the parts by length: share of the variance of
+                               # log words that lies between cores (core parts only)
+                               eta_site=float(C.eta2(logw[inside], core[inside])), eta_whole=float(C.eta2(lw_core, cw[cw > 0])))
+            del dl, near, far
         del Ck
     r["t56"] = out
 
@@ -635,6 +656,14 @@ def main():
                            fmt="{:.0f}%", marks={0, 2, 4}, left=330, ref=50, ref_label="half")
     wh = r["whole"]
     assert wh["cores"] == 25 and wh["in_core"] > real.in_core and wh["agreement5"] > a_real
+    # addition i: length in the second representation
+    ln = r["length"]
+    assert ln["n_near"] + ln["n_far"] == pr["core"] and abs(ln["n_near"] - ln["n_far"]) <= 2
+    assert 0.14 < ln["r2_site"] < 0.16 and 0.48 < ln["r2_whole"] < 0.50
+    assert 0.20 < ln["eta_site"] < 0.22 and 0.82 < ln["eta_whole"] < 0.85
+    assert 0.61 < ln["near"] < 0.64 and 0.30 < ln["far"] < 0.33 and ln["near"] > 0.5 > ln["far"]
+    assert 0.96 < ln["near_site"] < 0.97 and 0.95 < ln["far_site"] < 0.96
+    assert 2.1 < ln["ratio"] < 2.2
 
     # ---------------- rating
     others_met = int(t3 == "holds") + int(t6)
@@ -754,11 +783,11 @@ With the first method the interval of the difference excluded zero for both labe
 {f3['gender']['rep_diff'][0]:.3f} to {f3['gender']['rep_diff'][1]:.3f}, rank
 {f3['rank']['rep_diff'][0]:.3f} to {f3['rank']['rep_diff'][1]:.3f}). With the second it reaches
 zero for gender.</p>
-<p><b>Added after the results were seen.</b> Eight additions, each marked "not fixed in advance"
+<p><b>Added after the results were seen.</b> Nine additions, each marked "not fixed in advance"
 where it stands: other lines for a tie; random picks as a second check on test 3; the difference
 between core parts and the most typical members; what a core is made of; the 50% line in test
 5; the cores of the whole-document space; the comparison with RQ1; the agreement over ten
-refits.</p>
+refits; length in the second representation.</p>
 
 <h2>4. Results {tag('new')}</h2>
 <h3>Test 1. Spaces without types</h3>
@@ -883,6 +912,22 @@ their pairs stay together, and the rating rule asks for more than half. (Not fix
 has its own cores, {wh['cores']} of them with {pct(wh['in_core'])} of the parts, and its refits
 agree with one another at {wh['agreement5']:.2f}. {pct(wh['both'])} of the core parts of the
 site's space are core parts there.)</p>
+<p><b>Length in the second representation.</b> (Not fixed in advance; added on 8 December 2026,
+after <a href="rq31-representing-character.html">RQ31</a>.) The whole-document vectors keep
+more of the length of a part than the site's vectors do. After the same adjustments, the
+length of a part can be read from the first five principal components with an R&sup2; of
+{ln['r2_whole']:.2f}, against {ln['r2_site']:.2f} in the site's space. The cores of the whole-document space are in
+large part classes of length: {pct(ln['eta_whole'])} of the variance in length among its core
+parts lies between its cores, against {pct(ln['eta_site'])} for the cores of the site's space
+(length as the logarithm of the number of words). Test 6 follows this. Take the pairs of parts
+in one core of the site's space and divide them at their median difference in length, where
+the longer part has {ln['ratio']:.1f} times the words of the shorter. Of the pairs that differ
+less, {pct(ln['near'])} are together in at least half of the whole-document refits. Of the
+pairs that differ more, {pct(ln['far'])}. In the site's own refits the two figures are
+{pct(ln['near_site'])} and {pct(ln['far_site'])}. So test 6, as it was fixed, mixes two
+things: whether the cores return in another representation, and how far that representation
+sorts parts by their length. The rating keeps to the rule as it was fixed. A second
+representation that does not carry length would be a fairer test. It was not made.</p>
 
 <h2>5. Characters</h2>
 {core_tab}
@@ -959,9 +1004,11 @@ starting points may not return under another way of clustering. That was not tes
 parts, and the rules that read them make mistakes
 (<a href="rq27-female-roles.html">RQ27</a>, <a href="rq28-service-and-genre.html">RQ28</a>).
 Test 3 says nothing about the parts without a catalogue line.</p>
-<p><b>The second representation is not independent.</b> The whole-document vectors come from the
-same text and the same model. A representation made in another way, such as counts of words
-(<a href="rq31-representing-character.html">RQ31</a>), would be a harder test.</p>
+<p><b>The second representation is not independent, and it carries length.</b> The
+whole-document vectors come from the same text and the same model, and they sort parts by
+their length far more than the site's vectors do (test 6). A representation made in another
+way, such as counts of words (<a href="rq31-representing-character.html">RQ31</a>), would be a
+harder test.</p>
 <p><b>As a general method.</b> One corpus cannot show that a method is general. What can be
 carried to another corpus is the procedure: many refits; made-up spaces of the same shape; a list
 of cores with the share of items left unplaced; outside labels compared at equal numbers, with
@@ -975,7 +1022,7 @@ a smaller and less secure typology than the register expected.</p>
     ("Tests fixed before they were run", "Six tests and the rating rule, yes. The interval of tests 3 and 4(b) was changed after the first run, as part 3 says. Eight additions are marked"),
     ("Result clear of chance", f"Test 1: 20 made-up spaces for agreement, 4 for cores, the real space above all of them. Test 3: intervals from {N_HALF:,} half-samples of plays; clear for rank, on the line for gender"),
     ("Stable across clustering runs", f"The cores are made from 50 runs. They stay whole at 15 clusters and are cut at 40. At a line of 80% the ties join {o80['real']['largest']:,} parts into one group"),
-    ("The same in another representation", f"In part: {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors. The unadjusted space was not tested"),
+    ("The same in another representation", f"In part: {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors. The share is {pct(ln['near'])} for pairs of similar length and {pct(ln['far'])} for pairs that differ more (not fixed in advance). The unadjusted space was not tested"),
     ("Engages named criticism", "Bradbrook and Doran, quoted with pages; two papers on the method"),
     ("Sources checked", "Bradbrook and Doran on the page, for RQ1 and RQ4. The two papers on the method on the publishers' pages; one sentence of an abstract is quoted. The register and the log read again"),
 ], (verdict, f"Test 1 holds clearly. Neither of the two further conditions is met, both narrowly: for gender the interval of the difference reaches zero ({sg(g3['lo'])} to {sg(g3['hi'])}), and {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors, where the rule asked for more than half. The rule fixed in advance gives &ldquo;promising&rdquo; when one of the two fails and has no line for both. It had been decided before the tests were run to give the lower rating in a case that the rule did not cover; that decision is not in the committed header, so only the rule itself can be checked there. With either condition met the rating would be promising."))}
