@@ -172,6 +172,7 @@ def main():
         steps[(tcp.split(".")[0], int(tcp.split(".")[1]) - int(right_id.split(".")[1]))] += 1
     # Jonson's two volumes: one item too high. Alexander's volume: one and two items too low.
     assert dict(steps) == {("A04633", 1): 2, ("A72473", 1): 13, ("A16527", -1): 1, ("A16527", -2): 1}, steps
+    shares = []                                    # (text, share of names in the list now joined, share in the list of its own entry)
     for tcp, (k, right_ids) in sorted(shifted.items()):
         here = deep_by_tcp.loc[tcp] if tcp in deep_by_tcp.index else None
         right_id = [x for x in right_ids if x.split(".")[0] == tcp.split(".")[0]][0]
@@ -188,11 +189,23 @@ def main():
         ev = f"distinctive speaker names: {len(ws)}; in the role list now joined: {own:.0%}"
         if not np.isnan(true):
             ev += f"; in the role list of entry {k_here}: {true:.0%}"
+        shares.append((tcp, own, true))
         out.append(row("record of another work", tcp, f"The match file gives entry {k} ({deep_by_tcp.item_title[right_id]}) the text id {tcp}; "
                        f"the DEEP file gives {right_id}. The text carries the first performance, genre, company, roles and plot of entry {k}.",
                        ev, k, what))
     wrong_record = [r["text"] for r in out if r["kind"] == "record of another work"]
-    assert len(wrong_record) == 16
+    assert len(wrong_record) == 16 and sum(x.startswith("A72473") for x in wrong_record) == 13
+    # in every one of the 16 texts at most 4% of the distinctive names are in the list now joined; for the 14 whose own
+    # entry is in the match file, half or more are in the list of that entry
+    assert len(shares) == 16 and max(o for _, o, _ in shares) <= 0.045
+    own_entry = [x for _, _, x in shares if not np.isnan(x)]
+    assert len(own_entry) == 14 and min(own_entry) >= 0.5, own_entry
+    # decade of first performance: the record now joined against the DEEP file's row for the text itself
+    def decade_off(tcp):
+        y = re.search(r"\d{4}", str(deep_by_tcp.date_first_performance[tcp]))
+        return y is not None and not pd.isna(P.yg[tcp]) and int(P.yg[tcp]) // 10 != int(y.group()) // 10
+    off = {tcp: int(P.clustered[tcp]) for tcp in wrong_record if decade_off(tcp) and P.clustered[tcp] > 0}
+    assert off == {"A04633.3": 22, "A72473.9": 5}, off
     left_bare = sorted({[x for x in v[1] if x.split(".")[0] == k.split(".")[0]][0] for k, v in shifted.items()} - set(shifted))
     for tcp in left_bare:
         here = deep_by_tcp.loc[tcp]
@@ -259,6 +272,9 @@ def main():
         "record of another work": 16, "two texts with the same speeches": 12, "no record: its entry is joined to another text": 7,
         "role list does not fit the speakers": 4, "catalogue number of another entry": 4, "entry joined to a text id that does not exist": 1}
     assert cl(wrong_record) == 117 and cl([x for x in wrong_record if x.startswith("A72473")]) == 67
+    assert cl(left_bare) == 57 and cl(bad_number) == 56 and cl(misfit) == 62
+    twice = sorted({x for a, b, s in pr for x in (a, b)})
+    assert len(twice) == 20 and cl(twice) == 81, (len(twice), cl(twice))
     kinds = D.kind.value_counts()
     print(kinds.to_string())
     print("texts with the record of another work:", len(wrong_record), "| with clustered parts:", int((P.clustered[wrong_record] > 0).sum()),
