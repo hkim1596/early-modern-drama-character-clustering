@@ -4,9 +4,9 @@
 
 ## Current release on 9 December 2026
 
-Site v1.10.0 includes RQ1–RQ43. Next publication covers RQ44–48, followed by RQ49–53. Both requested GPU embeddings have completed on the project server and passed the comparison with the stored run. Their case-study assessments are being reviewed.
+Site v1.11.0 includes RQ1–RQ48. Next publication covers RQ49–53. Both requested GPU embeddings have completed on the project server and passed the comparison with the stored run. Their case-study assessments are being reviewed.
 
-The current ratings are 8 strong, 17 promising, 10 weak, 2 framing and 6 not yet testable. The cases rated strong are RQ1, RQ2, RQ6, RQ21, RQ28, RQ31, RQ38, RQ39. Read the [case-study index](docs/case-studies/index.html) and [provenance log](PROVENANCE_LOG.md) for the findings and limits of each case.
+The current ratings are 8 strong, 18 promising, 14 weak, 2 framing and 6 not yet testable. The cases rated strong are RQ1, RQ2, RQ6, RQ21, RQ28, RQ31, RQ38, RQ39. Read the [case-study index](docs/case-studies/index.html) and [provenance log](PROVENANCE_LOG.md) for the findings and limits of each case.
 
 Heejin decided to retain the DEEP rows for the two Jonson works. The corpus still uses the published 2026-07-07 run. The decision about correcting the stored speech texts remains open.
 
