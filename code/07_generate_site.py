@@ -1874,6 +1874,7 @@ def render_case_index() -> str:
 <h1>Findings from the plays</h1>
 <p class="lede">Clowns in different plays often sound alike. Women and men share a vocabulary of lament.
 Follow these patterns and others back to the characters and their speeches.</p>
+<p class="lede">A presentation built on these case studies: <a href="../talks/character-types/">The Distribution and Genealogy of Character Types in Early Modern English Drama</a>.</p>
 <details class="evidence-notes"><summary>How to read the evidence labels</summary><dl>{notes}</dl></details>
 {"".join(groups)}
 </div></body></html>
@@ -1922,6 +1923,13 @@ across a century of theatre ({span}).</p>
   <h2 id="talk-feature-title">Mapping Hamlet’s theatrical genealogy</h2>
   <p>Follow Hamlet from Kyd’s Hieronimo to an unexpected voice in <i>Jack Drum’s Entertainment</i>. Compare the speeches, the rankings and the editions behind them.</p></div>
   <div class="talk-links"><a href="talks/hamlet/">Open the slides →</a><a href="talks/hamlet/?view=text">Read the talk</a></div>
+</aside>
+
+<aside class="talk-feature" aria-labelledby="talk-types-title">
+  <div><p class="talk-label">Presentation</p>
+  <h2 id="talk-types-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</h2>
+  <p>Sixty-one slides on the method, the site and the case studies, with fuller information under each slide. The Map and the other pages of this site open inside the presentation.</p></div>
+  <div class="talk-links"><a href="talks/character-types/">Open the slides →</a><a href="talks/character-types/?view=all">Read all slides on one page</a></div>
 </aside>
 
 <div class="entries">
