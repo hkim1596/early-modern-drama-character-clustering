@@ -1,11 +1,8 @@
 <!doctype html><html lang='en'><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RQ32 · How much canon leakage survives name masking? · Character Clustering</title>
-<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.12.0, 2026-12-09">v1.12.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ32</nav><h1>How much canon leakage survives name masking?</h1><p class='lede'>Case study · research question RQ32 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq32_canon_leakage.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
-<div class="finding"><b>Finding.</b> The register's question cannot be settled from the stored data. The direct
-test embeds every part twice, once with the names masked and once with the names left in. That needs one run of
-the embedding model, and the model could not be run where this study was made. The script for that run is written; it takes about eleven minutes on the project's server. Three
-things were measured without the model. (1) The masking removes 99.75% of the capitalised occurrences of
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.13.0, 2026-12-09">v1.13.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ32</nav><h1>How much canon leakage survives name masking?</h1><p class='lede'>Case study · research question RQ32 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq32_canon_leakage.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<div class="finding"><b>Finding.</b> With the names restored, the nearest part belongs to the same play for 59.4% of clustered parts, up from 39.6% with names masked. The mean change per play is +25.4 percentage points for Shakespeare against +19.6 for other plays (two-sided, decade-stratified p = 0.20). Three other measurements use the stored texts and vectors. (1) The masking removes 99.75% of the capitalised occurrences of
 the names of a play's own speakers. Other name-like words are left at 5.3 per 1,000 words
 (9.7 before the masking). About half of those left are names such as John, Harry and Pyrrhus. They are
 left because the step of stage 02 that looks for further names leaves a single word alone if the word occurs five
@@ -20,7 +17,7 @@ of Venice</i> are two of his three plays with the smallest excess. (3) Plays wit
 larger excess. The site's own space is play-adjusted, and the adjustment removes most of what the parts of a play
 share: the nearest part is of the same play for 40% of parts before it and 15%
 after it.</div>
-<div class="finding records-note"><b>Corrected catalogue records, 8 December 2026.</b> Twenty-three texts in three collected volumes (two volumes of Jonson's <i>Works</i> and Alexander's <i>Monarchic Tragedies</i>) had been joined to the wrong catalogue entry: 16 carried the record of another work of the same volume and 7 had none. Each now has its own record (<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 022), and this page was computed again. The masking and the count of names left (test 1) do not use the catalogue and are the same. Test 2 shuffles the Shakespeare label among plays of the same decade. The correction gave seven texts a decade and two another one, so every p of test 2 now comes from other shuffles; the differences that are tested do not depend on the decade and are the same. The p of the test as fixed is 0.0025 in the site's unadjusted vectors (0.005 before) and 0.17 in the whole-part vectors (0.20 before). One statement no longer holds. With other baselines of word counts the page said that p was below 0.05 in every row; in two of the five rows it is now 0.055 and 0.051 (0.047 and 0.048 before). The rating is unchanged: not yet testable.</div>
+<div class="finding records-note"><b>Corrected catalogue records, 8 December 2026.</b> Twenty-three texts in three collected volumes (two volumes of Jonson's <i>Works</i> and Alexander's <i>Monarchic Tragedies</i>) had been joined to the wrong catalogue entry: 16 carried the record of another work of the same volume and 7 had none. Each now has its own record (<a href="record_check.csv">record_check.csv</a>; PROVENANCE_LOG Entry 022), and this page was computed again. The masking and the count of names left (test 1) do not use the catalogue and are the same. Test 2 shuffles the Shakespeare label among plays of the same decade. The correction gave seven texts a decade and two another one, so every p of test 2 now comes from other shuffles; the differences that are tested do not depend on the decade and are the same. The p of the test as fixed is 0.0025 in the site's unadjusted vectors (0.005 before) and 0.17 in the whole-part vectors (0.20 before). One statement no longer holds. With other baselines of word counts the page said that p was below 0.05 in every row; in two of the five rows it is now 0.055 and 0.051 (0.047 and 0.048 before). At the time of that catalogue correction the control vectors were unavailable.</div>
 
 <h2>1. Question and claim</h2>
 <p>RQ32 (status OPEN): &ldquo;Does the embedding model still &quot;recognize&quot; Hamlet despite masking? Needs a leakage audit (probe famous characters; masked-vs-unmasked controls). Note: masking round-2 for variant name forms still pending.&rdquo;</p>
@@ -39,15 +36,10 @@ than their words explain, and more than the parts of other plays; plays with mor
 more; putting the names back moves the parts of famous plays more than other parts. <b>Counts against it:</b> no
 names left; no excess for famous plays; no link between the names left and the excess; the same effect of the
 names for famous plays and for others.</p>
-<p><b>What could not be done here.</b> The register names two tools: probes of famous characters, and a
-comparison of vectors made with and without the names. Both need the embedding model. The model could not be
-run in the environment where this study was made: that environment cannot reach the site from which the model
-is downloaded, and the project's embeddings are made on a server with a graphics card. No stored run is a usable
-control. The run of May 2026 kept the names, but it also used the original spelling and an earlier assignment of
-speeches to speakers, so three things differ at once (counted on 8 December 2026 from a backup of that run,
-which is not in the repository: 1,516 of its 12,630 part ids exist in the current table). Tests 1 to 3 use only
-the stored text and the stored vectors. Test 4 is the comparison that the register asks for; it is written out
-in part 4 and needs one run of the model.</p>
+<p><b>Scope of the control.</b> The register proposes character-recognition probes and a comparison
+of vectors with names masked and restored. Tests 1 to 3 use the existing texts and vectors. The control uses both versions of every part. Its replication check and the two measures are reported in part 4.
+The earlier May 2026 run cannot isolate masking: spelling and speaker assignments also changed, and only
+1,516 of its 12,630 part IDs occur in the current table (backup examined 8 December 2026).</p>
 <p><b>What had been seen before the tests were fixed.</b> The Methods page says that name-like words are left in
 the cluster vocabularies and that a second masking pass is an open item. The code of stage 02 had been read to
 learn how names are found. The part ids of the May 2026 run had been compared with the current table. No count
@@ -71,7 +63,7 @@ play-adjusted vectors. Test 2 measures how far the parts of one play are drawn t
 adjustment.</p>
 <p><b>Files of this study:</b> <a href="rq32_name_residue.csv">rq32_name_residue.csv</a> (the 4,293
 name-like word forms with their counts); <a href="rq32_play_signal.csv">rq32_play_signal.csv</a> (one row for
-each of the 494 texts); <a href="rq32_sample_read.csv">rq32_sample_read.csv</a> (the 200 occurrences that
+each of the 494 texts, with masked and restored control values when the replication check passes); <a href="rq32_sample_read.csv">rq32_sample_read.csv</a> (the 200 occurrences that
 were read, with the reading of each); <a href="rq32_control_texts.csv">rq32_control_texts.csv</a> (the checksums
 that tie the control run to the texts counted here).</p>
 
@@ -95,9 +87,9 @@ play signal in the vectors minus its play signal in the baseline. If the model r
 their excess would be larger. The test is the mean excess of his plays minus the mean excess of the other
 plays, against 2,000 shuffles of the Shakespeare label among plays of the same decade. <i>Test 3.</i> Over
 plays, the rank correlation between the rate of name words left (1a and 1b together) and the excess.
-<i>Test 4.</i> The control with the model. <i>Rating rule:</i> &ldquo;not yet testable&rdquo; while the control
-has not been run; the page then reports tests 1 to 3 and says plainly if test 2 shows an excess for Shakespeare
-(p below 0.05).</p>
+<i>Test 4.</i> The control with the model. <i>Rating rule:</i> &ldquo;not yet testable&rdquo; if the control
+is unavailable or fails the reproduction check; &ldquo;promising&rdquo; if that check passes.
+Recognition from wording alone remains outside this control.</p>
 <p><b>Changed before tests 2 and 3 were run and before any control vector existed.</b> Test 4 as first fixed
 embedded Shakespeare's parts and, for each, one matched part by another author. A matched part would have been
 in the sample without the other parts of its play, so its play signal could not have been measured. The control
@@ -320,30 +312,42 @@ have a larger excess: the rank correlation is &minus;0.07
 masking leaves do not explain the excess of test 2. The test does not show that names have no effect: every
 play has names left, and the test only compares plays with more and with fewer.</p>
 
-<h3>Test 4. The control that needs the model</h3>
-<p><b>Not run.</b> The control embeds every one of the 9,638 parts twice, with the model and the settings of the
-site's vectors: once from the embedded text as it is stored, and once from the same text with the names left in.
-The second text is built with stage 02's own cleaning, so the two differ only at the 131,691 places counted above.
-<i>Check:</i> the new vectors of the masked text must match the stored vectors (cosine at least 0.99 for at least
-95% of the parts); otherwise the control is void. <i>Measure 1:</i> how far a part moves when its names are put
-back (the cosine between its two vectors), for Shakespeare's parts and for other parts with as many masked places.
-<i>Measure 2:</i> the play signal of test 2 with the names masked and with the names left in. The rise from the
-first to the second is the leakage through names; the question is whether it is larger for Shakespeare's 38
-plays than for the others.</p>
-<p><b>What the control can and cannot show.</b> It measures what the masking takes away. If the names carry
-recognition, putting them back will draw the parts of a famous play together more than the parts of other plays.
-It does not measure recognition that needs no name, such as a famous line known by its wording. On that, tests 2
-and 3 are the only evidence here.</p>
-<p><b>How to run it.</b> On the machine that made the site's embeddings, from the folder <code>code/</code>:
-<code>python case_studies/rq32_control_embed.py</code> (with <code>CHAR_CLUSTERING_BASE</code> set to the project
-folder if the data are kept elsewhere, as for stage 03). The run of
-July 2026 embedded all parts once in 5 minutes 15 seconds (PROVENANCE_LOG, Entry 001), so two passes should take
-about 11 minutes after the model is loaded. Before it loads the model, the script builds both texts again and
-compares a checksum of every text with <a href="rq32_control_texts.csv">rq32_control_texts.csv</a>; if one differs
-it stops. It writes <code>rq32_control_embeddings.npz</code> (about 55 MB) to the data folder and changes no other
-file. With that file in the data folder, the script of this page runs test 4 and rebuilds the page. The vectors
-are kept as 16-bit numbers; rounding the stored vectors in that way changes the nearest part of
-3 of the 6,466 parts.</p>
+<h3>Test 4. Restoring the masked names</h3>
+
+<p>The control used <code>Alibaba-NLP/gte-Qwen2-1.5B-instruct</code> and finished on 2026-12-09 01:16:26 UTC (cuda,
+torch.bfloat16; 15,734 windows for the masked text in
+335 seconds and 15,850 for the text with names in
+338 seconds). The vectors were made from the texts counted on this page (checksum
+8e548f9aa6e77a52).</p>
+<p><b>The check.</b> The new vector of the masked text has a cosine of at least 0.99 with the stored vector for
+100.0% of the 9,638 parts (mean 1.0000, lowest 0.99999988). The rule asks for at
+least 95%. The check passes.</p>
+<p><b>Measure 1. How far a part moves when its names are put back.</b> Mean cosine between the two versions of a
+part: 0.9609 for Shakespeare's clustered parts and 0.9645 for the other clustered parts.
+Shakespeare's parts have 19.1 masked places per 1,000 words and the others 16.1, and a
+part with more masked places moves more, so the two groups are compared within fifths of that rate.</p>
+<table><tr><th>Masked places per 1,000 words</th><th class='num'>Shakespeare's parts</th><th class='num'>Mean cosine</th><th class='num'>Other parts</th><th class='num'>Mean cosine</th><th class='num'>Difference</th></tr><tr><td>Lowest fifth</td><td class='num'>78</td><td class='num'>0.9880</td><td class='num'>1,215</td><td class='num'>0.9899</td><td class='num'>&minus;0.0019</td></tr><tr><td>Second fifth</td><td class='num'>123</td><td class='num'>0.9740</td><td class='num'>1,170</td><td class='num'>0.9749</td><td class='num'>&minus;0.0009</td></tr><tr><td>Middle fifth</td><td class='num'>151</td><td class='num'>0.9636</td><td class='num'>1,142</td><td class='num'>0.9637</td><td class='num'>&minus;0.0002</td></tr><tr><td>Fourth fifth</td><td class='num'>158</td><td class='num'>0.9593</td><td class='num'>1,135</td><td class='num'>0.9522</td><td class='num'>+0.0071</td></tr><tr><td>Highest fifth</td><td class='num'>167</td><td class='num'>0.9377</td><td class='num'>1,127</td><td class='num'>0.9398</td><td class='num'>&minus;0.0021</td></tr></table>
+<p class="muted">The difference within fifths, weighted by the number of Shakespeare's parts in each:
++0.0007 (interval &minus;0.0023 to 0.0034, from 2,000 resamples of plays). Below zero means that
+Shakespeare's parts move more than other parts with as many masked places.</p>
+<p><b>Measure 2. The play signal with the names masked and with the names left in.</b></p>
+<table><tr><th>Space</th><th class='num'>Nearest part is of the same play: names masked</th><th class='num'>Names left in</th><th class='num'>Rise</th><th class='num'>Mean rise, Shakespeare's 38 plays</th><th class='num'>Other plays</th><th class='num'>Difference</th><th class='num'>p</th><th class='num'>Interval</th></tr><tr><td>Site's vectors, unadjusted</td><td class='num'>39.6%</td><td class='num'>59.4%</td><td class='num'>+0.199</td><td class='num'>+0.254</td><td class='num'>+0.196</td><td class='num'>+0.058</td><td class='num'>0.20</td><td class='num'>0.005 to 0.113</td></tr><tr><td>Site's space (play-adjusted)</td><td class='num'>15.1%</td><td class='num'>27.8%</td><td class='num'>+0.127</td><td class='num'>+0.124</td><td class='num'>+0.121</td><td class='num'>+0.003</td><td class='num'>0.39</td><td class='num'>&minus;0.038 to 0.044</td></tr></table>
+<p class="muted">The changes in this table are fractions of parts (0.01 is one percentage point). A rise quantifies
+the contribution of restored names to finding another part of the same play. Names can mark a play in
+its text even in the absence of prior exposure to that play. p from 2,000 shuffles of the Shakespeare label among plays of
+the same decade; interval from 2,000 resamples of plays. With the stored vectors the first figure is
+39.5%.</p>
+<p>With the names left in, the play signal in the site's unadjusted vectors rises
+from 39.6% to 59.4%. The rise is +0.254 for Shakespeare's plays and
++0.196 for the others (difference +0.058, p = 0.20). This
+measures what the masking takes away. It does not measure recognition that does not depend on names.</p><div class="fig"><svg viewBox='0 0 640 82' class='intervals' role='img'><line x1='130.0' x2='130.0' y1='6' y2='44' class='grid'/><text x='130.0' y='57' font-size='10' text-anchor='middle' class='faint'>-5</text><line x1='241.5' x2='241.5' y1='6' y2='44' class='grid'/><text x='241.5' y='57' font-size='10' text-anchor='middle' class='faint'>0</text><line x1='353.0' x2='353.0' y1='6' y2='44' class='grid'/><text x='353.0' y='57' font-size='10' text-anchor='middle' class='faint'>5</text><line x1='464.5' x2='464.5' y1='6' y2='44' class='grid'/><text x='464.5' y='57' font-size='10' text-anchor='middle' class='faint'>10</text><line x1='576.0' x2='576.0' y1='6' y2='44' class='grid'/><text x='576.0' y='57' font-size='10' text-anchor='middle' class='faint'>15</text><line x1='241.5' x2='241.5' y1='4' y2='44' class='m2' stroke-width='1.5' stroke-dasharray='4 3'/><text x='241.5' y='77' font-size='10' text-anchor='middle'></text><text x='122' y='20.8' font-size='11' text-anchor='end'>Unadjusted</text><line x1='252.1' x2='494.5' y1='17.0' y2='17.0' class='ci'/><circle cx='370.4' cy='17.0' r='4' class='pt ring'><title>Unadjusted: 5.8 (0.5 to 11.3)</title></circle><text x='500.5' y='20.5' font-size='10' class='faint halo'>5.8</text><text x='122' y='38.8' font-size='11' text-anchor='end'>Play-adjusted</text><line x1='155.7' x2='339.1' y1='35.0' y2='35.0' class='ci'/><circle cx='248.4' cy='35.0' r='4' class='pt ring'><title>Play-adjusted: 0.3 (-3.8 to 4.4)</title></circle><text x='345.1' y='38.5' font-size='10' class='faint halo'>0.3</text></svg></div>
+<p>Points show the additional change for Shakespeare’s plays. Lines give 95% intervals from
+resampling plays separately within each author group. The shuffle addresses a different question:
+it holds the decade composition of each group fixed. In the unadjusted space, its null mean is
++2.6 percentage points. Compare the observed difference of
++5.8 to that distribution (p = 0.20).
+The site’s play-adjusted vectors give a difference of +0.3 points
+(p = 0.39).</p>
 
 <h2>5. Characters</h2>
 <table><tr><th>Part</th><th class='num'>Words in the embedded text</th><th class='num'>Masked places</th><th>Masked most often</th><th class='num'>Name-like words left</th><th>Left most often</th></tr><tr><td><a href='../characters/A68727_SHYLOCK.html'>Shylock <span class='muted'>(The Merchant of Venice (The Jew of Venice), 1596)</span></a></td><td class='num'>2,936</td><td class='num'>36</td><td>Tuball 8, Jew 5, Venice 4, Jacob 3, Jacob&#x27;s 3, Daniel 2</td><td class='num'>41</td><td>Christian 11, Iessica 7, Anthonio 6, Ryalto 3, Abram 2, Genowa 2, Argosy 1</td></tr><tr><td><a href='../characters/A07074_MALEVOLE.html'>Malevole <span class='muted'>(The Malcontent, 1604)</span></a></td><td class='num'>5,760</td><td class='num'>92</td><td>Celso 9, Mendoza 8, Florence 5, Maquerelle 4, Maria 4, Agamemnon 2</td><td class='num'>40</td><td>Celzo 3, Christians 3, Cornuto 3, Egistus 3, Lordship 3, Altofront 2, Arthur 2</td></tr><tr><td><a href='../characters/A11954_32_HAMLET.html'>Hamlet <span class='muted'>(Hamlet, Prince of Denmark, 1601)</span></a></td><td class='num'>10,777</td><td class='num'>138</td><td>Horatio 18, Hamlet 10, England 7, Actium 6, Laertes 6, Denmark 5</td><td class='num'>36</td><td>Nunnery 5, Pyrrhus 4, Gonzago 3, Epitaph 2, Guildensterne 2, Scoene 2, Baptista 1</td></tr><tr><td><a href='../characters/A01839_SELIMUS.html'>Selimus <span class='muted'>(The Raging Turk, or Bajazet the Second, 1618)</span></a></td><td class='num'>3,205</td><td class='num'>57</td><td>Achomates 5, Hamon 5, Isaac 3, Jove 3, Mahomet 3, Corcutus 3</td><td class='num'>25</td><td>Bajazet 16, Bassa 2, Vize-roy 2, Alps 1, Heroes 1, Ocean 1, S 1</td></tr><tr><td><a href='../characters/A13843_VINDICE.html'>Vindice <span class='muted'>(The Revenger&#x27;s Tragedy, 1606)</span></a></td><td class='num'>7,320</td><td class='num'>23</td><td>Actium 2, Nobles 2, Vindice 2, Tenant to Tragedy 1, French 1, Dutch 1</td><td class='num'>12</td><td>Lordship 4, Wertenberg 2, Due 1, Epicure 1, Gloriana 1, Ladyship 1, Lordships 1</td></tr><tr><td><a href='../characters/A11966_FALSTAFF.html'>Falstaff <span class='muted'>(1 Henry the Fourth, 1597)</span></a></td><td class='num'>5,622</td><td class='num'>64</td><td>Percy 6, Jack Falstalffe 6, Poynes 5, England 3, Peto 3, Poines 3</td><td class='num'>49</td><td>Jack 5, Bardoll 4, Harry 4, Falstalffe 3, Lion 3, Harries 2, S 2</td></tr></table>
@@ -360,7 +364,7 @@ this part one of the two words is masked and the other is left 11 times. Iessica
 the text spells the names of two speakers in another way than the speech prefixes do. Selimus keeps Bajazet 16 times for the same reason, and
 Falstaff keeps Jack, Harry and Bardoll. A reader who knows the plays could tell most of these parts from the
 names that are left: Iessica and Ryalto; Altofront; Gonzago and Guildensterne; Gloriana; Bardoll and Falstalffe.
-Whether the model does is what test 4 measures.</p>
+Test 4 measures the change in the vectors when masked names are restored. Identifying the play from these surviving clues would require a separate recognition test.</p>
 
 <h2>6. Criticism</h2>
 <p>No work in the project's References folder treats this question. It is a question about the instrument, and
@@ -380,16 +384,16 @@ model.</p>
 site's model produces a vector for a passage and is asked for nothing; stage 03 of the pipeline loads it as a
 language model of the same general kind, but whether its vector for a masked speech holds anything like
 &ldquo;this is <i>Hamlet</i>&rdquo; is not shown by that study. The study tests no plays and no text of this
-period. So the article gives a reason to run the control. It is not evidence about this corpus.</p>
+period. The article motivates the control. It is not evidence about this corpus.</p>
 
 <h2>7. Evidence</h2>
-<p>Part 4: eleven tables and three figures. Part 5: one table. Every name-like form with its counts:
+<p>Part 4: thirteen tables and four figures. Part 5: one table. Every name-like form with its counts:
 <a href="rq32_name_residue.csv">rq32_name_residue.csv</a>. Every play with its play signals and rates:
 <a href="rq32_play_signal.csv">rq32_play_signal.csv</a>. The 200 occurrences read:
 <a href="rq32_sample_read.csv">rq32_sample_read.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
-<p><b>The answer on this evidence.</b> Not settled. The Methods page says that some name-like words are left;
+<p><b>The answer on this evidence.</b> The control passed its replication check. The remaining question is whether the model can identify a play or a character from masked speech, including recognition of a familiar passage by its wording. The Methods page says that some name-like words are left;
 the counts show how many. About half of 5.3 name-like words per 1,000 are names, and speaker names
 in another spelling are left in 434 texts. The parts of Shakespeare's plays are drawn together more than
 their words explain, and more so than the parts of other plays in one of the two unadjusted spaces. That fits
@@ -424,25 +428,24 @@ every vector, and a masked <i>action</i> is a loss of a word that matters in a p
 <p><b>Wrong catalogue records.</b> The check of the texts made for <a href="rq31-representing-character.html">RQ31</a>
 (<a href="record_check.csv">record_check.csv</a>) found 24 texts whose catalogue record is wrong in some
 part. 16 of them carried the record of another work and were given their own on 8 December 2026 (PROVENANCE_LOG
-Entry 022). The masking does not use the catalogue: the names of speakers come from the text's own speech prefixes.
-Test 2 uses the author and the decade of a play. None of the 24 texts is credited to Shakespeare. The
+Entry 022). The masking uses the text’s own speech prefixes. Tests 2 and 4 use the catalogue’s author and decade. None of the 24 texts is credited to Shakespeare. The
 same check found pairs of texts that print the same speeches. Only one pair is in the comparison of test 2, the
 two versions of <i>Every Man in His Humour</i>; without those two texts the difference is
 +0.102 (p = 0.008).</p>
-<p><b>What was not tested.</b> Whether the model can name a play or a part from its masked speeches (the
-register's probes); the effect of the names on the vectors (test 4); recognition without names.</p>
+<p><b>What was not tested.</b> The remaining question is whether the model can identify a play or a character from masked speech, including recognition of a familiar passage by its wording.</p>
 
 <h2>9. Strength of the case</h2>
-<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: all 9,638 parts for test 1, the 6,466 clustered parts for tests 2 and 3; Shakespeare's plays by the author field</td></tr><tr><td>Tests fixed before they were run</td><td>Tests 1 to 4 and the rating rule, yes. Test 4 was amended before tests 2 and 3 were run and before any control vector existed. Details of test 1 were settled after its first counts. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>Test 1: counts, no chance model; the reading of 200 has an interval. Test 2: p = 0.0025 in the site's unadjusted vectors, 0.17 in the whole-part vectors. Test 3: no link</td></tr><tr><td>Stable across clustering runs</td><td>No test uses the clusters</td></tr><tr><td>The same in both spaces</td><td>No. The excess for Shakespeare is clear in the site's unadjusted vectors only. In the site's own space the play signal is small for all plays</td></tr><tr><td>Engages named criticism</td><td>No criticism treats the question. One study of language models, quoted with its section, with what follows from it and what does not</td></tr><tr><td>Sources checked</td><td>The article read on the web on 8 December 2026 (publisher's page and full text). The register read again. Stage 02 and stage 03 read in the repository</td></tr></table><p><b>Verdict:</b> <span class='verdict v-weak'>not yet testable</span> By the rule fixed in advance, while the control of test 4 has not been run. What tests 1 to 3 found stands beside the rating: names are left in the embedded text, test 2 shows an excess for Shakespeare's plays in the site's unadjusted vectors (p = 0.0025) and none that is clear in the whole-part vectors, and test 3 finds no link between the names left and the excess. The control needs one run of about 11 minutes on the project's server. When it has been run and its check passes, the rating by the rule will be &ldquo;promising&rdquo;, whatever it finds, because recognition that does not depend on names stays untested.</p>
+<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: all 9,638 parts for test 1, the 6,466 clustered parts for tests 2 and 3. Test 4 specifies all parts for replication and clustered parts for the play signal. The author field identifies Shakespeare’s plays</td></tr><tr><td>Tests fixed before they were run</td><td>Tests 1 to 4 and the rating rule, yes. Test 4 was amended before tests 2 and 3 were run and before any control vector existed. Details of test 1 were settled after its first counts. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>Test 1: counts, no chance model; the reading of 200 has an interval. Test 2: p = 0.0025 in the site's unadjusted vectors, 0.17 in the whole-part vectors. Test 3: no link. The control passed its replication check.</td></tr><tr><td>Stable across clustering runs</td><td>Tests use the clustering eligibility threshold and the recorded speech vectors; they do not compare cluster assignments</td></tr><tr><td>The same in both spaces</td><td>No. The excess for Shakespeare is clear in the site's unadjusted vectors only. In the site's own space the play signal is small for all plays</td></tr><tr><td>Engages named criticism</td><td>No criticism treats the question. One study of language models, quoted with its section, with what follows from it and what does not</td></tr><tr><td>Sources checked</td><td>The article read on the web on 8 December 2026 (publisher's page and full text). The register read again. Stage 02 and stage 03 read in the repository</td></tr></table><p><b>Verdict:</b> <span class='verdict v-prom'>promising</span> By the rule fixed before the control was run: the check of the control passes, so the effect of the names is measured. Recognition that does not depend on names stays untested, and &ldquo;strong&rdquo; is not open to this study as designed.</p>
 
 <h2>10. Reproduction and sources</h2>
 <ul>
 <li>Script: <code>code/case_studies/rq32_canon_leakage.py</code> (with <code>common.py</code> and
-<code>rq32_control_embed.py</code>, whose functions build the two texts). About five minutes. It needs
+<code>rq32_control_embed.py</code>, whose functions build the two texts). The word-count baselines read
+<code>rq32_tfidf_ties.json</code>, which fixes the original Linux choices for words tied at the vocabulary cutoffs. It needs
 <code>data/embeddings_wholedoc.npy</code> (the whole-part vectors, in the project's data folder and not in the
 repository) and both tables of speeches.</li>
 <li>Control run: <code>code/case_studies/rq32_control_embed.py</code>, on the machine that made the site's
-embeddings. Its header says what it reads and writes. Checksum of the texts counted here:
+embeddings. Place its output in <code>data/rq32_control_embeddings.npz</code> to reproduce test 4. Checksum of the texts counted here:
 <code>8e548f9aa6e77a52</code>.</li>
 <li>The reading of the 30 forms and of the 200 occurrences is in the script (<code>READING</code>,
 <code>SAMPLE_READ</code>); the script checks that the sample drawn is the sample that was read.</li>

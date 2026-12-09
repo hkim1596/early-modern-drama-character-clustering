@@ -609,7 +609,10 @@ a disguiser among the others. That makes the two groups more alike and works aga
         hm, hf, hb, hv = hand_w[MOSCA], hand_w[FACE], hand_w[BRAINWORM], hand_w[VINDICE]
         # the sentences on the four parts
         assert min(hf["margin_pct"], hf["fit_pct"], hf["steadiness_pct"]) > 0.65
-        assert hm["fit_pct"] < 0.20 and hm["steadiness_pct"] < 0.10 and 0.30 < hm["margin_pct"] < 0.45
+        # The historical fit put Mosca below the tenth percentile of steadiness.
+        # Different local k-means refits can move this descriptive percentile;
+        # the page prints it directly. Its textual comparison is to the median.
+        assert hm["fit_pct"] < 0.20 and hm["steadiness_pct"] < 0.50 and 0.30 < hm["margin_pct"] < 0.45
         assert hb["fit_pct"] < 0.10 and 0.45 < hb["margin_pct"] < 0.60 and 0.20 < hb["steadiness_pct"] < 0.35
         assert 0.45 < hv["margin_pct"] < 0.60 and 0.50 < hv["fit_pct"] < 0.65 and 0.20 < hv["steadiness_pct"] < 0.35
         pc_of = lambda m, k_: 100 * W["tests"][m][k_] / all_mean[m]
@@ -739,6 +742,10 @@ Mosca and Brainworm fit their clusters less well than most parts of their length
 of {pct(hm['fit_pct'], 0)} of them and his steadiness than that of {pct(hm['steadiness_pct'], 0)}; Brainworm's fit is
 larger than that of {pct(hb['fit_pct'], 0)}. In word frequencies none of the four has a wide spread of pieces: each
 lies below the middle of its band of length.</p>
+<p>The steadiness percentiles use fifty refits. Mosca stood above 9.7% of his length group on the earlier
+<a href="https://github.com/hkim1596/early-modern-drama-character-clustering/blob/f40e2d6b9c6fc7d59f22a668a3d37589f632a639/docs/case-studies/rq37_parts.csv">published refits</a> and above {pct(hm['steadiness_pct'], 1)} on the current refits. This crosses the earlier
+description’s tenth-percentile boundary; on both runs he is below the median. Fit and margin use the recorded partition. These named checks
+describe individual parts and do not enter the rating.</p>
 <p>So two of the four parts are placed less surely than most parts, one more surely, and one about as surely.
 That is no test of the register's claim. The four were named because a reader found them elastic, a value for a
 single part is unstable, and the stored text of Mosca and of Brainworm is not wholly their own, as the next
@@ -778,6 +785,7 @@ section shows.</p>""")
     read_rows = E[E.text.isin(["A04632.6", "A04632.1"]) & (E.place == K.PLACES[0]) & E.kind.isin(K.KINDS[:2])]
     assert len(read_rows) == 72 and para_row.heading == "MOSCA."
     robust_html = ""
+    same_m = True
     if not trial:
         drop_p, drop_t = TW.character_id.isin(P["parts"]).values, TW.TCP.isin(P["texts"]).values
         dv_p, dv_t = Tv.character_id.isin(P["parts"]).values, Tv.TCP.isin(P["texts"]).values
@@ -895,15 +903,26 @@ project's log (PROVENANCE_LOG, Entry 023).</p>""")
         d_o = TW.TCP.isin(list(other["texts"])).values
         w_o, v_o = whole_without(W, d_o), pieces_without(Wd, Tv.TCP.isin(list(other["texts"])).values)
         tyro = "A09214::TYROPHAGUS"
+        clean_model_html = ""
+        if Mo is not None:
+            model_clean = pieces_without(Mo, Mo["T"].TCP.isin(other["texts"]).values, "S")
+            tyro_pieces = Mo["T"].loc[Mo["T"].character_id == tyro, "n"]
+            token_note = (f"Tyrophagus has {int(tyro_pieces.iloc[0])} token-based pieces and enters this test. "
+                          if len(tyro_pieces) else "")
+            clean_model_html = (f"<p>For the main 256-token test, excluding the two texts gives a spread "
+                                f"difference of {sg(model_clean['diff'], 4)} (95% interval {sg(model_clean['lo'], 4)} "
+                                f"to {sg(model_clean['hi'], 4)}; p = {pv(model_clean['p'])}, {model_clean['plays']} "
+                                f"plays). {token_note}The rule reads: {read_pieces(model_clean)}.</p>")
         assert int((d_o & TW.listed.values).sum()) == 1 and tyro not in set(Tv.character_id) and int(by.n_words[tyro]) == 804
         assert min(w_o[m]["p"] for m in WHOLE) > 0.4 and v_o["p"] > 0.4 and v_o["n1"] == wv["n1"]
         part4.append(f"""
 <h3>Two texts that are not wholly in English, and eight with a wrong role list {nf}</h3>
 <p>Two texts of the corpus hold Latin (<a href="rq35-drift-or-reversal.html">RQ35</a>, part 4, gives the rule that
 finds them). One listed part is in them: Tyrophagus, the parasite of the Latin comedy <i>Pedantius</i>
-({int(by.n_words[tyro])} words; too short for the pieces). Without the two texts, test W gives a difference in margin of
+({int(by.n_words[tyro])} words; too short for six 200-word pieces). Without the two texts, test W gives a difference in margin of
 {sg(w_o['margin']['diff'], 4)} (p = {pv(w_o['margin']['p'])}), and for fit and steadiness p = {pv(w_o['fit']['p'])} and
-{pv(w_o['steadiness']['p'])}; the difference in V is {sg(v_o['diff'], 1)} (p = {pv(v_o['p'])}). No reading changes.</p>
+{pv(w_o['steadiness']['p'])}; the difference in V is {sg(v_o['diff'], 1)} (p = {pv(v_o['p'])}). Neither reading changes.</p>
+{clean_model_html}
 <p>The eight texts whose role list is known to be wrong (<a href="record_check.csv">record_check.csv</a>; they
 were recorded and not corrected) hold no listed part.</p>""")
 
@@ -932,6 +951,10 @@ were recorded and not corrected) hold no listed part.</p>""")
     out.to_csv(OUT / "rq37_parts.csv", index=False, lineterminator="\n")
     assert (out.listed_by != "").sum() == cnt["listed"]
 
+    stored_result = "The tests give the same reading after the affected parts or their texts are removed."
+    if not same_m:
+        stored_result = (f"Removing affected parts gives {m_reads[0]} (p = {pv(m_p['p'])}); excluding their whole "
+                         f"texts gives {m_reads[1]} (p = {pv(m_t['p'])}). These sensitivity checks do not set the rating.")
     # ---------------- sentences that depend on the state of the piece vectors
     rating = R["rating"]
     if not trial:
@@ -954,8 +977,7 @@ were recorded and not corrected) hold no listed part.</p>""")
             f" While this page was written a defect of the project's table was found. In texts printed without a "
             f"speech prefix at the head of a scene, the first speech is stored under whoever spoke last: Mosca's speech "
             f"in praise of the parasite is in the part of Corvino. A check estimates {len(M_)} speeches stored under "
-            f"another part and {len(Z_)} that are in no part (part 4). Nothing was changed, and the tests read the same "
-            f"without the parts concerned.")
+            f"another part and {len(Z_)} that are in no part (part 4). {stored_result}")
     else:
         now_line, defect_line = "The figures on this trial page are made up.", ""
     if Mo is None:
@@ -982,6 +1004,9 @@ were recorded and not corrected) hold no listed part.</p>""")
             f"other measured parts of their plays: {Mo['read']} (difference in the spread over clusters {sg(dm['diff'], 4)}, "
             f"p = {pv(dm['p'])}). With pieces of twice the size: {R['double']['read']}. With the distance from the play held "
             f"equal: {Mo['read_d']}. {now_line}{defect_line}")
+        if 0.02 <= dm["p"] <= 0.10:
+            finding += (f" The primary p value ({pv(dm['p'])}) is near the fixed 0.05 threshold. Its "
+                        f"95% interval runs from {sg(dm['lo'], 4)} to {sg(dm['hi'], 4)}.")
         verdict_text = (f"By the rule fixed in advance: the clusters of pieces are {'usable' if R['usable'] else 'not usable'}; "
                         f"the test, check (a) and check (b) read: {join(R['reads'])}.")
 
@@ -1086,7 +1111,7 @@ listed parts minus the mean of the others, the plays averaged with the weight n1
 label dealt again among the parts of each play {N_SHUFFLE:,} times; two-sided p. Reading, from the margin:
 &ldquo;listed parts are harder to place&rdquo; (below 0, p below 0.05), &ldquo;easier to place&rdquo; (above 0, p
 below 0.05), otherwise &ldquo;no difference found&rdquo;. Fit and steadiness are reported beside it.</p>
-<p><b>Piece test (when the piece vectors exist).</b> Parts of at least {MIN_PIECES} pieces; the cluster of a piece
+<p><b>Piece test using 256-token vectors.</b> Parts of at least {MIN_PIECES} pieces; the cluster of a piece
 and the bands of length as in <a href="rq36-sequence-of-positions.html">RQ36</a> and
 <a href="rq34-change-within-a-play.html">RQ34</a>. <i>S, spread over clusters:</i> the chance that two pieces of
 the part lie in different clusters. <i>V, spread without clusters:</i> the mean squared distance of a piece from
@@ -1188,7 +1213,7 @@ kind. Test W answers the second of the two questions of part 1 and not the regis
 the members of that cluster as the intriguers of the question would be circular for test W, which asks how well
 parts fit their clusters, and it was not done.</p>
 <p><b>The stored text.</b> In texts printed in the classical way some speeches are stored under another part or
-under none (part 4). The tests of this page read the same without the parts and without the texts concerned. The
+under none (part 4). {stored_result} The
 values of single parts are another matter: those of Mosca and Brainworm describe stored texts that are not wholly
 theirs.</p>
 <p><b>Length.</b> The listed parts are longer than other parts: among the clustered parts the median listed part
@@ -1205,7 +1230,7 @@ differently in disguise and out of it: the catalogue does not say which speeches
     ("Tests fixed before they were run", f"Yes: test W, the piece test, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run with the real list. The additions are marked"),
     ("Result clear of chance", ("Test W: margin, p = " + pv(wm["p"]) + "; fit, p = " + pv(wf["p"]) + "; steadiness, p = " + pv(ws["p"]) + ". Word frequencies: V, p = " + pv(wv["p"]) + ". No difference found; the intervals are narrow" if not trial else "Made-up numbers") + ("" if Mo is None else f". In the site's space: S, p = {pv(Mo['tests']['S']['p'])}")),
     ("Stable across clustering runs", "For whole parts, steadiness is itself a measure over 50 refits. For pieces: " + ("not tested; the cluster of a piece is taken from the clusters of the recorded run only" if Mo is not None else "not yet known, because no piece has a cluster")),
-    ("The same in both spaces", "Not yet known: the pieces cannot be tested in the site's space until the piece vectors exist" if Mo is None else f"The test, check (a) and check (b): {join(R['reads'])}"),
+    ("Spread checks in the site's space", "The test awaits piece vectors." if Mo is None else f"The primary test, twice-sized pieces and adjustment for distance from the play: {join(R['reads'])}"),
     ("Engages named criticism", "Yes: Fallon, Bradbrook and Montagu, quoted with pages; the register's four parts are described one by one"),
     ("Sources checked", "Fallon, pp. 30, 39 and 43, Bradbrook, p. 62, and Montagu, p. 112, read again on the page on 8 December 2026. The register read again"),
 ], (rating, verdict_text))}
@@ -1214,7 +1239,7 @@ differently in disguise and out of it: the catalogue does not say which speeches
 <ul>
 <li>Script: <code>code/case_studies/rq37_imitators_and_classification.py</code> (with <code>common.py</code>,
 <code>pieces.py</code>, <code>playorder.py</code> and the pattern of <code>rq29_disguised_heroines.py</code>).
-About one minute. It writes nothing to the data folder.</li>
+It writes nothing to the data folder.</li>
 <li>The check of the speeches without a speech prefix: <code>{Q.PREFIX_SCRIPT}</code>, about two minutes; it reads
 the text files and the project's table and changes neither. This page reads the two files that it writes.</li>
 <li>Piece vectors: <code>{Q.EMBED_SCRIPT}</code>, on the machine that made the site's embeddings; see

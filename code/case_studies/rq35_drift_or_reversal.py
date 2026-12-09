@@ -573,7 +573,7 @@ table lists the measured parts of the two texts{' with their values in the site&
 <p>Without the {int(in_other.sum())} measured parts of the two texts, test 1 counts {sub['counts']['sudden']} moving parts read
 as sudden, {sub['counts']['gradual']} as gradual and {sub['counts']['undecided']} undecided; among the {sub['decided']} that are
 read, {pct(sub['t1']['share'])} are sudden (95% interval {pct(sub['t1']['lo'])} to {pct(sub['t1']['hi'])}). The reading is
-the same: {sub['t1']['read']}. The tests of the rule keep these parts, because they are clustered parts of the
+{sub['t1']['read']}, compared with {main_fam['t1']['read']} for all measured parts. The tests of the rule keep these parts, because they are clustered parts of the
 site: each of them has a place on the Map and a cluster.</p>"""
 
     # ---------------- the speeches without a speech prefix (not fixed in advance; note 4 of the header)
@@ -698,10 +698,13 @@ the texts.</p>
             f"as sudden (one step describes their course clearly better than a line), {mc['gradual']} "
             f"({pct(Mo['shares']['gradual'])}) as gradual, and {mc['undecided']} ({pct(Mo['shares']['undecided'])}) cannot be read "
             f"either way. Among the {Mo['decided']} that can be read, {pct(m1['share'])} are sudden (95% interval "
-            f"{pct(m1['lo'])} to {pct(m1['hi'])}): {m1['read']}. The characters named as reversed "
-            f"{'have a clearer step than' if m2 and m2['p'] < 0.05 else 'are not told apart from'} those named as developing "
-            f"(p = {pv(m2['p']) if m2 else 'not measured'}). {stored_line}")
-        why = ("the step share tells the two named lists apart" if valid else "the step share does not tell the two named lists apart")
+            f"{pct(m1['lo'])} to {pct(m1['hi'])}): {m1['read']}. "
+            + (f"Mean step share is {m2['mean_sudden']:.2f} for parts named as reversed and "
+               f"{m2['mean_gradual']:.2f} for those named as developing. The one-sided test of a larger "
+               f"step share in the reversed group gives p = {pv(m2['p'])}. " if m2 else
+               "Too few named parts qualify to compare their step shares. ") + stored_line)
+        why = ("the step shares support the predicted ordering of the named groups" if valid else
+               "the step shares do not support the predicted ordering of the named groups")
         why += (" and test 1 reads the same in the site's space and in both checks" if stable
                 else " and test 1 does not read the same in the site's space and in both checks")
         verdict_text = f"By the rule fixed in advance: {why} ({join(R['reads'])})."
@@ -780,10 +783,9 @@ real texts.</p>
 which the table stores it, which is not the order of the play
 (<a href="rq34-change-within-a-play.html">RQ34</a>, part 4). The course of a part cannot be read from its page.</p>
 <p><b>The <a href="../interactive_clusters__archetype.html">Map</a> and the
-<a href="../cluster_evidence.html">cluster pages</a></b> show one point for each part. Nothing on the site shows
-whether a part changes by degrees or at one point. This study adds that for the {W['n']:,} clustered parts of
-{count[MIN_PIECES]} pieces or more.</p>
-<p><b>File of this study:</b> <a href="rq35_courses.csv">rq35_courses.csv</a> (one row for each measured part: its
+<a href="../cluster_evidence.html">cluster pages</a></b> show one point for each part. Here the course of the {main_fam['n']:,} clustered parts of
+{count[MIN_PIECES]} pieces or more can be examined in the results and data file.</p>
+<p><b>File of this study:</b> <a href="rq35_courses.csv">rq35_courses.csv</a> (one row for each measured part in each representation: its
 number of pieces, whether it moves, R, its step share, the reading of its course, and where its best step
 falls).</p>
 
@@ -866,9 +868,10 @@ The order of every part: <a href="play_order.csv">play_order.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
 <p><b>The answer on this evidence.</b> {'Not settled. The register asks about the site&rsquo;s space, and that test waits for the piece vectors. With word frequencies, neither a step nor a slope prevails among the parts that can be read, and the measure does not tell the characters named as reversed from those named as developing. Two thirds of the moving parts cannot be read either way.' if Mo is None else esc(T1_SENTENCE[Mo['t1']['read']]) + ' The rating in part 9 says how far this can be relied on.'}</p>
-<p><b>Most parts cannot be read.</b> A part of twelve to twenty pieces gives the reading little to work with, and
-most measured parts are of that length. &ldquo;No prevailing shape&rdquo; therefore covers two cases that the test
-cannot separate: both shapes occur about equally often, or the test is too weak to see which prevails.</p>
+<p><b>How many parts can be read?</b> In the primary comparison, {int(main_fam['T'].n.between(12,20).sum()):,}
+of {main_fam['n']:,} measured parts have twelve to twenty pieces. Among the {main_fam['n_moving']:,} parts that
+move, {main_fam['decided']:,} have a course that can be classified as sudden or gradual. A wide interval around
+the share of sudden courses can reflect few classified parts as well as similar frequencies of the two shapes.</p>
 <p><b>A step in speech is not a reversal of character.</b> The speech of a part can change at one point because
 the part begins to address other persons, because the play turns from one kind of scene to another, or because
 prose gives way to verse. In <i>Hercules Furens</i> it changes because the language changes. The measure cannot
@@ -877,21 +880,19 @@ tell these from a change of heart.</p>
 <p><b>Short reversals are out of reach.</b> The step may not fall inside the first two or the last two pieces, and
 a piece is about 200 words. The conversions that Bradbrook describes can take a few lines near the end of a part.
 A part that repents in its last speech has no step that this measure can find.</p>
-<p><b>The named lists are short and uneven.</b> Of the ten characters named as reversed, four are too short to be
-measured, and Bradbrook's note names three more whose plays the corpus does not hold. Of the six named as
-developing, one is too short. The two lists also differ in more than the kind of change: {count[by_shak(GRADUAL)]} of
+<p><b>The named lists are short and uneven.</b> Of the ten characters named as reversed, {count[sum(c in dict(SUDDEN) for c in main_fam['short'])]} fall below the primary comparison’s minimum length. Bradbrook's note names three more whose plays the corpus does not hold. Of the six named as developing, {count[sum(c in dict(GRADUAL) for c in main_fam['short'])]} fall below the minimum. The two lists also differ in more than the kind of change: {count[by_shak(GRADUAL)]} of
 the six named as developing are in plays by Shakespeare, and {count[by_shak(SUDDEN)]} of the ten named as reversed. A
 difference between the lists would not have separated the kind of change from the dramatist.</p>
 <p><b>The length of a part.</b> R itself depends on the number of pieces: with few pieces a step fits a course of
 pure chance better than with many. The comparison of the named parts uses the step share, which the trial on
 made-up vectors showed to be free of that (the header of the script gives the figures).</p>
 <p><b>What was not tested.</b> Whether the steps found are changes of the character and not of its situation.
-Whether a part changes by a step or a slope in the site's space{' (the piece vectors do not exist yet)' if Mo is None else ''}.
+{'Whether a part changes by a step or a slope in the site&rsquo;s space also remains untested.' if Mo is None else ''}
 More than one step in a part. Parts shorter than twelve pieces, which are most parts of the corpus.</p>
 
 <h2>9. Strength of the case</h2>
 {C.strength_table([
-    ("Case list fixed by a rule", f"Yes: the {W['n']:,} clustered parts of {count[MIN_PIECES]} pieces or more; the named characters are taken from the readings, with pages"),
+    ("Case list fixed by a rule", f"Yes: the {main_fam['n']:,} clustered parts of {count[MIN_PIECES]} pieces or more in the primary comparison; the named characters are taken from the readings, with pages"),
     ("Tests fixed before they were run", f"Yes: tests 1 to 3, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),
     ("Result clear of chance", (f"With word frequencies: test 1, {pct(w1['share'])} of the decided parts are sudden, and the interval ({pct(w1['lo'])} to {pct(w1['hi'])}) includes one half; test 2, p = {pv(w2['p'])}" if not trial else "Made-up numbers") + ("" if Mo is None else f". In the site's space: test 1, {pct(m1['share'])} ({pct(m1['lo'])} to {pct(m1['hi'])}); test 2, p = {pv(m2['p']) if m2 else 'not measured'}")),
     ("Stable across clustering runs", "No test uses the clusters"),
