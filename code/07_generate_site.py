@@ -278,6 +278,19 @@ details > summary::-webkit-details-marker { display: none; }
 .talk-feature p { margin: 0; color: var(--muted); line-height: 1.45; }
 .talk-links { display: grid; gap: 5px; font-size: .9rem; }
 .talk-links a:first-child { font-weight: 700; }
+.presentation-feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 34px; align-items: center;
+  margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: var(--accent); color: #fff;
+  box-shadow: 0 10px 30px rgba(60, 45, 110, .22); }
+.presentation-feature .talk-label { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: #fff; opacity: .85; }
+.presentation-feature .pf-title { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; opacity: 1; }
+.presentation-feature p { margin: 0; color: #fff; opacity: .92; line-height: 1.5; max-width: 60ch; }
+.presentation-feature .talk-links { gap: 10px; text-align: center; }
+.presentation-feature .talk-links a { color: #fff; }
+.presentation-feature .talk-links a:first-child { background: #fff; color: #45376f; text-decoration: none; font-size: 1.05rem;
+  padding: 13px 24px; border-radius: 10px; white-space: nowrap; }
+.presentation-feature .talk-links a:first-child:hover { background: #efecf7; }
+@media (max-width: 720px) { .presentation-feature { grid-template-columns: 1fr; } }
 .entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
            gap: 14px; margin: 1.4em 0 .6em; }
 .entry { display: block; background: var(--card); border: 1px solid var(--rule);
@@ -734,7 +747,6 @@ def masthead(root: str = "", active: str = "") -> str:
             f'<a{cls("map")} href="{root}interactive_clusters__archetype.html">Map</a>'
             f'<a{cls("clusters")} href="{root}cluster_evidence.html">Clusters</a>'
             f'<a{cls("cases")} href="{root}case-studies/index.html">Case studies</a>'
-            f'<a{cls("talk")} href="{root}talks/hamlet/">Talk</a>'
             f'<a{cls("methods")} href="{root}methods.html">Methods</a>'
             f'<a href="{REPO_URL}">GitHub</a>'
             f'</nav></div></header>')
@@ -1874,7 +1886,12 @@ def render_case_index() -> str:
 <h1>Findings from the plays</h1>
 <p class="lede">Clowns in different plays often sound alike. Women and men share a vocabulary of lament.
 Follow these patterns and others back to the characters and their speeches.</p>
-<p class="lede">A presentation built on these case studies: <a href="../talks/character-types/">The Distribution and Genealogy of Character Types in Early Modern English Drama</a>.</p>
+<aside class="presentation-feature" aria-labelledby="presentation-feature-title">
+  <div><p class="talk-label">Presentation of these case studies</p>
+  <p class="pf-title" id="presentation-feature-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</p>
+  <p>Sixty-one slides that go through the method, the site and the main cases: the clowns, servants and disguised heroines, then Shylock, Hamlet and Falstaff. The Map and the case studies open inside the slides.</p></div>
+  <div class="talk-links"><a href="../talks/character-types/">Open the presentation →</a><a href="../talks/character-types/?view=all">Read all slides on one page</a></div>
+</aside>
 <details class="evidence-notes"><summary>How to read the evidence labels</summary><dl>{notes}</dl></details>
 {"".join(groups)}
 </div></body></html>
