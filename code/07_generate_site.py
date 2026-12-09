@@ -269,6 +269,15 @@ details > summary::-webkit-details-marker { display: none; }
 .hero { padding: 30px 0 6px; }
 .hero h1 { font-size: 2.15rem; max-width: 28ch; }
 .hero .lede { font-size: 1.06rem; max-width: 62ch; margin-bottom: 1.8em; }
+.talk-feature { display: flex; flex-wrap: wrap; gap: 16px 30px; align-items: center;
+  justify-content: space-between; border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+  padding: 18px 22px; margin: 1.3rem 0; background: var(--card); border-radius: 6px; }
+.talk-feature > div:first-child { flex: 1 1 350px; }
+.talk-feature .talk-label { margin: 0 0 4px; font-size: .76rem; font-weight: 700; color: var(--accent-ink); }
+.talk-feature h2 { margin: 0 0 5px; font-size: 1.2rem; color: var(--accent-ink); }
+.talk-feature p { margin: 0; color: var(--muted); line-height: 1.45; }
+.talk-links { display: grid; gap: 5px; font-size: .9rem; }
+.talk-links a:first-child { font-weight: 700; }
 .entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
            gap: 14px; margin: 1.4em 0 .6em; }
 .entry { display: block; background: var(--card); border: 1px solid var(--rule);
@@ -410,7 +419,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 # 1.12.0  2026-12-09  case studies RQ49–RQ53
 # 1.13.0  2026-12-09  GPU controls for RQ32 and RQ34–37
 # 1.13.1  2026-12-09  finding-led titles and public evidence descriptions
-SITE_VERSION = "1.13.1"
+# 1.14.0  2026-12-09  bilingual conference presentation on Hamlet and his theatrical genealogy
+SITE_VERSION = "1.14.0"
 SITE_VERSION_DATE = "2026-12-09"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -724,6 +734,7 @@ def masthead(root: str = "", active: str = "") -> str:
             f'<a{cls("map")} href="{root}interactive_clusters__archetype.html">Map</a>'
             f'<a{cls("clusters")} href="{root}cluster_evidence.html">Clusters</a>'
             f'<a{cls("cases")} href="{root}case-studies/index.html">Case studies</a>'
+            f'<a{cls("talk")} href="{root}talks/hamlet/">Talk</a>'
             f'<a{cls("methods")} href="{root}methods.html">Methods</a>'
             f'<a href="{REPO_URL}">GitHub</a>'
             f'</nav></div></header>')
@@ -1905,6 +1916,13 @@ across a century of theatre ({span}).</p>
   <div class="f"><b>{k}</b><i>clusters</i></div>
   <div class="f"><b>{span}</b><i>years covered</i></div>
 </div>
+
+<aside class="talk-feature" aria-labelledby="talk-feature-title">
+  <div><p class="talk-label">Conference presentation</p>
+  <h2 id="talk-feature-title">Mapping Hamlet’s theatrical genealogy</h2>
+  <p>Follow Hamlet from Kyd’s Hieronimo to an unexpected voice in <i>Jack Drum’s Entertainment</i>. Compare the speeches, the rankings and the editions behind them.</p></div>
+  <div class="talk-links"><a href="talks/hamlet/">Open the slides →</a><a href="talks/hamlet/?view=text">Read the talk</a></div>
+</aside>
 
 <div class="entries">
   <a class="entry" href="interactive_clusters__archetype.html">
