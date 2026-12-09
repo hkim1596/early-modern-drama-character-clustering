@@ -1928,8 +1928,8 @@ across a century of theatre ({span}).</p>
 <aside class="talk-feature" aria-labelledby="talk-types-title">
   <div><p class="talk-label">Presentation</p>
   <h2 id="talk-types-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</h2>
-  <p>Sixty-one slides on the method, the site and the case studies: the clowns, servants and disguised heroines, then Shylock, Hamlet and Falstaff.</p></div>
-  <div class="talk-links"><a href="talks/character-types/">Open the slides →</a><a href="talks/character-types/?view=all">All slides on one page</a></div>
+  <p>Sixty-one slides on the method, the site and the case studies, with fuller information under each slide. The Map and the other pages of this site open inside the presentation.</p></div>
+  <div class="talk-links"><a href="talks/character-types/">Open the slides →</a><a href="talks/character-types/?view=all">Read all slides on one page</a></div>
 </aside>
 
 <div class="entries">

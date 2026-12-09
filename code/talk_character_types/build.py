@@ -1,371 +1,707 @@
-"""Build the slides for the talk
+"""Build the presentation pages for
 "The Distribution and Genealogy of Character Types in Early Modern English Drama, Traced with Deep Learning".
 
-Writes docs/talks/character-types/index.html. The images in assets/ come from
-capture_site.js (screenshots of this site) and library_excerpts.py (passages cut from printed pages).
+Writes docs/talks/character-types/index.html. Each slide has a stage (what is shown to the room)
+and, below it, fuller information with sources. Buttons on a slide open pages of this site,
+including the interactive Map, inside the presentation.
+
+The images in assets/ come from capture_site.js (screenshots of this site) and
+library_excerpts.py (covers and marked passages from printed books and articles).
 Usage: python3 code/talk_character_types/build.py
 """
-import os, html
+import os, html, random
 
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'talks', 'character-types', 'index.html')
 KO = '딥러닝으로 추적한 초기 근대 영국 희곡 인물 유형의 분포와 계보'
 EN = 'The Distribution and Genealogy of Character Types in Early Modern English Drama, Traced with Deep Learning'
+SITE = '../../'
+MAP = SITE + 'interactive_clusters__archetype.html'
+
+SECTIONS = {
+    1: 'The question',
+    2: 'From counting words to reading speech',
+    3: 'Types and descent in criticism',
+    4: 'The site',
+    5: 'Distribution',
+    6: 'Genealogy',
+    7: 'Other fields',
+    8: 'Close',
+}
+
+# Works quoted on the slides. All are in the reading library for this project.
+WORKS = {
+    'burrows': ('cover-burrows.jpg', 'John Burrows, “Questions of Authorship: Attribution and Beyond”, <i>Computers and the Humanities</i> 37 (2003), 5–32'),
+    'craig': ('cover-craig.jpg', 'Hugh Craig, “Authorship”, in <i>The Oxford Handbook of Shakespeare</i>, ed. Arthur F. Kinney (Oxford University Press, 2012)'),
+    'doran': ('cover-doran.jpg', 'Madeleine Doran, <i>Endeavors of Art: A Study of Form in Elizabethan Drama</i> (University of Wisconsin Press, 1954)'),
+    'lost': ('cover-lost.jpg', 'David McInnis and Matthew Steggle, eds., <i>Lost Plays in Shakespeare’s England</i> (Palgrave Macmillan, 2014)'),
+    'wr': ('cover-wr.jpg', 'Martin Wiggins, in association with Catherine Richardson, <i>British Drama 1533–1642: A Catalogue</i>, vol. 3, <i>1590–1597</i> (Oxford University Press, 2013)'),
+    'weimann': ('cover-weimann.jpg', 'Robert Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, ed. Robert Schwartz (Johns Hopkins University Press, 1978)'),
+    'salingar': ('cover-salingar.jpg', 'Leo Salingar, <i>Shakespeare and the Traditions of Comedy</i> (Cambridge University Press, 1974)'),
+    'bevington': ('cover-bevington.jpg', 'David M. Bevington, <i>From Mankind to Marlowe: Growth of Structure in the Popular Drama of Tudor England</i> (Harvard University Press, 1962)'),
+    'freebury': ('cover-freebury.jpg', 'Darren Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”'),
+    'morgann': ('cover-morgann.jpg', 'Maurice Morgann, <i>An Essay on the Dramatic Character of Sir John Falstaff</i> (London: T. Davies, 1777)'),
+}
 
 slides = []
 
 
-def S(title, body, cite='', cls=''):
-    slides.append((title, body, cite, cls))
+def S(sec, title, visual, more, src=(), live=(), cls=''):
+    """sec: section number; visual: HTML shown on the stage; more: paragraphs of fuller information;
+    src: keys of WORKS or plain strings; live: (label, address) pairs opened inside the presentation."""
+    slides.append(dict(sec=sec, title=title, visual=visual, more=more, src=src, live=live, cls=cls))
 
 
 def img(name, alt, cls=''):
-    return f'<img class="{cls}" src="assets/{name}" alt="{html.escape(alt)}">'
+    c = f' class="{cls}"' if cls else ''
+    return f'<img{c} src="assets/{name}" alt="{html.escape(alt)}" loading="lazy">'
 
 
-def fig(name, alt, note='', cls=''):
-    n = f'<p class="note">{note}</p>' if note else ''
-    return f'<div class="one {cls}">{img(name, alt)}{n}</div>'
+def shot(name, alt, cap=''):
+    """A picture of the site or one of its charts. A click enlarges it."""
+    c = f'<figcaption>{cap}</figcaption>' if cap else ''
+    return f'<figure class="shot"><button type="button" class="zoom" data-zoom="assets/{name}" aria-label="Enlarge: {html.escape(alt)}">{img(name, alt)}</button>{c}</figure>'
 
 
-def page(name, alt):
-    """A passage cut from a printed page."""
-    return f'<div class="page">{img(name, alt)}</div>'
+def source(work, page_img, where, quote_alt):
+    """A quotation shown as the printed page, with the cover of the work beside it."""
+    cover, full = WORKS[work]
+    short = full.split(',')[0]
+    return f'''<figure class="source">
+<div class="cover">{img(cover, 'Cover or title page: ' + short)}</div>
+<div class="printed"><button type="button" class="zoom" data-zoom="assets/{page_img}" aria-label="Enlarge the page">{img(page_img, quote_alt)}</button>
+<figcaption>{where}</figcaption></div>
+</figure>'''
 
 
-def q(text, who):
-    return f'<blockquote><p>{text}</p><footer>{who}</footer></blockquote>'
+def q(text, who, cls=''):
+    return f'<blockquote class="quote {cls}"><p>{text}</p><footer>{who}</footer></blockquote>'
 
 
 def note(t):
     return f'<p class="note">{t}</p>'
 
 
-def two(a, b, cls=''):
-    return f'<div class="two {cls}"><div>{a}</div><div>{b}</div></div>'
+def cols(*parts, cls=''):
+    return f'<div class="cols {cls}" style="--n:{len(parts)}">' + ''.join(f'<div>{p}</div>' for p in parts) + '</div>'
 
 
-# ---------------------------------------------------------------- Part 1
-S('', f'''<div class="titlepage">
+def bars(rows, unit='%', top=None, mark=None, mark_label=''):
+    """Horizontal bars. rows: (label, value, colour class)."""
+    top = top or max(v for _, v, _ in rows)
+    out = ['<div class="bars">']
+    for lab, v, c in rows:
+        out.append(f'<div class="bar"><span>{lab}</span><div class="track"><div class="fill {c}" style="width:{100 * v / top:.1f}%"></div>'
+                   + (f'<i class="mark" style="left:{100 * mark / top:.1f}%"></i>' if mark else '')
+                   + f'</div><b>{v:g}{unit}</b></div>')
+    if mark:
+        out.append(f'<p class="barkey"><i></i>{mark_label}</p>')
+    out.append('</div>')
+    return ''.join(out)
+
+
+def livemap(fallback, alt):
+    """The interactive Map inside the slide. The picture shows until the Map is loaded, and in print."""
+    return f'''<div class="liveframe" data-src="{MAP}">
+{img(fallback, alt)}
+<button type="button" class="load">Load the interactive Map here</button>
+</div>'''
+
+
+def scatter():
+    """A drawing of positions: three small clouds of points, with three named speeches."""
+    random.seed(7)
+    pts = []
+    for cx, cy, col, n in ((150, 250, 'c1', 26), (420, 110, 'c2', 24), (520, 300, 'c3', 20)):
+        for _ in range(n):
+            pts.append((cx + random.gauss(0, 42), cy + random.gauss(0, 34), col))
+    dots = ''.join(f'<circle class="{c}" cx="{x:.0f}" cy="{y:.0f}" r="5"/>' for x, y, c in pts)
+    return f'''<svg class="scatter" viewBox="0 0 660 400" role="img" aria-label="Positions of speeches: speeches 1 and 2 lie close together, speech 3 lies apart">
+<rect x="1" y="1" width="658" height="398" rx="12" class="frame"/>
+<ellipse cx="150" cy="250" rx="118" ry="96" class="hull h1"/><ellipse cx="420" cy="110" rx="112" ry="88" class="hull h2"/><ellipse cx="520" cy="300" rx="104" ry="84" class="hull h3"/>
+{dots}
+<g class="named"><circle cx="128" cy="236" r="13"/><text x="128" y="243">1</text><circle cx="176" cy="270" r="13"/><text x="176" y="277">2</text><circle cx="430" cy="104" r="13"/><text x="430" y="111">3</text></g>
+<line x1="141" y1="245" x2="165" y2="262" class="near"/><line x1="187" y1="262" x2="419" y2="112" class="far"/>
+<text x="150" y="376" class="lab">near: alike</text><text x="330" y="176" class="lab">far: unlike</text>
+</svg>'''
+
+
+def timeline():
+    rows = [
+        ('Stage Jew', 'Logan 2007', 't1', [(1589, 'Barabas'), (1596, 'Shylock')]),
+        ('Revenger', 'Bowers 1940', 't2', [(1587, 'Hieronimo'), (1601, 'Hamlet'), (1606, 'Vindice')]),
+        ('Tamburlaine’s followers', 'Berek 1982', 't3', [(1587, 'Tamburlaine'), (1588, 'Sulla, Marius'), (1594, 'Locrine, Humber')]),
+        ('Malcontent', 'Stoll 1906, Bradbrook 1935', 't4', [(1601, 'Hamlet'), (1604, 'Malevole'), (1606, 'Vindice'), (1614, 'Bosola')]),
+    ]
+    x = lambda yr: 330 + (yr - 1585) * 27.5
+    out = ['<svg class="timeline" viewBox="0 0 1180 430" role="img" aria-label="Lines of descent proposed by critics, 1585 to 1615">']
+    for yr in range(1585, 1616, 5):
+        out.append(f'<line class="grid" x1="{x(yr)}" y1="24" x2="{x(yr)}" y2="386"/><text class="yr" x="{x(yr)}" y="412">{yr}</text>')
+    for i, (name, critic, c, pts) in enumerate(rows):
+        y = 70 + i * 92
+        out.append(f'<text class="row {c}" x="0" y="{y - 4}">{name}</text><text class="critic" x="0" y="{y + 20}">{critic}</text>')
+        out.append(f'<line class="descent {c}" x1="{x(pts[0][0])}" y1="{y}" x2="{x(pts[-1][0])}" y2="{y}"/>')
+        for j, (yr, who) in enumerate(pts):
+            up = (name.startswith('Tamb') and j == 1) or who == 'Malevole'
+            anchor = 'end' if (name.startswith('Tamb') and j == 0) else 'middle'
+            dx = -12 if anchor == 'end' else 0
+            ty = y - 16 if up else y + 30
+            if anchor == 'end':
+                ty = y + 6
+            out.append(f'<circle class="{c}" cx="{x(yr)}" cy="{y}" r="8"/><text class="who" x="{x(yr) + dx}" y="{ty}" style="text-anchor:{anchor}">{who}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
+def flow(*steps):
+    return '<div class="flow">' + ''.join(f'<div class="step s{i % 4}"><span>{i + 1}</span><b>{a}</b><p>{b}</p></div>' for i, (a, b) in enumerate(steps)) + '</div>'
+
+
+def chips(title, items, c):
+    return f'<div class="chipset {c}"><h3>{title}</h3><p>' + ''.join(f'<span>{i}</span>' for i in items) + '</p></div>'
+
+
+CS = SITE + 'case-studies/'
+CH = SITE + 'characters/'
+
+# ================================================================ 1. The question
+S(1, '', f'''<div class="titlepage"><div>
 <h1 lang="ko">{KO}</h1>
 <p class="en-title">{EN}</p>
-<p class="by">Heejin Kim<br>Department of English Language and Literature<br>Digital Humanities Engineering Center<br>Kyungpook National University</p>
-</div>''', cls='title')
+<p class="by"><b>Heejin Kim</b><br>Department of English Language and Literature<br>Digital Humanities Engineering Center<br>Kyungpook National University</p>
+</div>{img('map-all.png', 'The Map of the site: every character as a coloured dot')}</div>''',
+  ['This presentation follows two questions that the site was built to answer. Where does each type of dramatic voice occur across the plays of the period? And which earlier characters does a later character most resemble?',
+   'The pages work as slides and as a reading text. Each slide has fuller information below it, with the sources. Buttons on the slides open the site’s own pages, including the interactive Map, without leaving the presentation.'],
+  live=[('Open the Map', MAP), ('Open the site', SITE + 'index.html')], cls='title')
 
-S('6,466 speaking characters in 494 plays, 1520 to 1641',
-  '''<div class="figures"><div><b>494</b><span>plays</span></div><div><b>6,466</b><span>speaking characters</span></div><div><b>1520–1641</b><span>years covered</span></div></div>'''
-  + note('One reader can compare a few dozen characters closely. The surviving repertoire has thousands.'))
+S(1, '6,466 speaking characters in 494 plays, 1520 to 1641',
+  '''<div class="numbers"><div class="n1"><b>494</b><span>plays</span></div><div class="n2"><b>6,466</b><span>speaking characters</span></div><div class="n3"><b>25</b><span>groups of voices</span></div><div class="n4"><b>1520–1641</b><span>years covered</span></div></div>'''
+  + note('One reader can compare a few dozen characters closely. The surviving repertoire has thousands.'),
+  ['The site holds every speaking character with a part of 150 words or more in 494 surviving plays, from the early Tudor interludes to the closing of the theatres. That is 6,466 parts.',
+   'A critic who writes about “the clown” or “the malcontent” draws on the plays that critic has read and remembers. The aim here is to place all the surviving parts side by side, so that a claim about a type can be checked against the whole repertoire.'],
+  live=[('Open the site', SITE + 'index.html')])
 
-S('Two things are traced: distribution and genealogy',
-  two(img('map-all.png', 'The Map: every character as a dot, coloured by group') + note('<b>Distribution.</b> Where each type of voice occurs.'),
-      img('fig-lineage.png', 'Time line of proposed lines of descent, 1580 to 1620') + note('<b>Genealogy.</b> Which earlier characters a character most resembles.')),
-  'Both images are from the site.')
+S(1, 'Two things are traced: distribution and genealogy',
+  cols(shot('map-all.png', 'The Map: every character as a dot, coloured by group', '<b class="k1">Distribution</b> Where each type of voice occurs: in which decades, genres, authors and companies.'),
+       shot('fig-lineage.png', 'Time line of proposed lines of descent, 1580 to 1620', '<b class="k2">Genealogy</b> Which earlier characters a character most resembles.')),
+  ['Distribution is a question about groups. If characters are grouped by how they speak, which groups are large, which are early or late, and which belong to one genre?',
+   'Genealogy is a question about pairs. For one character, such as Shylock, every earlier character can be ranked by how closely its speech resembles his. Critics have proposed such lines of descent for a long time. The ranking tests them against every earlier part that survives.'],
+  live=[('Open the Map', MAP), ('Case study: Shylock and Hamlet', CS + 'rq06-landmark-origins.html')])
 
-# ---------------------------------------------------------------- Part 2
-S('Earlier computational study of drama counted words',
-  two(page('lib-burrows-p1.jpg', 'First page of Burrows, Questions of Authorship'),
-      note('The method is often called “bag of words”. Every word of a text is counted, and the order of the words is discarded.')
-      + note('It was built to answer one question above all: who wrote this text?'), 'wide-left'),
-  'John Burrows, “Questions of Authorship: Attribution and Beyond”, <i>Computers and the Humanities</i> 37 (2003), p. 5.')
+# ================================================================ 2. Method
+S(2, 'Earlier computational study of drama counted words',
+  cols('<figure class="source nocover firstpage"><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-burrows-p1.jpg" aria-label="Enlarge the page">' + img('lib-burrows-p1.jpg', 'First page of Burrows, Questions of Authorship') + '</button><figcaption>Burrows, “Questions of Authorship” (2003), p. 5.</figcaption></div></figure>',
+       '<div class="cards one"><div class="c3"><h3>“Bag of words”</h3><p>Every word of a text is counted. The order of the words is set aside.</p></div><div class="c2"><h3>The question it was built for</h3><p>Who wrote this text?</p></div></div>'),
+  ['For several decades the main computational method in the study of early modern drama was to count words. John Burrows showed that the rates of the very common words (the, and, I, of) differ steadily from one writer to another.',
+   'The method was built to answer one question above all: who wrote this text? It answers that question well, and it is the basis of much recent work on Shakespeare’s collaborations.'],
+  src=['burrows'], cls='pagewide')
 
-S('A speech becomes a table of counts',
-  two(q('Three thousand ducats, well. For three months, well. Antonio shall become bound, well. Three thousand ducats for three months, and Antonio bound.',
-        'Shylock, <i>The Merchant of Venice</i> 1.3'),
-      '''<table class="counts"><caption>Shylock’s whole part: the most frequent words</caption>
-<tr><td>the</td><td>125</td><td>you</td><td>71</td></tr>
-<tr><td>I</td><td>120</td><td>my</td><td>69</td></tr>
-<tr><td>and</td><td>101</td><td>of</td><td>66</td></tr>
-<tr><td>a</td><td>85</td><td>me</td><td>51</td></tr>
-<tr><td>to</td><td>80</td><td>in</td><td>46</td></tr></table>''')
+S(2, 'A speech becomes a table of counts',
+  cols(q('Three thousand ducats, well. For three months, well. Antonio shall become bound, well. Three thousand ducats for three months, and Antonio bound.',
+         'Shylock, <i>The Merchant of Venice</i> 1.3'),
+       '<p class="kicker">Shylock’s whole part: the ten most frequent words</p>'
+       + bars([('the', 125, 'b1'), ('I', 120, 'b1'), ('and', 101, 'b1'), ('a', 85, 'b1'), ('to', 80, 'b1'),
+               ('you', 71, 'b2'), ('my', 69, 'b2'), ('of', 66, 'b2'), ('me', 51, 'b2'), ('in', 46, 'b2')], unit=''), cls='lean-right')
   + note('The table is all that the method keeps.'),
-  'Counts from the text of Shylock’s part on the site (EEBO-TCP transcription, modernized spelling).')
+  ['The counts on the right were made from the text of Shylock’s part as it stands on the site. The ten commonest words are words that every speaker uses.',
+   'A counting method compares such tables. Two parts are alike if their tables are alike. Nothing else about the speech enters the comparison.'],
+  src=['Counts from the text of Shylock’s part on the site (EEBO-TCP transcription, modernized spelling).'],
+  live=[('Shylock’s page on the site', CH + 'A68727_SHYLOCK.html')])
 
-S('Counting discards word order',
-  '''<div class="pairlines"><p>I am not that I play.</p><p>I play not that I am.</p></div>
-<table class="counts flat"><tr><td>I</td><td>2</td><td>am</td><td>1</td><td>not</td><td>1</td><td>that</td><td>1</td><td>play</td><td>1</td></tr></table>'''
-  + note('The first line is Viola’s, in <i>Twelfth Night</i>. The second rearranges the same six words. The two lines say different things and produce the same counts.'))
+S(2, 'Counting sets aside word order',
+  '''<div class="order"><p><span class="tk a">I</span><span class="tk b">am</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk e">play</span></p>
+<p><span class="tk a">I</span><span class="tk e">play</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk b">am</span></p></div>
+<table class="counts"><tr><th>I</th><th>am</th><th>not</th><th>that</th><th>play</th></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>'''
+  + note('The first line is Viola’s, in <i>Twelfth Night</i>. The second rearranges the same six words. The lines say different things and give the same counts.'),
+  ['Viola’s line tells Olivia that she is acting a part. The rearranged line says the opposite: that the speaker is not acting. A table of counts cannot tell the two apart.',
+   'For the question of authorship this loss does not matter much, because a writer’s rates of common words hold whatever the sentence says. For the question of what kind of part a speech belongs to, it matters a great deal.'],
+  live=[('Viola’s page on the site', CH + 'A11954_13_VIOLA.html')])
 
-S('Counting treats a word as the same word wherever it stands',
-  two(q('I’ll have my <b>bond</b>.', 'Shylock, <i>The Merchant of Venice</i> 3.3'),
-      q('I love your majesty<br>According to my <b>bond</b>, no more nor less.', 'Cordelia, <i>King Lear</i> 1.1'))
-  + note('One bond is a legal contract. The other is a daughter’s duty. A count records “bond” once in each.'))
+S(2, 'Counting treats a word as the same word wherever it stands',
+  cols(q('I’ll have my <mark>bond</mark>.', 'Shylock, <i>The Merchant of Venice</i> 3.3', 'big'),
+       q('I love your majesty<br>According to my <mark>bond</mark>, no more nor less.', 'Cordelia, <i>King Lear</i> 1.1', 'big rose'))
+  + note('One bond is a legal contract. The other is a daughter’s duty. A count records “bond” once in each.'),
+  ['Shylock’s bond is the signed contract by which Antonio owes him a pound of flesh. Cordelia’s bond is the tie between child and parent. The word is the same and the meaning is not.',
+   'A reader settles the meaning from the words around it: “have my” in one case, “love”, “majesty” and “according to” in the other. A counting method does not look at those surrounding words.'])
 
-S('Word counts are good evidence of authorship',
-  two(page('lib-arefin-p1.jpg', 'Title and abstract of Arefin et al. 2014'),
-      note('256 plays and poems, grouped by how often each used the common words.')
-      + note('The groups follow authors: “authors’ characteristic styles are very powerful factors in explaining the variation of word use”.')
-      + note('The unit is the whole play. The question is who wrote it.'), 'wide-left'),
-  'Arefin, Vimieiro, Riveros, Craig and Moscato, “An Information Theoretic Clustering Approach for Unveiling Authorship Affinities in Shakespearean Era Plays and Poems”, <i>PLoS ONE</i> 9 (2014).')
+S(2, 'Word counts are good evidence of authorship',
+  source('craig', 'lib-craig-22.jpg', 'Craig, “Authorship” (2012), p. 22.', 'Craig, Authorship, page 22')
+  + note('The unit is usually the whole play or a long scene. The question is who wrote it.'),
+  ['Hugh Craig states the case for counting. Readers hear an author’s voice in a phrase or a favourite word, and the traces of that voice in the rates of single words can be measured.',
+   'This presentation does not set the newer method against that result. Counting remains the better evidence of who wrote a part. The claim is narrower: a different method is needed for a different question, the question of what kind of part it is.'],
+  src=['craig'], cls='pagewide')
 
-S('A language model reads each word with the words around it',
-  two('<p class="ctx">I’ll <u>have</u> <u>my</u> <b>bond</b>.</p>',
-      '<p class="ctx">I <u>love</u> your <u>majesty</u><br><u>According</u> to <u>my</u> <b>bond</b></p>')
-  + note('The model has been trained on a very large amount of text. From it the model has learned which words are used together and in what order.')
-  + note('It therefore gives “bond” a different reading in each line, according to the underlined words near it.'))
+S(2, 'A language model reads each word with the words around it',
+  cols('<p class="ctx">I’ll <u>have</u> <u>my</u> <mark>bond</mark>.</p><p class="sense s1">a contract</p>',
+       '<p class="ctx">I <u>love</u> your <u>majesty</u><br><u>According</u> to <u>my</u> <mark class="rose">bond</mark></p><p class="sense s2">a duty</p>')
+  + note('The model has been trained on a very large amount of text, and has learned from it which words are used together and in what order.'),
+  ['A language model of the kind used here is a deep learning system. It was trained by reading a very large body of text and learning to predict words from their context.',
+   'As a result it does not give “bond” one fixed value. It gives the word a value that depends on the underlined words near it. The two bonds therefore come out differently, as they do for a reader.'])
 
-S('The model gives every speech a position',
-  two('''<div class="three">
-<p><span class="k">1</span> “I tell you what sir as I was going a field to serve my father’s great horse” <i>Mouse, Mucedorus</i></p>
-<p><span class="k">2</span> “I think Crab my dog be the sourest natured dog that lives” <i>Lance, The Two Gentlemen of Verona</i></p>
-<p><span class="k">3</span> “I hold the Fates bound fast in iron chains, / And with my hand turn Fortune’s wheel about” <i>Tamburlaine, 1 Tamburlaine</i></p></div>''',
-      '''<svg class="points" viewBox="0 0 420 300" role="img" aria-label="Three points: 1 and 2 close together, 3 apart">
-<rect x="1" y="1" width="418" height="298" fill="none" stroke="#111" stroke-width="1"/>
-<circle cx="95" cy="205" r="7"/><text x="110" y="211">1</text>
-<circle cx="130" cy="232" r="7"/><text x="145" y="238">2</text>
-<circle cx="330" cy="70" r="7"/><text x="345" y="76">3</text></svg>''')
-  + note('Speeches written in a similar way receive nearby positions. Each character’s whole part is read, not a sample of it. The drawing is a sketch; the positions on the site are computed.'))
+S(2, 'The model gives every speech a position',
+  cols('''<ol class="speeches">
+<li class="c1"><q>I tell you what sir as I was going a field to serve my father’s great horse</q><span>Mouse, <i>Mucedorus</i></span></li>
+<li class="c1"><q>I think Crab my dog be the sourest natured dog that lives</q><span>Lance, <i>The Two Gentlemen of Verona</i></span></li>
+<li class="c2"><q>I hold the Fates bound fast in iron chains, / And with my hand turn Fortune’s wheel about</q><span>Tamburlaine, <i>1 Tamburlaine</i></span></li></ol>''',
+       scatter(), cls='lean-right')
+  + note('Speeches written in a similar way receive nearby positions. The drawing is a sketch; the positions on the site are computed from each character’s whole part.'),
+  ['The model turns a speech into a list of numbers. The list can be treated as a position, as a pair of numbers gives a position on a map. Speeches that are alike in vocabulary, syntax, subject and manner come out near one another.',
+   'On the site each character is represented by everything the character says. Names are hidden and spelling is modernized first, so that the position reflects the manner of speaking and not the names in the play.',
+   'Two clowns talking about a horse and a dog lie close together. A conqueror speaking of fate and fortune lies far from both.'],
+  live=[('Mouse’s page', CH + 'A07859_MOUSE.html')])
 
-S('Clustering finds where the positions gather',
-  fig('map-all.png', 'The Map with all 25 groups', 'The 25 groups come from the speeches. No one defined them beforehand. A group has a centre and an edge, and characters at the edge share features with neighbouring groups.', 'side'),
-  'Site: Map.')
+S(2, 'Clustering finds where the positions gather',
+  livemap('map-all.png', 'The Map with all 25 groups')
+  + note('The 25 groups come from the speeches. No one defined them beforehand.'),
+  ['Clustering is the step that finds groups among the positions. The method is told how many groups to find and nothing about what they should be. The names of the groups (for example “Clowns, beggars and street sellers”) were given afterwards, from the members and their distinctive words.',
+   'A group has a centre and an edge. Characters near the centre are typical of it. Characters at the edge share features with neighbouring groups, so the groups should be read as regions of a continuous space and not as boxes.'],
+  live=[('Open the Map in a larger window', MAP), ('All 25 groups', SITE + 'cluster_evidence.html')], cls='live')
 
-S('The two methods find different neighbours for the same character',
-  '''<table class="compare"><tr><th></th><th>Word counts</th><th>Language model</th></tr>
-<tr><td>What is compared</td><td>how often the 200 commonest words occur</td><td>the whole part, read in order</td></tr>
-<tr><td>A neighbour found only by this method more often has</td><td>the same author</td><td>the same gender, rank and genre</td></tr></table>'''
-  + note('Of a character’s ten nearest neighbours, the two methods share fewer than one (0.2 to 0.4). Word counts are the better guide to who wrote a part. The language model is the better guide to what kind of part it is.'),
-  'Site: Case studies, “Word frequencies and embeddings find different neighbours” (well supported).')
+S(2, 'The two methods find different neighbours for the same character',
+  '''<div class="versus"><div class="v1"><h3>Word counts</h3><dl><dt>What is compared</dt><dd>how often the 200 commonest words occur</dd><dt>A neighbour found only this way more often has</dt><dd>the same <b>author</b></dd></dl></div>
+<div class="v2"><h3>Language model</h3><dl><dt>What is compared</dt><dd>the whole part, read in order</dd><dt>A neighbour found only this way more often has</dt><dd>the same <b>gender, rank and genre</b></dd></dl></div></div>'''
+  + note('Of a character’s ten nearest neighbours, the two methods share fewer than one on average (0.2 to 0.4).'),
+  ['One of the case studies on the site makes this comparison directly. For each character it finds the ten nearest neighbours by word counts and the ten nearest by the language model. The two lists hardly overlap.',
+   'The neighbours found only by counting more often share the character’s author. The neighbours found only by the language model more often share the character’s gender, social rank and genre. Counting is the better guide to who wrote a part. The language model is the better guide to what kind of part it is, which is the subject of this presentation.'],
+  src=['Site: Case studies, “Word frequencies and embeddings find different neighbours” (well supported).'],
+  live=[('Open this case study', CS + 'rq31-representing-character.html')])
 
-# ---------------------------------------------------------------- Part 3
-S('Critics have sorted stage characters into types',
-  page('lib-doran-216.jpg', 'Doran, Endeavors of Art, p. 216') + note('Doran names each type by examples in the plural. The list is built from memory of the plays.'),
-  'Madeleine Doran, <i>Endeavors of Art: A Study of Form in Elizabethan Drama</i> (1954), p. 216.')
+# ================================================================ 3. Criticism
+S(3, 'Critics have sorted stage characters into types',
+  source('doran', 'lib-doran-216.jpg', 'Doran, <i>Endeavors of Art</i> (1954), p. 216.', 'Doran, Endeavors of Art, page 216'),
+  ['Madeleine Doran opens her chapter on character with a list of types, each named by examples in the plural: Dolls and Cocledemoys, Druggers and Yellowhammers, Malevoles and Vindicis.',
+   'The list is built from her memory of the plays. That is how types have always been established, and it is the kind of claim the site lets a reader check: do the characters a critic places together in fact speak alike?'],
+  src=['doran'], cls='pagewide')
 
-S('The period had its own list of types',
-  page('lib-doran-220.jpg', 'Doran, Endeavors of Art, p. 220, quoting Thomas Wilson') + note('Doran is quoting Thomas Wilson’s rhetoric. Types were taught in the schoolroom as rules of decorum.'),
-  'Doran, <i>Endeavors of Art</i>, p. 220.')
+S(3, 'The period had its own list of types',
+  source('doran', 'lib-doran-220.jpg', 'Doran, <i>Endeavors of Art</i>, p. 220, quoting Thomas Wilson’s <i>Arte of Rhetorique</i>.', 'Doran, Endeavors of Art, page 220'),
+  ['Doran quotes Thomas Wilson’s rhetoric: a soldier is a great bragger, a scholar simple, a courtier flattering. Such lists were taught in the schoolroom as rules of decorum, the rule that a speaker should talk in the way proper to age, sex, rank and calling.',
+   'So the idea that characters fall into types by their manner of speaking is not a modern imposition. Dramatists were trained to write that way.'],
+  src=['doran'], cls='pagewide')
 
-S('Critics have traced lines of descent between characters',
-  '''<svg class="timeline" viewBox="0 0 1160 400" role="img" aria-label="Lines of descent proposed by critics, 1585 to 1615">
-<g class="axis"><line x1="60" y1="360" x2="1120" y2="360"/>
-<text x="60" y="388">1585</text><text x="236" y="388">1590</text><text x="413" y="388">1595</text><text x="590" y="388">1600</text><text x="766" y="388">1605</text><text x="943" y="388">1610</text><text x="1120" y="388">1615</text></g>
-<g class="row"><text class="lab" x="60" y="34">Stage Jew (Logan 2007)</text><line x1="201" y1="62" x2="449" y2="62"/><circle cx="201" cy="62" r="6"/><circle cx="449" cy="62" r="6"/><text x="201" y="90">Barabas</text><text x="449" y="90">Shylock</text></g>
-<g class="row"><text class="lab" x="60" y="122">Revenger (Bowers 1940)</text><line x1="131" y1="150" x2="802" y2="150"/><circle cx="131" cy="150" r="6"/><circle cx="625" cy="150" r="6"/><circle cx="802" cy="150" r="6"/><text x="131" y="178">Hieronimo</text><text x="625" y="178">Hamlet</text><text x="802" y="178">Vindice</text></g>
-<g class="row"><text class="lab" x="60" y="210">Tamburlaine’s followers (Berek 1982)</text><line x1="131" y1="238" x2="378" y2="238"/><circle cx="131" cy="238" r="6"/><circle cx="166" cy="238" r="6"/><circle cx="378" cy="238" r="6"/><text x="125" y="266" style="text-anchor:end">Tamburlaine</text><text x="172" y="266" style="text-anchor:start">Sulla, Marius</text><text x="378" y="266">Locrine, Humber</text></g>
-<g class="row"><text class="lab" x="60" y="298">Malcontent (Stoll 1906, Bradbrook 1935)</text><line x1="625" y1="326" x2="1085" y2="326"/><circle cx="625" cy="326" r="6"/><circle cx="731" cy="326" r="6"/><circle cx="802" cy="326" r="6"/><circle cx="1085" cy="326" r="6"/><text x="625" y="350">Hamlet</text><text x="721" y="350">Malevole</text><text x="812" y="350">Vindice</text><text x="1085" y="350">Bosola</text></g>
-</svg>''' + note('Each line was drawn by a critic from the plays that critic knew. The characters are placed at their year of first performance.'),
-  'Lines as listed on the site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters”.')
+S(3, 'Critics have traced lines of descent between characters',
+  timeline()
+  + note('Each line was drawn by a critic from the plays that critic knew. Characters are placed at the year of first performance.'),
+  ['Four well-known lines of descent are shown, with the critics who proposed them: the stage Jew from Barabas to Shylock, the revenger from Hieronimo to Hamlet and Vindice, the followers of Tamburlaine, and the malcontent from Hamlet to Bosola.',
+   'The case study on the site tests each of them. For the later character in each line, it ranks every earlier character by likeness of speech and reports where the proposed ancestor falls.'],
+  src=['The lines and the critics are those listed in the site’s case study “Gerontus is Shylock’s closest match among 1,571 earlier characters”.'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
-S('Most plays of the period are lost',
-  page('lib-lost-2.jpg', 'McInnis and Steggle, Lost Plays in Shakespeare’s England, p. 2') + note('Any distribution or genealogy is drawn from the plays that survive. A lost play may stand between two surviving ones.'),
-  'David McInnis and Matthew Steggle, eds., <i>Lost Plays in Shakespeare’s England</i> (2014), p. 2.')
+S(3, 'Most plays of the period are lost',
+  source('lost', 'lib-lost-2.jpg', 'McInnis and Steggle, Introduction, <i>Lost Plays in Shakespeare’s England</i> (2014), p. 2.', 'Lost Plays in Shakespeare’s England, page 2'),
+  ['About 543 plays survive from the commercial theatres. McInnis and Steggle point out that the lost plays that can be identified outnumber them, and that the survivors are not a fair sample: they are the plays that reached print.',
+   'Any distribution or genealogy is therefore drawn from the plays that survive. A lost play may stand between two surviving ones. This limit applies to a critic’s reading and to a computed ranking alike.'],
+  src=['lost'], cls='pagewide')
 
-# ---------------------------------------------------------------- Part 4
-S('The site', fig('site-home.png', 'Home page of the site'),
-  'hkim1596.github.io/early-modern-drama-character-clustering')
+# ================================================================ 4. The site
+S(4, 'The site',
+  shot('site-home.png', 'Home page of the site', 'hkim1596.github.io/early-modern-drama-character-clustering'),
+  ['The site has three main parts. The Map shows every character as a point. The Clusters pages give one page for each of the 25 groups. The Case studies report 53 findings, each tied to the characters and speeches behind it.',
+   'Every character also has a page of its own, with the records of the play and the full text of the part.'],
+  live=[('Open the site', SITE + 'index.html'), ('Map', MAP), ('Groups', SITE + 'cluster_evidence.html'), ('Case studies', CS + 'index.html')])
 
-S('The texts are from EEBO-TCP; the records are from Wiggins and Richardson’s catalogue and DEEP',
-  two(page('lib-wr-mouse.jpg', 'Catalogue entry for Mouse in Mucedorus'),
-      note('Each character is represented by everything the character says.')
-      + note('Parts under 150 words are left out.')
-      + note('Names are hidden and spelling is modernized before the model reads the speech.')),
-  'Martin Wiggins and Catherine Richardson, <i>British Drama 1533–1642: A Catalogue</i>, vol. 3 (2013), p. 83, <i>Mucedorus</i> (no. 884).')
+S(4, 'The texts are from EEBO-TCP; the records are from Wiggins and Richardson’s catalogue and DEEP',
+  source('wr', 'lib-wr-mouse.jpg', 'Wiggins and Richardson, <i>British Drama</i>, vol. 3, p. 83: roles of <i>Mucedorus</i> (no. 884).', 'Catalogue entry for Mouse in Mucedorus')
+  + '<ul class="facts"><li>Each character is represented by everything the character says.</li><li>Parts under 150 words are left out.</li><li>Names are hidden and spelling is modernized before the model reads the speech.</li></ul>',
+  ['The play texts are the transcriptions of the Early English Books Online Text Creation Partnership. Dates, genres, companies and the description of each role come from Wiggins and Richardson’s catalogue and from the Database of Early English Playbooks.',
+   'The catalogue describes each role in a line or two: Mouse is “a young clown, later Segasto’s servant”. Those descriptions make it possible to ask whether characters the catalogue describes alike also speak alike.',
+   'The tutorial that follows keeps to one character, Mouse, the clown of <i>Mucedorus</i>.'],
+  src=['wr'], live=[('Mouse’s page', CH + 'A07859_MOUSE.html')], cls='pagewide')
 
-S('The Map shows every character as a dot', fig('map-all.png', 'The Map', 'Colour marks the group. The menus above the plot limit it to a decade, genre, author, play, play type, theatre or company.', 'side'), 'Site: Map.')
-S('The Map limited to the 1590s', fig('map-1590s.png', 'The Map with the 1590s highlighted', 'Characters of other decades are dimmed. Clicking a group name in the legend hides or shows that group.', 'side'), 'Site: Map, decade menu.')
-S('Pointing at a dot names the character', fig('map-hover-mouse.png', 'Hover box for Mouse', 'The box gives play, author, date, genre, role and group. Here: Mouse, in <i>Mucedorus</i>.', 'side'), 'Site: Map.')
-S('The character page gives the records and the full speech', fig('site-mouse.png', 'Character page for Mouse', '<i>Mucedorus</i>, first performed 1590. 2,576 words. Group: Clowns, beggars and street sellers.', 'side'), 'Site: character page for Mouse.')
-S('The group page lists its members by date', fig('site-cluster-clowns.png', 'Group page: Clowns, beggars and street sellers', '317 characters from 206 plays. The page also shows the group’s distinctive words and its earliest strong examples.', 'side'), 'Site: Clusters, Clowns, beggars and street sellers.')
-S('53 findings, each with a label for the strength of its evidence', fig('site-case-studies.png', 'Case studies page', 'Labels: well supported, tentative, limited support, more data needed, interpretation. Findings that fail are listed with the rest.', 'side'), 'Site: Case studies.')
+S(4, 'The Map shows every character as a dot',
+  livemap('map-all.png', 'The Map'),
+  ['Colour marks the group. The menus above the plot limit it to a decade, a genre, an author, a play, a play type, a theatre or a company.',
+   'The Map can be used here. Load it in the slide, or open it in the larger window. It is the same page as on the site.'],
+  live=[('Open the Map in a larger window', MAP)], cls='live')
 
-# ---------------------------------------------------------------- Part 5
-S('The 25 groups differ in size and in date', fig('site-clusters.png', 'Clusters page', 'Each entry gives the number of characters and plays, the range of years and the median year.', 'side'), 'Site: Clusters.')
+S(4, 'The Map limited to the 1590s',
+  livemap('map-1590s.png', 'The Map with the 1590s highlighted'),
+  ['Choose “1590s” in the decade menu. Characters of other decades are dimmed. Clicking a group name in the legend hides or shows that group, and a double click shows that group alone.',
+   'To try on the spot: choose an author, such as Shakespeare, and see how widely one author’s characters are spread over the groups.'],
+  live=[('Open the Map in a larger window', MAP)], cls='live')
 
-S('Two clowns from different plays share a group 40.7% of the time',
-  fig('fig-clowns.png', 'Bar chart: extra chance that two parts with the same label share a group', 'Chance would give 4.3%. Servants also gather, more weakly.'),
-  'Site: Case studies, “Clowns in different plays often sound alike” (well supported).')
+S(4, 'Pointing at a dot names the character',
+  livemap('map-hover-mouse.png', 'Hover box for Mouse'),
+  ['The box gives the play, author, date, genre, the character, the group and the group’s distinctive words. Here it is Mouse, in <i>Mucedorus</i>, in the group “Clowns, beggars and street sellers”.',
+   'The button below opens Mouse’s own page.'],
+  live=[('Open the Map in a larger window', MAP), ('Mouse’s page', CH + 'A07859_MOUSE.html')], cls='live')
 
-S('Six named types are found from speech; the braggart, malcontent and parasite are not',
-  '''<div class="lists"><div><h3>Found</h3><p>Vice<br>clown<br>fool or jester<br>messenger<br>pedant or schoolmaster<br>conjurer, magician or witch</p></div>
-<div><h3>Not found</h3><p>braggart<br>malcontent<br>parasite</p></div></div>'''
-  + note('6 of the 14 types that could be tested, using the role names in the catalogue. The characters the catalogue calls braggarts do not speak alike.'),
-  'Site: Case studies, “Clowns, fools and messengers each share patterns of speech” (well supported).')
+S(4, 'The character page gives the records and the full speech',
+  shot('site-mouse.png', 'Character page for Mouse', '<i>Mucedorus</i>, first performed 1590. 2,576 words. Group: Clowns, beggars and street sellers.'),
+  ['The page lists the play, author, date, genre, company, the number of words and the group, and then gives the whole part.',
+   'Every number on the site leads back to a page like this one, so that a result can be checked by reading.'],
+  live=[('Open Mouse’s page', CH + 'A07859_MOUSE.html')])
 
-S('A Vice, a clown and a braggart',
-  q('Marry here was a benediction of the Devil’s good grace, body of me I was so afraid I was like to bestench the place.', 'Nichol Newfangle, the Vice, <i>Like Will to Like</i>')
-  + q('I tell you what sir as I was going a field to serve my father’s great horse', 'Mouse, the clown, <i>Mucedorus</i>')
-  + q('I fight not with my tongue, this is my Oratrix.', 'Basilisco, a braggart, <i>Soliman and Perseda</i>')
+S(4, 'The group page lists its members by date',
+  shot('site-cluster-clowns.png', 'Group page: Clowns, beggars and street sellers', '317 characters from 206 plays.'),
+  ['The page for a group shows how its members are spread over the decades, its distinctive words, its most typical members and its earliest strong examples.',
+   'Mouse’s group, “Clowns, beggars and street sellers”, has 317 characters from 206 plays.'],
+  live=[('Open this group', SITE + 'cluster_00.html'), ('All 25 groups', SITE + 'cluster_evidence.html')])
+
+S(4, '53 findings, each with a label for the strength of its evidence',
+  shot('site-case-studies.png', 'Case studies page', 'Labels: well supported, tentative, limited support, more data needed, interpretation.'),
+  ['Each case study states one finding in a sentence, shows the evidence, and carries a label that says how far the evidence goes. Findings that failed are listed with the rest.',
+   'The cases in the rest of this presentation are taken from these pages.'],
+  live=[('Open the case studies', CS + 'index.html')])
+
+# ================================================================ 5. Distribution
+S(5, 'The 25 groups differ in size and in date',
+  shot('site-clusters.png', 'Clusters page', 'Each entry gives the number of characters and plays, the range of years and the median year.'),
+  ['The first way to look at distribution is the list of groups itself. Some groups are large and present throughout the period. Others are small, or weighted towards the early interludes or the late tragicomedies.'],
+  live=[('Open the list of groups', SITE + 'cluster_evidence.html')])
+
+S(5, 'Two clowns from different plays share a group 40.7% of the time',
+  '<p class="kicker">Two parts with the same role label, from different plays: how much more often they share a group than chance would give</p>'
+  + bars([('clown', 36.4, 'b1'), ('Vice', 10.2, 'b3'), ('fool', 9.2, 'b2'), ('parasite', 5.9, 'b4'), ('servant', 2.2, 'b5')], unit=' pts', top=40)
+  + note('Chance alone would put two parts in the same group 4.3% of the time. For two clowns the figure is 40.7%.'),
+  ['The catalogue calls some characters “clown”. Take any two of them from different plays. They fall in the same group 40.7% of the time, where chance would give 4.3%. The bars show the difference from chance for five labels.',
+   'The clown is the clearest case. Vices and fools also gather. Servants gather only weakly, because “servant” describes a position in a household and not a manner of speaking.'],
+  src=['Site: Case studies, “Clowns in different plays often sound alike” (well supported).'],
+  live=[('Open this case study', CS + 'rq39-period-role-labels.html'), ('The clowns’ group', SITE + 'cluster_00.html')])
+
+S(5, 'Six named types are found from speech; the braggart, malcontent and parasite are not',
+  cols(chips('Found from speech', ['Vice', 'clown', 'fool or jester', 'messenger', 'pedant or schoolmaster', 'conjurer, magician or witch'], 'yes'),
+       chips('Not found', ['braggart', 'malcontent', 'parasite'], 'no'), cls='lean-left')
+  + note('6 of the 14 types that could be tested, using the role names in the catalogue.'),
+  ['A second case study asks whether the model can tell, from speech alone, which characters the catalogue gives a particular type name. It can for six of the fourteen types that have enough examples to test.',
+   'The braggart, the malcontent and the parasite are not recovered. The characters the catalogue calls braggarts do not speak alike. These types seem to be defined by what the character does in the plot, or by the attitude of others, more than by a shared way of talking.'],
+  src=['Site: Case studies, “Clowns, fools and messengers each share patterns of speech” (well supported).'],
+  live=[('Open this case study', CS + 'rq02-stage-types.html')])
+
+S(5, 'A Vice, a clown and a braggart',
+  cols(q('Marry here was a benediction of the Devil’s good grace, body of me I was so afraid I was like to bestench the place.', 'Nichol Newfangle, the Vice, <i>Like Will to Like</i>', 'gold'),
+       q('I tell you what sir as I was going a field to serve my father’s great horse', 'Mouse, the clown, <i>Mucedorus</i>'),
+       q('I fight not with my tongue, this is my Oratrix.', 'Basilisco, a braggart, <i>Soliman and Perseda</i>', 'rose'))
   + note('Vice and clown share a manner of speaking. The braggart is defined by what he does in the plot.'),
-  'Texts as on the site (EEBO-TCP transcriptions, modernized spelling).', 'quotes')
+  ['In these lines the Vice and the clown both speak in prose, about the body and about things close at hand.',
+   'Basilisco is a braggart in the plot: he boasts and runs away. His sentences do not resemble those of other braggarts closely enough for the type to be found from speech.'],
+  src=['Texts as on the site (EEBO-TCP transcriptions, modernized spelling).'],
+  live=[('Newfangle', CH + 'A01353_NICHOL_NEWFANGLE.html'), ('Mouse', CH + 'A07859_MOUSE.html'), ('Basilisco', CH + 'A12578_BASILISCO.html')])
 
-S('Weimann: the clown joined the Vice and the court fool',
-  page('lib-weimann-187.jpg', 'Weimann, p. 187') + note('On the site the Vices of the interludes sit mainly in the group Tosspots and tavern railers, not in Devils, vices and grotesques.'),
-  'Robert Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i> (1978), p. 187.')
+S(5, 'Weimann: the clown joined the Vice and the court fool',
+  source('weimann', 'lib-weimann-187.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i> (1978), p. 187.', 'Weimann, page 187'),
+  ['Robert Weimann describes the clown and fool of Renaissance drama as combining elements of the morality Vice and the court fool. His evidence is the history of the stage and of the actors, above all Richard Tarlton.',
+   'The site gives some support from speech. The Vices of the interludes sit mainly in the group “Tosspots and tavern railers”, next to the clowns, and not in the group “Devils, vices and grotesques”.'],
+  src=['weimann'], live=[('Tosspots and tavern railers', SITE + 'cluster_11.html')], cls='pagewide')
 
-S('Allegorical voices, Vices, ghosts and mourners are commoner before 1590',
-  fig('fig-period-share.png', 'Share by decade for two early and two late groups', 'Constant ladies, conjurers, tragicomic sufferers and gods are commoner from 1610.'),
-  'Site: Case studies, “Allegorical voices cluster early and tragicomic sufferers cluster late” (tentative).')
+S(5, 'Allegorical voices, Vices, ghosts and mourners are commoner before 1590',
+  shot('fig-period-share.png', 'Share by decade for two early and two late groups', 'Constant ladies, conjurers, tragicomic sufferers and gods are commoner from 1610.'),
+  ['Distribution over time. Each line gives one group’s share of all characters in each decade. The groups of allegorical voices and of devils and Vices fall after the 1580s. The groups that belong to tragicomedy rise after 1610.',
+   'The label on this finding is “tentative”, because the early decades have few plays.'],
+  src=['Site: Case studies, “Allegorical voices cluster early and tragicomic sufferers cluster late” (tentative).'],
+  live=[('Open this case study', CS + 'rq12-birthdates-and-extinctions.html')])
 
-S('No group begins or ends within the period',
-  fig('fig-period-diversity.png', 'Diversity of groups by decade', 'Every group has at least six members in every decade from the 1580s to the 1630s. The spread of characters over the groups is much the same in each decade.'),
-  'Site: the same case study.')
+S(5, 'No group begins or ends within the period',
+  shot('fig-period-diversity.png', 'Diversity of groups by decade', 'The spread of characters over the groups is much the same in each decade.'),
+  ['It would be natural to expect types to be invented and to die out. The groups do not behave that way. Every group has at least six members in every decade from the 1580s to the 1630s.',
+   'What changes is the share of each group, not the list of groups. The kinds of voice were available throughout; dramatists used them in different proportions.'],
+  src=['Site: the same case study.'],
+  live=[('Open this case study', CS + 'rq12-birthdates-and-extinctions.html')])
 
-S('Servants speak lower on a scale of rank than their own masters in 89% of 284 pairs',
-  fig('fig-servants.png', 'Servants and their own masters on the scale of rank', 'The scale runs: servants, commoners, gentry, nobles, royal persons. It holds in comedies and tragedies, early and late.'),
-  'Site: Case studies, “Genre separates speakers more clearly than service rank” (well supported).')
+S(5, 'Servants speak lower on a scale of rank than their own masters in 89% of 284 pairs',
+  shot('fig-servants.png', 'Servants and their own masters on the scale of rank', 'The scale runs: servants, commoners, gentry, nobles, royal persons.'),
+  ['A scale of rank can be drawn through the positions, from the speech of servants at one end to the speech of royal persons at the other. The case study then takes 284 pairs of a servant and that servant’s own master in the same play.',
+   'In 89% of the pairs the servant’s speech lies lower on the scale than the master’s. The result holds in comedies and in tragedies, early and late. Decorum of rank is observed within the household of a single play.'],
+  src=['Site: Case studies, “Genre separates speakers more clearly than service rank” (well supported).'],
+  live=[('Open this case study', CS + 'rq28-service-and-genre.html')])
 
-S('In Shakespeare’s comedies the heroines take the lead through disguise',
-  page('lib-salingar-172.jpg', 'Salingar, p. 172') + note('The test: do heroines in male disguise speak between women’s parts and men’s parts?'),
-  'Leo Salingar, <i>Shakespeare and the Traditions of Comedy</i> (1974), p. 172.')
+S(5, 'In Shakespeare’s comedies the heroines take the lead through disguise',
+  source('salingar', 'lib-salingar-172.jpg', 'Salingar, <i>Shakespeare and the Traditions of Comedy</i> (1974), p. 172.', 'Salingar, page 172'),
+  ['Leo Salingar observes that in Shakespeare’s romantic comedies the initiative in disguise and improvisation passes from the slaves of classical comedy to the heroine.',
+   'That raises a question the site can test. When a heroine puts on a man’s clothes, does her speech move towards the speech of men’s parts?'],
+  src=['salingar'], cls='pagewide')
 
-S('The catalogue identifies 32 such heroines in 29 plays',
-  two(page('lib-wr-portia.jpg', 'Catalogue entry for Portia'), page('lib-wr-julia.jpg', 'Catalogue entry for Julia'))
+S(5, 'The catalogue identifies 32 such heroines in 29 plays',
+  cols(source('wr', 'lib-wr-portia.jpg', 'Vol. 3, p. 342: <i>The Merchant of Venice</i>.', 'Catalogue entry for Portia'),
+       '<figure class="source nocover"><div class="printed">' + img('lib-wr-julia.jpg', 'Catalogue entry for Julia') + '<figcaption>Vol. 3, p. 253: <i>The Two Gentlemen of Verona</i>.</figcaption></div></figure>', cls='lean-left')
   + note('The 32 include Portia, Julia, Rosalind, Viola, Bellario and Lyly’s Galatea.'),
-  'Wiggins and Richardson, <i>British Drama</i>, vol. 3, p. 342 (<i>The Merchant of Venice</i>) and p. 253 (<i>The Two Gentlemen of Verona</i>).')
+  ['The heroines were found from the catalogue’s role descriptions, which record a disguise in a fixed form: Portia “poses as Balthasar, a young male lawyer”; Julia “assumes the alias Sebastian, a page”.',
+   'Using the catalogue keeps the choice of cases independent of the result.'],
+  src=['wr'], live=[('Open this case study', CS + 'rq29-disguised-heroines.html')])
 
-S('They speak like other women’s parts',
-  fig('fig-heroines.png', 'Positions of the heroines on the scale from men’s parts to women’s parts', 'On a scale where 0 is the average man’s part and 1 the average woman’s part, the heroines average 1.30 and comparable women’s parts 1.10. They are spread over 13 groups.'),
-  'Site: Case studies, “Most heroines in male disguise sound close to other women’s parts” (tentative).')
+S(5, 'They speak like other women’s parts',
+  shot('fig-heroines.png', 'Positions of the heroines on the scale from men’s parts to women’s parts', 'On a scale where 0 is the average man’s part and 1 the average woman’s part, the heroines average 1.30 and comparable women’s parts 1.10.'),
+  ['A scale is drawn from the average man’s part to the average woman’s part. The disguised heroines do not fall between the two. They fall on the women’s side, a little beyond comparable women’s parts.',
+   'They are also spread over 13 of the 25 groups, so they do not form a type of their own by speech. The label is “tentative”: there are only 32 cases.'],
+  src=['Site: Case studies, “Most heroines in male disguise sound close to other women’s parts” (tentative).'],
+  live=[('Open this case study', CS + 'rq29-disguised-heroines.html')])
 
-S('The audience knows who Cesario is',
-  page('lib-doran-328.jpg', 'Doran, p. 328') + q('I am not that I play.', 'Viola, <i>Twelfth Night</i> 1.5')
-  + note('The disguise is in the clothes and the plot. The speech stays a woman’s part.'),
-  'Doran, <i>Endeavors of Art</i>, p. 328.')
+S(5, 'The audience knows who Cesario is',
+  source('doran', 'lib-doran-328.jpg', 'Doran, <i>Endeavors of Art</i>, p. 328.', 'Doran, page 328')
+  + q('I am not that I play.', 'Viola, <i>Twelfth Night</i> 1.5', 'inline'),
+  ['Doran explains why the result makes sense. In Shakespeare’s handling of disguise the audience knows from the start that Cesario is Viola, and the pleasure lies in dramatic irony.',
+   'The disguise is in the clothes and in the plot. The dramatist keeps writing a woman’s part, and the audience is meant to hear it.'],
+  src=['doran'], live=[('Viola’s page', CH + 'A11954_13_VIOLA.html')], cls='pagewide')
 
-S('Moll Cutpurse is the one who sits among the men',
-  q('I please my self, and care not else who loves me.', 'Moll, <i>The Roaring Girl</i> (1611)')
+S(5, 'Moll Cutpurse is the one who sits among the men',
+  q('I please my self, and care not else who loves me.', 'Moll, <i>The Roaring Girl</i> (1611)', 'big gold')
   + note('Moll wears men’s clothes openly and not as a disguise.'),
-  'Site: the same case study.', 'quotes')
+  ['One of the 32 stands apart. Moll, in Middleton and Dekker’s <i>The Roaring Girl</i>, lies among the men’s parts on the scale.',
+   'Her case differs in kind. She does not pretend to be a man. She dresses and speaks as she chooses in her own person, and the play is about that choice.'],
+  src=['Site: the same case study.'],
+  live=[('Moll’s page', CH + 'A07524_MOLL.html'), ('Open this case study', CS + 'rq29-disguised-heroines.html')])
 
-# ---------------------------------------------------------------- Part 6
-S('Critics name Marlowe’s Barabas as Shylock’s model',
-  page('lib-bevington-218.jpg', 'Bevington, p. 218') + page('lib-wr-shylock.jpg', 'Catalogue entry for Shylock'),
-  'David Bevington, <i>From Mankind to Marlowe</i> (1962), p. 218. Wiggins and Richardson, vol. 3, p. 342.')
+# ================================================================ 6. Genealogy
+S(6, 'Critics name Marlowe’s Barabas as Shylock’s model',
+  source('bevington', 'lib-bevington-218.jpg', 'Bevington, <i>From Mankind to Marlowe</i> (1962), p. 218.', 'Bevington, page 218'),
+  ['The first case of genealogy is the best known. Shylock (1596) is regularly traced to Barabas in Marlowe’s <i>The Jew of Malta</i> (about 1589). David Bevington describes Barabas as in part a lifelike Jewish merchant and in part an embodiment of the morality Vice.',
+   'The catalogue describes Shylock as “a rich old Jew and usurer; Jessica’s father”. The test is to rank every earlier character against him.'],
+  src=['bevington', 'wr'], live=[('Shylock’s page', CH + 'A68727_SHYLOCK.html'), ('Barabas’s page', CH + 'A06991_BARABAS.html')], cls='pagewide')
 
-S('All 1,571 earlier characters are ranked against Shylock',
-  '<div class="stack">' + img('fig-shylock-rank-a.png', 'Rank chart for Shylock, play-adjusted') + img('fig-shylock-rank-b.png', 'Rank chart for Shylock, unadjusted') + '</div>'
-  + note('Each grey bar counts earlier characters at one level of likeness. The further right, the closer the speech is to Shylock’s. The coloured lines mark the named characters. The study makes the comparison in two ways.'),
-  'Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters” (well supported).')
+S(6, 'All 1,571 earlier characters are ranked against Shylock',
+  '<div class="stack">' + shot('fig-shylock-rank-a.png', 'Rank chart for Shylock, first comparison') + shot('fig-shylock-rank-b.png', 'Rank chart for Shylock, second comparison') + '</div>'
+  + note('Each grey bar counts earlier characters at one level of likeness. The further right, the closer the speech is to Shylock’s. The coloured lines mark the named characters.'),
+  ['There are 1,571 characters in plays first performed before <i>The Merchant of Venice</i>. Each is compared with Shylock, and the chart shows how many fall at each level of likeness.',
+   'The comparison is made in two ways. One uses the positions as they are. The other first removes what all the characters of one play have in common, so that a match is not simply a match between two plays.'],
+  src=['Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters” (well supported).'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
-S('Gerontus ranks first; Barabas ranks second and 17th',
-  fig('tab-shylock-nearest.png', 'Shylock’s five nearest earlier and later characters', 'Gerontus, in <i>The Three Ladies of London</i> (1581), is first in both comparisons.'),
-  'Site: the same case study.')
+S(6, 'Gerontus ranks first; Barabas ranks second and 17th',
+  shot('tab-shylock-nearest.png', 'Shylock’s five nearest earlier and later characters', 'Gerontus, in <i>The Three Ladies of London</i> (1581), is first in both comparisons.'),
+  ['The critics’ candidate does well. Barabas is second in one comparison and 17th in the other, out of 1,571.',
+   'But the first place in both comparisons goes to a character few readers will know: Gerontus, in Robert Wilson’s <i>The Three Ladies of London</i>.'],
+  src=['Site: the same case study.'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html'), ('Gerontus’s page', CH + 'A15519_GERONTUS.html')])
 
-S('Gerontus is the moneylender of Robert Wilson’s <i>The Three Ladies of London</i>',
-  '<div class="prose"><p>The play was first performed in 1581.</p><p>Gerontus lends money to the merchant Mercadore.</p><p>He forgives the debt rather than see Mercadore renounce his faith.</p></div>',
-  'Site: the same case study.')
+S(6, 'Gerontus is the moneylender of Robert Wilson’s <i>The Three Ladies of London</i>',
+  flow(('1581', 'The play is first performed. Bevington calls it “a popular play of 1581”.'),
+       ('The loan', 'Gerontus, a Jew in Turkey, lends money to the Italian merchant Mercadore.'),
+       ('The trial', 'Mercadore offers to turn Turk to escape the debt.'),
+       ('The release', 'Gerontus forgives the debt rather than see him renounce his faith.')),
+  ['<i>The Three Ladies of London</i> is a late morality play by the actor and playwright Robert Wilson. Its three ladies are Lucre, Love and Conscience.',
+   'Gerontus appears in a short episode. He is the creditor, and he is the honest party: the Christian merchant is the one who breaks faith. Fifteen years before Shylock, the play puts a Jewish moneylender before a judge and lets him state his grievance.'],
+  src=['bevington', 'Site: the same case study.'],
+  live=[('Gerontus’s page', CH + 'A15519_GERONTUS.html')])
 
-S('Gerontus and Shylock speak of a debt and of Christian dealing',
-  two(q('But many of you Christians make no conscience to falsify your faith and break your day. I should have been paid at three months end, and now it is two year you have been away.', 'Gerontus, <i>The Three Ladies of London</i>'),
-      q('He hath disgraced me, and hindered me half a million, laughed at my losses, mocked at my gains, scorned my nation, thwarted my bargains, cooled my friends, heated mine enemies, and what’s his reason? I am a Jew.', 'Shylock, <i>The Merchant of Venice</i> 3.1'))
+S(6, 'Gerontus and Shylock speak of a debt and of Christian dealing',
+  cols(q('But many of you Christians make no conscience to falsify your faith and break your day. I should have been paid at three months end, and now it is two year you have been away.', 'Gerontus, <i>The Three Ladies of London</i> (1581)'),
+       q('He hath disgraced me, and hindered me half a million, laughed at my losses, mocked at my gains, scorned my nation, thwarted my bargains, cooled my friends, heated mine enemies, and what’s his reason? I am a Jew.', 'Shylock, <i>The Merchant of Venice</i> 3.1 (1596)', 'rose'))
   + note('The two are in different groups on the site and are still the closest pair.'),
-  'Texts as on the site (EEBO-TCP transcriptions, modernized spelling).')
+  ['Read side by side, the likeness is plain. Both speak as creditors. Both set their own dealing against the dealing of Christians. Both count: three months, two years, half a million.',
+   'The ranking found the pair. It took a reading of the two speeches to see what the likeness consists of.'],
+  src=['Texts as on the site (EEBO-TCP transcriptions, modernized spelling).'],
+  live=[('Gerontus', CH + 'A15519_GERONTUS.html'), ('Shylock', CH + 'A68727_SHYLOCK.html')])
 
-S('Lunney had linked Gerontus to Marlowe’s Jew in 2002',
-  q('It was familiar to the audience from earlier plays, including the <i>Three Ladies</i>. The most notable instance there is that of the charitable Jew Gerontus', 'Ruth Lunney, on Barabas’s satire of the Christians')
-  + note('The match shows likeness of speech. It does not show that Shakespeare read Wilson.'),
-  'Ruth Lunney, <i>Marlowe and the Popular Tradition</i> (2002), p. 113.', 'quotes')
+S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case against him',
+  source('doran', 'lib-doran-319.jpg', 'Doran, <i>Endeavors of Art</i>, p. 319.', 'Doran, page 319'),
+  ['Doran notes that Shakespeare gave Shylock an eloquent plea in his own defence, and that a disputatious age was used to hearing both sides of a case argued.',
+   'Gerontus is an earlier example of the same thing on the popular stage: the moneylender allowed to argue his case. The match shows likeness of speech. It does not show that Shakespeare read or saw Wilson’s play.'],
+  src=['doran'], cls='pagewide')
 
-S('Hieronimo is the ancestor critics name for Hamlet',
-  q('Philologus (the despairing Calvinist hero of <i>The Conflict of Conscience</i>) is supplanted by Faustus, Cambises (the appalling tyrant) by Macbeth, and Hieronymo (the avenger) by Hamlet.', 'Ruth Lunney')
-  + note('Bowers (1940) set out the line of revenge plays that begins with Kyd’s <i>The Spanish Tragedy</i>.'),
-  'Lunney, <i>Marlowe and the Popular Tradition</i>, p. 126.', 'quotes')
+S(6, 'Kyd’s Hieronimo is the ancestor critics name for Hamlet',
+  source('freebury', 'lib-freebury-erne.jpg', 'Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”, p. 5.', 'Freebury-Jones, page 5'),
+  ['The second case is Hamlet. The usual ancestor is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Darren Freebury-Jones quotes Lukas Erne: Shakespeare, more than anyone else, profited from Kyd’s works.',
+   'The site’s case study lists the line of revengers from Hieronimo to Hamlet to Vindice, as set out by Fredson Bowers.'],
+  src=['freebury'], live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
 
-S('Hieronimo ranks 22nd of 2,111 earlier characters',
-  '<div class="stack">' + img('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, play-adjusted') + img('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, unadjusted') + '</div>'
+S(6, 'Hieronimo ranks 22nd of 2,111 earlier characters',
+  '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
   + note('22nd (top 1.1%) in one comparison and 115th (top 5.5%) in the other. High, and not first.'),
-  'Site: the same case study.')
+  ['By the time of <i>Hamlet</i> there are 2,111 earlier characters to compare. Hieronimo is 22nd in one comparison and 115th in the other.',
+   'That is strong support for a real likeness, and it is not the closest likeness. Something else in Hamlet’s speech is nearer to other characters.'],
+  src=['Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters” (well supported).'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
-S('Both speak of grief that outruns words',
-  two(q('O eyes, no eyes but fountains fraught with tears,<br>O life, no life, but lively form of death:<br>O world, no world but mass of public wrongs.', 'Hieronimo, <i>The Spanish Tragedy</i> 3.2'),
-      q('O what a rogue and peasant slave am I?<br>Is it not monstrous that this player here,<br>But in a fiction, in a dream of passion,<br>Could force his soul so to his whole conceit', 'Hamlet, <i>Hamlet</i> 2.2'))
-  + note('Lunney’s word is “supplanted”: a replacement, with change. A high rank short of first fits that account.'),
-  'Texts as on the site (EEBO-TCP transcriptions, modernized spelling; <i>Hamlet</i> from the First Folio).')
+S(6, 'Both speak of grief that outruns words',
+  cols(q('O eyes, no eyes but fountains fraught with tears,<br>O life, no life, but lively form of death:<br>O world, no world but mass of public wrongs.', 'Hieronimo, <i>The Spanish Tragedy</i> 3.2'),
+       q('O what a rogue and peasant slave am I?<br>Is it not monstrous that this player here,<br>But in a fiction, in a dream of passion,<br>Could force his soul so to his whole conceit', 'Hamlet, <i>Hamlet</i> 2.2', 'rose'))
+  + note('The likeness is in the soliloquy of grief. Hamlet’s part has much else in it.'),
+  ['Hieronimo’s lament is formal and patterned. Hamlet’s soliloquy turns on himself and on the player. The shared ground is a speaker alone, measuring his grief against his power to act.',
+   'Hamlet also jokes, riddles, mocks and talks in prose, which Hieronimo seldom does. Those parts of his speech pull him elsewhere.'],
+  src=['Texts as on the site (EEBO-TCP transcriptions, modernized spelling; <i>Hamlet</i> from the First Folio).'],
+  live=[('Hieronimo', CH + 'A04942_HIERONIMO.html'), ('Hamlet', CH + 'A11954_32_HAMLET.html')])
 
-S('An earlier <i>Hamlet</i> play is lost',
-  two(page('lib-freebury-5.jpg', 'Freebury-Jones, p. 5'), page('lib-knutson-33.jpg', 'Knutson, p. 33'))
-  + note('The closest ancestor may be a play that cannot be compared.'),
-  'Darren Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”, p. 5. Roslyn L. Knutson, in <i>Lost Plays in Shakespeare’s England</i> (2014), p. 33.')
+S(6, 'An earlier <i>Hamlet</i> play is lost',
+  source('freebury', 'lib-freebury-5.jpg', 'Freebury-Jones, “Kyd and Shakespeare”, p. 5.', 'Freebury-Jones, page 5')
+  + source('lost', 'lib-knutson-33.jpg', 'Roslyn L. Knutson, in <i>Lost Plays in Shakespeare’s England</i>, p. 33.', 'Knutson, page 33'),
+  ['There was a <i>Hamlet</i> on the stage by 1589, before Shakespeare’s. It is lost. Freebury-Jones takes it to be Kyd’s and the chief source of Shakespeare’s tragedy.',
+   'Roslyn Knutson warns against arguing from surviving plays to the lost play behind them. For this study the consequence is simple: the closest ancestor of Hamlet may be a part that cannot be compared.'],
+  src=['freebury', 'lost'], cls='twopages')
 
-S('The site places Hamlet among the tavern railers, with the old Vices',
-  fig('tab-hamlet-nearest.png', 'Hamlet’s five nearest earlier and later characters', 'Hamlet’s group is Tosspots and tavern railers. His nearest earlier characters include Planet of <i>Jack Drum’s Entertainment</i>, Will Summers, the fool of Nashe’s <i>Summer’s Last Will and Testament</i>, and the Clown of <i>Orlando Furioso</i>.'),
-  'Site: the same case study, and the character page for Hamlet.')
+S(6, 'The site places Hamlet among the tavern railers, with the old Vices',
+  shot('tab-hamlet-nearest.png', 'Hamlet’s five nearest earlier and later characters', 'His nearest earlier characters include Planet of <i>Jack Drum’s Entertainment</i>, Will Summers, the fool of Nashe’s <i>Summer’s Last Will and Testament</i>, and the Clown of <i>Orlando Furioso</i>.'),
+  ['Hamlet’s group on the site is “Tosspots and tavern railers”, the group where the Vices of the interludes are found. His nearest earlier characters are satirists, a fool and a clown.',
+   'This is the part of Hamlet that Hieronimo does not account for: the wordplay, the mockery, the antic disposition.'],
+  src=['Site: the same case study, and the character page for Hamlet.'],
+  live=[('Hamlet’s page', CH + 'A11954_32_HAMLET.html'), ('Tosspots and tavern railers', SITE + 'cluster_11.html')])
 
-S('Weimann described the same kinship in 1978',
-  two(page('lib-weimann-130.jpg', 'Weimann, p. 130'), page('lib-weimann-150.jpg', 'Weimann, p. 150'))
-  + note('A reading reached by study of stage tradition and a result reached by computation agree, and both stop short of calling Hamlet a Vice.'),
-  'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, pp. 130 and 150.')
+S(6, 'Weimann described the same kinship in 1978',
+  source('weimann', 'lib-weimann-130.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 130.', 'Weimann, page 130')
+  + '<figure class="source second"><div class="cover"></div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-weimann-150.jpg" aria-label="Enlarge the page">' + img('lib-weimann-150.jpg', 'Weimann, page 150') + '</button><figcaption>p. 150.</figcaption></div></figure>',
+  ['Weimann reached the same place by another road. Hamlet, like the old morality Vice, sets the pace for wordplay and uses more puns than any other Shakespearean character. Yet Weimann adds that Hamlet is no Vice, and that his relations with the Vice are more tenuous than Richard III’s.',
+   'A reading from the history of the stage and a result from computation agree, and both stop short of calling Hamlet a Vice.'],
+  src=['weimann'], cls='twopages')
 
-S('Hamlet is the closest earlier match for later malcontents',
-  fig('fig-lineage.png', 'Lineage time line', 'Hamlet is Malevole’s closest earlier character in one comparison, and in the top 1% for Vindice in both. His later neighbours include Bosola, Flamineo, Iago and Lear.', 'side'),
-  'Site: the same case study.')
+S(6, 'Hamlet is the closest earlier match for later malcontents',
+  cols(source('doran', 'lib-doran-138.jpg', 'Doran, <i>Endeavors of Art</i>, p. 138.', 'Doran, page 138'),
+       shot('fig-lineage.png', 'Lineage time line'), cls='lean-left')
+  + note('Hamlet is Malevole’s closest earlier character in one comparison, and in the top 1% for Vindice in both.'),
+  ['Looking forward from Hamlet, the line of descent holds better. Doran describes the malcontent as the favourite type in which the interests in psychology and in satire joined, “with his bitter wit exposing all the ugliness of the society around him”.',
+   'On the site Hamlet is the closest earlier character to Malevole in one comparison and within the top 1% for Vindice in both. His later neighbours include Bosola, Flamineo, Iago and Lear.'],
+  src=['doran', 'Site: the same case study.'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html'), ('Malevole’s page', CH + 'A07074_MALEVOLE.html')])
 
-S('Falstaff’s character has been argued over since 1777',
-  two(page('lib-morgann-title.jpg', 'Title page of Morgann’s Essay, 1777'), page('lib-morgann-4.jpg', 'Morgann, p. 4')
-      + note('“Cowardice <i>is not</i> the <i>Impression</i>, which the <i>whole</i> character of <i>Falstaff</i> is …”'), 'narrow-left'),
-  'Maurice Morgann, <i>An Essay on the Dramatic Character of Sir John Falstaff</i> (1777), title page and p. 4.')
+S(6, 'Falstaff’s character has been argued over since 1777',
+  cols('<figure class="source"><div class="cover big">' + img('lib-morgann-title.jpg', 'Title page of Morgann’s Essay, 1777') + '</div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-morgann-4.jpg" aria-label="Enlarge the page">' + img('lib-morgann-4.jpg', 'Morgann, page 4') + '</button><figcaption>Morgann, <i>Essay</i> (1777), title page and p. 4.</figcaption></div></figure>',
+       q('Cowardice <i>is not</i> the <i>Impression</i>, which the <i>whole</i> character of <i>Falstaff</i> is …', 'Morgann, pp. 4–5', 'gold'), cls='lean-left'),
+  ['The third case is Falstaff. Maurice Morgann’s essay of 1777 is one of the first pieces of criticism to treat a dramatic character at length. He argues that the impression Falstaff’s whole character makes is not one of cowardice, whatever single actions suggest.',
+   'Morgann’s distinction between what a character does and the impression the character makes is close to the distinction the site draws between role and voice.'],
+  src=['morgann'], live=[('Falstaff’s page', CH + 'A11966_FALSTAFF.html')], cls='morgann')
 
-S('The catalogue describes a knight; the site groups him with clowns',
-  two(page('lib-wr-falstaff.jpg', 'Catalogue entry for Falstaff') + note('Site group: Clowns, beggars and street sellers. It is the group Mouse belongs to.'),
-      img('site-falstaff.png', 'Character page for Falstaff', 'shot')),
-  'Wiggins and Richardson, vol. 3, p. 362, <i>1 Henry IV</i> (no. 1059). Site: character page for Falstaff.')
+S(6, 'The catalogue describes a knight; the site groups him with clowns',
+  cols(source('wr', 'lib-wr-falstaff.jpg', 'Vol. 3, p. 362: <i>1 Henry IV</i> (no. 1059).', 'Catalogue entry for Falstaff'),
+       shot('site-falstaff.png', 'Character page for Falstaff', 'Site group: Clowns, beggars and street sellers.'), cls='lean-left'),
+  ['The catalogue gives Falstaff’s role: “an old, fat knight”. By role he belongs with knights and old men.',
+   'By speech the site places him in “Clowns, beggars and street sellers”, the group Mouse belongs to.'],
+  src=['wr'], live=[('Falstaff’s page', CH + 'A11966_FALSTAFF.html'), ('The clowns’ group', SITE + 'cluster_00.html')])
 
-S('By speech his nearest earlier characters are clowns; by role they are old men and knights',
-  '''<div class="lists"><div><h3>Nearest by speech</h3><p>Simplicity<br>Lance<br>Adam</p></div>
-<div><h3>Nearest by role description</h3><p>old men<br>knights</p></div></div>'''
-  + q('honour pricks me on yea, but how if honour prick me off when I come on? how then can honour set to a leg? no', 'Falstaff, <i>1 Henry IV</i> 5.1')
-  + note('For 82% of characters, the ten nearest by speech and the ten nearest by role description have no one in common. A genealogy has to say whether it follows voice or role.'),
-  'Site: Case studies, “Falstaff sounds like earlier clowns and is described like earlier knights” (tentative).')
+S(6, 'By speech his nearest earlier characters are clowns; by role they are old men and knights',
+  cols(chips('Nearest by speech', ['Simplicity', 'Lance', 'Adam'], 'yes'), chips('Nearest by role description', ['old men', 'knights'], 'gold'))
+  + q('honour pricks me on yea, but how if honour prick me off when I come on? how then can honour set to a leg? no', 'Falstaff, <i>1 Henry IV</i> 5.1', 'inline')
+  + note('For 82% of characters, the ten nearest by speech and the ten nearest by role description have no one in common.'),
+  ['The case study compares two kinds of neighbour. One list is made from the speeches. The other is made from the catalogue’s descriptions of the roles.',
+   'For Falstaff the lists differ completely: clowns by speech, old men and knights by role. That is true of most characters. For 82% of them the two lists of ten have no one in common. A genealogy has to say whether it follows voice or role.'],
+  src=['Site: Case studies, “Falstaff sounds like earlier clowns and is described like earlier knights” (tentative).'],
+  live=[('Open this case study', CS + 'rq08-style-vs-function.html')])
 
-S('Weimann traced Falstaff to the stage clown Tarlton',
-  page('lib-weimann-191.jpg', 'Weimann, p. 191') + note('Theatre history and the comparison of speech point the same way.'),
-  'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 191.')
+S(6, 'Weimann traced Falstaff to the stage clown Tarlton',
+  source('weimann', 'lib-weimann-191.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 191.', 'Weimann, page 191'),
+  ['Weimann’s account is from theatre history. Will Kempe probably acted Falstaff, as Tarlton had acted the clown’s part in <i>The Famous Victories of Henry V</i>; in that respect Falstaff was “an immortalized Tarlton”.',
+   'The history of the actors and the comparison of speech point the same way: Falstaff’s voice descends from the clown.'],
+  src=['weimann'], cls='pagewide')
 
-# ---------------------------------------------------------------- Part 7
-S('The same method applies to any drama with speech prefixes',
-  '<div class="prose"><p>Spanish Golden Age drama, French classical drama, Korean drama: in each, the printed text assigns every speech to a speaker.</p><p>The two questions carry over. How are types of voice distributed? Who came before whom?</p></div>')
-S('In the novel, dialogue can be gathered by character',
-  '<div class="prose"><p>Speech must first be assigned to speakers. This is the main preparatory work.</p><p>Once it is done, the characters of a century of novels can be placed and grouped in the same way.</p></div>')
-S('Records of speech outside literature: trials, sermons, debates',
-  '<div class="prose"><p>A historian can ask whether people of the same rank, region or trade speak alike.</p><p>The same ranking by date shows how a manner of speaking spreads.</p></div>')
-S('What a new project needs',
-  '<ol class="needs"><li>Transcribed texts.</li><li>Each passage assigned to a speaker or author.</li><li>Dates and other records to compare with.</li><li>A site or table that links every result back to the text.</li></ol>')
+# ================================================================ 7. Other fields
+S(7, 'The same method applies to any drama with speech prefixes',
+  flow(('A printed play', 'Every speech is assigned to a speaker by its prefix.'),
+       ('One part', 'All the speeches of one speaker are gathered.'),
+       ('A position', 'The language model reads the part and places it.'),
+       ('Groups and ranks', 'Clustering finds the groups. Dates give the order.')),
+  ['Nothing in the method is special to English. Spanish Golden Age drama, French classical drama and Korean drama all come as printed texts in which each speech is assigned to a speaker.',
+   'The two questions carry over unchanged. How are types of voice distributed? Which earlier characters does a later one most resemble? A language model trained on the language in question is needed.'])
 
-# ---------------------------------------------------------------- Part 8
-S('Distribution: the clowns. Genealogy: Gerontus and Shylock',
-  two(img('map-clowns.png', 'The Map showing only Clowns, beggars and street sellers'),
-      q('But many of you Christians make no conscience to falsify your faith and break your day.', 'Gerontus, 1581')
-      + q('He hath disgraced me, and hindered me half a million … and what’s his reason? I am a Jew.', 'Shylock, 1596'))
-  + note('A comparison of 6,466 parts led to one group and to two speeches. The speeches still have to be read.'))
+S(7, 'In the novel, dialogue can be gathered by character',
+  flow(('A novel', 'Narration and dialogue are mixed, and speakers are not always named.'),
+       ('Attribution', 'Each quoted speech is assigned to a character. This is the main preparatory work.'),
+       ('One voice', 'All that a character says is gathered into one part.'),
+       ('Comparison', 'The characters of many novels are placed and grouped together.')),
+  ['A novel does not have speech prefixes, so the dialogue has to be assigned to speakers first. That is laborious, though tools for it exist.',
+   'Once it is done, the characters of a century of novels can be placed and grouped as the characters of the plays are here, and the same questions about types and descent can be asked.'])
 
-S('Limits of the evidence',
-  '<div class="prose"><p>The comparison measures likeness of speech.</p><p>It covers surviving plays, one edition of each, and parts of 150 words or more.</p><p>It cannot show who read or saw what.</p></div>')
+S(7, 'Records of speech outside literature: trials, sermons, debates',
+  '<div class="cards"><div class="c1"><h3>Trials</h3><p>Records name the judge, the accused and each witness.</p></div><div class="c2"><h3>Sermons</h3><p>Each sermon has a preacher, a date and a place.</p></div><div class="c3"><h3>Debates</h3><p>Parliamentary records name every speaker.</p></div></div>'
+  + note('A historian can ask whether people of the same rank, region or trade speak alike, and how a manner of speaking spreads over time.'),
+  ['The method needs only texts divided by speaker and some records about the speakers. Many historical sources have that form.',
+   'The ranking by date that was used for Shylock and Hamlet can show, in such sources, where a manner of speaking first appears and who takes it up.'])
 
-S('Address and sources',
-  '''<div class="sources"><p class="addr">hkim1596.github.io/early-modern-drama-character-clustering<br>github.com/hkim1596/early-modern-drama-character-clustering</p>
-<p>Arefin, Vimieiro, Riveros, Craig and Moscato, <i>PLoS ONE</i> 9 (2014). Bevington, <i>From Mankind to Marlowe</i> (1962). Burrows, <i>Computers and the Humanities</i> 37 (2003). Doran, <i>Endeavors of Art</i> (1954). Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”. Lunney, <i>Marlowe and the Popular Tradition</i> (2002). McInnis and Steggle, eds., <i>Lost Plays in Shakespeare’s England</i> (2014). Morgann, <i>An Essay on the Dramatic Character of Sir John Falstaff</i> (1777). Salingar, <i>Shakespeare and the Traditions of Comedy</i> (1974). Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i> (1978). Wiggins and Richardson, <i>British Drama 1533–1642: A Catalogue</i>, vol. 3 (2013).</p>
-<p>Play texts: EEBO-TCP. Records: Wiggins and Richardson; DEEP.</p><p>Heejin Kim, Kyungpook National University</p></div>''')
+S(7, 'What a new project needs',
+  flow(('Texts', 'Transcribed, in a consistent form.'),
+       ('Speakers', 'Each passage assigned to a speaker or an author.'),
+       ('Records', 'Dates and other facts to compare the results with.'),
+       ('A way back', 'A site or table that links every result to the text.')),
+  ['The fourth item matters most for scholars in the humanities. A number is a pointer to passages that must then be read. The site was built so that every figure leads back to a character’s page and the full speech.'],
+  live=[('The site’s methods page', SITE + 'methods.html')])
 
-# ---------------------------------------------------------------- page
-parts = []
+# ================================================================ 8. Close
+S(8, 'Distribution: the clowns. Genealogy: Gerontus and Shylock',
+  cols(shot('map-clowns.png', 'The Map showing only Clowns, beggars and street sellers'),
+       q('But many of you Christians make no conscience to falsify your faith and break your day.', 'Gerontus, 1581')
+       + q('He hath disgraced me, and hindered me half a million … and what’s his reason? I am a Jew.', 'Shylock, 1596', 'rose'))
+  + note('A comparison of 6,466 parts led to one group and to two speeches. The speeches still have to be read.'),
+  ['The two words of the title come down to two pictures. Distribution: one group of voices, the clowns, found across 206 plays. Genealogy: one pair of speeches, fifteen years apart.',
+   'In both cases the computation did the part of the work that no reader could do, comparing every part with every other. It then handed back a short list of passages for a reader to judge.'],
+  live=[('Open the Map', MAP)])
+
+S(8, 'Limits of the evidence',
+  '<div class="cards"><div class="c1"><h3>Likeness of speech</h3><p>The comparison measures how alike two parts are in language. It does not measure plot, staging or costume.</p></div><div class="c2"><h3>What survives</h3><p>It covers surviving plays, one edition of each, and parts of 150 words or more.</p></div><div class="c3"><h3>No proof of contact</h3><p>It cannot show who read or saw what.</p></div></div>',
+  ['A close match between two characters shows that they speak alike. Whether one dramatist knew the other’s play is a separate question, to be settled by other evidence.',
+   'The labels on the case studies (“well supported”, “tentative” and so on) are part of the result and should be quoted with it.'],
+  live=[('The site’s methods page', SITE + 'methods.html')])
+
+S(8, 'Address and sources',
+  '<div class="closing"><p class="addr">hkim1596.github.io/early-modern-drama-character-clustering<br>github.com/hkim1596/early-modern-drama-character-clustering</p><div class="shelf">'
+  + ''.join(img(WORKS[k][0], 'Cover: ' + WORKS[k][1].split(',')[0]) for k in ('burrows', 'craig', 'doran', 'bevington', 'weimann', 'salingar', 'lost', 'wr', 'freebury', 'morgann'))
+  + '</div><p class="by">Heejin Kim, Kyungpook National University</p></div>',
+  ['Play texts: EEBO-TCP. Records: Wiggins and Richardson, <i>British Drama 1533–1642: A Catalogue</i>; DEEP: Database of Early English Playbooks.'],
+  src=list(WORKS.keys()),
+  live=[('Open the site', SITE + 'index.html')])
+
+# ================================================================ page
 n = len(slides)
-for i, (title, body, cite, cls) in enumerate(slides, 1):
-    head = f'<h2>{title}</h2>' if title else ''
-    parts.append(f'''<section class="slide {cls}" id="s{i}" aria-label="Slide {i} of {n}">
+parts, options = [], []
+last_sec = None
+sec_first = {}
+for i, s in enumerate(slides, 1):
+    sec_first.setdefault(s['sec'], i)
+for i, s in enumerate(slides, 1):
+    plain = html.unescape(''.join(c for c in __import__('re').sub(r'<[^>]+>', '', s['title']))) or 'Title'
+    seclab = f"{s['sec']}. {SECTIONS[s['sec']]}"
+    if s['sec'] != last_sec:
+        if last_sec is not None:
+            options.append('</optgroup>')
+        options.append(f'<optgroup label="{html.escape(seclab)}">')
+        last_sec = s['sec']
+    options.append(f'<option value="{i}">{i:02d} · {html.escape(plain)}</option>')
+    head = f'<h2 class="slide-title">{s["title"]}</h2>' if s['title'] else ''
+    live = ''
+    if s['live']:
+        live = '<div class="livebar"><span>On the site</span>' + ''.join(
+            f'<button type="button" data-open="{u}" data-label="{html.escape(l)}">{l}</button>' for l, u in s['live']) + '</div>'
+    srcs = ''
+    if s['src']:
+        items = ''.join(f'<li>{WORKS[k][1] + "." if k in WORKS else k}</li>' for k in s['src'])
+        srcs = f'<h3>Sources</h3><ul class="srclist">{items}</ul>'
+    more = ''.join(f'<p>{p}</p>' for p in s['more'])
+    parts.append(f'''<article class="slide sec{s['sec']} {s['cls']}" id="slide-{i}" data-n="{i}" data-title="{html.escape(plain)}" data-section="{s['sec']}">
+<section class="stage" aria-label="Slide {i} of {n}">
+<header class="stage-heading"><p class="section-heading">{seclab}</p><span class="stage-number">{i:02d} <span>/ {n}</span></span></header>
 {head}
-<div class="body">{body}</div>
-<footer class="foot"><span class="cite">{cite}</span><span class="num">{i}</span></footer>
-</section>''')
+<div class="visual">{s['visual']}</div>
+{live}
+</section>
+<section class="reading" aria-label="Fuller information for slide {i}">
+<p class="eyebrow">Fuller information</p>
+<div class="prose">{more}</div>
+{srcs}
+</section>
+</article>''')
+options.append('</optgroup>')
+
+toc = ''.join(f'<li><button type="button" data-goto="{sec_first[k]}"><span>{k}. {v}</span><small>{sec_first[k]}–{(sec_first.get(k + 1, n + 1)) - 1}</small></button></li>' for k, v in SECTIONS.items())
 
 doc = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{EN}</title>
-<meta name="description" content="Slides: {EN}. Heejin Kim, Kyungpook National University.">
+<meta name="description" content="Presentation: {EN}. Heejin Kim, Kyungpook National University.">
 <link rel="stylesheet" href="deck.css">
 </head><body>
 <!-- Generated by code/talk_character_types/build.py. Edit there, not here. -->
-<nav class="bar" aria-label="Slide controls">
-<a href="../../index.html">Site home</a>
-<button type="button" id="prev" aria-label="Previous slide">Previous</button>
-<span id="pos" aria-live="polite"></span>
-<button type="button" id="next" aria-label="Next slide">Next</button>
+<a class="skip-link" href="#deck">Skip to the slides</a>
+<header class="site-header">
+<a class="brand" href="{SITE}index.html">Early Modern Drama <span>Presentation</span></a>
+<nav class="site-links" aria-label="The site"><button type="button" data-open="{MAP}" data-label="Map">Map</button><button type="button" data-open="{SITE}cluster_evidence.html" data-label="Groups">Groups</button><button type="button" data-open="{CS}index.html" data-label="Case studies">Case studies</button></nav>
+</header>
+<div class="course-heading"><h1>{EN}</h1><p lang="ko">{KO}</p></div>
+<div class="toolbar">
+<button type="button" id="toc-open">Contents</button>
+<div class="slide-selector"><label for="slide-select">Slide</label><select id="slide-select">{''.join(options)}</select></div>
 <button type="button" id="all">All slides</button>
 <button type="button" id="print">Print</button>
-</nav>
+<button type="button" id="present" class="primary">Present</button>
+</div>
 <main id="deck">
+<div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 {chr(10).join(parts)}
 </main>
+<nav class="slide-navigation" aria-label="Slide controls">
+<button type="button" id="prev">← Previous</button>
+<div class="slide-position"><b id="pos"></b><span id="pos-section"></span></div>
+<button type="button" id="next" class="primary">Next →</button>
+</nav>
+<dialog id="toc-dialog" aria-labelledby="toc-title"><div class="dialog-top"><h2 id="toc-title">Contents</h2><button type="button" data-close>Close ×</button></div><ol class="toc">{toc}</ol></dialog>
+<dialog id="site-dialog" aria-labelledby="site-dialog-title"><div class="dialog-top"><div><p class="dialog-kicker">From the site</p><h2 id="site-dialog-title"></h2></div><div class="dialog-actions"><a id="site-dialog-link" target="_blank" rel="noopener">Open in a new tab ↗</a><button type="button" data-close>Close ×</button></div></div><div id="site-frame-host"></div></dialog>
+<dialog id="figure-dialog" aria-label="Enlarged picture"><div class="dialog-top"><h2>Enlarged</h2><button type="button" data-close>Close ×</button></div><div class="figure-scroll"><img id="figure-image" alt=""></div></dialog>
+<dialog id="print-dialog" aria-labelledby="print-title"><div class="dialog-top"><h2 id="print-title">Print</h2><button type="button" data-close>Close ×</button></div><p>Choose what to print. In the print window, choose “Save as PDF” to make a file.</p><div class="print-choices"><button type="button" class="primary" data-print="slides">Slides only, one per page</button><button type="button" data-print="notes">Slides with the fuller information</button></div></dialog>
 <script src="deck.js"></script>
 </body></html>
 '''

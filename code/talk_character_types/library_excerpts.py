@@ -1,6 +1,7 @@
 """Cut the quoted passages out of the library PDFs for the talk.
 
-Each excerpt is a few lines of a printed page with a red rule beside the quoted lines.
+Each excerpt is a few lines of a printed page with the quoted lines marked in yellow.
+It also saves the cover or title page of each work.
 Usage: python3 code/talk_character_types/library_excerpts.py /path/to/library
 The library is Heejin Kim's reading library; the PDFs are not part of this repository.
 """
@@ -9,8 +10,8 @@ from PIL import Image, ImageDraw
 
 LIB = sys.argv[1]
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'talks', 'character-types', 'assets')
-DPI = 170
-RED = (178, 34, 34)
+DPI = 220
+MARK = (255, 223, 138)   # the marker colour laid over the quoted lines
 
 DORAN = '16 General Shakespeare criticism and early modern drama/Doran, Madeleine. Endeavors of Art [16.48].pdf'
 WR3 = '01 Reference works, bibliographies and databases/Wiggins, Martin. Catherine Richardson. British Drama 1533-1642, A Catalogue, Volume 3, 1590-1597. Oxford University Press, 2013 (vol. 3) [1.72].pdf'
@@ -20,7 +21,7 @@ SAL = '16 General Shakespeare criticism and early modern drama/Salingar, Leo. Sh
 BEV = '06 Sources and literary influences/06.1 Studies/Bevington, David. From Mankind to Marlowe - Growth of Structure in the Popular Drama of Tudor England [6.1.9].pdf'
 MORG = '13 Criticism, editing and textual commentary before 1900/Morgann, Maurice. An Essay on the Dramatic Character of Sir John Falstaff. Printed for T. Davies, 1777 [13.55].pdf'
 FJ = '05 Authorship, collaboration and dating/Freebury-Jones, Darren. Kyd and Shakespeare- Authorship versus Influence [5.76].pdf'
-AREF = '05 Authorship, collaboration and dating/Arefin, Ahmed Shamsul. Renato Vimieiro. Carlos Riveros. Hugh Craig. Pablo Moscato. An Information Theoretic Clustering Approach for Unveiling Authorship Affinities. PLoS ONE 9, 2014 [5.1].pdf'
+CRAIG = '05 Authorship, collaboration and dating/Craig, Hugh. Authorship. In The Oxford Handbook of Shakespeare, ed. Arthur F. Kinney, 2012 [5.39].pdf'
 BURR = '17 Textual criticism and bibliography, general/Burrows, John. Questions of Authorship - Attribution and Beyond [17.4].pdf'
 
 # name, file, pdf page, first words of the quotation, last words, lines of context, column (None, 'L', 'R')
@@ -43,12 +44,20 @@ SPECS = [
     ('salingar-172', SAL, 182, 'In the main plots', 'passed to his heroines', 2, None),
     ('bevington-218', BEV, 229, 'The protagonist, Barabas', 'homiletic "tragedy', 2, None),
     ('freebury-5', FJ, 5, 'Finally, the chief source', 'of the same name', 2, None),
+    ('freebury-erne', FJ, 5, 'Notably, Lukas Erne', 'from Kyd', 2, None),
+    ('craig-22', CRAIG, 45, 'It turns out that', 'modelled statistically', 2, None),
+    ('doran-138', DORAN, 157, 'The interests in psychology', 'society around him', 2, None),
+    ('doran-319', DORAN, 338, 'Whatever led Shakespeare to present the case', 'tragic downfall, either', 2, None),
 ]
 # whole or part pages: name, file, pdf page, fraction of the page height kept (top, bottom)
+# cover or title page of each work: name, file, pdf page
+COVERS = [
+    ('doran', DORAN, 2), ('wr', WR3, 1), ('weimann', WEIM, 1), ('lost', LOST, 1), ('salingar', SAL, 3),
+    ('bevington', BEV, 1), ('morgann', MORG, 7), ('freebury', FJ, 1), ('burrows', BURR, 2), ('craig', CRAIG, 1),
+]
 PAGES = [
     ('morgann-title', MORG, 7, 0.0, 1.0),
     ('morgann-4', MORG, 20, 0.45, 1.0),
-    ('arefin-p1', AREF, 1, 0.02, 0.44),
     ('burrows-p1', BURR, 2, 0.0, 0.62),
 ]
 
@@ -112,9 +121,17 @@ def excerpt(name, rel, page, first, last, ctx, col):
     box = (int(max(0, x0 * s - lpad)), int(cy0 * s), int(min(img.width, x1 * s + pad)), int(cy1 * s))
     crop = img.crop(box)
     g = crop.convert('L').convert('RGB')
-    d = ImageDraw.Draw(g)
-    rx = 6
-    d.rectangle([rx, int((y0 - cy0) * s) - 3, rx + 5, int((y1 - cy0) * s) + 3], fill=RED)
+    # mark the quoted lines the way a reader marks a page: yellow laid over the text
+    from PIL import ImageChops
+    lines = {}
+    for w in sel:
+        lines.setdefault(round((w[1] + w[3]) / 2 / (lh / 1.35 * 0.8)), []).append(w)
+    mask = Image.new('RGB', g.size, (255, 255, 255)); d = ImageDraw.Draw(mask)
+    for ws_ in lines.values():
+        lx0, lx1 = min(w[0] for w in ws_), max(w[2] for w in ws_)
+        ly0, ly1 = min(w[1] for w in ws_), max(w[3] for w in ws_)
+        d.rectangle([int(lx0 * s) - box[0] - 4, int(ly0 * s) - box[1] - 3, int(lx1 * s) - box[0] + 4, int(ly1 * s) - box[1] + 3], fill=MARK)
+    g = ImageChops.multiply(g, mask)
     g.save(os.path.join(OUT, 'lib-' + name + '.jpg'), quality=82, optimize=True)
     print('ok', name, g.size)
 
@@ -124,6 +141,13 @@ def whole(name, rel, page, top, bottom):
     g.save(os.path.join(OUT, 'lib-' + name + '.jpg'), quality=82, optimize=True)
     print('ok', name, g.size)
 
+def cover(name, rel, page):
+    img = render(os.path.join(LIB, rel), page)
+    img.thumbnail((520, 760))
+    img.save(os.path.join(OUT, 'cover-' + name + '.jpg'), quality=84, optimize=True)
+    print('ok cover', name, img.size)
+
 if __name__ == '__main__':
+    for c in COVERS: cover(*c)
     for sp in SPECS: excerpt(*sp)
     for pg in PAGES: whole(*pg)
