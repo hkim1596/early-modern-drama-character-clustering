@@ -1994,6 +1994,25 @@ is not in the repository and was not changed.
 - No vector, no cluster, no value of the recorded run and no metadata changed. The two
   checks are read-only, and the case-study scripts write only to `docs/case-studies/`.
 
+## Entry 024 — 2026-12-09 · Catalogue evidence for RQ38–43, site v1.10.0
+
+Six case studies added at Heejin's request. The conditions for inclusion, comparisons, exclusions and ratings were committed in `a0d0ff51b4fb` before measurement. Each generator writes a page and a downloadable table. The shared classifications are in `code/case_studies/role_evidence.py`. The source corpus, metadata and partitions are unchanged.
+
+| Study | Rating | Evidence and limits |
+|---|---|---|
+| RQ38 | strong | Rank, occupation, age and gender each carried more information about the 25 clusters than labels shuffled among speakers of the same play. The primary normalized mutual information ranged from .032 to .100. All four Holm-adjusted p values were .008. These are overlapping associations. |
+| RQ39 | strong | Clown pairs from different plays shared a cluster 40.7% of the time against 4.3% in shuffled assignments. For servants the rates were 6.3% and 4.1%. The individual tests for Vice, fool and parasite did not pass the multiple-test cutoff. Eight early Vices most often occupy cluster 11. Its 169 later matched parts include 29 servants. The study does not identify an act of borrowing. |
+| RQ40 | weak | In 94 plays with both prefix kinds, generic parts exceeded named parts in adjusted typicality by .007 (p = .542). The change by decade is sensitive to excluding whole texts with affected speech prefixes. |
+| RQ41 | not yet testable | 31 early and 159 later plays supplied a within-play comparison across rank. The estimated decline in the gap in tagged lines is .045 (95% interval −.079 to .174). A rhyming passage printed as paragraphs shows why this is not yet a measure of the true prose share. |
+| RQ42 | weak | 75 pairs in 38 plays are closer by .206 on average, against the direction proposed in the register. The two-sided p is .002 in the main test and .060 without affected texts. |
+| RQ43 | weak | Thirteen printed allegorical identifications in 12 plays could be linked to corpus parts. Eleven plays had matched human controls. The mean .083 falls inside the .069–.117 control range. The printed entries and their coverage are identified on the page. |
+
+After inspecting classifications, the generators excluded uncertain or run-together descriptions of age and occupation, Vice-Admirals and mentions of someone else's role, the ambiguous prefix “Nun.” used by a messenger, and apparent human controls whose names identify a supernatural role. The pages identify these checks. No rating changed. Each page repeats the test omitting affected parts, affected plays and the partly non-English texts. The six pages and six tables were byte-identical at Python hash seeds 18 and 713.
+
+RQ26, the index and the landing page now count 43 studies. Each new page quotes a corpus passage and identifies the printed page of the criticism. All six figures were checked in both themes at widths of 390 and 1280 pixels. Verification of the reading routes exposed a wrong relative path from the character pages to their clusters. The stage-07 template now points both links to the parent directory. At narrow widths the shared navigation wraps so each menu item remains reachable. All local links were checked. Existing cluster pages keep the previously published order of tied rows, which the local pandas build ordered differently during a trial rebuild. Their text and values are unchanged.
+
+**Catalogue decision.** Heejin confirmed that *Mortimer His Fall* (A72473.21) and *The Sad Shepherd* (A72473.24) keep their DEEP entries. This closes item 12. No record was edited.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
@@ -2033,10 +2052,8 @@ is not in the repository and was not changed.
 11. Control run for case study RQ32 (`code/case_studies/rq32_control_embed.py`, on the GPU
    server; Entry 021). Not run. Whether its result file `data/rq32_control_embeddings.npz`
    (about 55 MB) is added to the repository is for Heejin to decide.
-12. *Mortimer His Fall* (A72473.21) and *The Sad Shepherd* (A72473.24) are not in the
-   catalogue file. In Entry 022 they take the rows that the DEEP file has for them (title,
-   Jonson, 1637, genre, "Unacted"; no roles, no plot). For Heejin to confirm or change; the
-   other course is to leave both without a record and without a date.
+12. **Closed 2026-12-09, Entry 024.** At Heejin’s direction, *Mortimer His Fall* and *The Sad Shepherd* retain the DEEP records used in Entry 022.
+
 13. Recorded in Entry 021 and Entry 022 and not corrected, because the approval of Entry 022
    covers the 23 texts only: 4 texts with the roles and plot of an unrelated entry, 4 texts
    with a role list that does not fit, 18 other clustered texts without a record (7 of them
