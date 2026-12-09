@@ -1,5 +1,19 @@
 # Project status and handoff
 
+<!-- CURRENT RELEASE -->
+
+## Current release on 9 December 2026
+
+Site v1.11.0 includes RQ1–RQ48. Next publication covers RQ49–53. Both requested GPU embeddings have completed on the project server and passed the comparison with the stored run. Their case-study assessments are being reviewed.
+
+The current ratings are 8 strong, 18 promising, 14 weak, 2 framing and 6 not yet testable. The cases rated strong are RQ1, RQ2, RQ6, RQ21, RQ28, RQ31, RQ38, RQ39. Read the [case-study index](docs/case-studies/index.html) and [provenance log](PROVENANCE_LOG.md) for the findings and limits of each case.
+
+Heejin decided to retain the DEEP rows for the two Jonson works. The corpus still uses the published 2026-07-07 run. The decision about correcting the stored speech texts remains open.
+
+The dated handoff below preserves the original assignment, methods and publication rules. Its counts, work queue and waiting items describe the site before these releases.
+
+## Historical handoff of 8 December 2026
+
 Written 8 December 2026 (UTC), at the state of `main` commit `78d00d27b` (merge of PR 10,
 site v1.9.0, PROVENANCE_LOG Entries 001 to 023).
 

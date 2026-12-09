@@ -363,6 +363,12 @@ ol.route li { margin: .35em 0; max-width: 76ch; }
   .quote-pair, .fig-pair { grid-template-columns: 1fr; }
   .masthead nav a { padding: 4px 6px; }
 }
+@media (max-width: 580px) {
+  :root { --mast-h: 80px; }
+  .masthead .in { flex-wrap: wrap; align-content: center; gap: 2px 8px; }
+  .masthead nav { flex-basis: 100%; margin-left: 0; gap: 2px; }
+  .masthead nav a { padding: 3px 4px; }
+}
 """
 
 # Authors whose plays general readers are most likely to know — used to pick
@@ -391,8 +397,10 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #   1.9.0  2026-12-08  case studies RQ34-RQ37 (strand I, change within a play), all rated
 #                      "not yet testable" until the piece vectors are made; three findings
 #                      about the stored text of the parts recorded (Entry 023)
-SITE_VERSION = "1.9.0"
-SITE_VERSION_DATE = "2026-12-08"
+# 1.10.0  2026-12-09  case studies RQ38–RQ43
+# 1.11.0  2026-12-09  case studies RQ44–RQ48
+SITE_VERSION = "1.11.0"
+SITE_VERSION_DATE = "2026-12-09"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
 # code/case_studies/; this list only feeds the index page and the landing card.
@@ -643,6 +651,50 @@ CASE_STUDIES = [
                 "page was written a defect of the project's table was found: 508 speeches are "
                 "stored under another part and 511 are in no part.",
      "script": "code/case_studies/rq37_imitators_and_classification.py"},
+    {"slug": "rq38-attributes-of-a-person", "rq": "RQ38", "strand": "J", "verdict": "strong",
+     "title": "Which attributes of a person does the speech space encode?",
+     "summary": "Rank, occupation, age and gender each show a stronger association with cluster membership than labels shuffled within the same play. The associations are small and their effects can overlap.",
+     "script": "code/case_studies/rq38_attributes_of_a_person.py"},
+    {"slug": "rq39-period-role-labels", "rq": "RQ39", "strand": "J", "verdict": "strong",
+     "title": "Do historical role labels match the clusters?",
+     "summary": "Clowns share clusters in 40.7% of cross-play pairs, against 4.3% after shuffling. Servants also concentrate, more weakly. The early Vices’ most frequent cluster has 169 later matched roles.",
+     "script": "code/case_studies/rq39_period_role_labels.py"},
+    {"slug": "rq40-generic-prefixes", "rq": "RQ40", "strand": "J", "verdict": "weak",
+     "title": "Are characters with generic speech prefixes more typical?",
+     "summary": "Across 94 plays with both generic and named prefixes, the adjusted typicality gap is 0.007. It falls within the range of shuffled assignments.",
+     "script": "code/case_studies/rq40_generic_prefixes.py"},
+    {"slug": "rq41-verse-prose-rank", "rq": "RQ41", "strand": "J", "verdict": "not yet testable",
+     "title": "Does the relation between verse, prose and rank weaken after 1598?",
+     "summary": "The tagged line-share gap between ranks changes by 0.045 across the 1598 boundary. The interval spans zero, and some rhyming lines appear as paragraphs in the transcription.",
+     "script": "code/case_studies/rq41_verse_prose_rank.py"},
+    {"slug": "rq42-contrasting-pairs", "rq": "RQ42", "strand": "J", "verdict": "weak",
+     "title": "Do plays contrast characters of the same age and rank?",
+     "summary": "The 75 same-rank, same-age pairs in 38 plays have closer cluster centres than expected. The proposed contrast in speech is absent.",
+     "script": "code/case_studies/rq42_contrasting_pairs.py"},
+    {"slug": "rq43-allegorical-successors", "rq": "RQ43", "strand": "J", "verdict": "weak",
+     "title": "Do later named characters occupy the speech regions of allegorical roles?",
+     "summary": "Thirteen explicitly allegorical parts can be followed across time. Their resemblance to later named parts falls within the range for matched human roles.",
+     "script": "code/case_studies/rq43_allegorical_successors.py"},
+    {"slug": "rq44-humour-typicality", "rq": "RQ44", "strand": "K", "verdict": "weak",
+     "title": "Is a humour character a type or an exaggerated individual?",
+     "summary": "The chosen humour parts average 0.017 higher on length-adjusted typicality than the Plautine comparators. Leaving out one play can reverse the difference.",
+     "script": "code/case_studies/rq44_humour_typicality.py"},
+    {"slug": "rq45-comic-diversity", "rq": "RQ45", "strand": "K", "verdict": "weak",
+     "title": "Did the humour and Character-book fashions bring new comic types?",
+     "summary": "Comic casts show no consistent increase in diversity at 1597, 1608 or 1614 when compared at equal size. Jonson’s printed sketches offer a separate test against the characters’ speeches.",
+     "script": "code/case_studies/rq45_comic_diversity.py"},
+    {"slug": "rq46-verbal-tags", "rq": "RQ46", "strand": "K", "verdict": "weak",
+     "title": "Do verbal tags mark the most typical characters?",
+     "summary": "The interval for the association between repeated phrases and typicality includes zero. Allowing small variations in a phrase also gives an uncertain result.",
+     "script": "code/case_studies/rq46_verbal_tags.py"},
+    {"slug": "rq47-stage-position", "rq": "RQ47", "strand": "L", "verdict": "promising",
+     "title": "Does speech recover Weimann’s stage-position group across ranks?",
+     "summary": "Eighteen identifiable roles on Weimann’s list have a mean cross-play speech similarity of 0.115, against 0.009 for matched roles. Scene-ending frequency does not distinguish the group.",
+     "script": "code/case_studies/rq47_stage_position.py"},
+    {"slug": "rq48-self-explanation", "rq": "RQ48", "strand": "L", "verdict": "weak",
+     "title": "Does direct self-explanation decline, and which types keep it?",
+     "summary": "Explicit self-descriptions show a small rise in the literal phrase count. The estimate for the stricter identity phrases is close to zero.",
+     "script": "code/case_studies/rq48_self_explanation.py"},
 ]
 
 
@@ -1630,7 +1682,7 @@ def render_character_page(row: pd.Series, df: pd.DataFrame, labels: pd.DataFrame
     plot = truncate(row.get("plot", "") or "", 2500)
     plot_html = f'<div class="plot"><div class="title">Plot — {esc(play)}</div><div class="body">{esc(plot)}</div></div>' if plot else ""
 
-    cluster_link = (f'<a href="cluster_{cluster_id:02d}.html">Cluster {cluster_id} — {esc(label)}</a>'
+    cluster_link = (f'<a href="../cluster_{cluster_id:02d}.html">Cluster {cluster_id} — {esc(label)}</a>'
                     if cluster_id != -1 else "<em>outlier (no cluster)</em>")
 
     title = f"{display} in {play}"
