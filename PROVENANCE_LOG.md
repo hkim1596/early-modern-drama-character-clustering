@@ -2078,6 +2078,10 @@ At Heejin’s request, readers now enter the collection through findings from th
 
 The evidence labels describe how far the comparison supports the proposed pattern. The 8 findings previously rated strong are labelled “Well supported”, the 23 promising ones “Tentative”, and the 19 weak ones “Limited support”. One study needs more data and two offer interpretations. This release changes the presentation. The analyses, their underlying data and the earlier decisions remain as recorded above.
 
+## Entry 029 — 2026-12-09 · Hamlet conference presentation, site v1.14.0
+
+At Heejin’s request, the website hosts an English and Korean conference presentation on clustering, genealogy and Hamlet. Readers can enter through the homepage, the site navigation or the Hamlet section of the earlier-characters study. The talk connects the corpus and site walkthrough to Hieronimo, Planet and the later revengers. Its manuscript and slides draw on the same text. The numerical comparisons come from the published studies, and the deck identifies proposed experiments as future work.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action

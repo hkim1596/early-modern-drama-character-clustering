@@ -4,7 +4,7 @@
 
 ## Current release on 9 December 2026
 
-Site v1.13.1 presents findings from all 53 studies, including the two GPU controls. Each entry leads with the result and explains how much support it has.
+Site v1.14.0 includes the [bilingual presentation on Hamlet’s theatrical genealogy](docs/talks/hamlet/index.html), with a 40-minute slide sequence, sources and a continuous reading view. The site presents findings from all 53 studies, including the two GPU controls. Each entry leads with the result and explains how much support it has.
 
 Eight findings are labelled “Well supported”, 23 “Tentative” and 19 “Limited support”. One study is labelled “More data needed” and two are labelled “Interpretation”. The [collection](docs/case-studies/index.html) links to the evidence for each finding. The [provenance log](PROVENANCE_LOG.md) records how the analyses and their presentation have changed.
 
