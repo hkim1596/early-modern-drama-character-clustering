@@ -1,0 +1,112 @@
+/* Slides: The Distribution and Genealogy of Character Types. Screen and print. */
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/eb-garamond-normal.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; font-display: swap; src: url(fonts/eb-garamond-italic.woff2) format("woff2"); }
+@font-face { font-family: "Noto Serif KR Title"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/noto-serif-kr-title.woff2) format("woff2"); }
+
+:root { --ink: #111; --paper: #fff; --red: #a4231f; --grey: #555; --w: 1280px; --h: 720px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e7e1; color: var(--ink); }
+body { font-family: "EB Garamond", Garamond, "Adobe Garamond Pro", "Times New Roman", serif; font-size: 26px; line-height: 1.32; }
+
+/* ---- controls ---- */
+.bar { display: flex; gap: 18px; align-items: center; justify-content: center; padding: 8px 12px; font-size: 17px; background: #e9e7e1; }
+.bar a, .bar button { font: inherit; color: var(--ink); background: none; border: 0; padding: 2px 0; border-bottom: 1px solid var(--ink); border-radius: 0; cursor: pointer; text-decoration: none; }
+.bar button:disabled { color: #999; border-color: #999; cursor: default; }
+#pos { min-width: 5em; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---- the slide: a fixed 1280 x 720 page ---- */
+#deck { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 8px 0 40px; }
+.slide { width: var(--w); height: var(--h); flex: none; background: var(--paper); padding: 40px 56px 0; display: grid; grid-template-rows: auto 1fr 44px; overflow: hidden; position: relative; }
+.slide h2 { margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-weight: 500; font-size: 35px; line-height: 1.15; }
+.body { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.foot { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; font-size: 16px; color: var(--grey); border-top: 1px solid #bbb; padding-top: 7px; line-height: 1.2; }
+.foot .num { font-variant-numeric: tabular-nums; color: var(--ink); }
+.note { margin: 0; max-width: 46em; }
+.note b { font-weight: 600; }
+
+/* images */
+img { max-width: 100%; display: block; }
+.one { display: flex; flex-direction: column; gap: 14px; min-height: 0; align-items: flex-start; }
+.one img { max-height: 430px; width: auto; max-width: 100%; border: 1px solid #999; }
+.one.side { flex-direction: row; align-items: center; gap: 30px; }
+.one.side img { max-height: 540px; max-width: 880px; }
+.one.side .note { font-size: 25px; }
+.one:not(.side):has(img:only-child) img { max-height: 540px; }
+.page img { max-height: 340px; width: auto; max-width: 100%; border: 1px solid #999; padding: 6px 10px 6px 0; background: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; min-height: 0; }
+.two.wide-left { grid-template-columns: 1.35fr 1fr; }
+.two.narrow-left { grid-template-columns: .55fr 1fr; }
+.two > div { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.two img { max-height: 400px; width: auto; max-width: 100%; border: 1px solid #999; }
+.two .page img { max-height: 400px; }
+.two:has(> div > .page:only-child) { align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.stack img { max-height: 170px; width: auto; align-self: flex-start; }
+
+/* quotations */
+blockquote { margin: 0; padding-left: 20px; border-left: 3px solid var(--red); }
+blockquote p { margin: 0; font-size: 28px; line-height: 1.3; }
+blockquote footer { font-size: 19px; color: var(--grey); margin-top: 4px; }
+blockquote b { font-weight: 500; color: var(--red); }
+.quotes .body { gap: 22px; }
+
+/* title slide */
+.slide.title { grid-template-rows: 1fr 44px; }
+.titlepage h1 { font-family: "Noto Serif KR Title", "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", Batang, serif; font-weight: 500; font-size: 46px; line-height: 1.35; margin: 0 0 22px; word-break: keep-all; }
+.titlepage .en-title { font-size: 34px; line-height: 1.2; margin: 0 0 46px; max-width: 30em; padding-top: 22px; border-top: 1px solid var(--ink); }
+.titlepage .by { font-size: 23px; margin: 0; }
+
+/* made graphics */
+.figures { display: flex; gap: 70px; }
+.figures b { display: block; font-weight: 400; font-size: 92px; line-height: 1; }
+.figures span { font-size: 24px; color: var(--grey); }
+.counts { border-collapse: collapse; font-size: 26px; }
+.counts caption { caption-side: top; text-align: left; font-size: 19px; color: var(--grey); padding-bottom: 6px; }
+.counts td { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 3px 18px 3px 4px; }
+.counts td:nth-child(even) { text-align: right; padding-right: 34px; font-variant-numeric: tabular-nums; }
+.pairlines p { margin: 0; font-size: 44px; line-height: 1.3; }
+.ctx { font-size: 38px; line-height: 1.4; margin: 0; }
+.ctx b { font-weight: 500; color: var(--red); }
+.ctx u { text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.three p { margin: 0 0 14px; font-size: 23px; }
+.three .k, .points text { font-weight: 600; }
+.three i { display: block; color: var(--grey); font-size: 19px; }
+.points { width: 420px; max-width: 100%; }
+.points text { font-size: 22px; font-family: inherit; }
+.compare { border-collapse: collapse; width: 100%; font-size: 25px; }
+.compare th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 6px 14px 6px 0; }
+.compare td { border-bottom: 1px solid #999; padding: 9px 14px 9px 0; vertical-align: top; }
+.compare td:first-child { width: 34%; color: var(--grey); }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.lists h3 { margin: 0 0 6px; font-weight: 600; font-size: 24px; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.lists p { margin: 0; font-size: 26px; line-height: 1.25; }
+.timeline { width: 100%; max-height: 420px; }
+.timeline text { font-family: inherit; font-size: 19px; text-anchor: middle; }
+.timeline .lab { text-anchor: start; font-size: 18px; fill: var(--grey); font-style: italic; }
+.timeline line { stroke: #111; stroke-width: 1.2; }
+.timeline .axis line { stroke: #999; }
+.timeline .axis text { fill: var(--grey); font-size: 16px; }
+.prose p { margin: 0 0 16px; font-size: 32px; max-width: 30em; }
+.needs { font-size: 32px; margin: 0; padding-left: 1.2em; }
+.needs li { margin-bottom: 10px; }
+.sources p { margin: 0 0 14px; font-size: 20px; line-height: 1.3; }
+.sources .addr { font-size: 27px; }
+
+/* ---- one slide at a time (set by deck.js) ---- */
+body.present { overflow: hidden; background: #1a1a1a; }
+body.present .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: transparent; color: #bbb; opacity: .6; transition: opacity .2s; }
+body.present .bar:hover, body.present .bar:focus-within { opacity: 1; background: #e9e7e1; }
+body.present #deck { display: block; padding: 0; position: fixed; inset: 0; }
+body.present .slide { display: none; position: absolute; left: 50%; top: 50%; transform-origin: center center; transform: translate(-50%, -50%) scale(var(--scale, 1)); }
+body.present .slide.current { display: grid; }
+
+/* ---- print: one slide per page ---- */
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .bar { display: none !important; }
+  #deck, body.present #deck { display: block; position: static; padding: 0; gap: 0; }
+  .slide, body.present .slide { display: grid !important; position: static; transform: none; margin: 0; break-after: page; page-break-after: always; break-inside: avoid; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
