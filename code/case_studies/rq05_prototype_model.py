@@ -112,11 +112,9 @@ another cluster {1 - qtab.iloc[0]:.0%} of the time. No cluster is confined to a 
 the corpus, which leaves the historical question to RQ12.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ5 (status OPEN, framing):</b> "Rosch/Crane graded prototypes vs Theophrastan
-categories vs Frye mythic archetypes: which regime fits what the data shows?"</p>
-<p>This is a question about how to describe the results, not a single test. The three models
-make different predictions that the data can check:</p>
+<h2>1. Three models of character type</h2>
+<p>Each model predicts a different pattern of membership, a different place for exemplary
+characters, and a different relation to historical change.</p>
 {table(["Model", "Membership", "Best examples", "Change over time"], [
     ("Theophrastan category (a fixed list of traits)", "all or nothing; sharp borders", "every member equally good", "fixed"),
     ("Prototype (Rosch; Crane)", "graded; soft borders", "the named, best-known examples sit at the centre", "may shift"),
@@ -191,14 +189,14 @@ because the labels come from outside.</li>
 <li><b>Small numbers.</b> 58 labelled characters; the result is significant but modest.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes: four tests in the script header"),
     ("Result above chance", f"Yes for the label test (p = {bt.pvalue:.3f})"),
     ("Independent of the method", "Partly: the label test is; family resemblance is partly built in"),
     ("Engages named criticism", "Yes: Doran; Rosch and Crane named as sources of the model"),
     ("Quotations", "None here; see RQ2"),
-], ("framing", "This is the conceptual section of the paper. The label test is the one piece of evidence that can be cited on its own."))}
+], ("framing", "Historical role labels provide an independent check on the prototype model. Speakers with those labels tend to lie near their cluster centres, consistent with graded membership."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

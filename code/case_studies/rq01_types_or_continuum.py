@@ -130,10 +130,7 @@ nearest neighbour is in its own cluster {nn_same:.0%} of the time, against {nn_c
 chance. Four regions hold together across refits: {', '.join(esc(r.name.lower()) for r in stable_rows.itertuples())}.
 Four do not: {', '.join(esc(r.name.lower()) for r in loose_rows.itertuples())}.</div>
 
-<h2>1. Question and claim</h2>
-<p><b>RQ1 (status EVIDENCE):</b> "Do early modern dramatic characters sort into discrete
-archetypes, or into a continuum with dense prototype regions, and which regions are stable
-enough to publish as a typology?"</p>
+<h2>1. Which clusters recur across refits</h2>
 <p><b>Claim tested:</b> characters fall into separate kinds. <b>Counts for it:</b> clear gaps
 between clusters (high silhouette, most characters far from any border) and the same clusters
 returned by every refit. <b>Counts against it:</b> no gaps, many characters on borders, and
@@ -231,7 +228,7 @@ is between regions of this space, which is why the stability ranking is the main
 some of what makes types distinct (see RQ51).</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Cases fixed by a rule before looking", "Yes: cluster pairs from the register; characters chosen by a stated rule"),
     ("Result above chance", f"Yes for local structure ({nn_same:.0%} against {nn_chance:.0%})"),
@@ -239,7 +236,7 @@ some of what makes types distinct (see RQ51).</li>
     ("Not explained by length or play", "Length and play are removed before clustering"),
     ("Engages named criticism", "Yes: Doran, Bradbrook"),
     ("Quotations checked against the text analysed", "Yes"),
-], ("strong", "The continuum result is robust and can be stated now. The publishable typology is the four stable regions plus a description of the rest as overlapping neighbourhoods."))}
+], ("strong", "Four groups of voices stay together across repeated clusterings. Elsewhere, characters of similar speech often fall on opposite sides of a cluster boundary."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

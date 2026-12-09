@@ -340,7 +340,6 @@ def pieces_without(r, drop, measure="V", seed=137):
 # ----------------------------------------------------------------------
 # The page
 # ----------------------------------------------------------------------
-REGISTER = "Do parasites, disguisers and intriguers show the widest spread of chunks across clusters?"
 FALLON_30 = ("The second half considers a kind of character that threatens to break apart this explanation of what "
              "character does&mdash;a kind defined precisely by its aptitude for parody. In treating the kinds that "
              "character articulates as fundamentally alienable and endlessly manipulable, such parodic subjects aim for an "
@@ -417,7 +416,6 @@ def main():
     esc, table, tag = C.esc, C.table, C.tag
     pct, sg, num, pv, join = Q.pct, Q.sg, Q.num, Q.pv, Q.join
     nf = tag("new") + " <span class='muted'>not fixed in advance</span>"
-    q = lambda s_: f"&ldquo;{esc(s_)}&rdquo;"
     who = lambda cid: C.who(t, cid)
     short = lambda cid: C.short(t, cid)
     count = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
@@ -711,7 +709,7 @@ clusters, and the largest holds {pct(u['largest'])} of them.</p>
 is taken minus its mean over the measured parts in the same band of length.</p>
 <p><b>Reading by the rule (from S): {Mo['read']}.</b></p>
 {table(["", "S: listed minus others", "p", "Reading"], rows_c, num=(1, 2))}
-<p class="muted">The rating asks whether the two checks repeat the test (same side, p below 0.05).</p>
+<p class="muted">Both checks must repeat the direction of the original difference at p below 0.05 for it to count as consistent.</p>
 <div class="fig">{fig_s}</div>
 <p class="muted">S, the chance that two pieces of a part lie in different clusters: listed parts minus the other
 parts of the same plays, at equal length. Each line is a 95% interval (whole plays drawn again 2,000 times). An
@@ -986,15 +984,11 @@ were recorded and not corrected) hold no listed part.</p>""")
         finding = (
             f"The register asks whether parasites, disguisers and intriguers show the widest spread of pieces across "
             f"the site's clusters. That cannot be tested yet: a cluster is a region of the model's space, and a piece of "
-            f"a part can be given a cluster only when there are vectors for pieces. {state_line}; until then the rating "
-            f"is &ldquo;not yet testable&rdquo;. {now_line}{defect_line}")
+            f"a part can be given a cluster only when there are vectors for pieces. {state_line}. {now_line}{defect_line}")
         verdict_text = (
             "By the rule fixed in advance: the question is about the pieces of a part in the clusters of the site, and "
             + ("no vector for a piece of a part exists yet. " if file is None else f"the file of piece vectors cannot be used ({esc(file['void'])}). ")
-            + "Test W and the comparison in word frequencies are reported beside the rating and cannot set it. When the "
-              "piece vectors have been made and pass their check, the script sets the rating by the rule of part 3: weak "
-              "if a piece cannot be given a cluster; strong if the listed parts differ in spread and both checks repeat "
-              "it; promising or weak otherwise.")
+            + "The tests using word frequencies provide a separate comparison. Applying the original criteria in part 3 requires usable model vectors for the speech segments.")
     else:
         dm = Mo["tests"]["S"]
         finding = (
@@ -1034,12 +1028,11 @@ were recorded and not corrected) hold no listed part.</p>""")
               "for the piece vectors. What can be measured now does not support the claim: as wholes, the parts that "
               "the catalogue describes as posing, disguised or parasites are placed in a cluster as surely as the other "
               "parts of their plays, and in word frequencies their pieces are no further apart."
-              if Mo is None else "By the rule: " + esc(Mo["read"]) + ". The rating in part 9 says how far this can be relied on.")
+              if Mo is None else "By the rule: " + esc(Mo["read"]) + ". Part 9 reviews the evidence and its limits.")
     body = f"""
 {Q.trial_note()}<div class="finding"><b>Finding.</b> {finding}</div>
 
-<h2>1. Question and claim</h2>
-<p>RQ37 (status OPEN): {q(REGISTER)}</p>
+<h2>1. Variation within the speeches of imitators</h2>
 <p><b>The readings.</b> The register takes the question from three readings, quoted in part 6. Samuel Fallon
 writes about the &ldquo;characters&rdquo; of the years around 1600, the portraits of social types in the
 character books and the stage figures made in the same way. He reads them as parody: to describe a person as a
@@ -1122,11 +1115,12 @@ difference found&rdquo;. <b>Checks:</b> that a piece can be given a cluster at a
 twice the size and (b) with each measure taken minus its mean over the parts of the same band and the same fifth
 of distance from the play. The reason for (b) is given in RQ36, part 3; V is to be read from the unadjusted
 vectors.</p>
-<p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check; test W
+<p>The test first asks whether a speech segment can be assigned to a meaningful cluster. It then asks whether any difference in the spread of clusters between the listed roles and other parts holds across both checks.</p>
+<details class="evidence-notes"><summary>Technical method: original evidence criteria</summary><p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check; test W
 is reported but does not set the rating, because the register asks about the pieces. Then: weak if the clusters
 of pieces are not usable; strong if they are usable and the reading from S is a difference that both checks
 repeat; promising if the test or check (a) finds a difference, but not all three; weak if neither finds one.
-<b>With word frequencies (now):</b> V of the listed parts against the others, as in the piece test.</p>
+<b>With word frequencies (now):</b> V of the listed parts against the others, as in the piece test.</p></details>
 <p><b>A correction.</b> The header of the script said that Face and Brainworm have no line in the catalogue's
 roles. For Face that is not exact. The catalogue has a line for him: &ldquo;{esc(face_line)}&rdquo;. In the
 scanned text of that list the line begins with one word to a line, and the name is not in capitals as the names
@@ -1224,7 +1218,7 @@ parts still differ in length.</p>
 Intriguers, except through the hand list. Montagu's characters of one passion. Whether a disguised person speaks
 differently in disguise and out of it: the catalogue does not say which speeches are spoken in disguise.</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: the {cnt['listed']} clustered parts whose line in the catalogue's roles meets the rule. The rule is imperfect: of {len(SAMPLE)} lines read as a sample, {count[len(wrong_sample)]} belongs to another person; intriguers cannot be listed"),
     ("Tests fixed before they were run", f"Yes: test W, the piece test, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run with the real list. The additions are marked"),

@@ -162,9 +162,7 @@ its gender {R.set_index('facet').loc['gender', 'neighbour_agreement']:.0%} of th
 length remains in the space after the length correction.</div>
 {C.records_note(NOTE, now=("Gender is known for 3,228 characters and rank for 2,676",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ4 (status OPEN):</b> "Dramatic function vs social rank vs register vs genre: which
-is the dominant organizing axis of character-space?"</p>
+<h2>1. Gender, rank, and other features of similar voices</h2>
 <p><b>Claim tested:</b> the space is organized by who the character is (gender, rank) more than
 by what kind of play it is in (genre, date, company, author). Each facet is measured in the
 same way, so the facets can be ranked. Dramatic function has no outside label yet; the
@@ -247,7 +245,7 @@ here; the stable task types of RQ2 are a first step.</li>
 deflation.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Facets and rules fixed before looking", "Yes"),
     ("Result above chance", "Yes for every facet; the ranking is the result"),
@@ -255,7 +253,7 @@ deflation.</li>
     ("Coding checked by hand", "Gender: four random checks of 60 lines; the errors found were fixed in the matching. Rank: not checked"),
     ("Engages named criticism", "Yes: Bradbrook, Campbell, Doran"),
     ("Quotations checked against the text analysed", "No quotations; characters linked"),
-], ("promising", "The ranking of facets is clear and useful for the paper's framing. A hand check of the rank coding and a coded function facet would make it strong."))}
+], ("promising", "Gender has the clearest association with speech, followed by social rank. The rank labels still need independent verification, and dramatic function was not directly coded."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

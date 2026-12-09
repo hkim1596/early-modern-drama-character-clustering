@@ -816,11 +816,7 @@ plays of playing companies with a genre named, comedies survive far more often t
 limit, because a lost play is counted only if a record names it.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ33 (status OPEN):</b> "How do survival bias and lost plays distort genealogies? What
-scope conditions must any influence claim carry? perf_year parseable for 82.9% of characters;
-lost-play rates by decade/company as a distortion model; also the performance-dimension scope
-conditions of toolkit prop #25 (Tribble kinesic, Deutermann intermedial)."</p>
+<h2>1. How much drama survives and what loss changes</h2>
 <p><b>What is measured.</b> (a) How much the catalogue records as lost, by period, kind of
 production and company, and how much of what survives is in the corpus. (b) Whether loss was
 random in the respects the catalogue records. (c) What a further loss of the same size does to
@@ -1224,7 +1220,7 @@ includes masques, pageants and college plays, which were lost and kept for other
 plays of the commercial stage; the columns for playing companies are the nearer comparison for
 most of the corpus.</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: every entry of volumes I to IX of the catalogue; every clustered part with a year"),
     ("Tests fixed before they were run", "Eight tests, yes, with the rating rule. The totals of the count had been seen, as the page says. Six additions are marked"),
@@ -1233,7 +1229,7 @@ most of the corpus.</p>
     ("The same in both spaces", f"Yes: under S2 the share among the first three differs by {100 * gap3:.1f} points and the rank correlation of followers by {gaprho:.2f}"),
     ("Engages named criticism", "The catalogue's own account of its scope and of its lost plays, quoted with pages; proposition 25 as a stated limit"),
     ("Sources checked", f"The count against the page for 50 entries ({n_img} of them against an image); the quotations and the two entries named against images of the pages; the count made a second time from the nine volumes by one script, with the same checksums"),
-], (verdict, "By the rule fixed in advance, which does not allow &ldquo;strong&rdquo;: no experiment on surviving plays can show what the lost plays contained. The figures for further loss, for dates and for the catalogue's count are firm. The step from further loss to the loss already suffered rests on an assumption that test 3 contradicts in one respect. For print, the count needs volume X and a second reading of the kind of production."))}
+], (verdict, "No experiment on surviving plays can show what the lost plays contained. The figures for further loss, for dates and for the catalogue's count are firm. The step from further loss to the loss already suffered rests on an assumption that test 3 contradicts in one respect. The catalogue count omits volume X. An independent reading of the production categories would help establish how accurately they were identified."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

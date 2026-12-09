@@ -361,10 +361,7 @@ famous parts, {" and ".join(hi_f)} are among the most isolated tenth of all char
 {", ".join(lo_f[:-1])} and {lo_f[-1]} are in the less isolated half.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ18 (status OPEN):</b> "Bradley/Bloom exceptionalism as an outlier test: are
-Shakespeare's characters more dispersed/atypical than contemporaries', controlling for role
-size and genre?"</p>
+<h2>1. Shakespeare’s range beside that of his contemporaries</h2>
 <p><b>Claim tested:</b> Shakespeare's characters cover a wider range than other dramatists'
 characters, and are less like anyone else's.</p>
 
@@ -482,7 +479,7 @@ Shakespeare's.</li>
 have no genre and are missing from the matched comparison of range.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Measures fixed before looking", "Yes for range and isolation; the novelty check was added afterwards"),
     ("Result", "No difference, in four comparisons, with an interval that excludes a moderate difference"),
@@ -490,7 +487,7 @@ have no genre and are missing from the matched comparison of range.</li>
     ("Unit of analysis", "The play, for tests and intervals"),
     ("Engages named criticism", "Yes: Johnson and Bovilsky, quoted with page; Bloom"),
     ("Metadata coverage", "Seven Shakespeare texts lack genre; 22 plays by other authors lack an author name (see RQ17)"),
-], ("promising", "A clear negative answer on measures fixed in advance. It bears only on likeness of speech. It would be stronger with the missing genres filled and with a second measure of individuality that does not come from the same embedding."))}
+], ("promising", "A clear negative answer on measures fixed in advance. It bears only on likeness of speech. Some plays lack a genre label. A measure of individuality independent of the speech embeddings would test whether the finding holds beyond this representation."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

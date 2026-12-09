@@ -138,7 +138,7 @@ def finish(
     figure = figure.replace("<svg ", '<div class="fig"><svg ', 1).replace("</svg>", "</svg></div>", 1)
     rating, explanation = finding
     body = (
-        f'<div class="finding"><b>{escape(rating.capitalize())}.</b> {explanation}</div>'
+        f'<div class="finding"><b>{escape(C.s7.EVIDENCE_LABELS[rating])}.</b> {explanation}</div>'
         f"<h2>The question in the criticism</h2><p>{reading}</p>"
         f"<h2>What was measured</h2><p>{method}</p>"
         f"<h2>Results {C.tag('new')}</h2>{figure}{table}"
@@ -152,7 +152,7 @@ def finish(
         f"Full speech, and follow the cluster link to inspect other parts grouped with it. The "
         f'<a href="../interactive_clusters__archetype.html">interactive map</a> shows their positions; '
         f'the <a href="{file}">analysis table (CSV)</a> gives the comparison and exclusions.</p>'
-        f"<h2>Strength of the evidence</h2>{C.strength_table(criteria, finding)}"
+        f"<h2>Evidence and limits</h2>{C.strength_table(criteria, finding)}"
     )
     C.page(slug, title, f"RQ{number}", body, number)
     print(f"RQ{number}: {rating}: {explanation}")

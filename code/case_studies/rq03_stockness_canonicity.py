@@ -152,9 +152,7 @@ clearly. Marlowe's characters are the most typical of the eight authors tested a
 the least. Shakespeare's are slightly above average.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ3 (status EVIDENCE):</b> "Can typicality be treated as a variable of individual
-characters, and are canonical protagonists systematically low-typicality blends?"</p>
+<h2>1. Typicality and a character’s standing in the canon</h2>
 <p><b>Claim tested:</b> canonical characters are less typical than the rest. <b>Counts for
 it:</b> leading parts, much-reprinted plays and the canonical authors' characters score
 lower than comparable characters. <b>Counts against it:</b> no difference, or the
@@ -251,7 +249,7 @@ themselves help define; an author with many characters in a cluster pulls its ce
 toward them. That would raise, not lower, Jonson's score.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes: four tests stated in the script header"),
     ("Result above chance", "The author differences are (intervals exclude 0 for Marlowe, Jonson, Shakespeare); the canonicity claim is not"),
@@ -259,7 +257,7 @@ toward them. That would raise, not lower, Jonson's score.</li>
     ("Outside measure of canonicity", "Partly: pre-1642 editions only"),
     ("Engages named criticism", "Yes: Johnson, Bloom, O'Dair"),
     ("Quotations checked against the text analysed", "Yes"),
-], ("promising", "The negative result on canonicity and the Marlowe/Jonson contrast are clear. A stronger canonicity measure from later reception is needed before publication."))}
+], ("promising", "The negative result on canonicity and the Marlowe/Jonson contrast are clear. Early editions capture only one aspect of canonicity. A measure of later reception would test another."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

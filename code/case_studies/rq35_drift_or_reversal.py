@@ -337,7 +337,6 @@ def compute():
 # ----------------------------------------------------------------------
 # The page
 # ----------------------------------------------------------------------
-REGISTER = "When characters change, does the chunk sequence show a slope or a single jump?"
 BRAD_61 = ("Again, characters did not develop. They might be suddenly reversed by love-at-first-sight, or repentance, "
            "but these complete changes of heart are not natural at all. The character is instantaneously swung from "
            "one attitude to its opposite, and always to its opposite. Kings become beggars (they are never reduced to "
@@ -394,7 +393,6 @@ def main():
     esc, table, tag = C.esc, C.table, C.tag
     pct, sg, num, pv, join = Q.pct, Q.sg, Q.num, Q.pv, Q.join
     nf = tag("new") + " <span class='muted'>not fixed in advance</span>"
-    q = lambda s_: f"&ldquo;{esc(s_)}&rdquo;"
     fix = lambda s_: s_.replace("Edward Ii", "Edward II")
     who = lambda cid: fix(C.who(t, cid))
     short_title = lambda x: re.split(r" \(|, or |, ", str(x))[0]
@@ -679,16 +677,13 @@ the texts.</p>
         finding = (
             f"The register asks whether, when a character changes, the pieces of its part show a slope or a single jump. "
             f"For the site's space that cannot be tested yet: the site has one vector for each part, and the question "
-            f"needs vectors for pieces of a part. {state_line}; until then the rating is &ldquo;not yet testable&rdquo;. "
+            f"needs vectors for pieces of a part. {state_line}. "
             f"{words_line} These figures describe the commonest words. They are not the site's space and they do not "
             f"rate the question. {stored_line}")
         verdict_text = (
             "By the rule fixed in advance: the question is about the site's space, and "
             + ("no vector for a piece of a part exists yet. " if file is None else f"the file of piece vectors cannot be used ({esc(file['void'])}). ")
-            + "The tests made with word frequencies are reported beside the rating and cannot set it. When the piece "
-              "vectors have been made and pass their check, the script sets the rating by the rule of part 3: strong if "
-              "the step share tells the two named lists apart and test 1 reads the same in the site's space and in both "
-              "checks; promising or weak otherwise.")
+            + "The tests using word frequencies provide a separate comparison. Applying the original criteria in part 3 requires usable model vectors for the speech segments.")
     else:
         m1, m2, mc = Mo["t1"], Mo["t2"], Mo["counts"]
         valid, stable = R["valid"], R["stable"]
@@ -748,8 +743,7 @@ at least {MIN_DOUBLE} such pieces.</p>"""
     body = f"""
 {Q.trial_note()}<div class="finding"><b>Finding.</b> {finding}</div>
 
-<h2>1. Question and claim</h2>
-<p>RQ35 (status OPEN): {q(REGISTER)}</p>
+<h2>1. Gradual change and sudden reversal</h2>
 <p><b>The readings.</b> The register sets two views against each other; they are quoted in part 6. Richardson
 explains the change of Macbeth by &ldquo;the rise and progress of a ruling passion&rdquo;, a change by degrees.
 Bradbrook holds that the characters of Elizabethan tragedy are &ldquo;instantaneously swung from one attitude to
@@ -824,11 +818,12 @@ the mean step share of the first list minus that of the second; the two labels a
 parts {N_DEAL:,} times (one-sided p). The lists are &ldquo;borne out&rdquo; if p is below 0.05. <i>Test 3:</i> for
 the moving parts read as sudden, where the step falls. Described, not tested.</p>
 <p><b>Checks, for the model's pieces:</b> test 1 with the unadjusted vectors and with pieces of twice the size.</p>
-<p><b>Rating.</b> Only the site's space can rate the question. &ldquo;Not yet testable&rdquo; while the piece
+<p>The comparison depends on whether the measure distinguishes parts described as changing suddenly from those described as developing gradually, and whether the finding about the shape of change holds across three ways of measuring the parts.</p>
+<details class="evidence-notes"><summary>Technical method: original evidence criteria</summary><p><b>Rating.</b> Only the site's space can rate the question. &ldquo;Not yet testable&rdquo; while the piece
 vectors do not exist or fail their check. Then: the measure is <i>valid</i> if test 2 is borne out in the site's
 space, and test 1 is <i>stable</i> if it has the same reading in the site's space and in both checks. Strong if
 valid and stable. Promising if valid but not stable, or if not valid but stable with a prevailing shape. Weak
-otherwise.</p>
+otherwise.</p></details>
 
 <h2>4. Results {tag('new')}</h2>
 {Q.order_note()}
@@ -867,7 +862,7 @@ test 1.</p>
 The order of every part: <a href="play_order.csv">play_order.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
-<p><b>The answer on this evidence.</b> {'Not settled. The register asks about the site&rsquo;s space, and that test waits for the piece vectors. With word frequencies, neither a step nor a slope prevails among the parts that can be read, and the measure does not tell the characters named as reversed from those named as developing. Two thirds of the moving parts cannot be read either way.' if Mo is None else esc(T1_SENTENCE[Mo['t1']['read']]) + ' The rating in part 9 says how far this can be relied on.'}</p>
+<p><b>The answer on this evidence.</b> {'Not settled. The register asks about the site&rsquo;s space, and that test waits for the piece vectors. With word frequencies, neither a step nor a slope prevails among the parts that can be read, and the measure does not tell the characters named as reversed from those named as developing. Two thirds of the moving parts cannot be read either way.' if Mo is None else esc(T1_SENTENCE[Mo['t1']['read']]) + ' Part 9 reviews the evidence and its limits.'}</p>
 <p><b>How many parts can be read?</b> In the primary comparison, {int(main_fam['T'].n.between(12,20).sum()):,}
 of {main_fam['n']:,} measured parts have twelve to twenty pieces. Among the {main_fam['n_moving']:,} parts that
 move, {main_fam['decided']:,} have a course that can be classified as sudden or gradual. A wide interval around
@@ -890,7 +885,7 @@ made-up vectors showed to be free of that (the header of the script gives the fi
 {'Whether a part changes by a step or a slope in the site&rsquo;s space also remains untested.' if Mo is None else ''}
 More than one step in a part. Parts shorter than twelve pieces, which are most parts of the corpus.</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: the {main_fam['n']:,} clustered parts of {count[MIN_PIECES]} pieces or more in the primary comparison; the named characters are taken from the readings, with pages"),
     ("Tests fixed before they were run", f"Yes: tests 1 to 3, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),

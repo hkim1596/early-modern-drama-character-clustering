@@ -819,11 +819,7 @@ claims and the rating did not change.""", now=("women's parts fill 20.8 kinds an
                                               "the rise is near the 5% line and is not secure",
                                               f"per decade (p {pf(R3F['kw']['p'])})".replace("&lt;", "<")))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ27 (status OPEN):</b> "Do female roles occupy distinct regions, and does the female
-repertoire diversify? Given the boy-actor constraint, is the female-character space narrower,
-and does it widen across the period? Requires gender tags (speaker maps / DraCor-style
-metadata)."</p>
+<h2>1. Female roles across companies and decades</h2>
 <p><b>Claims tested.</b> (a) Women's parts occupy a region of their own. Counts for it: a
 direction in the space that tells women's parts from men's well above chance. (b) The region
 is narrower than the region of men's parts. Counts for it: women's parts more alike, or spread
@@ -1145,7 +1141,7 @@ measured here is variety between parts, not within them.</li>
 from speech with the subjects removed might separate the two groups less.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: all clustered characters; gender tags by the rule of RQ4, checked by hand ({CHECK['wrong']} wrong in {CHECK['n']})"),
     ("Tests fixed before they were run", "Six tests, yes. The checks that decide claim (b) were added after the first results and are marked"),
@@ -1154,7 +1150,7 @@ from speech with the subjects removed might separate the two groups less.</li>
     ("Not explained by length, genre or period", "The shuffle keeps play and length; the spread is compared inside thirds of length; genre and decade are shown separately"),
     ("Engages named criticism", "Yes: Bradbrook, Belsey and Musgrave, quoted with pages"),
     ("Quotations checked", "Yes: play quotations against the corpus text, criticism against the page"),
-], ("promising", "A clear region, and a clear demonstration that its apparent narrowness on the site follows from the number of women's parts. The second half was reached by checks added afterwards. For print it needs those checks fixed in advance on a second corpus or a second embedding, and a space rebuilt with the centre set evenly."))}
+], ("promising", "A clear region, and a clear demonstration that its apparent narrowness on the site follows from the number of women's parts. The second half was reached by checks added afterwards. The later checks still need independent replication in a second corpus or embedding, with women’s and men’s parts contributing equally to the centre."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

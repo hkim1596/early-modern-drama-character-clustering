@@ -736,7 +736,7 @@ def main():
             "the rule gives them. No reading changed.")
 
     body = f"""
-<div class="finding"><b>Finding.</b> No. Genre is the larger difference, and the two are not
+<div class="finding"><b>Finding.</b> Genre is the larger difference, and the two are not
 separate. In the unadjusted space, with {nS} parts on each side, a direction tells a comedy
 part from a tragedy part {pct(eqv('raw', 'genre'))} of the time, a servant's part from a part of
 another rank {pct(eqv('raw', 'service'))}, and a part of an early play from a part of a late play
@@ -753,10 +753,7 @@ direction and the genre direction lean the same way: on the genre axis a servant
 stands about halfway between the average tragedy part and the average comedy part.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ28 (status OPEN):</b> "Do service relations structure the space more than genre does?
-Masters vs servants as a corpus-wide axis: do rank/service registers crosscut genre and period
-more strongly than either?"</p>
+<h2>1. Service, genre, and period as features of speech</h2>
 <p><b>Claims tested.</b> (a) There is a corpus-wide axis of service. Counts for it: a direction
 in the space that tells servants' parts from parts of other ranks well above chance.
 (b) Service structures the space more than genre does. Counts for it: the service axis tells
@@ -1078,7 +1075,7 @@ the axis is not measured.</li>
 to fellow servants is averaged.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: all clustered characters; servants by a rule on the catalogue line, checked by hand before any test ({CHECK['wrong']} wrong in {CHECK['n']})"),
     ("Tests fixed before they were run", "Five tests, yes, with the rule that decides the comparison with genre. The check of the two directions was added afterwards and is marked"),
@@ -1087,7 +1084,7 @@ to fellow servants is averaged.</li>
     ("Not explained by length, genre or period", "Holds inside thirds of part length, within each gender, in comedies and tragedies, and in early and late plays"),
     ("Engages named criticism", "Yes: Doran on decorum (with Whetstone and Minturno), Clemen and Melchiori, quoted with pages"),
     ("Quotations checked", "Yes: play quotations against the corpus text, criticism against the page"),
-], ("strong", "A clear answer by tests fixed in advance: genre is the larger difference in the corpus as a whole, and rank is a ladder with the same direction in every genre and period. The finding that the two directions lean the same way was added afterwards. For print the ranks need a second coding by hand for a sample of plays, because the catalogue line gives a rank to only two parts in five."))}
+], ("strong", "A clear answer by tests fixed in advance: genre is the larger difference in the corpus as a whole, and rank is a ladder with the same direction in every genre and period. The finding that the two directions lean the same way was added afterwards. The catalogue descriptions give a rank for only two parts in five. A second manual coding of a sample of plays would check those ranks."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

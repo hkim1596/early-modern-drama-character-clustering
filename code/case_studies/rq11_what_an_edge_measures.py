@@ -112,10 +112,7 @@ for the rest either, because the controls that would separate borrowing from con
 author (ratio {W.loc['same author', 'ratio']:.1f}).</div>
 {C.records_note(NOTE, now=("(ratio 4.5)",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ11 (status OPEN):</b> "Indebtedness, or Stoll's 'kinship, not indebtedness'? Can
-influence be separated from convergence on shared convention (genre, common sources, company
-style)?"</p>
+<h2>1. Shared circumstances and verbal resemblance</h2>
 <p><b>Claim tested:</b> an edge reflects something beyond shared circumstances. <b>Counts for
 it:</b> edges that mostly cross author, company and genre. <b>Counts against it:</b> edges that
 mostly stay within one author, company or genre, which would point to house style or
@@ -168,14 +165,14 @@ date-reversal test are needed.</li>
 <li><b>Company data</b> are missing for about a third of plays.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Controls fixed before looking", "Yes: four controls, both spaces"),
     ("Result above chance", "Each preference is small; the main result is that most edges cross all four"),
     ("Separates influence from convention", "No: shared sources are not in the data yet"),
     ("Engages named criticism", "Yes: Stoll, Wiggins"),
     ("Quotations", "None here; see RQ6"),
-], ("promising", "The controls make every edge claim in RQ6 and RQ7 more credible. Joining the Wiggins Sources field would make this strong."))}
+], ("promising", "Most links cross author, company and genre boundaries. Catalogue evidence about shared sources would help distinguish borrowing from convention."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

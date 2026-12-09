@@ -160,10 +160,7 @@ view that there was no change. Novelty peaks in the 1600s and 1610s and falls ba
 1620s and 1630s.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ13 (status OPEN):</b> "The canonical development narrative … vs the no-development camp
-(Stoll/Schücking; Belsey/Maus as retrojection critics) vs the rival re-datings (Lunney 1585–95;
-Weimann–Bruster post-1598). Where does the corpus put the change-point, if anywhere?"</p>
+<h2>1. Three proposed dates for a change in dramatic speech</h2>
 <p><b>Claim tested:</b> there is a change point, and the three datings predict different years:
 Lunney's 1585–95, the canonical c. 1600, Weimann and Bruster's late 1590s to early 1600s. The
 no-development view predicts no break beyond chance.</p>
@@ -231,7 +228,7 @@ change in measures (RQ16, RQ33).</li>
 "depth" is a further step.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes: two measures, one break model, permutation and bootstrap"),
     ("Result above chance", f"Yes (p = {n.p:.3f}), small"),
@@ -239,7 +236,7 @@ change in measures (RQ16, RQ33).</li>
     ("The same in other random draws", "Break years, the interval of the novelty break and p: yes, in five draws. The list of the most novel characters: no (part 5)"),
     ("Engages named criticism", "Yes: Lunney; Weimann and Bruster"),
     ("Quotations", "None; characters linked"),
-], ("promising", "A dated break that matches one of the three critical datings. A control for which companies' plays survive would make it strong."))}
+], ("promising", "The estimated change matches one of the three critical datings. Differences in the survival of company repertories could also affect its timing."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

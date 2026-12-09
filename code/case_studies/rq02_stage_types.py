@@ -159,10 +159,7 @@ do not speak alike. The gull cannot be tested, because the catalogue uses the wo
 of the interludes sit mainly in {clink(names, 11)}, not in {clink(names, 15)}.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ2 (status EVIDENCE):</b> "Which types named by theatre history (Vice, clown,
-nuntius, braggart, malcontent, gull, …) emerge from masked speech alone, and which named
-types dissolve?"</p>
+<h2>1. How stage labels compare with speech</h2>
 <p><b>Claim tested:</b> a type named in the period is a way of speaking. <b>Counts for
 it:</b> the characters given that name are more alike than random characters and gather in
 one cluster. <b>Counts against it:</b> they are no more alike than chance. A type that fails
@@ -254,7 +251,7 @@ the catalogue). Their absence lowers the counts but does not favour any type.</l
 cohesion may be subject rather than manner.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Labels fixed by a rule before looking", "Yes: period words from an outside catalogue"),
     ("Result above chance", "Yes for " + ", ".join(rec.type) + "; tested against 1,000 random sets"),

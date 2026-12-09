@@ -308,10 +308,7 @@ which are unchanged. The view from Falstaff's side was added after
 <a href="rq25-claims-of-the-criticism.html">RQ25</a>.</div>
 {C.records_note(NOTE, now=("slightly fewer than the 88% that chance gives",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ20 (status OPEN):</b> "Cross-company descendant edges in the genealogy graph: their
-volume, direction, and lag. Requires company metadata on the graph (see also RQ11
-controls)."</p>
+<h2>1. Similar voices across rival companies</h2>
 <p><b>Claim tested:</b> when one company had a success, rival companies wrote characters like
 it, so that links between characters cross companies more than chance gives, run toward
 successful plays, and follow quickly.</p>
@@ -439,7 +436,7 @@ trace here.</li>
 Shakespeare texts are among them.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests and named case fixed before looking", "Yes; one check and one list were added afterwards and are marked"),
     ("Result", "No pull between rivals, with narrow intervals; one small difference between adult and boy companies"),

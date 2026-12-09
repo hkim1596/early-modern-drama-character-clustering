@@ -796,7 +796,8 @@ def main():
     published(3, "Leading parts are as typical as other parts of the same length")
     published(4, "the strongest organizing facet is gender")
     published(5, "32 of 47 are above their cluster's median typicality")
-    published(7, "Correction, 8 December 2026", "Lowered from promising on 8 December 2026")
+    published(7, "Correction, 8 December 2026", "ranks the parts nearly as the forward count does (+0.76)",
+              "The score therefore shows how central a part is in its region of the space")
     published(10, "the shape alone cannot tell the transmission mechanisms apart", "What the star shape shows")
     published(20, "Correction, 8 December 2026", "24th and 48th among his 1,785")
     published(11, "Each preference is real but small")
@@ -813,7 +814,7 @@ def main():
     published(19, "The five parts Shakespeare wrote for Armin are a close group",
               "No actor's line can be shown with the casting evidence available")
     published(21, "55% correct over five genres against 45%", "(77% correct")
-    published(23, "With part length allowed for, the lead does not differ from its cast")
+    published(23, "Typicality, length-adjusted 0.010 0.001 +0.009 (−0.001 to +0.020) 0.110")
     published(27, "78% of the time")
     published(28, "The axis is a ladder of rank")
 
@@ -1252,10 +1253,7 @@ their clusters than her complicated ones, and Faustus and Richard II are not amo
 nearer earlier characters.</div>
 {C.records_note(NOTE, now=("That does not hold in this form",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ25 (status OPEN, toolkit ready):</b> "Which claims of 250 years of character criticism
-survive quantitative test?" The register adds: "pick 3&ndash;5 propositions testable on current
-outputs; pre-register analysis choices before running."</p>
+<h2>1. The claims drawn from character criticism</h2>
 <p><b>What this page does.</b> (a) A scorecard. Each of the thirty-three propositions is set
 beside the published case studies that tested it, with the result. Nothing is computed for the
 scorecard. (b) Four new tests, of propositions 21 (Clemen), 29 (Deutermann), 30 (Lunney) and 33
@@ -1279,9 +1277,8 @@ are marked.</p>
 
 <h2>2. Route through the site</h2>
 <ol class="route">
-<li><b>Case studies.</b> The <a href="index.html">index</a> lists every case study with its
-rating. This page arranges the same studies by the proposition that each one tests (part
-4).</li>
+<li><b>Case studies.</b> The <a href="index.html">index</a> lists the case studies. Part 4 groups them by the critical
+proposition each study tests.</li>
 <li><b>Character pages.</b> The three Falstaff texts are three characters on the site, in three
 clusters {tag('rec')}: {link(F1)} in {cl(F1)}, {link(F2)} in {cl(F2)}, and {link(F3)} in
 {cl(F3)}. Each page gives the typicality of the part and its whole speech.</li>
@@ -1714,7 +1711,7 @@ critics. They have not been checked against the critics' texts for this page.</l
 Several of Shakespeare's plays are read in the Folio text.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", "Yes: the thirty-three propositions as the survey lists them; the characters the critics name; Shakespeare's plays grouped by the parts of Clemen's book"),
     ("Tests fixed before they were run", "The four new tests, yes: the script with the rules was saved in the repository before the first run. Two checks were added afterwards, and a third on 8 December 2026; all are marked. The scorecard reports other pages"),
@@ -1723,7 +1720,7 @@ Several of Shakespeare's plays are read in the Folio text.</li>
     ("Not explained by length, genre or period", "Values are placed among parts of the same length. The measure for Clemen allows for the lengths of the parts and the size of the cast, and it depends on the kind of play"),
     ("Engages named criticism", "Yes: Deutermann, Pearlman, Clemen and Lunney, quoted with pages. The other propositions are in the survey's wording"),
     ("Quotations checked", "Yes: play quotations against the corpus text, criticism against the page"),
-], ("promising", "The scorecard gives a clear pattern, and each row leads to a published page. The four new tests were fixed in advance, but three of them rest on a few named characters and decide little. The result with the most consequence is one of method: the count of followers measures how central a part is. For print, the propositions need to be checked against the critics' own texts, and the tests of named characters need more cases."))}
+], ("promising", "The scorecard gives a clear pattern, and each row leads to a published page. The four new tests were fixed in advance, but three of them rest on a few named characters and decide little. The result with the most consequence is one of method: the count of followers measures how central a part is. The working survey paraphrases the critics. Additional checks against their original texts and larger sets of named characters would test the scope of these results."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

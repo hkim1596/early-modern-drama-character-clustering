@@ -47,7 +47,7 @@ def write_study(num, slug, title, finding, body, verdict, grounds, csv, csv_desc
         "in <code>83cdcbb43</code>.</p>"
     )
     body = (f"<div class='finding'>{C.tag('new')} {finding}</div>" + body
-            + "<h2>Strength of the case</h2>" + C.strength_table(grounds, (verdict, finding)) + notes)
+            + "<h2>Evidence and limits</h2>" + C.strength_table(grounds, (verdict, finding)) + notes)
     C.page(slug, title, f"RQ{num}", body, num)
     print(f"RQ{num}: {verdict}. {finding}")
 

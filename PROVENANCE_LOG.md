@@ -2072,6 +2072,12 @@ The 50 whole-part refits for RQ37 place 10.8% of parts below Mosca in steadiness
 
 RQ36 and RQ37 each reproduced under two Python hash seeds, including two complete sets of 50 refits for RQ37. The ancillary whole-part steadiness comparison changes from −.0010 (p = .91) in the prior release to +.0009 (p = .92). Omitting affected texts changes it from −.0017 (p = .87) to +.0004 (p = .97). These small changes in sign do not alter the inference. This comparison is distinct from the piece-spread sensitivity above.
 
+## Entry 028 — 2026-12-09 · Presenting findings from the plays, site v1.13.1
+
+At Heejin’s request, readers now enter the collection through findings from the plays. All 53 entries have headlines that name a result, an interpretation or a limit of the available material. An expandable note explains the evidence labels. Each study retains its existing address, with its identifier and analysis script available in the reading notes.
+
+The evidence labels describe how far the comparison supports the proposed pattern. The 8 findings previously rated strong are labelled “Well supported”, the 23 promising ones “Tentative”, and the 19 weak ones “Limited support”. One study needs more data and two offer interpretations. This release changes the presentation. The analyses, their underlying data and the earlier decisions remain as recorded above.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action

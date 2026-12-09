@@ -796,7 +796,6 @@ def main():
         D[c] = D[c].astype(float).round(4)
     D.to_csv(OUT / "rq31_representations.csv", index=False)
 
-    reg = "One space, or multi-facet embeddings whose disagreements are signal?"
     # Corrected catalogue records (Entry 022). Figures "before" are those of the page published in version 1.7.0.
     records_note = C.records_note(
         f"Gender is now read for {facts['gender']['known']:,} parts (3,156 before), rank for {facts['rank']['known']:,} "
@@ -826,8 +825,7 @@ a description of each part written by a language model, does not exist yet and w
 tested.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p>RQ31 (status EVIDENCE, "strategy adopted"): "{reg}"</p>
+<h2>1. Three ways of representing the same speeches</h2>
 <p>The register records a design with three facets: (A) the speech of a part, cut into pieces
 and averaged, which it calls style; (B) a description of the part written by a language model
 from the masked speeches and the catalogue's plot and roles, which it calls function; (C)
@@ -1132,7 +1130,7 @@ to whole parts; the reason for pieces remains the length audit.</p>
 part written by a language model, and features of the part's place in the play. Neither exists
 in the project data. The result here is about three representations of the same words.</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: all {n:,} clustered parts; five outside facts by rules of earlier studies"),
     ("Tests fixed before they were run", "Five tests and the rating rule, yes. The word list was changed before any test was run, as part 3 says, and the tests were run with both lists. Six additions are marked"),

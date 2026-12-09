@@ -484,10 +484,7 @@ women ({R3['obs']:.3f} against {R3['exp']:.3f}, p {pf(R3['p'])}). Moll Cutpurse,
 men's clothes openly, is the one who sits among the men.</div>
 {C.records_note(NOTE, now=("(p = 0.115)",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ29 (status OPEN):</b> "Where do cross-dressed heroines sit? Between gendered regions,
-or in a region of their own? Requires a curated case list (Rosalind, Viola, Portia, Moll
-Cutpurse, &hellip;)."</p>
+<h2>1. Disguised heroines and the voices closest to them</h2>
 <p><b>Claims tested.</b> (a) The heroines stand between the region of women's parts and the
 region of men's parts. Counts for it: a position on the gender axis below that of other
 women's parts, and more men's parts among their neighbours. (b) The heroines form a group of
@@ -698,7 +695,7 @@ and the catalogue wording that put it on the list:
 <ul>
 <li><b>Not supported:</b> a position between the regions of women's and men's parts.</li>
 <li><b>Not supported:</b> a region or cluster of the heroines' own. Both conditions that the
-proposal set for a strong case fail.</li>
+proposal set for identifying a distinct group fail.</li>
 <li><b>Supported, and small:</b> heroines in different plays, by different authors, are more
 alike than other women's parts of the same genre and length. Their average lies among the
 young and constant women of cluster {K4}.</li>
@@ -719,7 +716,7 @@ joined to a catalogue line. A disguised heroine whose line says nothing of the d
 (Jessica) is not on it.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: {n_case} cases from the catalogue's wording, {n_hand} joined to their speakers by hand; cluster numbers were visible while the rule was written"),
     ("Tests fixed before they were run", "Yes: six tests; three checks added afterwards and marked"),
@@ -728,7 +725,7 @@ joined to a catalogue line. A disguised heroine whose line says nothing of the d
     ("Not explained by length, genre or author", "Length and genre are matched; the likeness holds between authors. The kind of role is not controlled"),
     ("Engages named criticism", "Yes: Musgrave, Doran, Belsey and Sinfield, quoted with pages"),
     ("Quotations checked", "Yes: play quotations against the corpus text, criticism against the page"),
-], ("promising", "A clear negative answer to both halves of the question, on a list made by rule and tests fixed in advance, with one small positive result. For print it needs the comparison with undisguised heroines, and vectors for separate scenes to ask whether the disguised speeches differ."))}
+], ("promising", "A clear negative answer to both halves of the question, on a list made by rule and tests fixed in advance, with one small positive result. An explicit comparison with undisguised heroines and scene-level vectors would help isolate the effects of disguise from those of the role as a whole."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

@@ -281,6 +281,12 @@ details > summary::-webkit-details-marker { display: none; }
 .methods h2 { margin-top: 2.6em; }
 .methods p b { color: var(--ink); }
 
+.evidence-notes { margin: 1rem 0 1.5rem; color: var(--muted); }
+.evidence-notes summary { width: fit-content; color: var(--accent-ink); cursor: pointer; }
+.evidence-notes dt { color: var(--ink); font-weight: 650; }
+.evidence-notes dd { margin: 0 0 .6rem; }
+.idx-card > .verdict { margin-top: .3rem; }
+
 /* ---- case studies (shared components) ------------------------------ */
 .finding { background: var(--accent-soft); border-left: 4px solid var(--accent);
            border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 1.2em 0 1.4em;
@@ -403,214 +409,185 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 # 1.11.0  2026-12-09  case studies RQ44–RQ48
 # 1.12.0  2026-12-09  case studies RQ49–RQ53
 # 1.13.0  2026-12-09  GPU controls for RQ32 and RQ34–37
-SITE_VERSION = "1.13.0"
+# 1.13.1  2026-12-09  finding-led titles and public evidence descriptions
+SITE_VERSION = "1.13.1"
 SITE_VERSION_DATE = "2026-12-09"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
 # code/case_studies/; this list only feeds the index page and the landing card.
 STRANDS = {
-    "A": "A. The shape of character-space",
-    "B": "B. Genealogy and influence",
-    "C": "C. Historical development",
-    "D": "D. Authors, companies, actors",
-    "E": "E. Genre and dramaturgy",
-    "F": "F. The critical tradition on trial",
-    "G": "G. Gender, rank, and social identity",
-    "H": "H. Method",
-    "I": "I. Change within a play",
-    "J": "J. Decorum, labels, and the Wiggins catalogue",
-    "K": "K. Types, humours, and Character-books in comedy",
-    "L": "L. Stage position and self-explanation",
-    "M": "M. Authorship, sequels, and the play as a unit",
+    "A": "How characters sound alike",
+    "B": "Earlier voices and possible influences",
+    "C": "Change over time",
+    "D": "Playwrights, companies and actors",
+    "E": "Genre and casts",
+    "F": "Ideas from character criticism",
+    "G": "Gender, rank and social roles",
+    "H": "Ways to compare speech",
+    "I": "Changes within a play",
+    "J": "Speech and the roles characters play",
+    "K": "Types and humours in comedy",
+    "L": "Stage position and self-description",
+    "M": "Authorship, sequels and plot",
 }
 
 # One entry per case study, in register order. verdict: strong | promising |
 # weak | not yet testable | framing (the rating in part 9 of the page).
 CASE_STUDIES = [
     {"slug": "rq01-types-or-continuum", "rq": "RQ1", "strand": "A", "verdict": "strong",
-     "title": "Discrete archetypes or a continuum?",
-     "summary": "Borders, nearest neighbours and five refits: a continuum with four stable "
-                "regions (messengers and soldiers, clowns, romantic leads, wives).",
+     "title": "Clowns and romantic leads form two of the clearest groups",
+     "summary": "Wives also formed a stable group, as did messengers and soldiers together. Most other speech groups overlapped when the analysis was repeated.",
      "script": "code/case_studies/rq01_types_or_continuum.py"},
     {"slug": "rq02-stage-types", "rq": "RQ2", "strand": "A", "verdict": "strong",
-     "title": "Which stage types can be recovered from speech alone?",
-     "summary": "Type words from the Wiggins catalogue: clowns, Vices, fools, messengers, "
-                "conjurers and pedants speak alike; braggarts, malcontents and parasites do not.",
+     "title": "Clowns, fools and messengers each share patterns of speech",
+     "summary": "The characters’ speeches were enough to recover six stage types named in the catalogue, including Vices, pedants and conjurers. Braggarts, malcontents and parasites were harder to pick out.",
      "script": "code/case_studies/rq02_stage_types.py"},
     {"slug": "rq03-stockness-canonicity", "rq": "RQ3", "strand": "A", "verdict": "promising",
-     "title": "Is stockness measurable, and is it lower in canonical characters?",
+     "title": "Leading parts sound as typical as other parts of the same length",
      "summary": "Leading parts are as typical as other parts and editions do not predict "
                 "typicality; Marlowe's characters are the most typical, Jonson's the least.",
      "script": "code/case_studies/rq03_stockness_canonicity.py"},
     {"slug": "rq04-organizing-axes", "rq": "RQ4", "strand": "A", "verdict": "promising",
-     "title": "What organizes the space once length and play are removed?",
-     "summary": "Gender, then social rank (both from the Wiggins Roles lines), organize the "
-                "space more than genre, company, decade or author.",
+     "title": "Characters with similar voices often share gender and social rank",
+     "summary": "Of the catalogue descriptions compared, gender and social rank have the clearest links to the language of a part. Genre, company, decade and author show smaller associations.",
      "script": "code/case_studies/rq04_organizing_axes.py"},
     {"slug": "rq05-prototype-model", "rq": "RQ5", "strand": "A", "verdict": "framing",
-     "title": "Is the prototype model the right account of an archetype?",
-     "summary": "Graded membership, family resemblance, and the period's named examples at "
-                "the cluster centres (32 of 47 above the median).",
+     "title": "Many characters with a named stage type sit near their group’s centre",
+     "summary": "Of 47 parts with historical type labels, 32 sit closer to the centre of their speech group than its median member. This offers one way to understand family resemblance among characters.",
      "script": "code/case_studies/rq05_prototype_model.py"},
     {"slug": "rq06-landmark-origins", "rq": "RQ6", "strand": "B", "verdict": "strong",
-     "title": "Where do landmark characters come from?",
-     "summary": "Tests thirteen lineages named by scholars (Stoll, Bowers, Berek, Logan) "
-                "against every earlier character in the corpus. Gerontus of The Three "
-                "Ladies of London is Shylock's closest earlier character; the proposed "
-                "Hieronimo-to-Hamlet link ranks 22nd of 2,111.",
+     "title": "Gerontus is Shylock’s closest match among 1,571 earlier characters",
+     "summary": "Gerontus appears in The Three Ladies of London. Another proposed connection fares differently: Hieronimo ranks 22nd among Hamlet’s 2,111 earlier matches.",
      "script": "code/case_studies/rq06_landmark_origins.py"},
     {"slug": "rq07-prototypes-dead-ends", "rq": "RQ7", "strand": "B", "verdict": "weak",
-     "title": "Which characters were prototypes, and which dead ends?",
-     "summary": "Descendants against what a character's date predicts: Thersites has 80 where 9 "
-                "are expected. Corrected after RQ25: the score follows typicality and shows how "
-                "central a part is, not that it was imitated. Rating lowered to weak.",
+     "title": "Why Thersites has so many later matches",
+     "summary": "Thersites has 80 later matches on a measure that predicts nine from his date alone. A voice near the centre of its speech group naturally picks up many matches, even without imitation.",
      "script": "code/case_studies/rq07_prototypes_dead_ends.py"},
     {"slug": "rq08-style-vs-function", "rq": "RQ8", "strand": "B", "verdict": "promising",
-     "title": "Do style lineages and function lineages diverge?",
-     "summary": "Speech ancestors against ancestors by the Wiggins description: they share "
-                "almost nothing. Falstaff's speech ancestors are clowns; his description "
-                "ancestors are old knights.",
+     "title": "Falstaff sounds like earlier clowns and is described like earlier knights",
+     "summary": "Falstaff’s closest earlier matches in speech include clowns. Compare the catalogue descriptions instead, and his nearest matches are old knights.",
      "script": "code/case_studies/rq08_style_vs_function.py"},
     {"slug": "rq09-tempo-of-imitation", "rq": "RQ9", "strand": "B", "verdict": "weak",
-     "title": "What is the tempo of imitation?",
+     "title": "Similar voices recur only a little sooner than expected",
      "summary": "Followers arrive only one to two years sooner than dates predict; the "
                 "apparent differences between types come from when each type began.",
      "script": "code/case_studies/rq09_tempo_of_imitation.py"},
     {"slug": "rq10-transmission-signatures", "rq": "RQ10", "strand": "B", "verdict": "weak",
-     "title": "Which transmission mechanisms leave measurable signatures?",
-     "summary": "Graph shape is much the same in every region, so it cannot separate "
-                "mechanisms; the Vices' descendants do concentrate among tavern railers "
-                "and clowns.",
+     "title": "Similarities to the interlude Vices recur among tavern railers and clowns",
+     "summary": "Later characters who resemble the Vices include tavern railers and clowns. The pattern of resemblances gives little indication of how a role might have passed from one play to another.",
      "script": "code/case_studies/rq10_transmission_signatures.py"},
     {"slug": "rq11-what-an-edge-measures", "rq": "RQ11", "strand": "B", "verdict": "promising",
-     "title": "What does a nearest-ancestor edge measure?",
-     "summary": "Edges prefer the same author, company, genre and decade only a little; most "
-                "cross all four. A shared-source control still needs the Wiggins Sources field.",
+     "title": "Most speech matches to earlier characters cross author and company lines",
+     "summary": "A character’s closest earlier matches only slightly favour the same author, company, genre or decade. Shared literary sources remain a possible explanation for some resemblances.",
      "script": "code/case_studies/rq11_what_an_edge_measures.py"},
     {"slug": "rq12-birthdates-and-extinctions", "rq": "RQ12", "strand": "C", "verdict": "promising",
-     "title": "Do archetypes have birthdates, peaks and extinctions?",
-     "summary": "Clusters have dates, but weak ones. Allegory, Vices and ghosts are early; "
-                "tragicomic sufferers and conjurers are late. No cluster begins or ends inside "
-                "the period.",
+     "title": "Allegorical voices cluster early and tragicomic sufferers cluster late",
+     "summary": "Allegorical roles, Vices and ghosts occur more often toward the beginning of the period. Tragicomic sufferers and conjurers occur more often later. No group has a clear start or end date in this collection.",
      "script": "code/case_studies/rq12_birthdates_and_extinctions.py"},
     {"slug": "rq13-inflection-near-1600", "rq": "RQ13", "strand": "C", "verdict": "promising",
-     "title": "Is there a measurable change near 1600?",
+     "title": "Characters’ speech shows a small historical shift around 1600",
      "summary": "A small break in novelty falls at 1603 (interval 1595 to 1603). The timing fits "
                 "Weimann and Bruster, not Lunney's 1585 to 1595.",
      "script": "code/case_studies/rq13_inflection_near_1600.py"},
     {"slug": "rq14-interiority-over-time", "rq": "RQ14", "strand": "C", "verdict": "weak",
-     "title": "Does inward speech increase over time?",
+     "title": "First-person speech and words for inward feeling show no historical rise",
      "summary": "First-person and inward-word rates do not rise across the period. Women's parts "
                 "use both more than men's. Soliloquies cannot be identified in the corpus text.",
      "script": "code/case_studies/rq14_interiority_over_time.py"},
     {"slug": "rq15-kemp-to-armin", "rq": "RQ15", "strand": "C", "verdict": "weak",
-     "title": "Does the clown region change when Armin replaces Kemp?",
+     "title": "Ten clown parts show no clear shift from Kemp to Armin",
      "summary": "Five Kemp parts and five Armin parts, as listed by van Es, are no further apart "
                 "than a random split. Too few parts to rule out a moderate change.",
      "script": "code/case_studies/rq15_kemp_to_armin.py"},
     {"slug": "rq16-late-institutions", "rq": "RQ16", "strand": "C", "verdict": "promising",
-     "title": "Do boy companies, indoor playhouses and tragicomedy create new regions?",
-     "summary": "No. None of them fills a cluster. Boy-company parts are slightly further from "
-                "pre-1600 drama; indoor, tragicomedy and Fletcher parts are not.",
+     "title": "Parts written for boy companies sound slightly less like earlier parts",
+     "summary": "Of the groups compared, parts written for boy companies differ slightly more from pre-1600 drama. Indoor performance, tragicomedy and Fletcher’s plays show no comparable shift.",
      "script": "code/case_studies/rq16_late_institutions.py"},
     {"slug": "rq17-author-portfolios", "rq": "RQ17", "strand": "D", "verdict": "promising",
-     "title": "Do playwrights have signature portfolios of character types?",
-     "summary": "Authors differ in their mix of clusters only a little, and no author has a "
-                "narrow portfolio. None of the six signatures recorded in the register is "
-                "secure on the current partition.",
+     "title": "All 19 playwrights use about as many voice types as chance predicts",
+     "summary": "The mix of voices varies a little from playwright to playwright. No writer in the comparison draws on only a narrow set of types.",
      "script": "code/case_studies/rq17_author_portfolios.py"},
     {"slug": "rq18-shakespeare-range", "rq": "RQ18", "strand": "D", "verdict": "promising",
-     "title": "Is Shakespeare's range of characters exceptional?",
-     "summary": "By these measures, no: he ranks 17 of 19 authors for range, and his "
-                "characters are no further from other authors' characters than average. "
-                "Chapman, Jonson and Webster have the most isolated characters.",
+     "title": "Shakespeare ranks 17th of 19 playwrights for range of character voices",
+     "summary": "Shakespeare’s characters also sit about as close to other writers’ characters as the average for the group. Chapman, Jonson and Webster have the most isolated voices on this measure.",
      "script": "code/case_studies/rq18_shakespeare_range.py"},
     {"slug": "rq19-actor-lines", "rq": "RQ19", "strand": "D", "verdict": "weak",
-     "title": "Can an actor's line be detected in the parts written for him?",
+     "title": "Shakespeare’s five parts for Armin sound unusually alike",
      "summary": "Shakespeare's five Armin parts are a close group and his Kemp parts are not, "
                 "but Armin parts by other writers are no nearer to them. The casting record "
                 "cannot separate the actor from the author.",
      "script": "code/case_studies/rq19_actor_lines.py"},
     {"slug": "rq20-rival-repertories", "rq": "RQ20", "strand": "D", "verdict": "promising",
-     "title": "Do rival companies imitate each other's successful characters?",
+     "title": "Nearest speech matches cross company lines about as often as expected",
      "summary": "In the surviving plays, characters are not drawn toward the earlier "
                 "characters of a rival company. 1 Sir John Oldcastle does lean on the Henry IV "
                 "plays, in its minor parts, and its priest is among the later characters nearest "
                 "to Falstaff.",
      "script": "code/case_studies/rq20_rival_repertories.py"},
     {"slug": "rq21-genre-from-cast", "rq": "RQ21", "strand": "E", "verdict": "strong",
-     "title": "Can a play's genre be read from its cast?",
-     "summary": "One character's cluster says almost nothing about genre. The mix of clusters "
-                "in a cast gives 55% correct over five genres against 45%; the language of "
-                "the whole play gives 77%.",
+     "title": "The mix of voices in a cast gives a clue to its genre",
+     "summary": "A single character gives little indication of genre. Across five genres, the mix of a cast’s speech groups identifies 55% of plays correctly, against a baseline of 45%. Using the whole play’s language raises that figure to 77%.",
      "script": "code/case_studies/rq21_genre_from_cast.py"},
     {"slug": "rq22-tragicomic-blends", "rq": "RQ22", "strand": "E", "verdict": "promising",
-     "title": "Are tragicomic characters blends of the comic and the tragic?",
+     "title": "Tragicomedy brings comic clowns and grieving nobles into the same cast",
      "summary": "In manner of speech a tragicomic character stands about halfway between "
                 "comedy and tragedy. The cast is not a blend: it joins the low parts of a "
                 "comedy with the high parts of a tragedy.",
      "script": "code/case_studies/rq22_tragicomic_blends.py"},
     {"slug": "rq23-lead-and-cast", "rq": "RQ23", "strand": "E", "verdict": "promising",
-     "title": "Is one blended lead among typical parts the normal cast?",
-     "summary": "No. The largest part is on average more typical of its cluster than the rest "
-                "of its cast. An untypical lead in a typical cast occurs in 28 of 395 plays, "
-                "no more than chance gives.",
+     "title": "An unusual lead among typical castmates occurs in 28 of 395 plays",
+     "summary": "On average, the largest part sits closer to the centre of its speech group than its castmates do. The proposed pattern of an unusual lead surrounded by typical voices occurs about as often as chance predicts.",
      "script": "code/case_studies/rq23_lead_and_cast.py"},
     {"slug": "rq24-small-parts", "rq": "RQ24", "strand": "E", "verdict": "promising",
-     "title": "Do the small parts change with genre, date or playhouse?",
+     "title": "Histories have more than twice as many small speaking parts as comedies",
      "summary": "Parts under 150 words are a third of all speaking parts, and about half have "
                 "function names. Genre matters most: a history has more than twice as many "
                 "small parts as a comedy.",
      "script": "code/case_studies/rq24_small_parts.py"},
     {"slug": "rq25-claims-of-the-criticism", "rq": "RQ25", "strand": "F", "verdict": "promising",
-     "title": "Which claims of 250 years of character criticism survive a quantitative test?",
-     "summary": "A scorecard of the survey's 33 propositions: 21 tested, 5 supported, 7 in part, "
-                "7 not, 2 undecided. Four new tests (Deutermann, Pearlman, Clemen, Lunney). The "
-                "parts with the most followers are the most typical ones.",
+     "title": "Five of 21 tested claims from character criticism find full support",
+     "summary": "Of 33 critical claims examined, 21 could be tested. The evidence supported five, partly supported seven, gave little support to seven and left two undecided.",
      "script": "code/case_studies/rq25_claims_of_the_criticism.py"},
     {"slug": "rq26-new-character-criticism", "rq": "RQ26", "strand": "F", "verdict": "framing",
-     "title": "Can this project be the quantitative wing of the new character criticism?",
-     "summary": "What Newman, Nordlund and Deutermann say, with pages; what became testable and "
-                "how the tests came out; and what one vector for a part cannot hold.",
+     "title": "What speech can tell us about character",
+     "summary": "Readings by Newman, Nordlund and Deutermann help explain what a character’s words can reveal, and which questions also need evidence from scenes or performance.",
      "script": "code/case_studies/rq26_new_character_criticism.py"},
     {"slug": "rq27-female-roles", "rq": "RQ27", "strand": "G", "verdict": "promising",
-     "title": "Do women's parts form a narrower region, and does it widen?",
+     "title": "At equal sample sizes, women's and men's parts span a similar range",
      "summary": "A distinct region (a direction tells a woman's part from a man's 78% of the "
                 "time), but not a narrower one: the site's clusters make any small distinct group "
                 "look confined. The tests fixed in advance show no widening between the 1580s and "
                 "the 1630s; a count added afterwards rises a little and is near the 5% line.",
      "script": "code/case_studies/rq27_female_roles.py"},
     {"slug": "rq28-service-and-genre", "rq": "RQ28", "strand": "G", "verdict": "strong",
-     "title": "Do service relations structure the space more than genre does?",
-     "summary": "No: genre separates parts more (88% against 77%). But rank is one ladder, the "
-                "same in every genre and period, and a servant stands above the master in 89% of "
-                "284 pairs.",
+     "title": "Genre separates speakers more clearly than service rank",
+     "summary": "A character’s language distinguishes genres more clearly than service roles in the comparisons (88% against 77%). Even so, servants fall on the servant side of their masters on the speech measure in 89% of 284 pairs.",
      "script": "code/case_studies/rq28_service_and_genre.py"},
     {"slug": "rq29-disguised-heroines", "rq": "RQ29", "strand": "G", "verdict": "promising",
-     "title": "Where do heroines in male disguise sit?",
+     "title": "Most heroines in male disguise sound close to other women’s parts",
      "summary": "32 heroines found by a rule sit inside the region of women's parts, not between "
                 "the women's and the men's, and in no region of their own. Moll Cutpurse is the "
                 "one who sits among the men.",
      "script": "code/case_studies/rq29_disguised_heroines.py"},
     {"slug": "rq30-typology-weak-structure", "rq": "RQ30", "strand": "H", "verdict": "weak",
-     "title": "What is a defensible typology when cluster structure is weak?",
+     "title": "Repeated clustering finds stable cores for one part in five",
      "summary": "A division of all 6,466 parts into 25 kinds cannot be defended. Groups that "
                 "stay together in 90% of 50 refits can be defended in part: 21 groups hold 19% "
                 "of the parts, and four parts in five are left unplaced.",
      "script": "code/case_studies/rq30_typology_weak_structure.py"},
     {"slug": "rq31-representing-character", "rq": "RQ31", "strand": "H", "verdict": "strong",
-     "title": "How should dramatic character be represented computationally?",
+     "title": "Word frequencies and embeddings find different neighbours",
      "summary": "Three representations of the same speeches find different neighbours. The "
                 "site's vectors are the better guide to what kind of part a part is (gender, "
                 "rank, genre); the frequencies of common words are the better guide to who "
                 "wrote it.",
      "script": "code/case_studies/rq31_representing_character.py"},
     {"slug": "rq32-canon-leakage", "rq": "RQ32", "strand": "H", "verdict": "promising",
-     "title": "How much canon leakage survives name masking?",
+     "title": "Restoring names makes a character’s closest match more often a castmate",
      "summary": "Restoring names increases same-play nearest neighbours from 39.6% to 59.4% in the raw vectors. The decade-stratified comparison gives no clear evidence of a larger effect for Shakespeare.",
      "script": "code/case_studies/rq32_canon_leakage.py"},
     {"slug": "rq33-survival-and-lost-plays", "rq": "RQ33", "strand": "H", "verdict": "promising",
-     "title": "How do survival bias and lost plays distort genealogies?",
+     "title": "Missing plays change which earlier characters appear closest",
      "summary": "Wiggins's catalogue lists 2,560 works for 1533 to 1636. A text survives for "
                 "45% of the entries that could be read, and the corpus holds 18% of all the "
                 "works listed. When plays are removed at those rates, a part keeps its nearest "
@@ -618,86 +595,112 @@ CASE_STUDIES = [
                 "changes little.",
      "script": "code/case_studies/rq33_survival_and_lost_plays.py"},
     {"slug": "rq34-change-within-a-play", "rq": "RQ34", "strand": "I", "verdict": "weak",
-     "title": "Do characters change in the course of a play, and is change rare outside Shakespeare?",
-     "summary": "Among 2,441 parts, 40.6% change more than shuffled pieces would suggest. This falls to 15.9% after accounting for change in the rest of the cast. The test finds no clear Shakespeare excess.",
+     "title": "Speech changes within plays, with no clear excess in Shakespeare",
+     "summary": "Among 2,441 parts, 40.6% change more than shuffled pieces of speech would suggest. That share falls to 15.9% after accounting for changes in the rest of the cast. Shakespeare’s plays show no clear excess.",
      "script": "code/case_studies/rq34_change_within_a_play.py"},
     {"slug": "rq35-drift-or-reversal", "rq": "RQ35", "strand": "I", "verdict": "weak",
-     "title": "When a part changes, is the change gradual or sudden?",
+     "title": "Sudden and gradual shifts both appear in characters’ speech",
      "summary": "Of 536 parts that move, 109 meet the rule for sudden change and 128 for gradual change. The remaining 299 fit neither. Neither course predominates in the primary analysis.",
      "script": "code/case_studies/rq35_drift_or_reversal.py"},
     {"slug": "rq36-sequence-of-positions", "rq": "RQ36", "strand": "I", "verdict": "weak",
-     "title": "Are female roles built from a sequence of conventional positions?",
+     "title": "The comparison finds no clear gender difference in shifts of voice",
      "summary": "Across 226 plays, women’s parts switch cluster slightly more often than matched men’s parts. The estimated difference is 0.012 and falls within the shuffled range.",
      "script": "code/case_studies/rq36_sequence_of_positions.py"},
     {"slug": "rq37-imitators-and-classification", "rq": "RQ37", "strand": "I", "verdict": "weak",
-     "title": "Do characters who imitate others resist classification?",
-     "summary": "For 188 identified parts in the matched comparison, model pieces show a small excess of spread. The primary test and both fixed checks miss the threshold for support.",
+     "title": "Parts described as imitative show no clear increase in cluster spread",
+     "summary": "Across 126 plays, 188 parts described as imitative or disguised show slightly more variation than their peers. The difference is uncertain and varies with the plays included.",
      "script": "code/case_studies/rq37_imitators_and_classification.py"},
     {"slug": "rq38-attributes-of-a-person", "rq": "RQ38", "strand": "J", "verdict": "strong",
-     "title": "Which attributes of a person does the speech space encode?",
+     "title": "Age, gender, occupation and rank are each associated with speech patterns",
      "summary": "Rank, occupation, age and gender each show a stronger association with cluster membership than labels shuffled within the same play. The associations are small and their effects can overlap.",
      "script": "code/case_studies/rq38_attributes_of_a_person.py"},
     {"slug": "rq39-period-role-labels", "rq": "RQ39", "strand": "J", "verdict": "strong",
-     "title": "Do historical role labels match the clusters?",
+     "title": "Clowns in different plays often sound alike",
      "summary": "Clowns share clusters in 40.7% of cross-play pairs, against 4.3% after shuffling. Servants also concentrate, more weakly. The early Vices’ most frequent cluster has 169 later matched roles.",
      "script": "code/case_studies/rq39_period_role_labels.py"},
     {"slug": "rq40-generic-prefixes", "rq": "RQ40", "strand": "J", "verdict": "weak",
-     "title": "Are characters with generic speech prefixes more typical?",
+     "title": "Generic speaker labels do little to predict how typical a part sounds",
      "summary": "Across 94 plays with both generic and named prefixes, the adjusted typicality gap is 0.007. It falls within the range of shuffled assignments.",
      "script": "code/case_studies/rq40_generic_prefixes.py"},
     {"slug": "rq41-verse-prose-rank", "rq": "RQ41", "strand": "J", "verdict": "not yet testable",
-     "title": "Does the relation between verse, prose and rank weaken after 1598?",
-     "summary": "The tagged line-share gap between ranks changes by 0.045 across the 1598 boundary. The interval spans zero, and some rhyming lines appear as paragraphs in the transcription.",
+     "title": "Some rhyming verse appears as prose in the transcriptions",
+     "summary": "The transcription sometimes marks verse as a paragraph. That makes it difficult to tell whether the relation between rank and the use of prose changed around 1598.",
      "script": "code/case_studies/rq41_verse_prose_rank.py"},
     {"slug": "rq42-contrasting-pairs", "rq": "RQ42", "strand": "J", "verdict": "weak",
-     "title": "Do plays contrast characters of the same age and rank?",
+     "title": "In 38 plays, peers in age and rank fall into closer speech groups",
      "summary": "The 75 same-rank, same-age pairs in 38 plays have closer cluster centres than expected. The proposed contrast in speech is absent.",
      "script": "code/case_studies/rq42_contrasting_pairs.py"},
     {"slug": "rq43-allegorical-successors", "rq": "RQ43", "strand": "J", "verdict": "weak",
-     "title": "Do later named characters occupy the speech regions of allegorical roles?",
+     "title": "Allegorical roles show no clear special link to later named characters",
      "summary": "Thirteen explicitly allegorical parts can be followed across time. Their resemblance to later named parts falls within the range for matched human roles.",
      "script": "code/case_studies/rq43_allegorical_successors.py"},
     {"slug": "rq44-humour-typicality", "rq": "RQ44", "strand": "K", "verdict": "weak",
-     "title": "Is a humour character a type or an exaggerated individual?",
+     "title": "Four plays give little evidence that humour characters are more typical",
      "summary": "The chosen humour parts average 0.017 higher on length-adjusted typicality than the Plautine comparators. Leaving out one play can reverse the difference.",
      "script": "code/case_studies/rq44_humour_typicality.py"},
     {"slug": "rq45-comic-diversity", "rq": "RQ45", "strand": "K", "verdict": "weak",
-     "title": "Did the humour and Character-book fashions bring new comic types?",
+     "title": "Comic casts show no clear rise in diversity at three literary milestones",
      "summary": "Comic casts show no consistent increase in diversity at 1597, 1608 or 1614 when compared at equal size. Jonson’s printed sketches offer a separate test against the characters’ speeches.",
      "script": "code/case_studies/rq45_comic_diversity.py"},
     {"slug": "rq46-verbal-tags", "rq": "RQ46", "strand": "K", "verdict": "weak",
-     "title": "Do verbal tags mark the most typical characters?",
+     "title": "Repeated phrases show no clear link to a character’s typicality",
      "summary": "The interval for the association between repeated phrases and typicality includes zero. Allowing small variations in a phrase also gives an uncertain result.",
      "script": "code/case_studies/rq46_verbal_tags.py"},
     {"slug": "rq47-stage-position", "rq": "RQ47", "strand": "L", "verdict": "promising",
-     "title": "Does speech recover Weimann’s stage-position group across ranks?",
+     "title": "Weimann’s stage-position group shares a pattern of speech",
      "summary": "Eighteen identifiable roles on Weimann’s list have a mean cross-play speech similarity of 0.115, against 0.009 for matched roles. Scene-ending frequency does not distinguish the group.",
      "script": "code/case_studies/rq47_stage_position.py"},
     {"slug": "rq48-self-explanation", "rq": "RQ48", "strand": "L", "verdict": "weak",
-     "title": "Does direct self-explanation decline, and which types keep it?",
+     "title": "Explicit self-description shows no historical decline in this sample",
      "summary": "Explicit self-descriptions show a small rise in the literal phrase count. The estimate for the stricter identity phrases is close to zero.",
      "script": "code/case_studies/rq48_self_explanation.py"},
     {"slug": "rq49-shared-parts", "rq": "RQ49", "strand": "M", "verdict": "weak",
-     "title": "Does a character retain a voice across two authors?",
-     "summary": "For eight parts in Henry VIII, a profile of common words places the same speaker in the top half of the opposite hand’s cast in 62.5% of directional comparisons. The result misses the fixed criterion.",
+     "title": "The two authors of Henry VIII give mixed matches for the same character",
+     "summary": "Eight parts in Henry VIII have enough speech attributed to each writer for comparison. A speaker’s common words placed the same character in the top half of the other writer’s cast in 62.5% of comparisons; the result varied with the direction and length of the comparison.",
      "script": "code/case_studies/rq49_shared_parts.py"},
     {"slug": "rq50-sequel-retrieval", "rq": "RQ50", "strand": "M", "verdict": "promising",
-     "title": "Can a sequel character be retrieved from the other cast?",
+     "title": "Returning characters rank above chance in four sequel series",
      "summary": "Recurring characters reach the top quarter of the opposite cast more often than expected in all four selected series, in both the raw and play-adjusted speech spaces.",
      "script": "code/case_studies/rq50_sequel_retrieval.py"},
     {"slug": "rq51-shared-play-voice", "rq": "RQ51", "strand": "M", "verdict": "promising",
-     "title": "How much does a play make its speakers sound alike?",
+     "title": "Characters in the same play share a measurable speech resemblance",
      "summary": "In 247 plays, raw speech vectors are closer within the same play than to comparable parts in another play by a credited author. Adjusting for play reverses that difference.",
      "script": "code/case_studies/rq51_shared_play_voice.py"},
     {"slug": "rq52-plot-and-voice", "rq": "RQ52", "strand": "M", "verdict": "promising",
-     "title": "Do distinctive voices receive fewer mentions in plot summaries?",
+     "title": "Distinctive voices receive slightly fewer mentions in plot summaries",
      "summary": "Across 352 plays, distinctive voices receive fewer mentions in catalogue plot summaries, even after accounting for word count. Summary mentions measure one account of a part’s narrative importance.",
      "script": "code/case_studies/rq52_plot_and_voice.py"},
     {"slug": "rq53-lament", "rq": "RQ53", "strand": "M", "verdict": "promising",
-     "title": "Does a lament vocabulary cross gender and cluster boundaries?",
+     "title": "A vocabulary of lament appears in both women’s and men’s parts",
      "summary": "The mourners cluster has the largest share of parts using the specified lament vocabulary. It includes both female and male roles. The vocabulary alone cannot identify a schoolroom source.",
      "script": "code/case_studies/rq53_lament.py"},
 ]
+
+
+EVIDENCE_LABELS = {
+    "strong": "Well supported",
+    "promising": "Tentative",
+    "weak": "Limited support",
+    "not yet testable": "More data needed",
+    "framing": "Interpretation",
+}
+EVIDENCE_NOTES = {
+    "strong": "The main finding holds up across the comparisons in this study.",
+    "promising": "A pattern appears, but an important check or alternative explanation remains open.",
+    "weak": "The proposed pattern is small, inconsistent or absent in these comparisons.",
+    "not yet testable": "The available material cannot settle the point.",
+    "framing": "A way of reading the evidence or connecting it with literary criticism.",
+}
+
+
+def finding_title(rq, fallback=None):
+    return next((c["title"] for c in CASE_STUDIES if c["rq"] == rq), fallback or rq)
+
+
+def evidence_badge(level):
+    style = {"strong": "v-strong", "promising": "v-prom", "weak": "v-weak",
+             "not yet testable": "v-weak", "framing": "v-prom"}[level]
+    return f'<span class="verdict {style}">{esc(EVIDENCE_LABELS[level])}</span>'
 
 
 def page_head(title: str, root: str = "") -> str:
@@ -1838,49 +1841,34 @@ labels</a>.</p>
 
 
 def render_case_index() -> str:
-    """docs/case-studies/index.html — case studies grouped by register strand."""
-    vcls = {"strong": "v-strong", "promising": "v-prom", "framing": "v-prom",
-            "weak": "v-weak", "not yet testable": "v-weak"}
+    """The public collection, grouped by topic."""
     groups = []
-    for key, label in STRANDS.items():
-        items = [c for c in CASE_STUDIES if c.get("strand") == key]
-        if not items:
-            continue
-        groups.append(f'<h2 class="cs-group">{esc(label)}</h2>' + "".join(
-            f'<a class="idx-card" href="{esc(c["slug"])}.html"><h3>{esc(c["rq"])} · '
-            f'{esc(c["title"])}</h3><p><span class="verdict {vcls.get(c.get("verdict"), "v-weak")}">'
-            f'{esc(c.get("verdict", ""))}</span> {esc(c["summary"])}</p>'
-            f'<small>Built by <code>{esc(c["script"])}</code></small></a>'
-            for c in items))
-    cards = "".join(groups)
-    counts = {}
-    for c in CASE_STUDIES:
-        counts[c.get("verdict")] = counts.get(c.get("verdict"), 0) + 1
-    tally = " · ".join(f"{v} {k}" for k, v in counts.items())
+    for key, topic in STRANDS.items():
+        items = [c for c in CASE_STUDIES if c["strand"] == key]
+        if items:
+            cards = "".join(
+                f'<a class="idx-card" href="{esc(c["slug"])}.html"><h3>{esc(c["title"])}</h3>'
+                f'<p>{esc(c["summary"])}</p>{evidence_badge(c["verdict"])}</a>'
+                for c in items)
+            groups.append(f'<h2 class="cs-group">{esc(topic)}</h2>{cards}')
+    notes = "".join(f"<dt>{esc(label)}</dt><dd>{esc(EVIDENCE_NOTES[key])}</dd>"
+                    for key, label in EVIDENCE_LABELS.items())
     return f"""<!doctype html>
 <html lang="en"><head>
-{page_head("Case studies", "../")}
+{page_head("Findings from the plays", "../")}
 </head><body>
 {masthead("../", "cases")}
 <div class="wrap">
 <nav class="crumbs"><a href="../index.html">Home</a> › Case studies</nav>
-<h1>Case studies</h1>
-<p class="lede">Each case study takes one research question and shows how to answer it
-with this site: the pages to open, the characters and criticism involved, the evidence
-from the whole corpus down to single speeches, the other explanations to rule out, and an
-assessment of how strong the case is. Every new number is produced by a script in the
-repository, and no case study changes the data.</p>
-<p>Each case study ends with a rating of how strong the case is for publication:
-<b>strong</b> (ready to cite), <b>promising</b> (a clear result that needs one more check),
-<b>weak</b> (no clear result), <b>not yet testable</b> (the data needed does not exist yet),
-or <b>framing</b> (a conceptual question). Ratings so far: {tally}.</p>
-{cards}
-<p class="footer">Status labels used on these pages: <span class="status s-rec">recorded
-run</span> a number the site already shows · <span class="status s-new">new count</span> a
-number computed for the case study · <span class="status s-lead">lead, not tested</span> a
-pattern that still needs a test.</p>
+<h1>Findings from the plays</h1>
+<p class="lede">Clowns in different plays often sound alike. Women and men share a vocabulary of lament.
+Follow these patterns and others back to the characters and their speeches.</p>
+<details class="evidence-notes"><summary>How to read the evidence labels</summary><dl>{notes}</dl></details>
+{"".join(groups)}
 </div></body></html>
 """
+
+
 
 
 def render_landing_page(df: pd.DataFrame, summary: dict) -> str:
@@ -1932,10 +1920,9 @@ across a century of theatre ({span}).</p>
     <span class="go">Browse the {k} clusters →</span>
   </a>
   <a class="entry" href="case-studies/index.html">
-    <h3>Case studies</h3>
-    <p>Worked research questions: how to use the map, cluster pages and character
-    pages to test a claim from the criticism, with every number reproducible.</p>
-    <span class="go">Read {len(CASE_STUDIES)} case stud{'y' if len(CASE_STUDIES) == 1 else 'ies'} →</span>
+    <h3>Findings from the plays</h3>
+    <p>Meet Shylock’s closest earlier match, compare clowns across plays, and discover what the voices in a cast reveal about its genre.</p>
+    <span class="go">Explore {len(CASE_STUDIES)} findings →</span>
   </a>
   <a class="entry" href="methods.html">
     <h3>Methods &amp; labels</h3>
@@ -2062,7 +2049,7 @@ read as a hard Theophrastan pigeonhole.</p>
 in the processed space. High = close to the heart of the register; low = a blend of
 several regions. It measures representativeness, never quality or importance — canonical
 protagonists are found at both ends of the scale
-(<a href="case-studies/rq03-stockness-canonicity.html">case study RQ3</a>).</p>
+(<a href="case-studies/rq03-stockness-canonicity.html">typicality in leading roles</a>).</p>
 
 <p><b>Three year bases.</b> (1) <em>Catalogued year</em> — the year in the DEEP/TCP
 catalogue record, largely the <em>print</em> year: used by the historical-profile strip

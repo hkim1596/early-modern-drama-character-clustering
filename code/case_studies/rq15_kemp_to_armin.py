@@ -142,10 +142,7 @@ different from the shift among other companies' clowns over the same years (diff
 {did:+.3f}, p = {p_did:.2f}). Both sets sit mainly in {clink(names, 0)} and
 {clink(names, 11)}. With five parts on each side, the test can detect only a large change.</div>
 
-<h2>1. Question and claim</h2>
-<p><b>RQ15 (status OPEN):</b> "Kemp&rarr;Armin flip: do Chamberlain's/King's Men clowns shift
-region pre/post 1600 while other companies' clowns stay put (difference-in-differences
-design)?"</p>
+<h2>1. Clown parts before and after Armin succeeded Kemp</h2>
 <p><b>Claim tested:</b> when Armin replaced Kemp as the company's clown in 1600, the speech
 of the company's clown parts moved to a different region, and other companies' clowns did
 not move in the same way.</p>
@@ -223,7 +220,7 @@ audience, and the part's place in the plot, which may not change the words much.
 Thersites is in a play whose first performance is uncertain.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Cases fixed before looking", "Yes: van Es's lists and a word rule for other companies"),
     ("Result above chance", "No"),

@@ -194,7 +194,7 @@ def main():
             ("Early Vice region", early_note),
             (
                 "Historical inference",
-                "The strong criterion combines measurable later occupancy with concentration of at least two labels. It does not establish descent from the Vices.",
+                "The test asks whether enough early Vice roles can be located to follow their most frequent cluster from 1590 onward. It also asks whether at least two labels each identify parts that cluster together more often than chance predicts across all checks. It does not establish descent from the Vices.",
             ),
         ],
     )

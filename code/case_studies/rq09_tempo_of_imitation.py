@@ -154,9 +154,7 @@ differences belong to the two smallest types (revengers, {Rt.ancestors['revenger
 Vices, {Rt.ancestors['Vice']}). The data do not establish a type-specific tempo.</div>
 {C.records_note(note, now=NOW)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ9 (status OPEN):</b> "How quickly does a hit character spawn followers, how long does a
-line stay productive, and do tempos differ by type (clowns vs revengers vs romantic leads)?"</p>
+<h2>1. The interval between characters with similar voices</h2>
 <p><b>Claim tested:</b> imitation has a tempo, and it differs by type. <b>Counts for it:</b> lags
 well below what dates alone predict, and different by type. <b>Counts against it:</b> lags close
 to the date-based expectation for every type.</p>
@@ -222,14 +220,14 @@ lags under five years.</li>
 <li><b>Survival.</b> Lost plays would add links (RQ33).</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes"),
     ("Result above chance", f"Only slightly ({abs(L['diff'].mean()):.1f} years sooner than chance overall)"),
     ("Controls for date of origin", "Yes: expected lag per earlier character"),
     ("Engages named criticism", "Yes: Deutermann"),
     ("Quotations", "None here; see RQ7"),
-], ("weak", "The result is mainly negative: no type-specific tempo. It is worth reporting as a caution against reading raw lags."))}
+], ("weak", "No stage type shows a distinct interval between a character and its later neighbours after allowing for its date."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>
