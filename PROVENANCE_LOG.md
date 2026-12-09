@@ -2027,6 +2027,20 @@ The fixed rules for these five studies are in commit `83cdcbb43fd9`. Each genera
 
 The five pages and tables reproduced byte-for-byte with Python hash seeds 71 and 91. Source quotations were checked on the printed pages. All local reading routes and the figures in light and dark themes at widths 390 and 1280 were checked. RQ26, the index and the landing page now count 48 studies. Previously published case-study findings are unchanged.
 
+## Entry 026 — 2026-12-09 · Authorship, sequels and the play, RQ49–53, site v1.12.0
+
+The five rule headers were committed at `843df08724b9` before the tests. Each generator produces a page and a downloadable table. `authorship_cases.py` supplies their shared display and exclusion rules.
+
+| Study | Rating | Evidence and limits |
+|---|---|---|
+| RQ49 | weak | Eight parts in *Henry VIII* have enough speech under both attributed hands. At the 150-word cutoff the same speaker is in the top half in 62.5% of the directional comparisons. The result misses the thresholds across both directions and cutoffs. |
+| RQ50 | promising | All four selected sequel series exceed the chance top-quarter retrieval rate in the raw and adjusted spaces. The selection does not establish a difference between authors. |
+| RQ51 | promising | Across 247 eligible plays, mean excess similarity among cast members is +.027 in raw vectors and −.051 after play adjustment. Shared language can reflect a topic, setting or dramatic exchange. |
+| RQ52 | promising | In 352 measurable plays the mean within-play rank correlation between distinctive speech and mentions in the catalogue plot is −.132. It is −.073 after accounting for words spoken. |
+| RQ53 | promising | Cluster 10 has the highest proportion of high-rate parts in all eight checks. In the main test the proportion is 39.8%. The group includes 34 female and 29 male roles with catalogue tags. The word list cannot establish where the rhetoric was learned. |
+
+All five pages and data tables were identical at Python hash seeds 11 and 17 with BLAS and OpenMP limited to one thread. All local destinations were checked, alongside the five figures in both themes at widths 390 and 1280. RQ26, the index and the landing page now count all 53 registered questions. Source metadata and cluster assignments are unchanged.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action

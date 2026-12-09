@@ -399,7 +399,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #                      about the stored text of the parts recorded (Entry 023)
 # 1.10.0  2026-12-09  case studies RQ38–RQ43
 # 1.11.0  2026-12-09  case studies RQ44–RQ48
-SITE_VERSION = "1.11.0"
+# 1.12.0  2026-12-09  case studies RQ49–RQ53
+SITE_VERSION = "1.12.0"
 SITE_VERSION_DATE = "2026-12-09"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -695,6 +696,26 @@ CASE_STUDIES = [
      "title": "Does direct self-explanation decline, and which types keep it?",
      "summary": "Explicit self-descriptions show a small rise in the literal phrase count. The estimate for the stricter identity phrases is close to zero.",
      "script": "code/case_studies/rq48_self_explanation.py"},
+    {"slug": "rq49-shared-parts", "rq": "RQ49", "strand": "M", "verdict": "weak",
+     "title": "Does a character retain a voice across two authors?",
+     "summary": "For eight parts in Henry VIII, a profile of common words places the same speaker in the top half of the opposite hand’s cast in 62.5% of directional comparisons. The result misses the fixed criterion.",
+     "script": "code/case_studies/rq49_shared_parts.py"},
+    {"slug": "rq50-sequel-retrieval", "rq": "RQ50", "strand": "M", "verdict": "promising",
+     "title": "Can a sequel character be retrieved from the other cast?",
+     "summary": "Recurring characters reach the top quarter of the opposite cast more often than expected in all four selected series, in both the raw and play-adjusted speech spaces.",
+     "script": "code/case_studies/rq50_sequel_retrieval.py"},
+    {"slug": "rq51-shared-play-voice", "rq": "RQ51", "strand": "M", "verdict": "promising",
+     "title": "How much does a play make its speakers sound alike?",
+     "summary": "In 247 plays, raw speech vectors are closer within the same play than to comparable parts in another play by a credited author. Adjusting for play reverses that difference.",
+     "script": "code/case_studies/rq51_shared_play_voice.py"},
+    {"slug": "rq52-plot-and-voice", "rq": "RQ52", "strand": "M", "verdict": "promising",
+     "title": "Do distinctive voices receive fewer mentions in plot summaries?",
+     "summary": "Across 352 plays, distinctive voices receive fewer mentions in catalogue plot summaries, even after accounting for word count. Summary mentions measure one account of a part’s narrative importance.",
+     "script": "code/case_studies/rq52_plot_and_voice.py"},
+    {"slug": "rq53-lament", "rq": "RQ53", "strand": "M", "verdict": "promising",
+     "title": "Does a lament vocabulary cross gender and cluster boundaries?",
+     "summary": "The mourners cluster has the largest share of parts using the specified lament vocabulary. It includes both female and male roles. The vocabulary alone cannot identify a schoolroom source.",
+     "script": "code/case_studies/rq53_lament.py"},
 ]
 
 
