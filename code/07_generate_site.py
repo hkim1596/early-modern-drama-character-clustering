@@ -652,7 +652,7 @@ CASE_STUDIES = [
      "script": "code/case_studies/rq37_imitators_and_classification.py"},
     {"slug": "rq38-attributes-of-a-person", "rq": "RQ38", "strand": "J", "verdict": "strong",
      "title": "Which attributes of a person does the speech space encode?",
-     "summary": "Rank, occupation, age and gender each predict cluster membership better than shuffled labels within the same play. The associations are small and their effects can overlap.",
+     "summary": "Rank, occupation, age and gender each show a stronger association with cluster membership than labels shuffled within the same play. The associations are small and their effects can overlap.",
      "script": "code/case_studies/rq38_attributes_of_a_person.py"},
     {"slug": "rq39-period-role-labels", "rq": "RQ39", "strand": "J", "verdict": "strong",
      "title": "Do historical role labels match the clusters?",
