@@ -13,7 +13,7 @@ masks names of persons and places before the text is embedded. The register
 asks how much recognition is left after that, and names two tools: probes of
 famous characters, and a comparison of vectors made with and without names.
 
-What can and cannot be done here
+Original design, 8 December 2026 (before the GPU control)
   A comparison of vectors made with and without names needs the embedding
   model. The model cannot be run in the environment where this study was
   made (the model host is blocked there, and the project's own machine for
@@ -225,6 +225,15 @@ made-up vectors, the script runs test 4 on that file, says on the page that
 the vectors are made up, and writes the page and the four files to the folder
 named by RQ32_TRIAL_OUT (default /tmp/rq32_trial/case-studies), not to the
 site.
+
+Update, 9 December 2026. The GPU run for test 4 is complete. The text above
+records the rules and circumstances before that run. With the verified NPZ
+in the data directory, this script reports the replication check and both
+measures. A passing control adds per-play masked, named and difference
+columns to rq32_play_signal.csv for both spaces. Word-count baselines freeze
+the forms tied at the vocabulary cutoffs in rq32_tfidf_ties.json. These are
+the choices of the Linux NumPy 2.2.6 frequency sort. They reproduce the
+published test-2 primary baseline for all 494 texts with clustered parts on macOS as well.
 
 Usage:  python code/case_studies/rq32_canon_leakage.py
 """
@@ -533,7 +542,8 @@ def control(path, t, sp, m, pid, n_plays, big, sh_play, dec, sh_row, rate_masks,
         c["m2"][space] = dict(masked=float(own_m.mean()), named=float(own_n.mean()),
                               masked_sh=float(own_m[sh].mean()), named_sh=float(own_n[sh].mean()),
                               masked_other=float(own_m[~sh].mean()), named_other=float(own_n[~sh].mean()),
-                              test=label_test(rise[big], sh_play[big], dec[big], seed=325), rise=rise)
+                              test=label_test(rise[big], sh_play[big], dec[big], seed=325),
+                              masked_by_play=sig_m, named_by_play=sig_n, rise=rise)
     own_stored, _ = play_signal(np.ascontiguousarray(sp["raw"][m]), pid, n_plays)
     c["stored_signal"] = float(own_stored.mean())
     return c
@@ -544,7 +554,7 @@ def control(path, t, sp, m, pid, n_plays, big, sh_play, dec, sh_row, rate_masks,
 # ----------------------------------------------------------------------
 def compute():
     warnings.filterwarnings("ignore")
-    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
     import inspect
     S2 = CE.load_stage("02_build_character_documents.py")
     # what the page says about stage 02 is checked against its code
@@ -788,8 +798,29 @@ def compute():
     nP = len(play_ids)
     Ew = np.load(C.config.DATA_DIR / "embeddings_wholedoc.npy").astype(np.float32)
     assert Ew.shape == sp["raw"].shape
-    vec = TfidfVectorizer(max_features=N_FEATURES, token_pattern=LETTERS, lowercase=True)
-    Wd = vec.fit_transform([masked[i] for i in np.where(m)[0]]).astype(np.float32).toarray()
+    texts_m = [masked[i] for i in np.where(m)[0]]
+    # NumPy's frequency sort chooses different members of a tie on different CPUs.
+    # Use the forms selected at the cutoff by the Linux run that reproduces the published
+    # baseline. Every form above the cutoff is still selected by counting the input texts.
+    counter = CountVectorizer(token_pattern=LETTERS, lowercase=True)
+    counts = np.asarray(counter.fit_transform(texts_m).sum(axis=0)).ravel()
+    terms = counter.get_feature_names_out()
+    with open(C.ROOT / "code/case_studies/rq32_tfidf_ties.json", encoding="utf-8") as f:
+        frozen_ties = json.load(f)
+
+    def word_baseline(max_features=None, **kwargs):
+        vocabulary = None
+        if max_features is not None:
+            cutoff = int(np.partition(counts, -max_features)[-max_features])
+            ties = frozen_ties[str(max_features)]
+            keep = set(ties["selected_forms"])
+            assert cutoff == ties["occurrences"] and keep <= set(terms[counts == cutoff]), "baseline cutoff changed"
+            vocabulary = sorted(set(terms[counts > cutoff]) | keep)
+            assert len(vocabulary) == max_features, "baseline vocabulary size changed"
+        vectorizer = TfidfVectorizer(token_pattern=LETTERS, lowercase=True, vocabulary=vocabulary, **kwargs)
+        return vectorizer.fit_transform(texts_m).astype(np.float32)
+
+    Wd = word_baseline(max_features=N_FEATURES).toarray()
     X = {"chunked": sp["raw"][m], "whole": C.c4.l2(Ew)[m], "adjusted": sp["adj"][m], "words": Wd}
     own_part, sig = {}, {}
     for k, x in X.items():
@@ -800,16 +831,15 @@ def compute():
     sh_play = np.array([SHAKESPEARE in C.author_names(a) for a in first.author])
     dec = np.array(["none" if pd.isna(y) else str(int(y // 10 * 10)) for y in first.yg])
     r.update(T=T, pid=pid, play_ids=play_ids, first=first, n_parts=n_parts, big=big, sh_play=sh_play, dec=dec,
-             sig=sig, own_part=own_part, vocabulary=len(vec.vocabulary_),
+             sig=sig, own_part=own_part, vocabulary=Wd.shape[1],
              t2={k: label_test((sig[k] - sig["words"])[big], sh_play[big], dec[big], seed=322) for k in ("chunked", "whole", "adjusted")},
              t2_plain={k: label_test(sig[k][big], sh_play[big], dec[big], seed=323) for k in ("chunked", "whole", "adjusted", "words")})
 
     # addition i: the same test with the baseline built in other ways, and with the label shuffled
     # among plays of the same decade and of about the same number of parts
-    texts_m = [masked[i] for i in np.where(m)[0]]
     other_base = {}
     for label, kw in BASELINES.items():
-        Wk = TfidfVectorizer(token_pattern=LETTERS, lowercase=True, **kw).fit_transform(texts_m).astype(np.float32)
+        Wk = word_baseline(**kw)
         Sk = (Wk @ Wk.T).toarray()
         np.fill_diagonal(Sk, -9.0)
         own_k = (pid[Sk.argmax(1)] == pid).astype(float)
@@ -971,45 +1001,63 @@ def control_html(c, r):
         rows2.append([lab, pct(x["masked"], 1), pct(x["named"], 1), sg(x["named"] - x["masked"]), sg(x["test"]["mean_lab"]),
                       sg(x["test"]["mean_other"]), sg(x["test"]["obs"]), pv(x["test"]["p"]), rng(x["test"]["ci"])])
     u = c["m2"]["unadjusted"]
+    adj = c["m2"]["adjusted"]
     passed = c["passed"]
+    contrasts = [x["test"] for x in (u, adj)]
+    control_figure = C.interval_svg(
+        ["Unadjusted", "Play-adjusted"], [100 * x["obs"] for x in contrasts],
+        [100 * x["ci"][0] for x in contrasts], [100 * x["ci"][1] for x in contrasts],
+        xlab="Difference in the mean rise, percentage points", ref=0, fmt="{:.1f}", left=130,
+    )
     made = ("<p><b>These vectors are made up.</b> They were written to try the code of test 4. Nothing in this "
             "section is a result, and this page is not part of the site.</p>") if c["made_up"] else ""
     body = f"""{made}
-<p>The control was run on {esc(str(st.get('made', 'a date not recorded')))} ({esc(str(st.get('device', '')))},
+<p>The control used <code>{esc(str(st.get('model', 'model not recorded')))}</code> and finished on {esc(str(st.get('made', 'a date not recorded')))} ({esc(str(st.get('device', '')))},
 {esc(str(st.get('dtype', '')))}; {int(st.get('chunks_masked', 0)):,} windows for the masked text in
 {int(st.get('seconds_masked', 0)):,} seconds and {int(st.get('chunks_named', 0)):,} for the text with names in
 {int(st.get('seconds_named', 0)):,} seconds). The vectors were made from the texts counted on this page (checksum
 {esc(str(st.get('texts_digest', '')))}).</p>
 <p><b>The check.</b> The new vector of the masked text has a cosine of at least 0.99 with the stored vector for
-{pct(ck['share'], 1)} of the {len(r['t']):,} parts (mean {ck['mean']:.4f}, lowest {ck['low']:.4f}). The rule asks for at
-least 95%: the check {'passes' if passed else 'fails, and the control is void as it stands'}.</p>
+{pct(ck['share'], 1)} of the {len(r['t']):,} parts (mean {ck['mean']:.4f}, lowest {ck['low']:.8f}). The rule asks for at
+least 95%. The check {'passes' if passed else 'fails, and the control is void as it stands'}.</p>
 <p><b>Measure 1. How far a part moves when its names are put back.</b> Mean cosine between the two versions of a
 part: {m1['sh']:.4f} for Shakespeare's clustered parts and {m1['other']:.4f} for the other clustered parts.
 Shakespeare's parts have {m1['rate_sh']:.1f} masked places per 1,000 words and the others {m1['rate_other']:.1f}, and a
-part with more masked places moves more, so the two groups are compared within fifths of that rate:</p>
+part with more masked places moves more, so the two groups are compared within fifths of that rate.</p>
 {table(["Masked places per 1,000 words", "Shakespeare's parts", "Mean cosine", "Other parts", "Mean cosine", "Difference"], rows1, num=(1, 2, 3, 4, 5))}
 <p class="muted">The difference within fifths, weighted by the number of Shakespeare's parts in each:
 {small(m1['diff'], sign=True)} (interval {small(m1['ci'][0])} to {small(m1['ci'][1])}, from {m1['n_boot']:,} resamples of plays). Below zero means that
 Shakespeare's parts move more than other parts with as many masked places.</p>
 <p><b>Measure 2. The play signal with the names masked and with the names left in.</b></p>
 {table(["Space", "Nearest part is of the same play: names masked", "Names left in", "Rise", "Mean rise, Shakespeare's 38 plays", "Other plays", "Difference", "p", "Interval"], rows2, num=tuple(range(1, 9)))}
-<p class="muted">The rise is the leakage through names: how much more often the nearest part of a part is a part
-of its own play when the names are left in. p from {N_SHUF:,} shuffles of the Shakespeare label among plays of
+<p class="muted">The changes in this table are fractions of parts (0.01 is one percentage point). A rise quantifies
+the contribution of restored names to finding another part of the same play. Names can mark a play in
+its text even in the absence of prior exposure to that play. p from {N_SHUF:,} shuffles of the Shakespeare label among plays of
 the same decade; interval from {N_BOOT:,} resamples of plays. With the stored vectors the first figure is
 {pct(c['stored_signal'], 1)}.</p>
 <p>With the names left in, the play signal in the site's unadjusted vectors {'rises' if u['named'] > u['masked'] else 'does not rise'}
 from {pct(u['masked'], 1)} to {pct(u['named'], 1)}. The rise is {sg(u['test']['mean_lab'])} for Shakespeare's plays and
 {sg(u['test']['mean_other'])} for the others (difference {sg(u['test']['obs'])}, p = {pv(u['test']['p'])}). This
 measures what the masking takes away. It does not measure recognition that does not depend on names.</p>"""
-    line = (f"The control has since been run: with the names left in, the play signal in the site's unadjusted vectors is "
-            f"{pct(u['named'], 1)} against {pct(u['masked'], 1)} with the names masked, and the change is {sg(u['test']['mean_lab'])} for "
-            f"Shakespeare's plays against {sg(u['test']['mean_other'])} for the others (p = {pv(u['test']['p'])}; part 4, test 4).")
+    if passed:
+        body += f"""<div class="fig">{control_figure}</div>
+<p>Points show the additional change for Shakespeare’s plays. Lines give 95% intervals from
+resampling plays separately within each author group. The shuffle addresses a different question:
+it holds the decade composition of each group fixed. In the unadjusted space, its null mean is
+{100*u['test']['null_mean']:+.1f} percentage points. Compare the observed difference of
+{100*u['test']['obs']:+.1f} to that distribution (p = {pv(u['test']['p'])}).
+The site’s play-adjusted vectors give a difference of {100*adj['test']['obs']:+.1f} points
+(p = {pv(adj['test']['p'])}).</p>"""
+    line = (f"With the names restored, the nearest part belongs to the same play for "
+            f"{pct(u['named'], 1)} of clustered parts, up from {pct(u['masked'], 1)} with names masked. The mean change per play is {100*u['test']['mean_lab']:+.1f} percentage points for "
+            f"Shakespeare against {100*u['test']['mean_other']:+.1f} for other plays (two-sided, decade-stratified p = {pv(u['test']['p'])}).")
     if passed:
         return body, "promising", ("By the rule fixed before the control was run: the check of the control passes, so the effect "
                                    "of the names is measured. Recognition that does not depend on names stays untested, and "
                                    "&ldquo;strong&rdquo; is not open to this study as designed."), line
-    return (body, "not yet testable", "The control was run and its check fails, so by the rule fixed in advance the control is void.",
-            "The control has since been run, and its check fails (part 4, test 4).")
+    check_only = body.split("<p><b>Measure 1.", 1)[0]
+    return (check_only, "not yet testable", "The control was run and its check fails, so by the rule fixed in advance the control is void.",
+            "The masked GPU vectors failed the preassigned replication check. Test 4 cannot support an effect estimate.")
 
 
 def main():
@@ -1388,6 +1436,10 @@ def main():
         signal_site_vectors_other_plays_of_author_not_eligible=sig_b["chunked"], signal_word_counts_other_plays_of_author_not_eligible=sig_b["words"],
         name_words_left_per_1000=rates["fixed"], capitalised_name_words_left_per_1000=rates["capitalised"],
         other_spellings_of_speaker_names_per_1000=rates["variants"]))
+    if c and c["passed"]:
+        for space, values in c["m2"].items():
+            for column in ("masked_by_play", "named_by_play", "rise"):
+                ps[f"control_{space}_{column}"] = values[column]
     for col in ps.columns[7:]:
         ps[col] = ps[col].astype(float).round(4)
     ps.to_csv(OUT / "rq32_play_signal.csv", index=False)
@@ -1447,7 +1499,22 @@ are kept as 16-bit numbers; rounding the stored vectors in that way changes the 
                         f"that does not depend on names stays untested.")
     trial_note = ("<p><b>Trial page.</b> The control vectors used on this page are made up, to try the code of test 4. "
                   "This page is not part of the site.</p>") if trial else ""
-    finding_control = control_line if c else "The script for that run is written; it takes about eleven minutes on the project's server."
+    if c:
+        finding_control = control_line
+        test4_scope = ("The control uses both versions of every part. Its replication check and the two "
+                       "measures are reported in part 4.")
+    else:
+        finding_control = ("A GPU run on both the masked and named versions of the corpus is needed to "
+                           "measure how much masking changes the nearest-neighbour result.")
+        test4_scope = "The generator and the fixed plan for comparing the two versions are described in part 4."
+    gpu_outcome = ("The control passed its replication check." if c and c["passed"] else
+                   "An interpretable control requires the prespecified replication check to pass.")
+    not_tested = ("The remaining question is whether the model can identify a play or a character "
+                  "from masked speech, including recognition of a familiar passage by its wording.")
+    remaining_scope = not_tested
+    if not c or not c["passed"]:
+        not_tested += " The effect of restoring names still lacks a validated control."
+
     # Corrected catalogue records (Entry 022). Figures "before" are those of the page published in version 1.7.0.
     assert (pv(tc["p"]), pv(tw["p"])) == ("0.0025", "0.17")
     records_note = C.records_note(
@@ -1457,12 +1524,9 @@ are kept as 16-bit numbers; rounding the stored vectors in that way changes the 
         f"and are the same. The p of the test as fixed is {pv(tc['p'])} in the site's unadjusted vectors (0.005 before) and "
         f"{pv(tw['p'])} in the whole-part vectors (0.20 before). One statement no longer holds. With other baselines of word "
         "counts the page said that p was below 0.05 in every row; in two of the five rows it is now "
-        f"{' and '.join(pv(x) for x in at_line.values())} (0.047 and 0.048 before). The rating is unchanged: not yet testable.")
+        f"{' and '.join(pv(x) for x in at_line.values())} (0.047 and 0.048 before). At the time of that catalogue correction the control vectors were unavailable.")
     body = f"""
-{trial_note}<div class="finding"><b>Finding.</b> The register's question cannot be settled from the stored data. The direct
-test embeds every part twice, once with the names masked and once with the names left in. That needs one run of
-the embedding model, and the model could not be run where this study was made. {finding_control} Three
-things were measured without the model. (1) The masking removes {pct(rem_cap, 2)} of the capitalised occurrences of
+{trial_note}<div class="finding"><b>Finding.</b> {finding_control} Three other measurements use the stored texts and vectors. (1) The masking removes {pct(rem_cap, 2)} of the capitalised occurrences of
 the names of a play's own speakers. Other name-like words are left at {rate_left:.1f} per 1,000 words
 ({rate_named:.1f} before the masking). About half of those left are names such as John, Harry and Pyrrhus. They are
 left because the step of stage 02 that looks for further names leaves a single word alone if the word occurs five
@@ -1496,15 +1560,10 @@ than their words explain, and more than the parts of other plays; plays with mor
 more; putting the names back moves the parts of famous plays more than other parts. <b>Counts against it:</b> no
 names left; no excess for famous plays; no link between the names left and the excess; the same effect of the
 names for famous plays and for others.</p>
-<p><b>What could not be done here.</b> The register names two tools: probes of famous characters, and a
-comparison of vectors made with and without the names. Both need the embedding model. The model could not be
-run in the environment where this study was made: that environment cannot reach the site from which the model
-is downloaded, and the project's embeddings are made on a server with a graphics card. No stored run is a usable
-control. The run of May 2026 kept the names, but it also used the original spelling and an earlier assignment of
-speeches to speakers, so three things differ at once (counted on 8 December 2026 from a backup of that run,
-which is not in the repository: 1,516 of its 12,630 part ids exist in the current table). Tests 1 to 3 use only
-the stored text and the stored vectors. Test 4 is the comparison that the register asks for; it is written out
-in part 4 and needs one run of the model.</p>
+<p><b>Scope of the control.</b> The register proposes character-recognition probes and a comparison
+of vectors with names masked and restored. Tests 1 to 3 use the existing texts and vectors. {test4_scope}
+The earlier May 2026 run cannot isolate masking: spelling and speaker assignments also changed, and only
+1,516 of its 12,630 part IDs occur in the current table (backup examined 8 December 2026).</p>
 <p><b>What had been seen before the tests were fixed.</b> The Methods page says that name-like words are left in
 the cluster vocabularies and that a second masking pass is an open item. The code of stage 02 had been read to
 learn how names are found. The part ids of the May 2026 run had been compared with the current table. No count
@@ -1528,7 +1587,7 @@ play-adjusted vectors. Test 2 measures how far the parts of one play are drawn t
 adjustment.</p>
 <p><b>Files of this study:</b> <a href="rq32_name_residue.csv">rq32_name_residue.csv</a> (the {len(like):,}
 name-like word forms with their counts); <a href="rq32_play_signal.csv">rq32_play_signal.csv</a> (one row for
-each of the {nP} texts); <a href="rq32_sample_read.csv">rq32_sample_read.csv</a> (the {N_READ} occurrences that
+each of the {nP} texts, with masked and restored control values when the replication check passes); <a href="rq32_sample_read.csv">rq32_sample_read.csv</a> (the {N_READ} occurrences that
 were read, with the reading of each); <a href="rq32_control_texts.csv">rq32_control_texts.csv</a> (the checksums
 that tie the control run to the texts counted here).</p>
 
@@ -1552,9 +1611,9 @@ play signal in the vectors minus its play signal in the baseline. If the model r
 their excess would be larger. The test is the mean excess of his plays minus the mean excess of the other
 plays, against {N_SHUF:,} shuffles of the Shakespeare label among plays of the same decade. <i>Test 3.</i> Over
 plays, the rank correlation between the rate of name words left (1a and 1b together) and the excess.
-<i>Test 4.</i> The control with the model. <i>Rating rule:</i> &ldquo;not yet testable&rdquo; while the control
-has not been run; the page then reports tests 1 to 3 and says plainly if test 2 shows an excess for Shakespeare
-(p below 0.05).</p>
+<i>Test 4.</i> The control with the model. <i>Rating rule:</i> &ldquo;not yet testable&rdquo; if the control
+is unavailable or fails the reproduction check; &ldquo;promising&rdquo; if that check passes.
+Recognition from wording alone remains outside this control.</p>
 <p><b>Changed before tests 2 and 3 were run and before any control vector existed.</b> Test 4 as first fixed
 embedded Shakespeare's parts and, for each, one matched part by another author. A matched part would have been
 in the sample without the other parts of its play, so its play signal could not have been measured. The control
@@ -1778,7 +1837,7 @@ have a larger excess: the rank correlation is {num(t3[('fixed', 'chunked')]['rho
 masking leaves do not explain the excess of test 2. The test does not show that names have no effect: every
 play has names left, and the test only compares plays with more and with fewer.</p>
 
-<h3>Test 4. The control that needs the model</h3>
+<h3>Test 4. Restoring the masked names</h3>
 {run4 if c else not_run}
 
 <h2>5. Characters</h2>
@@ -1796,7 +1855,7 @@ this part one of the two words is masked and the other is left 11 times. Iessica
 the text spells the names of two speakers in another way than the speech prefixes do. Selimus keeps Bajazet 16 times for the same reason, and
 Falstaff keeps Jack, Harry and Bardoll. A reader who knows the plays could tell most of these parts from the
 names that are left: Iessica and Ryalto; Altofront; Gonzago and Guildensterne; Gloriana; Bardoll and Falstalffe.
-Whether the model does is what test 4 measures.</p>
+Test 4 measures the change in the vectors when masked names are restored. Identifying the play from these surviving clues would require a separate recognition test.</p>
 
 <h2>6. Criticism</h2>
 <p>No work in the project's References folder treats this question. It is a question about the instrument, and
@@ -1816,7 +1875,7 @@ model.</p>
 site's model produces a vector for a passage and is asked for nothing; stage 03 of the pipeline loads it as a
 language model of the same general kind, but whether its vector for a masked speech holds anything like
 &ldquo;this is <i>Hamlet</i>&rdquo; is not shown by that study. The study tests no plays and no text of this
-period. So the article gives a reason to run the control. It is not evidence about this corpus.</p>
+period. The article motivates the control. It is not evidence about this corpus.</p>
 
 <h2>7. Evidence</h2>
 <p>Part 4: @TAB@ tables and @FIG@ figures. Part 5: one table. Every name-like form with its counts:
@@ -1825,7 +1884,7 @@ period. So the article gives a reason to run the control. It is not evidence abo
 <a href="rq32_sample_read.csv">rq32_sample_read.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
-<p><b>The answer on this evidence.</b> Not settled. The Methods page says that some name-like words are left;
+<p><b>The answer on this evidence.</b> {gpu_outcome} {remaining_scope} The Methods page says that some name-like words are left;
 the counts show how many. About half of {rate_left:.1f} name-like words per 1,000 are names, and speaker names
 in another spelling are left in {var_plays} texts. The parts of Shakespeare's plays are drawn together more than
 their words explain, and more so than the parts of other plays in one of the two unadjusted spaces. That fits
@@ -1860,20 +1919,18 @@ every vector, and a masked <i>action</i> is a loss of a word that matters in a p
 <p><b>Wrong catalogue records.</b> The check of the texts made for <a href="rq31-representing-character.html">RQ31</a>
 (<a href="record_check.csv">record_check.csv</a>) found {len(wrong)} texts whose catalogue record is wrong in some
 part. {n_done} of them carried the record of another work and were given their own on 8 December 2026 (PROVENANCE_LOG
-Entry 022). The masking does not use the catalogue: the names of speakers come from the text's own speech prefixes.
-Test 2 uses the author and the decade of a play. None of the {len(wrong)} texts is credited to Shakespeare. The
+Entry 022). The masking uses the text’s own speech prefixes. Tests 2 and 4 use the catalogue’s author and decade. None of the {len(wrong)} texts is credited to Shakespeare. The
 same check found pairs of texts that print the same speeches. Only one pair is in the comparison of test 2, the
 two versions of <i>Every Man in His Humour</i>; without those two texts the difference is
 {sg(t2_twins['obs'])} (p = {pv(t2_twins['p'])}).</p>
-<p><b>What was not tested.</b> Whether the model can name a play or a part from its masked speeches (the
-register's probes); the effect of the names on the vectors (test 4); recognition without names.</p>
+<p><b>What was not tested.</b> {not_tested}</p>
 
 <h2>9. Strength of the case</h2>
 {C.strength_table([
-    ("Case list fixed by a rule", f"Yes: all {n:,} parts for test 1, the 6,466 clustered parts for tests 2 and 3; Shakespeare's plays by the author field"),
+    ("Case list fixed by a rule", f"Yes: all {n:,} parts for test 1, the 6,466 clustered parts for tests 2 and 3. Test 4 specifies all parts for replication and clustered parts for the play signal. The author field identifies Shakespeare’s plays"),
     ("Tests fixed before they were run", "Tests 1 to 4 and the rating rule, yes. Test 4 was amended before tests 2 and 3 were run and before any control vector existed. Details of test 1 were settled after its first counts. The additions are marked"),
-    ("Result clear of chance", f"Test 1: counts, no chance model; the reading of {N_READ} has an interval. Test 2: p = {pv(tc['p'])} in the site's unadjusted vectors, {pv(tw['p'])} in the whole-part vectors. Test 3: no link"),
-    ("Stable across clustering runs", "No test uses the clusters"),
+    ("Result clear of chance", f"Test 1: counts, no chance model; the reading of {N_READ} has an interval. Test 2: p = {pv(tc['p'])} in the site's unadjusted vectors, {pv(tw['p'])} in the whole-part vectors. Test 3: no link. {gpu_outcome}"),
+    ("Stable across clustering runs", "Tests use the clustering eligibility threshold and the recorded speech vectors; they do not compare cluster assignments"),
     ("The same in both spaces", "No. The excess for Shakespeare is clear in the site's unadjusted vectors only. In the site's own space the play signal is small for all plays"),
     ("Engages named criticism", "No criticism treats the question. One study of language models, quoted with its section, with what follows from it and what does not"),
     ("Sources checked", "The article read on the web on 8 December 2026 (publisher's page and full text). The register read again. Stage 02 and stage 03 read in the repository"),
@@ -1882,11 +1939,12 @@ register's probes); the effect of the names on the vectors (test 4); recognition
 <h2>10. Reproduction and sources</h2>
 <ul>
 <li>Script: <code>code/case_studies/rq32_canon_leakage.py</code> (with <code>common.py</code> and
-<code>rq32_control_embed.py</code>, whose functions build the two texts). About five minutes. It needs
+<code>rq32_control_embed.py</code>, whose functions build the two texts). The word-count baselines read
+<code>rq32_tfidf_ties.json</code>, which fixes the original Linux choices for words tied at the vocabulary cutoffs. It needs
 <code>data/embeddings_wholedoc.npy</code> (the whole-part vectors, in the project's data folder and not in the
 repository) and both tables of speeches.</li>
 <li>Control run: <code>code/case_studies/rq32_control_embed.py</code>, on the machine that made the site's
-embeddings. Its header says what it reads and writes. Checksum of the texts counted here:
+embeddings. Place its output in <code>data/rq32_control_embeddings.npz</code> to reproduce test 4. Checksum of the texts counted here:
 <code>{r['texts_digest']}</code>.</li>
 <li>The reading of the {TOP} forms and of the {N_READ} occurrences is in the script (<code>READING</code>,
 <code>SAMPLE_READ</code>); the script checks that the sample drawn is the sample that was read.</li>

@@ -2041,6 +2041,37 @@ The five rule headers were committed at `843df08724b9` before the tests. Each ge
 
 All five pages and data tables were identical at Python hash seeds 11 and 17 with BLAS and OpenMP limited to one thread. All local destinations were checked, alongside the five figures in both themes at widths 390 and 1280. RQ26, the index and the landing page now count all 53 registered questions. Source metadata and cluster assignments are unchanged.
 
+## Entry 027 — 2026-12-09 · GPU tests for RQ32 and RQ34–37, site v1.13.0
+
+Heejin authorized both GPU runs. They used the project’s cached gte-Qwen2-1.5B-instruct model, CUDA in bfloat16, PyTorch 2.11.0+cu130 and Transformers 4.49.0. The container's default Transformers 5.13 could not run this model’s cache interface. Both analyses were rerun with the repository's supported Transformers series in an isolated environment. The input documents and existing vectors matched the local copies by SHA-256. The approved tests used the 9,638 original part IDs and verified checksums for every input text.
+
+| Artifact in the private project data folder and on the project server | SHA-256 | Check against the stored run |
+|---|---|---|
+| `rq32_control_embeddings.npz` | `27c44971175e35c42c811b8d22dd3cd4f55e7e672a48b07ff440cc58df08e4ac` | All 9,638 masked vectors had cosine ≥ .99 to their July counterparts. The run embedded 15,734 masked windows and 15,850 with names. |
+| `rq34_piece_embeddings.npz` | `fff4f4ff3db81991b1e000b10ec6599123362594b2df6a6dae80507f40a73cdd` | All 308 eligible unchanged-order parts passed .99 (lowest .99950). The run embedded 9,000 windows and 43,285 shorter pieces. |
+
+| Study | Previous rating | New rating | Result under the published rule |
+|---|---|---|---|
+| RQ32 · names | not yet testable | promising | Restoring names raises the share whose nearest neighbour is in the same play from 39.6% to 59.4% in the raw space, and from 15.1% to 27.8% after play adjustment. The difference in the size of this effect for Shakespeare relative to other plays is uncertain in the decade-stratified test (p = .196). Recognition of the canon cannot be established from this control. |
+| RQ34 · movement | not yet testable | weak | Of 2,441 parts, 40.6% move more than shuffled pieces predict. The share falls to 15.9% after accounting for movement in the rest of the cast. The main Shakespeare comparison gives p = .173 and the local comparison p = .182. |
+| RQ35 · shape of change | not yet testable | weak | Among 869 eligible parts, 536 move, 109 meet the sudden-change rule and 128 the gradual rule. The other 299 moving parts meet neither. Among classified movers 46.0% are sudden (95% interval 39.6–52.6%). |
+| RQ36 · sequence of positions | not yet testable | weak | In 226 plays the female-minus-male switching difference is +.0120 (p = .25). Both groups show recurring directions of movement. Neither fixed check supports a gender difference. |
+| RQ37 · imitators | not yet testable | weak | 188 listed parts are compared with 646 roles in the same 126 plays. The estimated excess spread is .01694 (95% interval −.00041 to .03423, p = .0815). Neither doubling the piece length nor adjusting for local cast movement crosses .05. |
+
+RQ26, the study index and the landing page were regenerated. Earlier references on RQ27 and RQ29 now point readers to the completed piece analyses. Whether a heroine is speaking under a disguise still requires annotations. The two embedding files remain local; the site publishes the aggregate findings, data tables, scripts and checks. The GPU container was returned to its prior stopped state after both jobs finished and the output copies were verified.
+
+The source files and corresponding pages for RQ25 and RQ26 distinguish a whole-part vector on the map from the new 256-token pieces. Those pieces can cross a scene boundary and carry no annotation for addressee, soliloquy or disguise. RQ25’s scorecard includes the same qualification. These cross-references do not change the earlier ratings.
+
+The older RQ32 word-count comparison has equally frequent words at its vocabulary cutoffs. Default sorting on the local ARM processor selected different words from the earlier Linux build and changed six nearest neighbours at 5,000 words. The selected tied forms for the 1,000-, 5,000- and 20,000-word vocabularies are now frozen in `code/case_studies/rq32_tfidf_ties.json`. This reproduces all 494 published play rows and their 18 original columns and retains the published 20,000-word sensitivity p of .051. The GPU tests keep their original cutoffs. The RQ32 play table includes the new masked and named results for each space. The decade-stratified test and the separate group bootstrap answer different questions; the page gives both.
+
+The RQ34 and RQ35 analyses and exported rows reproduced at Python hash seeds 11 and 17. Their word-frequency rows remain as published. For RQ37, excluding all texts affected by a misassigned prefix changes the nominal p to .0445. Removing only affected parts gives .0775, and excluding partly non-English texts gives .0655. The rating follows the fixed primary test and both prespecified checks.
+
+At phone widths long generator paths now wrap, and wide study tables scroll inside the article. Desktop tables retain their existing layout.
+
+The 50 whole-part refits for RQ37 place 10.8% of parts below Mosca in steadiness; the previously published refits placed 9.7% below him. Both put him below the median. The generator reports the two values and checks the descriptive comparison it makes. Across all 6,466 parts, the old and new steadiness estimates correlate at .9891. This refit difference does not affect the prespecified test of piece spread.
+
+RQ36 and RQ37 each reproduced under two Python hash seeds, including two complete sets of 50 refits for RQ37. The ancillary whole-part steadiness comparison changes from −.0010 (p = .91) in the prior release to +.0009 (p = .92). Omitting affected texts changes it from −.0017 (p = .87) to +.0004 (p = .97). These small changes in sign do not alter the inference. This comparison is distinct from the piece-spread sensitivity above.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
@@ -2077,9 +2108,7 @@ All five pages and data tables were identical at Python hash seeds 11 and 17 wit
    **resolved 2026-12-08 (Entry 022)**: Heejin chose "Correct the records after batch 6".
    Each text takes its own row of the DEEP file, by a logged list applied on loading
    (`data/catalogue_record_corrections.json`).
-11. Control run for case study RQ32 (`code/case_studies/rq32_control_embed.py`, on the GPU
-   server; Entry 021). Not run. Whether its result file `data/rq32_control_embeddings.npz`
-   (about 55 MB) is added to the repository is for Heejin to decide.
+11. **GPU run completed 2026-12-09, Entry 027.** The real name controls passed. The dataset is available in the local project data folder. Public distribution of the binary remains Heejin’s decision.
 12. **Closed 2026-12-09, Entry 024.** At Heejin’s direction, *Mortimer His Fall* and *The Sad Shepherd* retain the DEEP records used in Entry 022.
 
 13. Recorded in Entry 021 and Entry 022 and not corrected, because the approval of Entry 022
@@ -2090,11 +2119,7 @@ All five pages and data tables were identical at Python hash seeds 11 and 17 wit
 14. Gender and rank tags that the rules get wrong (Entry 022: 3 of 73 new gender tags, 13 of
    57 new rank tags). They are left as the rules give them. A logged list of corrected tags
    would need approval.
-15. Run of `code/case_studies/rq34_piece_embed.py` on the GPU server (Entry 023). Not run.
-   It can be run in the same session as the control run of item 11. Its result file
-   `data/rq34_piece_embeddings.npz` (about 200 MB) is a local file like the embeddings.
-   When it is in the data folder, the scripts of RQ34 to RQ37 set their ratings by their
-   rules.
+15. **GPU run completed 2026-12-09, Entry 027.** All 308 eligible checks passed. The generated pieces were used to rerun RQ34–37 and their fixed checks. The binary is kept locally.
 16. The stored text of a part is joined speech prefix by speech prefix, not in the order of
    the play (Entry 023, finding 1). The "Full speech" of a character page and the windows
    that stage 03 embedded follow that order. For Heejin to decide: whether the character

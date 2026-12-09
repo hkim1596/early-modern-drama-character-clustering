@@ -414,7 +414,7 @@ T2_SENTENCE = {
     "in part": ("Parts in Shakespeare's plays move more than parts in other plays in the plain measure only. The "
                 "difference may then belong to his plays and not to his characters."),
     "the reverse": "Parts in Shakespeare's plays move less than parts in other plays.",
-    "not supported": "Parts in Shakespeare's plays do not move more than parts in other plays.",
+    "not supported": "The test gives insufficient evidence that parts in Shakespeare's plays move more than parts in other plays.",
 }
 T3_SENTENCE = {
     "supported": "Parts in tragedies move more than parts in comedies, in the plain and in the local measure.",
@@ -608,8 +608,8 @@ performance.</p>"""
     main_fam = Mo if Mo is not None else W
     clean = without_wrong(main_fam)
     assert not any(SHAKESPEARE in a for a in main_fam["T"].authors[main_fam["T"].TCP.isin(wrong)])
-    shak_no_genre = int((W["T"].shak & W["T"].gc.isna()).sum())
-    shak_trag = int((W["T"].shak & (W["T"].gc == "Tragedy")).sum())
+    shak_no_genre = int((main_fam["T"].shak & main_fam["T"].gc.isna()).sum())
+    shak_trag = int((main_fam["T"].shak & (main_fam["T"].gc == "Tragedy")).sum())
 
     # ---------------- two texts not wholly in English; speeches without a speech prefix
     # (not fixed in advance; note 3 of the header). Made for the representation that the page
@@ -853,7 +853,7 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
         assert (f3[0]["n"], f3[0]["plays"], f3[0]["n_other"]) == (510, 101, 990)
         assert (w3[0]["n"], w3[0]["plays"], w3[0]["n_other"]) == (519, 102, 998)
         first_html = Q.first_runs_note(
-            f"Tests 1 and 4 use no catalogue record and are the same on both tables. Tests 2, 3 and 5 use the decade of "
+            f"These first runs used word frequencies. Tests 1 and 4 use no catalogue record and are the same on both tables. Tests 2, 3 and 5 use the decade of "
             f"first performance, and test 3 the genre. On the table as first joined, {F['undated']} of the measured parts "
             f"had no year of first performance ({W['undated']} now), and test 3 compared {f3[0]['n']} parts in "
             f"{f3[0]['plays']} tragedies with {f3[0]['n_other']} parts in comedies ({w3[0]['n']} in {w3[0]['plays']} with "
@@ -1029,12 +1029,11 @@ more then kin, and less then kind.&rdquo; and ends with &ldquo;Come, for England
 &ldquo;The rest is silence.&rdquo; stands earlier on the page. A reader cannot take the beginning and the end of
 a long part from the top and the bottom of its page.</p>
 <p><b>The <a href="../interactive_clusters__archetype.html">Map</a> and the
-<a href="../cluster_evidence.html">cluster pages</a></b> show one point for each part. Nothing on the site shows
-how a part changes in the course of its play. This study adds a measure of that for the {W['n']:,} clustered
+<a href="../cluster_evidence.html">cluster pages</a></b> show one point for each part. This study follows the course of the {main_fam['n']:,} clustered
 parts of six pieces or more.</p>
 <p><b>Files of this study:</b> <a href="play_order.csv">play_order.csv</a> (for each of the {o['all_n']:,} parts:
 the number of its words, the stretches of its stored text in the order of the play, and a checksum of the
-ordered text); <a href="rq34_movement.csv">rq34_movement.csv</a> (one row for each measured part: its number of
+ordered text); <a href="rq34_movement.csv">rq34_movement.csv</a> (one row for each measured part in each representation: its number of
 pieces, its movement, the floor from random orders, G and p in the plain and in the local measure, and its place
 in its band of length).</p>
 
@@ -1136,7 +1135,7 @@ comparisons between groups use G centred inside bands of length. Inside the high
 much in length, and no finer control was applied.</p>
 <p><b>Genre and date of Shakespeare's Folio texts.</b> Seven texts of the First Folio have no catalogue record
 in the project's table and so no genre, among them <i>Hamlet</i> and <i>Othello</i>. {shak_no_genre} of the
-{int(W['T'].shak.sum())} measured parts in Shakespeare's plays are in plays without a genre and are left out of
+{int(main_fam['T'].shak.sum())} measured parts in Shakespeare's plays are in plays without a genre and are left out of
 test 3; {shak_trag} are counted as parts in tragedies.</p>
 <p><b>Plays without a dramatist on the site.</b> {C.author_gap_note("They count among the plays not by Shakespeare in tests 2 and 5, which is right for all of them, and they are in no row of the table of dramatists.")}</p>
 <p><b>The order of the text.</b> Every measure here is made on the text put back in the order of the play. The
@@ -1146,12 +1145,12 @@ be moved and nearly exact for the others; <code>playorder.py</code> reports how 
 head of a scene, and those in which speeches stand outside the speech elements of the file; part 4 gives the
 figures and says what the check can and cannot show.</p>
 <p><b>What was not tested.</b> Whether the movement found is a change of the character and not of its situation.
-Whether a part moves in the site's space{' (the piece vectors do not exist yet)' if Mo is None else ' for reasons other than those named above'}.
+{'Movement in the site&rsquo;s space also remains untested.' if Mo is None else ''}
 Parts shorter than six pieces, which are most parts of the corpus.</p>
 
 <h2>9. Strength of the case</h2>
 {C.strength_table([
-    ("Case list fixed by a rule", f"Yes: the {W['n']:,} clustered parts of six pieces or more; the named characters are taken from the three readings, with pages"),
+    ("Case list fixed by a rule", f"Yes: the {main_fam['n']:,} clustered parts of six pieces or more in the primary comparison; the named characters are taken from the three readings, with pages"),
     ("Tests fixed before they were run", f"Yes: tests 1 to 5, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),
     ("Result clear of chance", (f"With word frequencies: test 1, yes ({pct(w1['plain'])} of parts move against 5% by chance); test 2, no difference (p = {pv(w2[0]['p'])}); test 3, p = {pv(w3[0]['p'])} in the plain measure and {pv(w3[1]['p'])} in the local one; test 4, p = {pv(w4[0][1])}" if not trial else "Made-up numbers") + ("" if Mo is None else f". In the site's space: test 2, p = {pv(m2[0]['p'])}; test 4, p = {pv(m4[0][1]) if m4 else 'not measured'}")),
     ("Stable across clustering runs", "No test uses the clusters"),

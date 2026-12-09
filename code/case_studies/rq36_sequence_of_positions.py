@@ -553,7 +553,7 @@ reversed with probability one half, {N_SHUFFLE:,} times.</p>
         words_named = f"""
 <h3>The parts that Sinfield names, in word frequencies {nf}</h3>
 {table(["Part", "Source", "Counts in the test", "Pieces", "V", "Share of its band with a smaller V", "What the order adds (three runs)", "Share of its band with a smaller value", "J", "Share of its band with a smaller J"], rows_n, num=(3, 4, 5, 6, 7, 8, 9))}
-<p class="muted">The rule describes these parts by the clusters of their pieces, which do not exist yet. This table
+<p class="muted">{'The rule describes these parts by the clusters of their pieces, which are unavailable.' if Mo is None else 'Test 3 above gives the clusters of their 256-token pieces.'} This table
 gives what word frequencies have for them. What the order adds is V minus the dealt spread of the part; the deals
 are random, so the lowest and the highest of the three runs are given. Three of the four parts are in texts
 without a catalogue record, so they have no line in the roles and do not count in the comparison above.</p>
@@ -626,6 +626,13 @@ rule.</p>"""
     else:
         words_read = ""
 
+    if Mo is not None and not trial:
+        clean_model = without_texts(Mo, other["texts"], "A", 36 + Mo["measures"].index("A"))
+        words_read += (f"<p>For the main 256-token test, excluding the same two texts gives a switch-rate "
+                       f"difference of {sg(clean_model['diff'], 4)} (95% interval {sg(clean_model['lo'], 4)} "
+                       f"to {sg(clean_model['hi'], 4)}; p = {pv(clean_model['p'])}, {clean_model['plays']} "
+                       f"plays). The rule reads: {reading(clean_model)}.</p>")
+
     # ---------------- the file
     def spread_rows(r, rep):
         T_ = r["T"]
@@ -673,6 +680,11 @@ rule.</p>"""
 
     # ---------------- sentences that depend on the state of the piece vectors
     rating = R["rating"]
+    primary = W if Mo is None else Mo
+    unit = "200-word" if Mo is None else "256-token"
+    primary_table = primary["T"]
+    parts_per_gender = {g: primary_table.loc[primary_table.gender == g, "n"].mean()
+                        for g in ("female", "male")}
     words_line = (
         f"Word frequencies can say less than the register asks: only whether the pieces of women's parts differ more "
         f"from one another than the pieces of men's parts. They do, by a little. Inside the {wv['plays']} plays that have "
@@ -888,7 +900,7 @@ remained, so V is also reported with the unadjusted vectors and is to be read fr
 <p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check. Then:
 weak if the clusters of pieces are not usable; strong if they are usable and test 1 finds a difference that both
 checks repeat; promising if test 1 or check (a) finds a difference, but not all three; weak if neither finds
-one. <b>With word frequencies (now):</b> V and J only, women's against men's parts as in test 1. This is not the
+one. <b>With word frequencies:</b> V and J only, women's against men's parts as in test 1. This is not the
 register's test.</p>
 
 <h2>4. Results {tag('new')}</h2>
@@ -944,8 +956,8 @@ order of every part: <a href="play_order.csv">play_order.csv</a>.</p>
 <h2>8. Result and other explanations</h2>
 <p><b>The answer on this evidence.</b> {'Not settled. The register asks about the clusters of the site, and that test waits for the piece vectors. With word frequencies, the pieces of women&rsquo;s parts differ a little more from one another than those of men&rsquo;s parts, but most of that difference is there when the words are dealt at random among the pieces, and what the order of the words adds is not clearly larger for women&rsquo;s parts.' if Mo is None else 'By the rule: ' + esc(Mo['read']) + '. The rating in part 9 says how far this can be relied on.'}</p>
 <p><b>The gender rule.</b> Gender is read from a word in the part's line of the catalogue's roles. Parts without
-a line, or without a gendered word in it, count for neither, and they are many: {W['n'] - W['women'] - W['men']:,} of
-the {W['n']:,} measured parts. The role lists are scanned text, and a line sometimes runs on into the next.
+a line, or without a gendered word in it, count for neither, and they are many: {primary['n'] - primary['women'] - primary['men']:,} of
+the {primary['n']:,} parts measured in {unit} pieces. The role lists are scanned text, and a line sometimes runs on into the next.
 Lysimachus, a captain in William Alexander's <i>The Alexandraean Tragedy</i>, is counted as a woman, because his
 line runs on into the line of Queen Olympias. Single tags were not corrected by hand. An error of this kind puts
 a man's part among the women's or a woman's part among the men's. That makes the two groups more alike and so
@@ -957,8 +969,8 @@ the order of the words adds. The site's space does not count word forms, but a p
 less exact description than a whole part, and how far that affects the measures on clusters {'will have to be' if Mo is None else 'is to be'}
 judged from checks (a) and (b).</p>
 <p><b>Women's parts are shorter.</b> Among the clustered parts the median woman's part has {med[0]:,.0f} words and
-the median man's part {med[1]:,.0f}; among the measured parts the women's have {num(npc[0], 1)} pieces on average and
-the men's {num(npc[1], 1)}. A shorter part has fewer pieces, and the measures depend on the number of pieces. The
+the median man's part {med[1]:,.0f}; among the measured parts the women's have {num(parts_per_gender['female'], 1)} {unit} pieces on average and
+the men's {num(parts_per_gender['male'], 1)}. A shorter part has fewer pieces, and the measures depend on the number of pieces. The
 comparison is made inside bands of length and inside plays. Inside a band the parts still differ in length, and
 no finer control was applied.</p>
 <p><b>Who is spoken to.</b> How much the speech of a part varies may depend on how many persons it speaks to and
@@ -971,16 +983,16 @@ Cressida</i>. Their parts have no line in the roles, so three of Sinfield's four
 test 1.</p>
 <p><b>What was not tested.</b> Whether a cluster of the site corresponds to a position in Sinfield's sense.
 Whether the pieces of women's parts cross between clusters{' (the piece vectors do not exist yet)' if Mo is None else ' for reasons other than those named above'}.
-Parts shorter than six pieces, which are most of the clustered parts ({6466 - W['n']:,} of 6,466) and most of the
-women's parts among them ({n_gender[0] - W['women']} of {n_gender[0]}).</p>
+Parts shorter than six pieces, which are most of the clustered parts ({6466 - primary['n']:,} of 6,466) and most of the
+women's parts among them ({n_gender[0] - primary['women']} of {n_gender[0]}, using {unit} pieces).</p>
 
 <h2>9. Strength of the case</h2>
 {C.strength_table([
-    ("Case list fixed by a rule", f"Yes: the {W['n']:,} clustered parts of six pieces or more, with gender by the rule of RQ27; the named parts are Sinfield's, with pages"),
+    ("Case list fixed by a rule", f"Yes: the {primary['n']:,} clustered parts of six {unit} pieces or more, with gender by the rule of RQ27; the named parts are Sinfield's, with pages"),
     ("Tests fixed before they were run", f"Yes: tests 1 to 3, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),
     ("Result clear of chance", (f"With word frequencies: V, p = {pv(wv['p'])}; the share of V that the order of the words adds, p from {pv(min(ex_p))} to {pv(max(ex_p))}; J, p = {pv(wj['p'])}" if not trial else "Made-up numbers") + ("" if Mo is None else f". In the site's space: A, p = {pv(Mo['tests']['A']['p'])}")),
     ("Stable across clustering runs", "Not tested: the cluster of a piece is taken from the clusters of the recorded run only" if Mo is not None else "Not yet known: no piece has a cluster"),
-    ("The same in both spaces", "Not yet known: the site's space cannot be tested until the piece vectors exist" if Mo is None else f"The test, check (a) and check (b): {join(R['reads'])}"),
+    ("Switching checks in the site's space", "The test awaits piece vectors." if Mo is None else f"The primary test, twice-sized pieces and adjustment for distance from the play: {join(R['reads'])}"),
     ("Engages named criticism", "Yes: Sinfield and Bradbrook, quoted with pages; Sinfield's named parts are test 3"),
     ("Sources checked", "Sinfield, pp. 52 to 56, and Bradbrook, p. 58, read again on the page on 8 December 2026. The register read again"),
 ], (rating, verdict_text))}
@@ -988,7 +1000,7 @@ women's parts among them ({n_gender[0] - W['women']} of {n_gender[0]}).</p>
 <h2>10. Reproduction and sources</h2>
 <ul>
 <li>Script: <code>code/case_studies/rq36_sequence_of_positions.py</code> (with <code>common.py</code>,
-<code>pieces.py</code> and <code>playorder.py</code>). About two minutes with word frequencies. It writes nothing
+<code>pieces.py</code> and <code>playorder.py</code>). It writes nothing
 to the data folder.</li>
 <li>Piece vectors: <code>{Q.EMBED_SCRIPT}</code>, on the machine that made the site's embeddings; see
 <a href="rq34-change-within-a-play.html">RQ34</a>. The same file serves RQ34 to RQ37.</li>

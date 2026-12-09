@@ -1055,7 +1055,7 @@ def main():
          "Distance from the cluster centre rises a little from about 1595 (0.4% of the variation between characters). "
          "Typicality has not been compared between kinds of playhouse.", "supported in part"),
         (3, "Schücking", "A part such as Cleopatra is made of scenes that do not agree with one another.", "",
-         "Needs a vector for each scene of a part. The data hold one vector for a part.", "cannot be tested yet"),
+         "Needs a vector for each scene of a part. The map pools the full part. The pieces measured in RQ34 can cross scene boundaries.", "cannot be tested yet"),
         (4, "Belsey against Maus", "Belsey: an inward voice emerges between the 1590s and the 1630s. Maus: it is there "
          "from the first playhouses.", f"{rq(14)}",
          "The rate of first-person words does not change with date, and inward words fall slightly. This is Maus's "

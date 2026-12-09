@@ -329,8 +329,8 @@ table were changed on the same day to say so.</p>
 <h3>What the present data cannot test</h3>
 {table(["", "From", "Proposition, in the survey's reading", "What it needs"], need_rows)}
 <p>All seven need more than one vector for a part: a vector for each scene, marks for
-soliloquy, or vectors of what is said to and about a character. The project has one vector for
-each part, made from all its speeches together. Proposition 25 of the survey states the same
+soliloquy, or vectors of what is said to and about a character. The map has one vector for each whole part. <a href="rq34-change-within-a-play.html">RQ34</a> through
+<a href="rq37-imitators-and-classification.html">RQ37</a> also measure successive 256-token pieces. Those pieces can cross scenes and do not identify an addressee or a soliloquy. Proposition 25 of the survey states the same
 limit in general: the order of the speeches, the person addressed, what is left unsaid and the
 actor's body are not in the vector.</p>
 
