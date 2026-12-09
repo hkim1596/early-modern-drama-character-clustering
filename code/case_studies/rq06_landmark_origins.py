@@ -491,7 +491,6 @@ Humour</i> (corpus text, TCP A04648)</cite></blockquote>
 </div>
 
 <h3>Hamlet and Hieronimo</h3>
-<p><a href="../talks/hamlet/#hieronimo-grief">Conference presentation on Hamlet’s genealogy</a> · Paired passages from Kyd and Shakespeare, with the full talk in English and Korean.</p>
 <p>{who(t, 'A11954.32::HAMLET')}: {clus('A11954.32::HAMLET')} {tag('rec')}.
 {who(t, 'A04942::HIERONIMO')}: {clus('A04942::HIERONIMO')} {tag('rec')}.
 Hieronimo ranks 22nd of 2,111 earlier characters for Hamlet in the unadjusted measure (top

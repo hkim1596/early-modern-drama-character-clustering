@@ -1886,6 +1886,18 @@ def render_case_index() -> str:
 <h1>Findings from the plays</h1>
 <p class="lede">Clowns in different plays often sound alike. Women and men share a vocabulary of lament.
 Follow these patterns and others back to the characters and their speeches.</p>
+<style>
+/* Kept in the page so that the block is styled even when an older copy of site.css is cached. */
+.presentation-feature {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 34px; align-items: center; margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: #4b3c86; color: #fff; border: 2px solid #b9aaf0; box-shadow: 0 10px 30px rgba(40, 30, 90, .35); }}
+.presentation-feature .talk-label {{ margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffdf8a; }}
+.presentation-feature .pf-title {{ margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; }}
+.presentation-feature p {{ margin: 0; color: #f1eefb; line-height: 1.5; max-width: 60ch; }}
+.presentation-feature .talk-links {{ display: grid; gap: 10px; text-align: center; font-size: .9rem; }}
+.presentation-feature .talk-links a {{ color: #fff; }}
+.presentation-feature .talk-links a:first-child {{ background: #ffdf8a; color: #2c2157; text-decoration: none; font-size: 1.08rem; font-weight: 800; padding: 14px 26px; border-radius: 10px; white-space: nowrap; }}
+.presentation-feature .talk-links a:first-child:hover {{ background: #fff; }}
+@media (max-width: 720px) {{ .presentation-feature {{ grid-template-columns: 1fr; }} }}
+</style>
 <aside class="presentation-feature" aria-labelledby="presentation-feature-title">
   <div><p class="talk-label">Presentation of these case studies</p>
   <p class="pf-title" id="presentation-feature-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</p>
@@ -1935,18 +1947,23 @@ across a century of theatre ({span}).</p>
   <div class="f"><b>{span}</b><i>years covered</i></div>
 </div>
 
-<aside class="talk-feature" aria-labelledby="talk-feature-title">
-  <div><p class="talk-label">Conference presentation</p>
-  <h2 id="talk-feature-title">Mapping Hamlet’s theatrical genealogy</h2>
-  <p>Follow Hamlet from Kyd’s Hieronimo to an unexpected voice in <i>Jack Drum’s Entertainment</i>. Compare the speeches, the rankings and the editions behind them.</p></div>
-  <div class="talk-links"><a href="talks/hamlet/">Open the slides →</a><a href="talks/hamlet/?view=text">Read the talk</a></div>
-</aside>
-
-<aside class="talk-feature" aria-labelledby="talk-types-title">
-  <div><p class="talk-label">Presentation</p>
-  <h2 id="talk-types-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</h2>
-  <p>Sixty-one slides on the method, the site and the case studies, with fuller information under each slide. The Map and the other pages of this site open inside the presentation.</p></div>
-  <div class="talk-links"><a href="talks/character-types/">Open the slides →</a><a href="talks/character-types/?view=all">Read all slides on one page</a></div>
+<style>
+/* Kept in the page so that the block is styled even when an older copy of site.css is cached. */
+.presentation-feature {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 34px; align-items: center; margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: #4b3c86; color: #fff; border: 2px solid #b9aaf0; box-shadow: 0 10px 30px rgba(40, 30, 90, .35); }}
+.presentation-feature .talk-label {{ margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffdf8a; }}
+.presentation-feature .pf-title {{ margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; }}
+.presentation-feature p {{ margin: 0; color: #f1eefb; line-height: 1.5; max-width: 60ch; }}
+.presentation-feature .talk-links {{ display: grid; gap: 10px; text-align: center; font-size: .9rem; }}
+.presentation-feature .talk-links a {{ color: #fff; }}
+.presentation-feature .talk-links a:first-child {{ background: #ffdf8a; color: #2c2157; text-decoration: none; font-size: 1.08rem; font-weight: 800; padding: 14px 26px; border-radius: 10px; white-space: nowrap; }}
+.presentation-feature .talk-links a:first-child:hover {{ background: #fff; }}
+@media (max-width: 720px) {{ .presentation-feature {{ grid-template-columns: 1fr; }} }}
+</style>
+<aside class="presentation-feature" aria-labelledby="presentation-feature-title">
+  <div><p class="talk-label">Presentation of these case studies</p>
+  <p class="pf-title" id="presentation-feature-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</p>
+  <p>Sixty-one slides that go through the method, the site and the main cases: the clowns, servants and disguised heroines, then Shylock, Hamlet and Falstaff. The Map and the case studies open inside the slides.</p></div>
+  <div class="talk-links"><a href="talks/character-types/">Open the presentation →</a><a href="talks/character-types/?view=all">Read all slides on one page</a></div>
 </aside>
 
 <div class="entries">
