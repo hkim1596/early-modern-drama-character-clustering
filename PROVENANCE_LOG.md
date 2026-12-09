@@ -2070,6 +2070,8 @@ At phone widths long generator paths now wrap, and wide study tables scroll insi
 
 The 50 whole-part refits for RQ37 place 10.8% of parts below Mosca in steadiness; the previously published refits placed 9.7% below him. Both put him below the median. The generator reports the two values and checks the descriptive comparison it makes. Across all 6,466 parts, the old and new steadiness estimates correlate at .9891. This refit difference does not affect the prespecified test of piece spread.
 
+RQ36 and RQ37 each reproduced under two Python hash seeds, including two complete sets of 50 refits for RQ37. The ancillary whole-part steadiness comparison changes from −.0010 (p = .91) in the prior release to +.0009 (p = .92). Omitting affected texts changes it from −.0017 (p = .87) to +.0004 (p = .97). These small changes in sign do not alter the inference. This comparison is distinct from the piece-spread sensitivity above.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
