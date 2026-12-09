@@ -926,8 +926,6 @@ KIND = {"name": "name", "title": "title", "word": "ordinary word", "sacred": "sa
         "error": "error of the modern-spelling table", "broken": "piece of a word"}
 SPACE = {"chunked": "Site's vectors, unadjusted", "whole": "Whole-part vectors, unadjusted",
          "adjusted": "Site's space (play-adjusted)", "words": "Word counts (the baseline)"}
-REGISTER = ("Does the embedding model still \"recognize\" Hamlet despite masking? Needs a leakage audit (probe famous "
-            "characters; masked-vs-unmasked controls). Note: masking round-2 for variant name forms still pending.")
 CHANG = "We formulate our task as a cloze: given some context, predict a single token that fills in a mask."
 
 
@@ -1052,9 +1050,7 @@ The site’s play-adjusted vectors give a difference of {100*adj['test']['obs']:
             f"{pct(u['named'], 1)} of clustered parts, up from {pct(u['masked'], 1)} with names masked. The mean change per play is {100*u['test']['mean_lab']:+.1f} percentage points for "
             f"Shakespeare against {100*u['test']['mean_other']:+.1f} for other plays (two-sided, decade-stratified p = {pv(u['test']['p'])}).")
     if passed:
-        return body, "promising", ("By the rule fixed before the control was run: the check of the control passes, so the effect "
-                                   "of the names is measured. Recognition that does not depend on names stays untested, and "
-                                   "&ldquo;strong&rdquo; is not open to this study as designed."), line
+        return body, "promising", ("The control reproduced the original vectors closely enough to measure the effect of names. The model could still recognize a play from its wording after names are masked. The control cannot test that possibility."), line
     check_only = body.split("<p><b>Measure 1.", 1)[0]
     return (check_only, "not yet testable", "The control was run and its check fails, so by the rule fixed in advance the control is void.",
             "The masked GPU vectors failed the preassigned replication check. Test 4 cannot support an effect estimate.")
@@ -1495,8 +1491,8 @@ are kept as 16-bit numbers; rounding the stored vectors in that way changes the 
                         f"Shakespeare's plays in the site's unadjusted vectors (p = {pv(tc['p'])}) and none that is clear in the "
                         f"whole-part vectors, and test 3 finds no link between the names left and the excess. The control "
                         f"needs one run of about 11 minutes on the project's server. When it has been run and its check "
-                        f"passes, the rating by the rule will be &ldquo;promising&rdquo;, whatever it finds, because recognition "
-                        f"that does not depend on names stays untested.")
+                        f"passes, the control can estimate the effect of names, whatever its direction. Recognition "
+                        f"from wording alone will still be untested.")
     trial_note = ("<p><b>Trial page.</b> The control vectors used on this page are made up, to try the code of test 4. "
                   "This page is not part of the site.</p>") if trial else ""
     if c:
@@ -1543,8 +1539,7 @@ share: the nearest part is of the same play for {pct(op['chunked'])} of parts be
 after it.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p>RQ32 (status OPEN): {q(REGISTER)}</p>
+<h2>1. Testing whether the model recognizes familiar plays</h2>
 <p><b>The worry.</b> The embedding model was made from a very large amount of text. Shakespeare's plays are among
 the most printed and most quoted texts in English, so it is assumed here that the model has read them many
 times; the assumption was not tested. If the model recognises a famous play in the speeches it is given, it may
@@ -1611,9 +1606,10 @@ play signal in the vectors minus its play signal in the baseline. If the model r
 their excess would be larger. The test is the mean excess of his plays minus the mean excess of the other
 plays, against {N_SHUF:,} shuffles of the Shakespeare label among plays of the same decade. <i>Test 3.</i> Over
 plays, the rank correlation between the rate of name words left (1a and 1b together) and the excess.
-<i>Test 4.</i> The control with the model. <i>Rating rule:</i> &ldquo;not yet testable&rdquo; if the control
-is unavailable or fails the reproduction check; &ldquo;promising&rdquo; if that check passes.
-Recognition from wording alone remains outside this control.</p>
+<i>Test 4.</i> The control measures the effect of names only if it reproduces the original vectors.
+It cannot detect recognition from wording alone.</p>
+<details class="evidence-notes"><summary>Technical method: original evidence criteria</summary><p>&ldquo;Not yet testable&rdquo; if the control
+is unavailable or fails the reproduction check; &ldquo;promising&rdquo; if that check passes.</p></details>
 <p><b>Changed before tests 2 and 3 were run and before any control vector existed.</b> Test 4 as first fixed
 embedded Shakespeare's parts and, for each, one matched part by another author. A matched part would have been
 in the sample without the other parts of its play, so its play signal could not have been measured. The control
@@ -1925,7 +1921,7 @@ two versions of <i>Every Man in His Humour</i>; without those two texts the diff
 {sg(t2_twins['obs'])} (p = {pv(t2_twins['p'])}).</p>
 <p><b>What was not tested.</b> {not_tested}</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: all {n:,} parts for test 1, the 6,466 clustered parts for tests 2 and 3. Test 4 specifies all parts for replication and clustered parts for the play signal. The author field identifies Shakespeare’s plays"),
     ("Tests fixed before they were run", "Tests 1 to 4 and the rating rule, yes. Test 4 was amended before tests 2 and 3 were run and before any control vector existed. Details of test 1 were settled after its first counts. The additions are marked"),

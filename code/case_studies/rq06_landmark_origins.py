@@ -321,7 +321,7 @@ def main():
         for r in sub.itertuples():
             out.append(f"<tr><td>{esc(r.lineage)}</td><td>{who(t, r.later)}</td>"
                        f"<td>{who(t, r.earlier)}</td>{rank_cell(r)}"
-                       f"<td>{esc(r.result)}</td><td class='muted'>{esc(r.claim_source)}"
+                       f"<td>{esc(r.result)}</td><td class='muted'>{esc(r.claim_source.replace('RQ6 proof of concept', 'initial comparison'))}"
                        f"</td></tr>")
         out.append("</table>")
         return "".join(out)
@@ -398,34 +398,28 @@ def main():
             "moved (625 to 627, 1,067 to 1,069 and 2,114 to 2,123). No unadjusted rank moved, and every result in the "
             "table is the same.")
 
+    title = s7.finding_title("RQ6")
     body = f"""
 <div class="wrap cs">
-<nav class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Case studies</a> › RQ6</nav>
-<h1>Where do landmark characters come from?</h1>
-<p class="lede">Case study 1 · research question RQ6 · {RUN}</p>
+<nav class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Case studies</a></nav>
+<h1>{esc(title)}</h1>
+<p>{s7.evidence_badge('strong')} Two pairs of characters rank near the top in both measures.
+Whether one playwright borrowed from another is less certain.</p>
 
-<div class="finding"><b>Finding.</b> Of the {len(rule)} links fixed in advance from the
-scholarship, {n_both} {'is' if n_both == 1 else 'are'} in the top 1% of earlier characters in both measures, {n_one} in one
-measure only, {n_near} in the top 5%, and {n_not} not near the top. The clearest results came
-from the data itself: <b>Gerontus</b> of <i>The Three Ladies of London</i> (1581) is the
-closest of 1,571 earlier characters to <b>Shylock</b> in both measures, and Jonson's
-<b>Macilente</b> (1599) is third and second closest to Marston's <b>Malevole</b>. The earlier finding that Hieronimo is Hamlet's
-closest ancestor does not hold in the current run: Hieronimo now ranks 22nd of 2,111 in the
-unadjusted measure and 115th in the play-adjusted one.</div>
+<div class="finding"><b>Gerontus</b> of <i>The Three Ladies of London</i> (1581) ranks
+first among the 1,571 earlier characters compared with <b>Shylock</b>, both before and
+after adjusting each character’s speech for the play it belongs to. Jonson’s <b>Macilente</b>
+ranks second for Marston’s <b>Malevole</b> before adjustment and third afterwards.
+Both pairs emerged from the data. Of the {len(rule)} links specified in advance from the
+scholarship, {n_both} {'is' if n_both == 1 else 'are'} in the top 1% in both measures, {n_one} in one
+measure only, {n_near} in the top 5%, and {n_not} outside the top 5% in both.
+For Hamlet, Hieronimo ranks 22nd of 2,111 before adjustment and 115th afterwards.</div>
 {records_note(NOTE)}
 
-<p>Each number on this page is marked {tag('rec')} when the site already shows it,
-{tag('new')} when it was computed for this case study by
-<code>code/case_studies/rq06_landmark_origins.py</code>, or {tag('lead')} when it is a
-pattern that still needs a test.</p>
-
-<h2>1. Question and claim</h2>
-<p><b>RQ6 (status EVIDENCE):</b> "Can prototype→follower lineages be recovered at corpus
-scale by a directed temporal kNN graph over character embeddings?"</p>
-<p><b>Claim tested:</b> when scholars say a character descends from an earlier one, the
-earlier character is among the most similar earlier characters in the speech space.
-<b>Counts for it:</b> the named ancestor ranks in the top 1% of all earlier characters.
-<b>Counts against it:</b> it ranks no better than chance (on average, the middle of the list).</p>
+<h2>1. How the comparison works</h2>
+<p>For each lineage proposed by a critic, the test ranks the earlier character against all
+other earlier characters by similarity of speech. A place in the top 1% supports a close
+verbal resemblance. A rank near the middle is what chance predicts.</p>
 
 <h2>2. Route through the site</h2>
 <ol class="route">
@@ -444,7 +438,7 @@ members share the region; read "Landmarks" for prototype candidates.</li>
 genealogies listed as validation sets in the project's <i>Related Studies</i> bibliography,
 section 3 (2026-07-08): Stoll on the malcontent, Bowers on the revenger, Berek on
 Tamburlaine's imitators, Logan on Marlowe's Barabas and Shylock, plus the Hieronimo–Hamlet
-pair from the RQ6 proof of concept. A pair is tested only when both characters are in the
+pair from the project’s initial comparison. A pair is tested only when both characters are in the
 6,466 clustered characters and the later one has a later performance date. Robert Greene's
 <i>Selimus</i> (1592), on Berek's list, is not in the corpus; <i>Alphonsus</i> shares
 Tamburlaine's year (1587), so it cannot be tested.</p>
@@ -575,16 +569,18 @@ current run.</li>
 <li><b>The two measures disagree in a useful way.</b> The malcontent line appears only in the
 unadjusted measure, which keeps what a character shares with its play, author and decade. It
 may record a shared Jacobean satiric style (what Stoll called "kinship") rather than a
-character copied from another (RQ8, RQ11).</li>
+character copied from another. Compare the findings on
+<a href="rq08-style-vs-function.html">speech and dramatic role</a> and
+<a href="rq11-what-an-edge-measures.html">what characters with similar voices share</a>.</li>
 <li><b>Subject matter.</b> Names are masked, but words such as "Jew", "ducats" and "interest"
 are not. The Shylock–Gerontus link may rest partly on shared subject (moneylending) as well
 as shared manner. A test that also masks these words is needed.</li>
 <li><b>Author.</b> No top pair shares an author, so author style does not explain them.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 <table>
-<tr><th>Criterion</th><th>RQ6 now</th></tr>
+<tr><th>Criterion</th><th>Evidence</th></tr>
 <tr><td>Lineages fixed by a rule before looking</td><td>Yes for the main table; Gerontus,
 Macilente and Goffe's Selimus were found afterwards and are reported apart</td></tr>
 <tr><td>Result above chance</td><td>Yes for Shylock–Gerontus (1 of 1,571) and
@@ -595,10 +591,18 @@ Malevole–Macilente (3 and 2 of 2,515)</td></tr>
 <tr><td>Engages named criticism</td><td>Yes: Lunney, Bradbrook, Doran</td></tr>
 <tr><td>Quotations checked against the text analysed</td><td>Yes: all quoted from the corpus text</td></tr>
 </table>
-<p><b>Verdict:</b> strong for Shylock–Gerontus and Malevole–Macilente once the
-subject-word test is run; promising for the malcontent line; weak for Hieronimo–Hamlet as a
-direct ancestor.</p>
+<p>The Shylock–Gerontus and Malevole–Macilente rankings hold in both measures.
+Shared subject matter could account for some of the resemblance, particularly the
+moneylending vocabulary shared by Shylock and Gerontus. The proposed malcontent
+line appears only before adjustment for the play. The rankings give little support
+to Hieronimo as Hamlet’s direct ancestor.</p>
 
+<details class="evidence-notes"><summary>Data and reading notes</summary>
+<p>Study RQ6</p>
+<p>Each number on this page is marked {tag('rec')} when the site already shows it,
+{tag('new')} when it was computed for this case study by
+<code>code/case_studies/rq06_landmark_origins.py</code>, or {tag('lead')} when it is a
+pattern that still needs a test.</p>
 <h2>10. Reproduction and sources</h2>
 <ul>
 <li>Run: {RUN}. Script: <code>code/case_studies/rq06_landmark_origins.py</code>; it rebuilds
@@ -618,9 +622,10 @@ Type", <i>Modern Philology</i> 3 (1906); Fredson Bowers, <i>Elizabethan Revenge 
 (1940); Peter Berek, "Tamburlaine's Weak Sons", <i>Renaissance Drama</i> n.s. 13 (1982);
 Robert A. Logan, <i>Shakespeare's Marlowe</i> (2007).</li>
 </ul>
+</details>
 </div>"""
 
-    page = (f"<!doctype html><html lang='en'><head>{s7.page_head('RQ6 · Where do landmark characters come from?', '../')}"
+    page = (f"<!doctype html><html lang='en'><head>{s7.page_head(title, '../')}"
             f"</head><body>{s7.masthead('../', 'cases')}{body}</body></html>")
     (OUT_DIR / "rq06-landmark-origins.html").write_text(page, encoding="utf-8")
     print("written", OUT_DIR / "rq06-landmark-origins.html")

@@ -582,10 +582,7 @@ and romantic leads, at once. That is what Fletcher's definition of the kind allo
 element exists and is small.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ22 (status OPEN, signal):</b> "Tragicomedy lifts ×2.1 on the Fletcherian cluster — but
-are tragicomic characters interpolated between comic and tragic regions at the individual
-level, or a third thing?"</p>
+<h2>1. Three ways to read a tragicomic cast</h2>
 <p><b>Claims tested.</b> Three readings are set against each other. <i>Blend:</i> each
 tragicomic character stands between the comic and the tragic. <i>Mixture:</i> a tragicomedy
 puts comic characters and tragic characters side by side. <i>A third thing:</i> tragicomic
@@ -824,7 +821,7 @@ words against {words['Comedy']:,.0f} in comedy and {words['Tragedy']:,.0f} in tr
 spread result holds with part length removed from the score.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Plays, axis and tests fixed before looking", "Yes for tests 1 to 4; the part on the two ends and four checks were added afterwards and are marked"),
     ("The main test could have failed either way", f"Yes in the unadjusted space: blend predicts {raw['sim_blend'].mean():.2f}, mixture {raw['sim_mix'].mean():.2f}, observed {raw['obs_sd']:.2f}"),
@@ -832,7 +829,7 @@ spread result holds with part length removed from the score.</li>
     ("Period and authorship considered", "Period: yes, decade-matched controls. Authorship: in part"),
     ("Enough cases", f"Limited: {int(n_plays['Tragicomedy'])} tragicomedies"),
     ("Engages named criticism", "Yes: Guarini's account and Fletcher's definition, both from Doran, with pages"),
-], ("promising", "The question gets a two-part answer that fits the two period accounts of the kind: the play's manner is a blend, as Guarini has it, and its cast is drawn from both ends, as Fletcher has it. The second part should be tested again, with the test fixed in advance, on other plays or other genre labels before it is used as a finding."))}
+], ("promising", "The question gets a two-part answer that fits the two period accounts of the kind: the play's manner is a blend, as Guarini has it, and its cast is drawn from both ends, as Fletcher has it. The comparison of cast spread was planned. The analysis of speakers at the two ends of the scale was added afterwards and needs an independent set of plays or genre labels."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

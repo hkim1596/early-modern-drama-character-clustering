@@ -251,7 +251,7 @@ def main():
             "reading changed.")
 
     body = f"""
-<div class="finding"><b>Finding.</b> No. In the {len(pl)} plays with {MIN_CAST} or more
+<div class="finding"><b>Finding.</b> In the {len(pl)} plays with {MIN_CAST} or more
 clustered characters, the largest part is on average more typical of its cluster than the
 rest of its cast, not less ({r_t['lead']:.3f} against {r_t['rest']:.3f}; difference
 {sgn(r_t['diff'])}, 95% interval {sgn(r_t['ci'][0])} to {sgn(r_t['ci'][1])}). It is less
@@ -264,10 +264,7 @@ matters and date does not: of the five genre classes, comedy is the only one in 
 lead is not more typical than its cast.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ23 (status OPEN, signal):</b> "The canonical cases show low-typicality protagonists
-surrounded by high-typicality functionaries (RQ3) — is that cast-level pattern period-wide,
-and does the mix shift by genre or decade?"</p>
+<h2>1. The lead’s typicality beside the rest of the cast</h2>
 <p><b>Claim tested:</b> a play of the period is normally built from one leading part that
 does not fit a type and a cast of parts that do. Counts for it: leads less typical than
 their casts in most plays, and typicality rising as parts get smaller. Counts against it: no
@@ -417,7 +414,7 @@ play. The rule was kept because it needs no judgement.</li>
 <li><b>The smallest parts are missing.</b> Parts under 150 words are outside the space.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Plays, measures and tests fixed before looking", "Yes; three checks added afterwards and marked"),
     ("Result clear of chance", f"Yes: lead minus cast {sgn(r_t['diff'])}, interval {sgn(r_t['ci'][0])} to {sgn(r_t['ci'][1])}, {len(pl)} plays"),

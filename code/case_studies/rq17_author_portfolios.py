@@ -291,9 +291,7 @@ Shirley and high-style leads comes nearest (×{float(R[R.author == 'Shirley, Jam
 Marlowe's kings and Randolph's conjurers are not reproduced.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ17 (status EVIDENCE, to be re-verified on the current partition):</b> "Do author
-signatures survive play-centering, and how broad is each author's portfolio?"</p>
+<h2>1. The range of voices in each playwright’s work</h2>
 <p><b>Claim tested:</b> each playwright favours a few kinds of character, so that an author can
 be told by the clusters his characters fall in. The register recorded these from an earlier
 run: "Marlowe→kings ×2.6, Rowley→clowns ×2.6, Randolph→conjurers ×3.2,
@@ -404,7 +402,7 @@ not separate an author's choice of genre from his handling of character within a
 <li><b>Plays with no author name.</b> {n_num} plays are left out (part 3).</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Authors and tests fixed before looking", "Yes; the within-decade check was added afterwards"),
     ("Result above chance", "Yes for the overall link (two tests); no single pairing passes correction"),
@@ -412,7 +410,7 @@ not separate an author's choice of genre from his handling of character within a
     ("Unit of analysis", "The play, not the character"),
     ("Engages named criticism", "Yes: Bloom, quoted with page"),
     ("Metadata coverage", f"{len(N):,} of {int(t.clustered.sum()):,} clustered characters have a named author; {n_num} plays have a number in place of the name and are left out"),
-], ("promising", "The answer is clear: authors have weak signatures and broad portfolios, and the register's older lifts should not be cited. For print it would need the plays that carry no author name and a treatment of co-written plays."))}
+], ("promising", "Authors use a broad range of character types. The apparent author specializations in an earlier comparison did not hold in the current run. Unattributed and co-written plays limit the author comparison."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

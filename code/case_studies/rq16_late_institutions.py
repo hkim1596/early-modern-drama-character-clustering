@@ -155,9 +155,7 @@ Fletcher's plays are not further from earlier drama than their contemporaries. T
 appear as shifts of emphasis among existing regions, not as new regions.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ16 (status EVIDENCE, partial):</b> "Are late-period institutional changes visible as new
-territory in character-space, or as restyling of old territory?"</p>
+<h2>1. Later playhouses, companies, and genres</h2>
 <p><b>Claim tested:</b> boy companies, indoor playhouses and Fletcherian tragicomedy brought
 kinds of dramatic speech that earlier drama did not have.</p>
 
@@ -250,7 +248,7 @@ clusters, and it also shows little.</li>
 <li><b>Playhouse data</b> cover a minority of plays.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Markers and tests fixed before looking", "Yes"),
     ("Result above chance", "Boy companies only, and small; it holds against adult companies of the same years"),

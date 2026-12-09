@@ -1,7 +1,7 @@
 <!doctype html><html lang='en'><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RQ1 · Discrete archetypes or a continuum? · Character Clustering</title>
-<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.13.0, 2026-12-09">v1.13.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ1</nav><h1>Discrete archetypes or a continuum?</h1><p class='lede'>Case study · research question RQ1 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq01_types_or_continuum.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<title>Clowns and romantic leads form two of the clearest groups · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.13.1, 2026-12-09">v1.13.1</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a></nav><h1>Clowns and romantic leads form two of the clearest groups</h1>
 <div class="finding"><b>Finding.</b> The speech space is a continuum with a few firmer
 regions, not a set of separate types. Cluster borders are soft: the clusters overlap
 (silhouette 0.02 at every k tried), and refitting with five other seeds keeps on average
@@ -11,10 +11,7 @@ nearest neighbour is in its own cluster 43% of the time, against 4% by
 chance. Four regions hold together across refits: battlefield messengers &amp; soldiers, clowns, beggars &amp; street sellers, romantic leads (high style), wives, widows &amp; intimate counsel.
 Four do not: wooers, gallants &amp; courtly love-talk, intriguers &amp; schemers, gulls, fops &amp; laughing-stocks, old fathers &amp; plain counsel.</div>
 
-<h2>1. Question and claim</h2>
-<p><b>RQ1 (status EVIDENCE):</b> "Do early modern dramatic characters sort into discrete
-archetypes, or into a continuum with dense prototype regions, and which regions are stable
-enough to publish as a typology?"</p>
+<h2>1. Which clusters recur across refits</h2>
 <p><b>Claim tested:</b> characters fall into separate kinds. <b>Counts for it:</b> clear gaps
 between clusters (high silhouette, most characters far from any border) and the same clusters
 returned by every refit. <b>Counts against it:</b> no gaps, many characters on borders, and
@@ -102,8 +99,8 @@ is between regions of this space, which is why the stability ranking is the main
 some of what makes types distinct (see RQ51).</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
-<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Cases fixed by a rule before looking</td><td>Yes: cluster pairs from the register; characters chosen by a stated rule</td></tr><tr><td>Result above chance</td><td>Yes for local structure (43% against 4%)</td></tr><tr><td>Holds across refits</td><td>Measured directly: four regions stable, most not</td></tr><tr><td>Not explained by length or play</td><td>Length and play are removed before clustering</td></tr><tr><td>Engages named criticism</td><td>Yes: Doran, Bradbrook</td></tr><tr><td>Quotations checked against the text analysed</td><td>Yes</td></tr></table><p><b>Verdict:</b> <span class='verdict v-strong'>strong</span> The continuum result is robust and can be stated now. The publishable typology is the four stable regions plus a description of the rest as overlapping neighbourhoods.</p>
+<h2>9. Evidence and limits</h2>
+<table><tr><th>Check</th><th>What it shows</th></tr><tr><td>Cases fixed by a rule before looking</td><td>Yes: cluster pairs from the register; characters chosen by a stated rule</td></tr><tr><td>Result above chance</td><td>Yes for local structure (43% against 4%)</td></tr><tr><td>Holds across refits</td><td>Measured directly: four regions stable, most not</td></tr><tr><td>Not explained by length or play</td><td>Length and play are removed before clustering</td></tr><tr><td>Engages named criticism</td><td>Yes: Doran, Bradbrook</td></tr><tr><td>Quotations checked against the text analysed</td><td>Yes</td></tr></table><p><span class="verdict v-strong">Well supported</span> Four groups of voices stay together across repeated clusterings. Elsewhere, characters of similar speech often fall on opposite sides of a cluster boundary.</p>
 
 <h2>10. Reproduction and sources</h2>
 <ul>
@@ -113,4 +110,4 @@ typicality values. Refits use scikit-learn k-means, k=25, n_init=10, seeds 1 to 
 <li>Criticism: Madeleine Doran, <i>Endeavors of Art</i> (Wisconsin UP, 1954), pp. 216, 230.
 M. C. Bradbrook, <i>Themes and Conventions of Elizabethan Tragedy</i> (Cambridge UP, 1935),
 p. 61.</li>
-</ul></div></body></html>
+</ul><details class='evidence-notes'><summary>Data and reading notes</summary><p>Study RQ1 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p><span class='status s-rec'>recorded run</span> marks a number already on the site. <span class='status s-new'>new count</span> marks a result calculated for this study. <span class='status s-lead'>lead, not tested</span> marks a pattern that still needs a test.</p><p>Analysis script <code>code/case_studies/rq01_types_or_continuum.py</code></p></details></div></body></html>

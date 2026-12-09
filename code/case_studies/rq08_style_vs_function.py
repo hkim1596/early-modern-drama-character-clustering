@@ -132,10 +132,7 @@ shows the split: his nearest earlier characters by speech are clowns (Simplicity
 Adam), and by description they are old men and knights.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ8 (status EVIDENCE):</b> "Can a character inherit its rhetoric from one ancestor and
-its dramatic role from another, and is facet divergence itself a literary-historical
-finding?"</p>
+<h2>1. Speech and dramatic role as measures of resemblance</h2>
 <p><b>Claim tested:</b> the ancestors found by speech and the ancestors found by role differ.
 <b>Counts for it:</b> low agreement between the facets. <b>Counts against it:</b> the same
 ancestors in every facet.</p>
@@ -208,14 +205,14 @@ play and period, and the descriptions also carry period information (titles, off
 duplicate editions were removed.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes"),
     ("Result above chance", "Agreement is above chance but low, which is the result"),
     ("Outside function facet", "Yes: the Wiggins description, not derived from the speeches"),
     ("Engages named criticism", "Yes: Lunney, Bloom"),
     ("Quotations checked against the text analysed", "Yes"),
-], ("promising", "The divergence is clear and uses an outside facet. A fuller function facet (plot role from the Wiggins plot summaries) would make it strong."))}
+], ("promising", "The catalogue’s role descriptions and the characters’ speech identify different predecessors. Coding a character’s part in the plot would test another sense of dramatic function."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

@@ -384,8 +384,6 @@ def compute():
 # ----------------------------------------------------------------------
 # The page
 # ----------------------------------------------------------------------
-REGISTER = ("Does a character's speech move through the space between the start and end of its part, and is such "
-            "movement rarer outside Shakespeare?")
 BRAD_61 = ("Again, characters did not develop. They might be suddenly reversed by love-at-first-sight, or repentance, "
            "but these complete changes of heart are not natural at all. The character is instantaneously swung from "
            "one attitude to its opposite, and always to its opposite.")
@@ -467,7 +465,6 @@ def main():
     esc, table, tag = C.esc, C.table, C.tag
     pct, sg, num, pv, join = Q.pct, Q.sg, Q.num, Q.pv, Q.join
     nf = tag("new") + " <span class='muted'>not fixed in advance</span>"
-    q = lambda s_: f"&ldquo;{esc(s_)}&rdquo;"
     fix = lambda s_: s_.replace("Edward Ii", "Edward II")
     who = lambda cid: fix(C.who(t, cid))
     short_title = lambda x: re.split(r" \(|, or |, ", str(x))[0]
@@ -892,7 +889,7 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
         finding = (
             f"The register asks whether a character's speech moves through the site's space between the start and the "
             f"end of its part. That cannot be tested yet: the site has one vector for each part, and the question needs "
-            f"vectors for pieces of a part. {state_line}; until then the rating is &ldquo;not yet testable&rdquo;. Three things "
+            f"vectors for pieces of a part. {state_line}. Three things "
             f"were found without the model. (1) The project's table stores the text of a part speech prefix by speech "
             f"prefix, not in the order of the play. The stored text is in the order of the play for {o['all_in']:,} of the "
             f"{o['all_n']:,} parts, and for {o['in_order']} of the {o['n']:,} parts long enough to be measured here. "
@@ -903,10 +900,7 @@ development and some are not, and the measure cannot tell the two apart.</p>"""
         verdict_text = (
             "By the rule fixed in advance: the question is about the site's space, and "
             + ("no vector for a piece of a part exists yet. " if file is None else f"the file of piece vectors cannot be used ({esc(file['void'])}). ")
-            + "The tests made with word frequencies are reported beside the rating and cannot set it. When the piece "
-              "vectors have been made and pass their check, the script sets the rating by the rule of part 3: strong if "
-              "the measure tells the named characters apart and test 2 comes out the same in the site's space, in the "
-              "local measure and in two checks; promising or weak otherwise.")
+            + "The tests using word frequencies provide a separate comparison. Applying the original criteria in part 3 requires usable model vectors for the speech segments.")
     else:
         m1, m2, m3, m4 = Mo["t1"], Mo["t2"], Mo["t3"], Mo["t4"]
         valid, stable = R["valid"], R["stable"]
@@ -974,9 +968,9 @@ or on those pages was changed for this study. The order of every part is written
         checks_html = f"""
 <h3>The checks</h3>
 {table(["Representation", "Parts", "Parts that move", "Test 2: Shakespeare minus the others", "p", "Against the shuffles", "Test 3: tragedies minus comedies", "p"], rows_ck, num=(1, 2, 3, 4, 6, 7))}
-<p class="muted">The rating uses the first four rows (the site's space, the local measure, pieces of twice the
+<p class="muted">The stability check uses the first four rows (the site's space, the local measure, pieces of twice the
 size, the unadjusted vectors): test 2 is stable if it lies in the same place against its shuffles in all four.
-Here: {join(R['states'])}. The windows of 1,024 tokens are reported and do not enter the rating.</p>
+Here: {join(R['states'])}. The 1,024-token windows are an additional comparison.</p>
 <p>The two kinds of piece agree as follows: for the {R['agree'][0]:,} parts measured with both, the rank
 correlation between G in the site's space and G in word frequencies is {R['agree'][1]:.2f}.</p>"""
         results = (f"<p>The tests were made twice: in the site's space, which the question is about, and with word "
@@ -994,8 +988,7 @@ correlation between G in the site's space and G in word frequencies is {R['agree
     body = f"""
 {Q.trial_note()}<div class="finding"><b>Finding.</b> {finding}</div>
 
-<h2>1. Question and claim</h2>
-<p>RQ34 (status OPEN): {q(REGISTER)}</p>
+<h2>1. Differences between the start and end of a part</h2>
 <p><b>The readings.</b> The register takes the question from three books, quoted in part 6. Bradbrook says that
 characters in Elizabethan tragedy do not develop, that they are reversed in one stroke, and that Shakespeare is
 the exception. Doran holds that static characters belong mainly to comedy and developing ones mainly to tragedy,
@@ -1072,12 +1065,13 @@ again among the named parts {N_DEAL:,} times (one-sided p). The lists are &ldquo
 0.05 in the plain measure. <i>Test 5:</i> test 2 for the largest part of each play only.</p>
 <p><b>Checks, for the model's pieces:</b> tests 2 and 3 with pieces of twice the size, with the unadjusted
 vectors, and with windows of 1,024 tokens.</p>
-<p><b>Rating.</b> Only the site's space can rate the question. &ldquo;Not yet testable&rdquo; while the piece
+<p>The strongest evidence would require two things. The measure would have to distinguish the named changing characters from the unchanged ones, and the comparison of Shakespeare with the other dramatists would have to hold across four ways of measuring the parts.</p>
+<details class="evidence-notes"><summary>Technical method: original evidence criteria</summary><p><b>Rating.</b> Only the site's space can rate the question. &ldquo;Not yet testable&rdquo; while the piece
 vectors do not exist or fail their check. Then: the measure is <i>valid</i> if test 4 is borne out in the site's
 space, and test 2 is <i>stable</i> if its difference lies in the same place against its shuffles in the site's
 space, in the local measure and in the first two checks. Strong if valid and stable. Promising if valid but not
 stable, or if not valid but the difference of test 2 lies on the same side with p below 0.05 in all four. Weak
-otherwise: a measure that does not tell the named characters apart cannot show that there is no difference.</p>
+otherwise: a measure that does not tell the named characters apart cannot show that there is no difference.</p></details>
 
 <h2>4. Results {tag('new')}</h2>
 {order_html}
@@ -1120,7 +1114,7 @@ find movement in a part that Doran calls unchanged, and that would not contradic
 movement of every measured part: <a href="rq34_movement.csv">rq34_movement.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
-<p><b>The answer on this evidence.</b> {'Not settled. The register asks about the site&rsquo;s space, and that test waits for the piece vectors. With word frequencies, many parts differ between their beginning and their end by more than chance; that much is clear. Whether this is rarer outside Shakespeare is not shown: his parts do not move more than others, but the measure also fails to tell the characters named as changing from those named as unchanged, so it cannot be relied on to find a difference if there is one.' if Mo is None else esc(T2_SENTENCE[Mo['t2_read']]) + ' The rating in part 9 says how far this can be relied on.'}</p>
+<p><b>The answer on this evidence.</b> {'Not settled. The register asks about the site&rsquo;s space, and that test waits for the piece vectors. With word frequencies, many parts differ between their beginning and their end by more than chance; that much is clear. Whether this is rarer outside Shakespeare is not shown: his parts do not move more than others, but the measure also fails to tell the characters named as changing from those named as unchanged, so it cannot be relied on to find a difference if there is one.' if Mo is None else esc(T2_SENTENCE[Mo['t2_read']]) + ' Part 9 reviews the evidence and its limits.'}</p>
 <p><b>Speech changes for reasons that are not development.</b> A part speaks to other persons at the end of a play
 than at the beginning, about other matters, and in other kinds of scene. The table of word forms in part 5
 shows this: the forms that change are pronouns of address, the royal plural, words for the matter in hand.
@@ -1148,7 +1142,7 @@ figures and says what the check can and cannot show.</p>
 {'Movement in the site&rsquo;s space also remains untested.' if Mo is None else ''}
 Parts shorter than six pieces, which are most parts of the corpus.</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: the {main_fam['n']:,} clustered parts of six pieces or more in the primary comparison; the named characters are taken from the three readings, with pages"),
     ("Tests fixed before they were run", f"Yes: tests 1 to 5, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),

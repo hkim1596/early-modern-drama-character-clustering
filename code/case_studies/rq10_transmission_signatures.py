@@ -133,11 +133,7 @@ mechanism does leave a trace: the descendants of the interlude Vices are concent
 under other labels.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ10 (status OPEN):</b> "Survey §2b catalogues the mechanisms: classical-typological
-imitation, the Vice line (Spivack; Weimann's platea-function rewrite; Lunney's cut), actor
-transmission (Tarlton→Kemp→Armin), market imitation/theatergrams, pedagogical ethopoeia.
-Which produce distinguishable graph patterns (chains vs stars vs bursts)?"</p>
+<h2>1. Patterns of resemblance across successive plays</h2>
 <p><b>Claim tested:</b> different mechanisms leave different shapes. Actor transmission should
 make chains (one player's parts passed on), a single hit should make a star, and market
 imitation should make bursts. <b>Counts for it:</b> clusters that differ clearly in shape.
@@ -199,14 +195,14 @@ those characters were imitated.</li>
 that are not in the project.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Measures fixed before looking", "Yes"),
     ("Compared with a random graph", "Yes"),
     ("Separates the mechanisms", "No"),
     ("Engages named criticism", "Yes: Lunney"),
     ("Quotations", "None here; see RQ2"),
-], ("weak", "Graph shape does not separate mechanisms. The Vice-line result is worth keeping and belongs with RQ2 and RQ39."))}
+], ("weak", "Similar patterns of links occur in all clusters. The identifiable continuities in Vice roles do not by themselves establish how those roles were transmitted."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

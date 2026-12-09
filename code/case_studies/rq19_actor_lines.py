@@ -259,10 +259,7 @@ fourteen). What the Armin group shares may be the actor or may be Shakespeare's 
 fool between 1599 and 1605; these data cannot separate the two.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ19 (status OPEN):</b> "Are roles written for the same body (Kemp parts, Armin parts,
-Burbage parts) more similar to each other than matched controls — across plays and even
-companies? Requires casting-scholarship joins."</p>
+<h2>1. Roles written for the same actor</h2>
 <p><b>Claim tested:</b> a part written for a known actor carries that actor's line, so the
 actor's parts speak more like each other than like comparable parts written for others.</p>
 
@@ -376,7 +373,7 @@ part, which makes the test partly circular for those parts.</li>
 and its metadata give the children's company that first performed it.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Cases fixed before looking", "Yes, from one source with page numbers"),
     ("Tests fixed in advance", "The two controls yes; three checks were added afterwards and are marked"),

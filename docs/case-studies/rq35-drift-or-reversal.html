@@ -1,11 +1,10 @@
 <!doctype html><html lang='en'><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RQ35 · When a part changes, is the change gradual or sudden? · Character Clustering</title>
-<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.13.0, 2026-12-09">v1.13.0</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a> › RQ35</nav><h1>When a part changes, is the change gradual or sudden?</h1><p class='lede'>Case study · research question RQ35 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p>Each number on this page is marked <span class='status s-rec'>recorded run</span> when the site already shows it, <span class='status s-new'>new count</span> when it was computed for this case study by <code>code/case_studies/rq35_drift_or_reversal.py</code>, or <span class='status s-lead'>lead, not tested</span> when it is a pattern that still needs a test.</p>
+<title>Sudden and gradual shifts both appear in characters’ speech · Character Clustering</title>
+<link rel="stylesheet" href="../site.css"></head><body><header class="masthead"><div class="in"><a class="brand" href="../index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.13.1, 2026-12-09">v1.13.1</span><nav><a href="../interactive_clusters__archetype.html">Map</a><a href="../cluster_evidence.html">Clusters</a><a class="active" href="../case-studies/index.html">Case studies</a><a href="../methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header><div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › <a href='index.html'>Case studies</a></nav><h1>Sudden and gradual shifts both appear in characters’ speech</h1>
 <div class="finding"><b>Finding.</b> In the site's space, 536 of the 869 clustered parts of twelve pieces or more move between their beginning and their end. Of these, 109 (20.3%) are read as sudden (one step describes their course clearly better than a line), 128 (23.9%) as gradual, and 299 (55.8%) cannot be read either way. Among the 237 that can be read, 46.0% are sudden (95% interval 39.6% to 52.6%): no prevailing shape. Mean step share is 0.29 for parts named as reversed and 0.76 for those named as developing. The one-sided test of a larger step share in the reversed group gives p = 0.97. Some speeches are stored under the wrong part or under none (part 4). Test 1 reads &ldquo;no prevailing shape&rdquo; with all parts, &ldquo;no prevailing shape&rdquo; without the parts concerned and &ldquo;gradual prevails&rdquo; without the texts concerned.</div>
 
-<h2>1. Question and claim</h2>
-<p>RQ35 (status OPEN): &ldquo;When characters change, does the chunk sequence show a slope or a single jump?&rdquo;</p>
+<h2>1. Gradual change and sudden reversal</h2>
 <p><b>The readings.</b> The register sets two views against each other; they are quoted in part 6. Richardson
 explains the change of Macbeth by &ldquo;the rise and progress of a ruling passion&rdquo;, a change by degrees.
 Bradbrook holds that the characters of Elizabethan tragedy are &ldquo;instantaneously swung from one attitude to
@@ -80,11 +79,12 @@ the mean step share of the first list minus that of the second; the two labels a
 parts 10,000 times (one-sided p). The lists are &ldquo;borne out&rdquo; if p is below 0.05. <i>Test 3:</i> for
 the moving parts read as sudden, where the step falls. Described, not tested.</p>
 <p><b>Checks, for the model's pieces:</b> test 1 with the unadjusted vectors and with pieces of twice the size.</p>
-<p><b>Rating.</b> Only the site's space can rate the question. &ldquo;Not yet testable&rdquo; while the piece
+<p>The comparison depends on whether the measure distinguishes parts described as changing suddenly from those described as developing gradually, and whether the finding about the shape of change holds across three ways of measuring the parts.</p>
+<details class="evidence-notes"><summary>Technical method: original evidence criteria</summary><p><b>Rating.</b> Only the site's space can rate the question. &ldquo;Not yet testable&rdquo; while the piece
 vectors do not exist or fail their check. Then: the measure is <i>valid</i> if test 2 is borne out in the site's
 space, and test 1 is <i>stable</i> if it has the same reading in the site's space and in both checks. Strong if
 valid and stable. Promising if valid but not stable, or if not valid but stable with a prevailing shape. Weak
-otherwise.</p>
+otherwise.</p></details>
 
 <h2>4. Results <span class='status s-new'>new count</span></h2>
 <p><b>Order of the text.</b> The table of the project stores the text of a part speech prefix by speech prefix, not in the order of the play. Every piece on this page is cut from the text put back in the order of the play (<code>playorder.py</code>; the order of every part is in <a href="play_order.csv">play_order.csv</a>). The finding is set out in <a href="rq34-change-within-a-play.html">RQ34</a>, part 4.</p>
@@ -205,7 +205,7 @@ test 1.</p>
 The order of every part: <a href="play_order.csv">play_order.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
-<p><b>The answer on this evidence.</b> Among the moving parts that can be read, neither a step nor a slope prevails. The rating in part 9 says how far this can be relied on.</p>
+<p><b>The answer on this evidence.</b> Among the moving parts that can be read, neither a step nor a slope prevails. Part 9 reviews the evidence and its limits.</p>
 <p><b>How many parts can be read?</b> In the primary comparison, 646
 of 869 measured parts have twelve to twenty pieces. Among the 536 parts that
 move, 237 have a course that can be classified as sudden or gradual. A wide interval around
@@ -228,8 +228,8 @@ made-up vectors showed to be free of that (the header of the script gives the fi
 
 More than one step in a part. Parts shorter than twelve pieces, which are most parts of the corpus.</p>
 
-<h2>9. Strength of the case</h2>
-<table><tr><th>Criterion</th><th>Now</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: the 869 clustered parts of twelve pieces or more in the primary comparison; the named characters are taken from the readings, with pages</td></tr><tr><td>Tests fixed before they were run</td><td>Yes: tests 1 to 3, the checks and the rating rule were committed (commit 9bbaeac32) before any test was run on the real texts. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>With word frequencies: test 1, 43.1% of the decided parts are sudden, and the interval (33.3% to 52.8%) includes one half; test 2, p = 0.48. In the site's space: test 1, 46.0% (39.6% to 52.6%); test 2, p = 0.97</td></tr><tr><td>Stable across clustering runs</td><td>No test uses the clusters</td></tr><tr><td>The same in both spaces</td><td>Test 1 in the site's space, with the unadjusted vectors and with pieces of twice the size: no prevailing shape, gradual prevails and no prevailing shape</td></tr><tr><td>Engages named criticism</td><td>Yes: Bradbrook, Doran and Richardson, quoted with pages; the characters they name are test 2</td></tr><tr><td>Sources checked</td><td>The three books read again on the page on 8 December 2026. The register read again</td></tr></table><p><b>Verdict:</b> <span class='verdict v-weak'>weak</span> By the rule fixed in advance: the step shares do not support the predicted ordering of the named groups and test 1 does not read the same in the site's space and in both checks (no prevailing shape, gradual prevails and no prevailing shape).</p>
+<h2>9. Evidence and limits</h2>
+<table><tr><th>Check</th><th>What it shows</th></tr><tr><td>Case list fixed by a rule</td><td>Yes: the 869 clustered parts of twelve pieces or more in the primary comparison; the named characters are taken from the readings, with pages</td></tr><tr><td>Tests fixed before they were run</td><td>Yes: tests 1 to 3, the checks and the rating rule were committed (commit 9bbaeac32) before any test was run on the real texts. The additions are marked</td></tr><tr><td>Result clear of chance</td><td>With word frequencies: test 1, 43.1% of the decided parts are sudden, and the interval (33.3% to 52.8%) includes one half; test 2, p = 0.48. In the site's space: test 1, 46.0% (39.6% to 52.6%); test 2, p = 0.97</td></tr><tr><td>Stable across clustering runs</td><td>No test uses the clusters</td></tr><tr><td>The same in both spaces</td><td>Test 1 in the site's space, with the unadjusted vectors and with pieces of twice the size: no prevailing shape, gradual prevails and no prevailing shape</td></tr><tr><td>Engages named criticism</td><td>Yes: Bradbrook, Doran and Richardson, quoted with pages; the characters they name are test 2</td></tr><tr><td>Sources checked</td><td>The three books read again on the page on 8 December 2026. The register read again</td></tr></table><p><span class="verdict v-weak">Limited support</span> By the rule fixed in advance: the step shares do not support the predicted ordering of the named groups and test 1 does not read the same in the site's space and in both checks (no prevailing shape, gradual prevails and no prevailing shape).</p>
 
 <h2>10. Reproduction and sources</h2>
 <ul>
@@ -245,4 +245,4 @@ in Elizabethan Drama</i> (Madison: University of Wisconsin Press, 1954), pp. 253
 Shakespeare</i>, fifth edition (London: J. Murray and S. Highley, 1797; the year is that of the title page of the
 copy read), pp. 35&ndash;36, 68.</li>
 <li>Register: RESEARCH_QUESTIONS.md, RQ35, read on 8 December 2026.</li>
-</ul></div></body></html>
+</ul><details class='evidence-notes'><summary>Data and reading notes</summary><p>Study RQ35 · 2026-07-07 run (k=25, seed 42, 6,466 clustered characters)</p><p><span class='status s-rec'>recorded run</span> marks a number already on the site. <span class='status s-new'>new count</span> marks a result calculated for this study. <span class='status s-lead'>lead, not tested</span> marks a pattern that still needs a test.</p><p>Analysis script <code>code/case_studies/rq35_drift_or_reversal.py</code></p></details></div></body></html>

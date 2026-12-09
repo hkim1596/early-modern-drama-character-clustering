@@ -129,9 +129,7 @@ medians (about 1620 for {esc(names[20].lower())}) come from catalogued (mostly p
 first-performance dates the same clusters are late, but by about a decade less.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ12 (status EVIDENCE):</b> "Are types historically rooted rather than timeless, and does
-the space diversify or consolidate across 1576–1642?"</p>
+<h2>1. The historical distribution of speech clusters</h2>
 <p><b>Claim tested:</b> regions have birthdates, peaks and extinctions, and the space changes in
 diversity. <b>Counts for it:</b> clusters confined to periods, and entropy that rises or falls.
 <b>Counts against it:</b> every cluster present throughout, and flat entropy.</p>
@@ -197,14 +195,14 @@ when a type peaks must say which rule it uses.</li>
 for reading and acting by small troupes), which shapes what "early" looks like (RQ33).</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Tests fixed before looking", "Yes: periods from the register; entropy in equal samples"),
     ("Result above chance", f"Yes for cluster and period (p &lt; 0.001), but small (V {v1:.2f})"),
     ("Robust to the dating rule", "The order of clusters is; the medians are not"),
     ("Engages named criticism", "Yes: Lunney"),
     ("Quotations", "None; rosters linked"),
-], ("promising", "The early and late regions are clear and the no-extinction result is useful. The register's medians need to be restated with performance dates."))}
+], ("promising", "Some clusters are more frequent in earlier or later plays. None disappears entirely within the period studied. First-performance dates give different medians from the catalogue dates, most of which refer to print."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

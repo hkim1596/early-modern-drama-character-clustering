@@ -98,10 +98,7 @@ interiority appears, and no sign that women's parts lack it. The register's pref
 measure, soliloquy share, cannot be computed from the corpus text.</div>
 {C.records_note(NOTE, now=("inward words 8.0 against 6.4",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ14 (status OPEN):</b> "The Belsey-vs-Maus decade panel: does an interiority proxy
-(soliloquy share, self-referential register) trend across decades, and does the timing match
-either account?"</p>
+<h2>1. Measuring inward speech across decades</h2>
 <p><b>Claim tested:</b> inward speech increases over the period. Catherine Belsey places the
 interior subject after the period; Katharine Eisaman Maus finds a concern with inwardness
 throughout it. A rise within the period would support neither in its strong form; a flat line
@@ -157,7 +154,7 @@ speech.</li>
 raises their rate.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Measures fixed before looking", "Yes"),
     ("Result above chance", "The gender difference is; the trend is flat or slightly down"),

@@ -4,9 +4,9 @@
 
 ## Current release on 9 December 2026
 
-Site v1.13.0 includes RQ1–RQ53. All 53 cases are published, including the results of the two GPU controls.
+Site v1.13.1 presents findings from all 53 studies, including the two GPU controls. Each entry leads with the result and explains how much support it has.
 
-The current ratings are 8 strong, 23 promising, 19 weak, 2 framing and 1 not yet testable. The cases rated strong are RQ1, RQ2, RQ6, RQ21, RQ28, RQ31, RQ38, RQ39. Read the [case-study index](docs/case-studies/index.html) and [provenance log](PROVENANCE_LOG.md) for the findings and limits of each case.
+Eight findings are labelled “Well supported”, 23 “Tentative” and 19 “Limited support”. One study is labelled “More data needed” and two are labelled “Interpretation”. The [collection](docs/case-studies/index.html) links to the evidence for each finding. The [provenance log](PROVENANCE_LOG.md) records how the analyses and their presentation have changed.
 
 Heejin decided to retain the DEEP rows for the two Jonson works. The corpus still uses the published 2026-07-07 run. The decision about correcting the stored speech texts remains open.
 

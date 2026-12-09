@@ -173,10 +173,7 @@ which claimed too much. Thersites stands at {ths.typ_pct * 100:.1f}% for typical
 against {ths.back_expected:.1f} expected.</div>
 {C.records_note(NOTE, now=("against 9.4 expected", "(214 of 3,634)", "237 plays", "(+0.76)", "against 4.6 expected"))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ7 (status OPEN):</b> "Prototype score = early position + many later descendants; dead
-ends = zero descendant mass. Which characters score highest, and does prototype status
-predict a play's stage/print afterlife?"</p>
+<h2>1. Later resemblances and a play’s life in print</h2>
 <p><b>Claim tested:</b> some characters were followed far more than their date alone would
 predict, and their plays had a longer life in print. <b>Counts for it:</b> scores well above
 1 for some characters, and a positive link with editions. <b>Counts against it:</b> scores
@@ -282,7 +279,7 @@ this one; it does not show that their authors knew it (RQ11).</li>
 <li><b>Editions</b> measure print, not stage, afterlife.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Cases chosen by a rule", "Yes: every dated character scored; the discussed case chosen by a stated rule"),
     ("Result above chance", "Yes: scores are relative to chance; editions link p < 0.05 but weak"),
@@ -290,7 +287,7 @@ this one; it does not show that their authors knew it (RQ11).</li>
     ("Measures what the question asks", "No: the score follows typicality, and a backward count ranks the parts nearly the same way (added 8 December 2026)"),
     ("Engages named criticism", "Yes: Weimann"),
     ("Quotations checked against the text analysed", "Yes"),
-], ("weak", "Lowered from promising on 8 December 2026. The ranking can be reproduced, but RQ25 showed that it ranks how central a part is, so it does not answer which characters were followed. The afterlife link is weak and needs a stage-history measure. The next step is a measure that sets the years after each part against the years before it."))}
+], ("weak", "The later comparison of backward and forward counts showed that both rank central characters highly. The count therefore cannot establish that a character was imitated. The association with later editions is weak. Performance records could test whether it also holds on stage."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

@@ -890,22 +890,20 @@ def strength_table(rows, verdict):
     """rows: list of (criterion, answer). verdict: 'strong' | 'promising' | 'weak' |
     'not yet testable' plus a sentence."""
     level, text = verdict
-    cls = {"strong": "v-strong", "promising": "v-prom", "weak": "v-weak",
-           "not yet testable": "v-weak", "framing": "v-prom"}[level]
-    return (table(["Criterion", "Now"], rows) +
-            f"<p><b>Verdict:</b> <span class='verdict {cls}'>{esc(level)}</span> {text}</p>")
+    return (table(["Check", "What it shows"], rows) +
+            f"<p>{s7.evidence_badge(level)} {text}</p>")
 
 
 def page(slug: str, title: str, rq: str, body: str, number: int | str):
-    """Wrap body in the site shell and write docs/case-studies/<slug>.html."""
+    """Wrap a finding in the site's shared navigation and reading notes."""
+    title = s7.finding_title(rq, title)
     head = (f"<div class='wrap cs'><nav class='crumbs'><a href='../index.html'>Home</a> › "
-            f"<a href='index.html'>Case studies</a> › {esc(rq)}</nav>"
-            f"<h1>{esc(title)}</h1><p class='lede'>Case study · research question "
-            f"{esc(rq)} · {RUN}</p>"
-            f"<p>Each number on this page is marked {tag('rec')} when the site already shows "
-            f"it, {tag('new')} when it was computed for this case study by "
-            f"<code>code/case_studies/{slug.replace('-', '_')}.py</code>, or {tag('lead')} "
-            f"when it is a pattern that still needs a test.</p>")
+            f"<a href='index.html'>Case studies</a></nav><h1>{esc(title)}</h1>")
+    notes = (f"<details class='evidence-notes'><summary>Data and reading notes</summary>"
+             f"<p>Study {esc(rq)} · {RUN}</p>"
+             f"<p>{tag('rec')} marks a number already on the site. {tag('new')} marks a result "
+             f"calculated for this study. {tag('lead')} marks a pattern that still needs a test.</p>"
+             f"<p>Analysis script <code>code/case_studies/{slug.replace('-', '_')}.py</code></p></details>")
     if _NOTE_CHECKS:                       # figures named in the note on the corrected catalogue records
         rest = re.sub(r'(?s)<div class="finding records-note">.*?</div>', " ", body)
         rest = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", rest)).split())
@@ -913,8 +911,8 @@ def page(slug: str, title: str, rq: str, body: str, number: int | str):
             assert ph in rest, f"{slug}: the note names a figure that the page does not print: {ph}"
         _NOTE_CHECKS.clear()
     html_ = (f"<!doctype html><html lang='en'><head>"
-             f"{s7.page_head(f'{rq} · {title}', '../')}</head><body>"
-             f"{s7.masthead('../', 'cases')}{head}{body}</div></body></html>")
+             f"{s7.page_head(title, '../')}</head><body>"
+             f"{s7.masthead('../', 'cases')}{head}{body}{notes}</div></body></html>")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{slug}.html").write_text(html_, encoding="utf-8")
     print("written", OUT_DIR / f"{slug}.html")

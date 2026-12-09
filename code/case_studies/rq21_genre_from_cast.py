@@ -259,10 +259,10 @@ property of who is in the cast and mostly a property of the play's language. His
 most often taken for tragedies, and tragicomedies for comedies.</div>
 {C.records_note(NOTE)}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ21 (status OPEN):</b> "Characters individually carry almost no genre signal (NMI
-0.042; max single-genre cluster share 45%) — can a play's genre nevertheless be predicted
-from its archetype profile? If yes, genre is a cast-level property."</p>
+<h2>1. Genre at the level of the character and the cast</h2>
+<p>An earlier analysis reported a normalized mutual information of 0.042 between cluster
+and genre and a maximum single-genre cluster share of 45%. The comparisons below measure
+how well character and cast profiles predict genre in plays held out of the analysis.</p>
 <p><b>Claim tested:</b> a play's genre can be read from the kinds of speaker it brings
 together, although no single speaker shows it.</p>
 
@@ -358,7 +358,7 @@ into one class.</li>
 figures are lower bounds on what a cast can show.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Plays, classes and tests fixed before looking", "Yes; the refit check was added afterwards"),
     ("Result above chance", f"Yes: balanced accuracy {bal.mean():.0%} against {null_bal.mean():.0%}, p = {p_bal:.3f}"),

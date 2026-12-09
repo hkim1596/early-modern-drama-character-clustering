@@ -714,8 +714,6 @@ def main():
         "difference above zero (97.6% before). The page had said that the two further conditions were missed "
         "&ldquo;both narrowly&rdquo;. Those words are taken out of the finding and the verdict, because the miss for gender "
         "is larger than it was. Test 3 stays mixed and the rating stays weak.")
-    reg = ("Low-silhouette regimes are the norm for humanities embedding spaces &mdash; can "
-           "consensus-cores-over-refits be argued as a general method, with this corpus as the demonstration?")
     body = f"""
 <div class="finding"><b>Finding.</b> A division of all {n:,} parts into 25 kinds cannot be
 defended. Refits of the clustering agree with one another at {a_real:.2f}; made-up spaces that
@@ -732,8 +730,7 @@ half of the refits, where the rule asked for more than half of the pairs. The re
 list of {n_cores} groups that leaves four parts in five unplaced.</div>
 {records_note}
 
-<h2>1. Question and claim</h2>
-<p>RQ30 (status EVIDENCE, "method emerging"): "{reg}"</p>
+<h2>1. Groups that recur across repeated clusterings</h2>
 <p><b>Claim tested:</b> where one division into clusters cannot be trusted, the groups that
 come back in nearly every refit are a typology that can be defended. <b>Counts for it:</b> such
 groups are found in the real space and not in spaces without types; they agree with facts about
@@ -1030,7 +1027,7 @@ intervals from half-samples of whatever unit the items come in (here the play); 
 clusters and other lines for a tie; a second representation. On this corpus the procedure gives
 a smaller and less secure typology than the register expected.</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: all {n:,} clustered parts; cores by a rule that does not use the site's division"),
     ("Tests fixed before they were run", "Six tests and the rating rule, yes. The interval of tests 3 and 4(b) was changed after the first run, as part 3 says. Eight additions are marked"),
@@ -1039,7 +1036,7 @@ a smaller and less secure typology than the register expected.</p>
     ("The same in another representation", f"In part: {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors. The share is {pct(ln['near'])} for pairs of similar length and {pct(ln['far'])} for pairs that differ more (not fixed in advance). The unadjusted space was not tested"),
     ("Engages named criticism", "Bradbrook and Doran, quoted with pages; two papers on the method"),
     ("Sources checked", "Bradbrook and Doran on the page, for RQ1 and RQ4. The two papers on the method on the publishers' pages; one sentence of an abstract is quoted. The register and the log read again"),
-], (verdict, f"Test 1 holds clearly. Neither of the two further conditions is met: for gender the interval of the difference includes zero ({sg(g3['lo'])} to {sg(g3['hi'])}), and {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors, where the rule asked for more than half. The rule fixed in advance gives &ldquo;promising&rdquo; when one of the two fails and has no line for both. It had been decided before the tests were run to give the lower rating in a case that the rule did not cover; that decision is not in the committed header, so only the rule itself can be checked there. With either condition met the rating would be promising."))}
+], (verdict, f"Test 1 holds clearly. Neither of the two further conditions is met: for gender the interval of the difference includes zero ({sg(g3['lo'])} to {sg(g3['hi'])}), and {pct(p5['whole'][('core', 0.5)])} of the pairs in one core stay together on the whole-document vectors, where the rule asked for more than half. Meeting either one of these conditions would have given tentative support. The rule did not specify an outcome when both failed. The decision to use the lower category in this situation preceded the tests, but was not recorded in the committed rule."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>

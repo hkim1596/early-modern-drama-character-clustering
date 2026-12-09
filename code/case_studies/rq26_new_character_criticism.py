@@ -6,7 +6,7 @@ respect to data/.
 RQ26 is a framing question, and nothing on the page is a test. The page reports
   1. what the three sources named in the register say, quoted from pages that
      were read: Newman 2021, Nordlund 2017, Deutermann 2025;
-  2. the record of the case studies published so far: the ratings in the index
+  2. the evidence across the case studies: the confidence descriptions in the index
      (CASE_STUDIES in 07_generate_site.py) and the scorecard of RQ25
      (docs/case-studies/rq25_scorecard.csv), counted here;
   3. statements of the register or of earlier pages that a later test changed.
@@ -67,9 +67,8 @@ def main():
     published(3, "Leading parts are as typical as other parts of the same length",
               "5 fall below the middle of their cluster and 4 above it", "Shakespeare's are slightly above average",
               "Such credits are 33 of Shakespeare's 710 characters")
-    published(6, "The earlier finding that Hieronimo is Hamlet's closest ancestor does not hold in the current run",
-              "22nd of 2,111")
-    published(7, "Correction, 8 December 2026", "Lowered from promising on 8 December 2026",
+    published(6, "Hieronimo ranks 22nd of 2,111 before adjustment and 115th afterwards.")
+    published(7, "Correction, 8 December 2026",
               'Hamlet and Apemantus "have much in common" in their speech',
               'The first version of this finding called these characters "strongly generative"')
     published(12, "come from catalogued (mostly print) dates", "by about a decade less")
@@ -102,17 +101,11 @@ def main():
                    for k, v in by_strand.items()]
     strand_rows.append(("<b>All</b>", f"<b>{len(CS)}</b>") + tuple(f"<b>{tally[o]}</b>" for o in ORDER if tally[o]))
     first_rq, last_rq = CS[0]["rq"], CS[-1]["rq"]
-    # every rating that occurs is named (a study rated "not yet testable" was first published in version 1.7.0)
-    rating_words = ", ".join(f"{tally[o]} {o}" for o in ORDER if tally[o])
-    MEANING = {"strong": "ready to cite", "promising": "a clear result that needs one more check",
-               "weak": "no clear result", "not yet testable": "the data needed does not exist yet",
-               "framing": "a conceptual question"}
-    legend = " ".join(f"{o.capitalize()}: {MEANING[o]}." for o in ORDER if tally[o])
-    index_txt = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", (C.OUT_DIR / "index.html").read_text(
-        encoding="utf-8"))).split())
-    for o in ORDER:                      # the meanings are those of the index page
-        assert f"{o} ({MEANING[o]})" in index_txt, f"the index page no longer defines '{o}' in these words"
-
+    categories = [key for key in ORDER if tally[key]]
+    labels = C.s7.EVIDENCE_LABELS
+    notes = C.s7.EVIDENCE_NOTES
+    assert set(ORDER) <= labels.keys() and set(ORDER) <= notes.keys()
+    legend = " ".join(f"<b>{C.esc(labels[key])}.</b> {C.esc(notes[key])}" for key in categories)
     SC = pd.read_csv(C.OUT_DIR / "rq25_scorecard.csv")
     assert len(SC) == 33 and set(SC.outcome) <= set(OUTCOMES)
     oc = {o: int((SC.outcome == o).sum()) for o in OUTCOMES}
@@ -124,7 +117,12 @@ def main():
     need_rows = [(str(r.number), C.esc(r.source), C.esc(r.proposition), C.esc(r.result) + see(r.tested_in))
                  for r in needs.itertuples()]
     n_not = oc["not supported"]
-    oc_rows = [(o, str(oc[o]), ", ".join(str(k) for k in SC[SC.outcome == o].number)) for o in OUTCOMES]
+    outcome_label = {"supported": "Supported", "supported in part": "Partly supported",
+                     "not supported": "Not supported", "not decided": "Inconclusive",
+                     "not tested": "Untested", "cannot be tested yet": "More data needed",
+                     "a limit": "Limit of the method"}
+    oc_rows = [(outcome_label[o], str(oc[o]), ", ".join(str(k) for k in SC[SC.outcome == o].number))
+               for o in OUTCOMES]
 
     # ---------------------------------------------------------------- the corpus
     sh = T.author.map(lambda s: "Shakespeare, William" in C.author_names(s))
@@ -187,7 +185,7 @@ def main():
          "soliloquies are not marked in the corpus text, so its counts cannot be repeated here."),
         ("Allison K. Deutermann, &ldquo;The Persons of the Play: Falstaff and the Thickening of Dramatic "
          "Character&rdquo; (2025)",
-         "&ldquo;shows the flagship venue wants the argument&rdquo;",
+         "The register treats Deutermann’s Falstaff essay as evidence of wider interest in this approach.",
          "An article in <i>PMLA</i> on Falstaff as a singular figure and as a type that others repeat (p. 399). "
          "It argues from reading and from the history of the stage and of print. It does not ask for "
          f"quantitative work. Its claims can be put as tests, and {rq(25)} does so."),
@@ -212,11 +210,11 @@ def main():
         ("The site's Map and cluster pages", "Parts of one kind of play, or of one decade, should sit together.",
          f"The play-adjusted space, in which the Map is drawn, takes out what the parts of one play share. Kind "
          f"and date belong mostly to the whole play and are seen in the unadjusted space. {rq(28)}"),
-        (f"{rq(7)}, as first published", "The prototype score &ldquo;picks out a few strongly generative "
+        (f"{rq(7)}, in its first version", "The prototype score &ldquo;picks out a few strongly generative "
          "characters&rdquo;.",
          f"The score follows typicality, and a count that runs backward in time ranks the parts nearly the same "
-         f"way. It shows how central a part is. The page is corrected and its rating lowered. {rq(25)}"),
-        (f"{rq(20)}, as first published", "&ldquo;The play's Falstaff figure is not close to Falstaff&rdquo; "
+         f"way. It shows how central a part is. The time-reversed comparison weakens the interpretation as imitation. {rq(25)}"),
+        (f"{rq(20)}, in its first version", "&ldquo;The play's Falstaff figure is not close to Falstaff&rdquo; "
          "(of <i>1 Sir John Oldcastle</i>).",
          f"The two Falstaffs are the 24th and the 48th of his 1,785 earlier characters, and he is the 10th "
          f"nearest of the 4,407 later characters of other plays to the Falstaff of <i>1 Henry IV</i>. The "
@@ -227,44 +225,35 @@ def main():
 
     NOTE = ("This page reports the other pages and tests nothing. One count that it gives changed: the priest Sir John "
             "is the 10th nearest of the 4,407 later characters of other plays to the Falstaff of <i>1 Henry IV</i>, "
-            "where the page said 4,350. The ratings and the outcomes that it reports did not change.")
+            "where the page said 4,350. The correction left the conclusions of the individual studies and the proposition counts unchanged.")
 
     body = f"""
-<div class="finding"><b>Finding.</b> This is a framing question, and nothing on this page is a
-test. The page reports what the sources say and what the case studies have shown so far. The
-answer they allow is: in part. <b>What is gained</b> is one measure for every part of 150 words
-or more in {n_plays} plays, of which {n_sh_plays} are Shakespeare's. With it, {n_tested} of the
-33 propositions that the project's survey drew from the criticism have been tested, and
-{len(CS)} case studies carry a rating ({rating_words}). The tests can fail: {len(changed_rows)}
-statements of the register, of the site or of earlier case studies were corrected by later
-tests.
-<b>What is lost</b> is as plain. One vector for a part holds no order of speeches, no
-addressee, no scene and no silence, so {oc['cannot be tested yet']} of the 33 propositions
-cannot be tested with the present data. A named character is one point, and its values are not
-stable. The site's Map needs three cautions that the case studies found. <b>The sources:</b>
-the register says more than one of them does. Newman asks for character criticism beyond
-Shakespeare and for more varied methods. He does not call for quantitative study.</div>
+<div class="finding"><b>Finding.</b> A shared measure of speech lets researchers test some claims of
+character criticism across {n_plays} plays, including {n_sh_plays} by Shakespeare. Of the 33 propositions
+drawn from the critical survey, {n_tested} have been tested. Later tests revised {len(changed_rows)}
+earlier statements about characters, clusters or the method. A single vector for each speaking part
+combines its speeches, leaving the identity of the addressee, scene boundaries, and silence outside
+the measure. The available data leave {oc['cannot be tested yet']} propositions untested.
+Newman argues for character criticism beyond Shakespeare and for a wider range of methods.
+The case for quantitative comparison is the project's extension of that argument.</div>
 {C.records_note(NOTE, now=("of the 4,407 later characters",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ26 (status OPEN, positioning):</b> "Can this project be the quantitative wing of the
-'new character criticism'?" The register continues: "Newman (JEMCS 2021) explicitly calls for
-it; Nordlund 2017 is the proof-of-concept to scale; Deutermann (PMLA 2025) shows the flagship
-venue wants the argument. What does character criticism look like when its propositions become
-falsifiable &mdash; and what is lost as well as gained?"</p>
-<p><b>What this page does.</b> It checks the three sources against their pages. It counts the
-record of the case studies. It lists what the method cannot reach. <b>Counts for the
+<h2>1. Three accounts of character criticism</h2>
+<p>The project describes its method as a possible quantitative wing of the “new character
+criticism”. Section 4 sets that proposal beside the published arguments of Harry Newman,
+Marcus Nordlund and Allison K. Deutermann.</p>
+<p><b>What this page does.</b> It checks the three sources against their pages. It summarizes the evidence across the case studies. It lists what the method cannot reach. <b>Counts for the
 claim:</b> the sources ask for work of this kind; propositions of the criticism can be tested,
 and the tests are able to fail. <b>Counts against it:</b> the sources do not ask for it; the
 tests need so many qualifications that they decide little; what the criticism cares about most
 is out of reach.</p>
 <p class="muted">Everything reported here was known before the page was written. It adds three
-counts: the share of Shakespeare in the corpus, the tally of ratings, and Hamlet's similarity
-to the cluster centres.</p>
+measurements: Shakespeare’s share of the corpus, the distribution of the studies by evidence
+category, and Hamlet’s similarity to the cluster centres.</p>
 
 <h2>2. Route through the site</h2>
 <ol class="route">
-<li><b>Case studies.</b> The <a href="index.html">index</a> gives the rating of every study.
+<li><b>Case studies.</b> The <a href="index.html">index</a> describes the evidence behind each finding and links to its checks and limitations.
 {rq(25)} arranges them by the proposition of the criticism that each one tests.</li>
 <li><b>Map and cluster pages</b>, read with three cautions (part 4): a small group looks
 narrower than it is ({rq(27)}); kind and date are mostly taken out of the Map ({rq(28)}); a
@@ -274,13 +263,10 @@ part with many near neighbours is a central part, not a much imitated one ({rq(2
 </ol>
 
 <h2>3. Case selection rule</h2>
-<p>The sources are the three that the register names for this question. The record is every
-case study published on the site, {first_rq} to {last_rq}, with the rating given in part 9 of
-its page, and the scorecard of {rq(25)}. The counts of case studies and ratings on this page are
-those of version {C.s7.SITE_VERSION} of the site; they change when further case studies are
-published. The statements that later tests corrected are those
-that a published page reports as not borne out; each is checked by the script against the text
-of that page. The example in part 5 is the longest of Shakespeare's parts in the corpus.</p>
+<p>The sources are the three that the register names for this question. The summary covers all {len(CS)} studies, {first_rq} to {last_rq}, in site version
+{C.s7.SITE_VERSION}. The table by research strand counts each study once. A separate table counts
+the 33 critical propositions examined in {rq(25)}. Each correction listed below is checked against
+the study that records it. The example in part 5 is the longest of Shakespeare's parts in the corpus.</p>
 
 <h2>4. Results {tag('new')}</h2>
 <h3>What the three sources say</h3>
@@ -306,11 +292,16 @@ of his plays differs from the other plays of its years beyond chance ({rq(25)}).
 answers to a question that, on Newman's account, is seldom asked: where Shakespeare stands
 among the other dramatists.</p>
 
-<h3>What became testable</h3>
-{table(["Strand of the register", "Case studies"] + [o for o in ORDER if tally[o]], strand_rows, num=tuple(range(1, 2 + sum(1 for o in ORDER if tally[o]))))}
-<p class="muted">Ratings as given in part 9 of each page and defined on the
-<a href="index.html">index</a>. {legend}</p>
-{table(["Outcome in the scorecard of RQ25", "Propositions", "Numbers"], oc_rows, num=(1,))}
+<h3>Findings by topic</h3>
+<p>Each of the {len(CS)} studies appears once. The columns show how far the findings in each
+research strand are supported, which questions need more data, and which studies offer an interpretation.
+The <a href="index.html">case-study index</a> links to the individual findings.</p>
+{table(["Research strand", "Studies"] + [C.esc(labels[key]) for key in categories], strand_rows, num=tuple(range(1, len(categories) + 2)))}
+<p class="muted">{legend}</p>
+<h3>How the evidence bears on the 33 critical propositions</h3>
+<p>A proposition can be contradicted by a well-supported finding. These outcomes describe what
+the tests say about each proposition. The preceding table describes confidence in the studies’ findings.</p>
+{table(["Outcome in RQ25", "Number of propositions", "Proposition numbers"], oc_rows, num=(1,))}
 <p>{n_tested} of the 33 propositions have been tested. The propositions that hold are about
 the whole system: regions of manner with typical centres and soft borders, ordered by rank,
 gender and stage task. The propositions that do not hold are mostly about single great
@@ -321,15 +312,15 @@ characters and about Shakespeare as an exception ({rq(25)}).</p>
 <p>This list is the practical meaning of "falsifiable" here. The first five statements were the
 project's own, made from an earlier run, from the cluster names or in the account of the
 method. The next two are ways of reading the Map that seem natural and are mistaken. The last
-two were published on this site as case studies, and both pages were corrected on 8 December
-2026. The register and the cluster names stand as they were. The sentence of the Methods page
+two appeared in earlier versions of the case studies. Both pages recorded the corrections on
+8 December 2026. The register and the cluster names stand as they were. The sentence of the Methods page
 was reworded on 8 December 2026 (site version 1.7.0), and this paragraph and the fifth row of the
 table were changed on the same day to say so.</p>
 
 <h3>What the present data cannot test</h3>
 {table(["", "From", "Proposition, in the survey's reading", "What it needs"], need_rows)}
-<p>All seven need more than one vector for a part: a vector for each scene, marks for
-soliloquy, or vectors of what is said to and about a character. The map has one vector for each whole part. <a href="rq34-change-within-a-play.html">RQ34</a> through
+<p>These {oc['cannot be tested yet']} propositions require scene-level vectors, marks for soliloquy,
+or evidence about what is said to and about a character. The map has one vector for each whole part. <a href="rq34-change-within-a-play.html">RQ34</a> through
 <a href="rq37-imitators-and-classification.html">RQ37</a> also measure successive 256-token pieces. Those pieces can cross scenes and do not identify an addressee or a soliloquy. Proposition 25 of the survey states the same
 limit in general: the order of the speeches, the person addressed, what is left unsaid and the
 actor's body are not in the vector.</p>
@@ -385,9 +376,9 @@ figure and the type come from one process. {rq(25)} tested it. The result was mi
 test showed more about the method than about Falstaff.</p>
 
 <h2>7. Evidence</h2>
-<p>Part 4: five tables. Part 5: one table. The ratings are in the
-<a href="index.html">index</a>; the scorecard is
-<a href="rq25_scorecard.csv">rq25_scorecard.csv</a>.</p>
+<p>Part 4: five tables. Part 5: one table. The <a href="index.html">case-study index</a>
+links to the evidence for each finding. The <a href="rq25_scorecard.csv">RQ25 table of propositions</a>
+records the source, outcome and underlying test for each proposition.</p>
 
 <h2>8. Result and other explanations</h2>
 <ul>
@@ -400,10 +391,10 @@ before the case studies, two ways of reading the Map, and two from the case stud
 themselves.</li>
 <li><b>Gained: Shakespeare in his place.</b> He is {pct(n_sh_plays / n_plays)} of the plays,
 and by these measures he is not an exception among the dramatists.</li>
-<li><b>Lost: everything inside a part.</b> Scene, order, address and silence. These are the
+<li><b>What a whole-part vector omits.</b> Scene boundaries, the order of speeches, address and silence are the
 subject of the {oc['cannot be tested yet']} propositions that cannot be tested, and of
 proposition 25.</li>
-<li><b>Lost: the single character.</b> A part is one point. The Falstaffs of the two
+<li><b>Uncertainty about an individual character.</b> The map represents each part as one point. The Falstaffs of the two
 <i>Henry IV</i> plays stand at {pct(FAL1.typ_pct)} and {pct(FAL2.typ_pct)} for typicality among
 parts of their length ({rq(25)}). A claim about one character cannot rest on such a value.</li>
 <li><b>A cost: the instrument needs its own study.</b> Three results of strands F and G
@@ -422,14 +413,14 @@ the evidence of the three sources that is an inference of the project and not so
 sources say.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Sources read and quoted with pages", "Yes: Newman pp. 1 to 3 and note 16, Nordlund pp. 1 to 2, Deutermann p. 399"),
     ("The register's account of its sources", "Not exact: Newman makes no call for quantitative study"),
     ("Record counted, not chosen", f"Yes: all {len(CS)} case studies and all 33 propositions"),
     ("Statements of other pages checked", "Yes: the script fails if a page no longer says what is reported here"),
-    ("A test of its own", "None. This is a framing page"),
-], ("framing", "This page supplies the positioning for a paper: what the sources do and do not say, the record of tests, and a plain list of what is lost. It should be read with RQ25. The claim that the field wants this work rests on inference and should be worded with care in print."))}
+    ("Independent empirical test", "RQ26 compares critical texts and findings from the other studies."),
+], ("framing", "Three sources establish a rationale for comparison, and RQ25 shows which propositions the corpus can address. Whether this approach represents the wider field remains an inference from these selected texts."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>
@@ -446,7 +437,7 @@ Character&rdquo;, <i>PMLA</i> 140.3 (2025), p. 399.</li>
 <li>The propositions: <i>Character Criticism of Early Modern Plays: A Working Survey</i>
 (project file, 9 July 2026), section 3, as reported in {rq(25)}.</li>
 </ul>"""
-    C.page(SLUG, "Can this project be the quantitative wing of the new character criticism?", "RQ26", body, "RQ26")
+    C.page(SLUG, "What speech can tell us about character", "RQ26", body, "RQ26")
 
 
 if __name__ == "__main__":

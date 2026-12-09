@@ -108,7 +108,7 @@ parts in a single comedy.</p><p>For each cut we compare the five preceding first
 with the five starting at the cut. We hold cast size constant by asking how many clusters four
 parts drawn without replacement would occupy. Each eligible comedy contributes one observation.
 A performance year is required. The intervals resample whole plays 2,000 times within each side
-and allow for three cuts (98.33% per comparison). Windows overlap; they are not independent.</p>
+and allow for three cuts (98.33% per comparison). The date windows overlap. A rise at a given date counts as evidence only if the adjusted interval lies above zero in every sample, including those without Jonson.</p>
 <div class="fig">{fig}</div>
 {C.table(['Corpus','Authorship','Cut','Plays before / after','After minus before','Adjusted interval'],table)}
 <h2>Read a sketch beside a speaking part</h2><p>The 1600 quarto of <i>Every Man Out</i> prints the descriptions

@@ -321,8 +321,6 @@ def without_rows(r, drop, measure, seed):
 # ----------------------------------------------------------------------
 # The page
 # ----------------------------------------------------------------------
-REGISTER = ("Do female parts cross between clusters more often than male parts of the same size, and along recurring "
-            "routes?")
 SINF_53 = ("Desdemona is a disjointed sequence of positions that women are conventionally supposed to occupy. The bold "
            "Desdemona of the opening romantic initiative is one possible position&mdash;we see it also in Rosalind in "
            "<i>As You Like It</i>, Jessica in <i>The Merchant of Venice</i>, Perdita in <i>The Winter's Tale</i>. The "
@@ -374,7 +372,6 @@ def main():
     esc, table, tag = C.esc, C.table, C.tag
     pct, sg, num, pv, join = Q.pct, Q.sg, Q.num, Q.pv, Q.join
     nf = tag("new") + " <span class='muted'>not fixed in advance</span>"
-    q = lambda s_: f"&ldquo;{esc(s_)}&rdquo;"
     who = lambda cid: C.who(t, cid)
     count = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
              "seventeen eighteen nineteen twenty").split()
@@ -486,7 +483,7 @@ clusters, and the largest holds {pct(u['largest'])} of them.</p>
 <p><b>Reading by the rule (from A): {r['read']}.</b> The other five measures are reported and do not enter the
 rating.</p>
 {table(["", "A: women's minus men's", "p", "Reading"], rows_c, num=(1, 2))}
-<p class="muted">The rating asks whether the two checks repeat the test (same side, p below 0.05).</p>
+<p class="muted">Both checks must repeat the direction of the original difference at p below 0.05 for it to count as consistent.</p>
 <div class="fig">{fig_a}</div>
 <p class="muted">A, the share of neighbouring pieces that lie in different clusters: women's parts minus men's parts
 of the same length, inside plays. Each line is a 95% interval (whole plays drawn again 2,000 times). An interval
@@ -703,18 +700,15 @@ rule.</p>"""
         finding = (
             f"The register asks whether women's parts cross between the site's clusters more often than men's parts of "
             f"the same size, and along recurring routes. That cannot be tested yet: a cluster is a region of the model's "
-            f"space, and a piece of a part can be given a cluster only when there are vectors for pieces. {state_line}; "
-            f"until then the rating is &ldquo;not yet testable&rdquo;. {words_line} Of the four parts that Sinfield names, "
+            f"space, and a piece of a part can be given a cluster only when there are vectors for pieces. {state_line}. "
+            f"{words_line} Of the four parts that Sinfield names, "
             f"Desdemona, Cressida and Othello are in texts without a catalogue record and so have no gender by the "
             f"rule; they are described and do not count in the comparison. These figures describe the commonest words. "
             f"They are not the site's space and they do not rate the question. @STORED@")
         verdict_text = (
             "By the rule fixed in advance: the question is about the clusters of the site, and "
             + ("no vector for a piece of a part exists yet. " if file is None else f"the file of piece vectors cannot be used ({esc(file['void'])}). ")
-            + "The comparison made with word frequencies is reported beside the rating and cannot set it. When the piece "
-              "vectors have been made and pass their check, the script sets the rating by the rule of part 3: weak if "
-              "a piece cannot be given a cluster; strong if women's and men's parts differ in switching and both checks "
-              "repeat it; promising or weak otherwise.")
+            + "The tests using word frequencies provide a separate comparison. Applying the original criteria in part 3 requires usable model vectors for the speech segments.")
     else:
         ma = Mo["tests"]["A"]
         finding = (
@@ -815,8 +809,7 @@ taken again.</p>
     body = f"""
 {Q.trial_note()}<div class="finding"><b>Finding.</b> {finding}</div>
 
-<h2>1. Question and claim</h2>
-<p>RQ36 (status OPEN): {q(REGISTER)}</p>
+<h2>1. Changes in the speech of female and male parts</h2>
 <p><b>The readings.</b> The register takes the question from Alan Sinfield, quoted in part 6. Sinfield argues that
 Desdemona is not one continuous person: she is &ldquo;a disjointed sequence of positions that women are
 conventionally supposed to occupy&rdquo;, first the bold lover, then the nagging spouse, at last the wife who
@@ -897,11 +890,12 @@ a piece is the direction in which it differs from the other parts of its play, s
 differs little from the rest of its play point more widely, whatever the part says. Two trials on made-up
 vectors showed the effect and showed that (b) removes it for the measures on clusters; for V a small difference
 remained, so V is also reported with the unadjusted vectors and is to be read from those.</p>
-<p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check. Then:
+<p>The test first asks whether a speech segment can be assigned to a meaningful cluster. It then asks whether any difference in how often women’s and men’s parts switch clusters holds across both checks.</p>
+<details class="evidence-notes"><summary>Technical method: original evidence criteria</summary><p><b>Rating.</b> &ldquo;Not yet testable&rdquo; while the piece vectors do not exist or fail their check. Then:
 weak if the clusters of pieces are not usable; strong if they are usable and test 1 finds a difference that both
 checks repeat; promising if test 1 or check (a) finds a difference, but not all three; weak if neither finds
 one. <b>With word frequencies:</b> V and J only, women's against men's parts as in test 1. This is not the
-register's test.</p>
+register's test.</p></details>
 
 <h2>4. Results {tag('new')}</h2>
 {Q.order_note()}
@@ -954,7 +948,7 @@ men's parts and did not find it.</p>
 order of every part: <a href="play_order.csv">play_order.csv</a>.</p>
 
 <h2>8. Result and other explanations</h2>
-<p><b>The answer on this evidence.</b> {'Not settled. The register asks about the clusters of the site, and that test waits for the piece vectors. With word frequencies, the pieces of women&rsquo;s parts differ a little more from one another than those of men&rsquo;s parts, but most of that difference is there when the words are dealt at random among the pieces, and what the order of the words adds is not clearly larger for women&rsquo;s parts.' if Mo is None else 'By the rule: ' + esc(Mo['read']) + '. The rating in part 9 says how far this can be relied on.'}</p>
+<p><b>The answer on this evidence.</b> {'Not settled. The register asks about the clusters of the site, and that test waits for the piece vectors. With word frequencies, the pieces of women&rsquo;s parts differ a little more from one another than those of men&rsquo;s parts, but most of that difference is there when the words are dealt at random among the pieces, and what the order of the words adds is not clearly larger for women&rsquo;s parts.' if Mo is None else 'By the rule: ' + esc(Mo['read']) + '. Part 9 reviews the evidence and its limits.'}</p>
 <p><b>The gender rule.</b> Gender is read from a word in the part's line of the catalogue's roles. Parts without
 a line, or without a gendered word in it, count for neither, and they are many: {primary['n'] - primary['women'] - primary['men']:,} of
 the {primary['n']:,} parts measured in {unit} pieces. The role lists are scanned text, and a line sometimes runs on into the next.
@@ -986,7 +980,7 @@ Whether the pieces of women's parts cross between clusters{' (the piece vectors 
 Parts shorter than six pieces, which are most of the clustered parts ({6466 - primary['n']:,} of 6,466) and most of the
 women's parts among them ({n_gender[0] - primary['women']} of {n_gender[0]}, using {unit} pieces).</p>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Case list fixed by a rule", f"Yes: the {primary['n']:,} clustered parts of six {unit} pieces or more, with gender by the rule of RQ27; the named parts are Sinfield's, with pages"),
     ("Tests fixed before they were run", f"Yes: tests 1 to 3, the checks and the rating rule were committed (commit {Q.RULES_COMMIT}) before any test was run on the real texts. The additions are marked"),

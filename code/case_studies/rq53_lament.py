@@ -183,7 +183,7 @@ def main():
               answer,body,["Source-nominated examples and a whole-corpus lexical screen.",
               "Eight runs vary corpus exclusions and the ambiguous tear family.",
               "The screen measures words of sorrow, not their rhetorical or educational origin."],
-              rating,"The rating concerns the stability of the lexical signal.",csv,
+              rating,"The test asks whether the same cluster has the highest share of parts rich in lament words in all eight checks, and whether its high-rate parts include both tagged genders throughout.",csv,
               "Open Dido’s and Faustus’s linked speech pages, search for the listed word forms, "
               "then compare the surrounding speeches with examples in the leading cluster.")
 

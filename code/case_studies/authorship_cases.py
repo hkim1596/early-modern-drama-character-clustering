@@ -63,7 +63,7 @@ def publish(script, question, title, answer, sections, checks, rating, reason, c
             ("Interpretive limit", checks[2])]
     body = (f'<div class="finding"><b>Finding.</b> {answer} {C.tag("new")}</div>'
             + sections + '<h2>Use the site</h2><p>' + route + '</p>'
-            + '<h2>Strength of the case</h2>' + C.strength_table(rows, (rating, reason))
+            + '<h2>Evidence and limits</h2>' + C.strength_table(rows, (rating, reason))
             + '<h2>Reproduce the results</h2><p>Run <code>python code/case_studies/'
             + Path(script).name + '</code> against the recorded corpus. '
             + f'The rules were committed before the tests in <a href="https://github.com/hkim1596/early-modern-drama-character-clustering/commit/{RULES}">{RULES}</a>. '

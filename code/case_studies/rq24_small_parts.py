@@ -653,10 +653,7 @@ playhouses rests on {n_venue} plays. The cluster nearest to a short part follows
 length, so the clusters are not evidence about what these parts do.</div>
 {C.records_note(NOTE, now=("from 11.0 to 5.6 in the 1630s",))}
 
-<h2>1. Question and claim</h2>
-<p><b>RQ24 (status OPEN):</b> "The 2,299 roles under 150 words (median 79) as a layer of pure
-dramatic function: does the size and composition of the functionary economy change with
-playhouse, genre, or decade?"</p>
+<h2>1. The number and kinds of small speaking parts</h2>
 <p><b>Claims tested.</b> First, that the parts under 150 words are parts of pure function:
 servants, messengers and numbered gentlemen with no identity of their own. Second, that the
 number of such parts in a play, and the kinds of part among them, differ by playhouse, genre
@@ -920,7 +917,7 @@ part are given apart in the tables so that a reader can draw the line lower.</li
 right to leave these parts out of the map.</li>
 </ul>
 
-<h2>9. Strength of the case</h2>
+<h2>9. Evidence and limits</h2>
 {C.strength_table([
     ("Rules, measures and tests fixed before looking", "Yes; three checks and one description added afterwards and marked"),
     ("Result clear of chance", f"Genre: yes (p {pv(GT['n_small']['p'])}, also within decades). Date: the number of small parts falls from the 1590s ({rho(D['n_small']['per'])}); their share of the cast does not clearly change"),
@@ -928,7 +925,7 @@ right to leave these parts out of the map.</li>
     ("Independent of the cluster solution", "Yes for size and names, which use no clusters. The nearest-cluster result follows part length and is not used as evidence"),
     ("Count checked against another source", "No. The count follows speech prefixes and the corpus build's speaker map. The role lists of the catalogue would be the check"),
     ("Engages named criticism", "Yes: Bovilsky and van Es, quoted with pages"),
-], ("promising", "Clear answers on size from tests fixed in advance: genre is the main factor, the layer shrinks with the cast after the 1590s, and the boy companies' plays have fewer small parts. The claim of pure function holds for half of the layer. The count needs a check against the catalogue's role lists before the figures are used in print."))}
+], ("promising", "Clear answers on size from tests fixed in advance: genre is the main factor, the layer shrinks with the cast after the 1590s, and the boy companies' plays have fewer small parts. The claim of pure function holds for half of the layer. An independent count from the catalogue’s role lists would check how fully the speaker names represent the small parts."))}
 
 <h2>10. Reproduction and sources</h2>
 <ul>
