@@ -398,7 +398,8 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 #                      "not yet testable" until the piece vectors are made; three findings
 #                      about the stored text of the parts recorded (Entry 023)
 # 1.10.0  2026-12-09  case studies RQ38–RQ43
-SITE_VERSION = "1.10.0"
+# 1.11.0  2026-12-09  case studies RQ44–RQ48
+SITE_VERSION = "1.11.0"
 SITE_VERSION_DATE = "2026-12-09"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
@@ -674,6 +675,26 @@ CASE_STUDIES = [
      "title": "Do later named characters occupy the speech regions of allegorical roles?",
      "summary": "Thirteen explicitly allegorical parts can be followed across time. Their resemblance to later named parts falls within the range for matched human roles.",
      "script": "code/case_studies/rq43_allegorical_successors.py"},
+    {"slug": "rq44-humour-typicality", "rq": "RQ44", "strand": "K", "verdict": "weak",
+     "title": "Is a humour character a type or an exaggerated individual?",
+     "summary": "The chosen humour parts average 0.017 higher on length-adjusted typicality than the Plautine comparators. Leaving out one play can reverse the difference.",
+     "script": "code/case_studies/rq44_humour_typicality.py"},
+    {"slug": "rq45-comic-diversity", "rq": "RQ45", "strand": "K", "verdict": "weak",
+     "title": "Did the humour and Character-book fashions bring new comic types?",
+     "summary": "Comic casts show no consistent increase in diversity at 1597, 1608 or 1614 when compared at equal size. Jonson’s printed sketches offer a separate test against the characters’ speeches.",
+     "script": "code/case_studies/rq45_comic_diversity.py"},
+    {"slug": "rq46-verbal-tags", "rq": "RQ46", "strand": "K", "verdict": "weak",
+     "title": "Do verbal tags mark the most typical characters?",
+     "summary": "The interval for the association between repeated phrases and typicality includes zero. Allowing small variations in a phrase also gives an uncertain result.",
+     "script": "code/case_studies/rq46_verbal_tags.py"},
+    {"slug": "rq47-stage-position", "rq": "RQ47", "strand": "L", "verdict": "promising",
+     "title": "Does speech recover Weimann’s stage-position group across ranks?",
+     "summary": "Eighteen identifiable roles on Weimann’s list have a mean cross-play speech similarity of 0.115, against 0.009 for matched roles. Scene-ending frequency does not distinguish the group.",
+     "script": "code/case_studies/rq47_stage_position.py"},
+    {"slug": "rq48-self-explanation", "rq": "RQ48", "strand": "L", "verdict": "weak",
+     "title": "Does direct self-explanation decline, and which types keep it?",
+     "summary": "Explicit self-descriptions show a small rise in the literal phrase count. The estimate for the stricter identity phrases is close to zero.",
+     "script": "code/case_studies/rq48_self_explanation.py"},
 ]
 
 

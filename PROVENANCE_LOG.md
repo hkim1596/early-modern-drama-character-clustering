@@ -2013,6 +2013,20 @@ RQ26, the index and the landing page now count 43 studies. Each new page quotes 
 
 **Catalogue decision.** Heejin confirmed that *Mortimer His Fall* (A72473.21) and *The Sad Shepherd* (A72473.24) keep their DEEP entries. This closes item 12. No record was edited.
 
+## Entry 025 — 2026-12-09 · Comic types and stage position, RQ44–48, site v1.11.0
+
+The fixed rules for these five studies are in commit `83cdcbb43fd9`. Each generator writes its own page and data table, using `comedy_and_stage.py` for shared work. The corpus, catalogue and existing cluster assignments are unchanged.
+
+| Study | Rating | Evidence and limits |
+|---|---|---|
+| RQ44 | weak | The mean length-adjusted difference in typicality is +.017 for the chosen humour characters relative to the Plautine comparators. The difference changes sign when a play is omitted. |
+| RQ45 | weak | Comic casts of equal size show no robust rise in diversity around 1597, 1608 or 1614. The page also compares the 15 printed sketches of 16 people in *Every Man Out of His Humour* with their speeches. |
+| RQ46 | weak | The coefficient for exact repetition is −.0014 (95% play-bootstrap interval −.0043 to +.0010). The interval for variation also includes zero. |
+| RQ47 | promising | For 18 identified roles, mean cross-play cosine is .115 against .009 in matched sets (p = .001). The scene-ending comparison gives p = .893. The page labels the extended selection from Weimann and the test omitting Falstaff as additional checks. |
+| RQ48 | weak | The literal measures of self-explanation rise by .007 statements per 1,000 words per decade (95% interval .001 to .014). The identity-only result is near zero, and an exclusion interval includes zero. |
+
+The five pages and tables reproduced byte-for-byte with Python hash seeds 71 and 91. Source quotations were checked on the printed pages. All local reading routes and the figures in light and dark themes at widths 390 and 1280 were checked. RQ26, the index and the landing page now count 48 studies. Previously published case-study findings are unchanged.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
