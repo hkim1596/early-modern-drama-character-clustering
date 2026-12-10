@@ -39,6 +39,8 @@ WORKS = {
     'salingar': ('cover-salingar.jpg', 'Leo Salingar, <i>Shakespeare and the Traditions of Comedy</i> (Cambridge University Press, 1974)'),
     'bevington': ('cover-bevington.jpg', 'David M. Bevington, <i>From Mankind to Marlowe: Growth of Structure in the Popular Drama of Tudor England</i> (Harvard University Press, 1962)'),
     'freebury': ('cover-freebury.jpg', 'Darren Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”'),
+    'bourus': ('cover-bourus.jpg', 'Terri Bourus, <i>Young Shakespeare’s Young Hamlet: Print, Piracy, and Performance</i> (Palgrave Macmillan, 2014)'),
+    'nosac': ('cover-nosac.jpg', 'Gary Taylor and Rory Loughnane, “The Canon and Chronology of Shakespeare’s Works”, in <i>The New Oxford Shakespeare: Authorship Companion</i>, ed. Gary Taylor and Gabriel Egan (Oxford University Press, 2017)'),
     'morgann': ('cover-morgann.jpg', 'Maurice Morgann, <i>An Essay on the Dramatic Character of Sir John Falstaff</i> (London: T. Davies, 1777)'),
 }
 
@@ -512,10 +514,12 @@ S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case
   src=['doran'], cls='pagewide')
 
 S(6, 'Kyd’s Hieronimo is the ancestor critics name for Hamlet',
-  q('Shakespeare, perhaps more than anyone else, seems to have specifically profited from Kyd’s works.', 'Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (2001), p. 5', 'big'),
+  q('Shakespeare, perhaps more than anyone else, seems to have specifically profited from Kyd’s works.', 'Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (2001), p. 5')
+  + source('bourus', 'lib-bourus-178.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 178.', 'Bourus, page 178'),
   ['The second case is Hamlet. The usual ancestor is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Lukas Erne, in his study of Kyd’s works, writes that Shakespeare, more than anyone else, profited from them.',
+   'Terri Bourus, who disagrees with Erne about who wrote the first <i>Hamlet</i>, agrees about this debt. She writes that all scholars agree that <i>Hamlet</i> was deeply influenced by Kyd’s play, and she states the relation in one sentence: Shakespeare substitutes a young, unmarried revenger for Kyd’s old, married one.',
    'The site’s case study lists the line of revengers from Hieronimo to Hamlet to Vindice, as set out by Fredson Bowers.'],
-  src=['Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (Manchester University Press, 2001), p. 5.'], live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
+  src=['Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (Manchester University Press, 2001), p. 5.', 'bourus'], live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
 
 S(6, 'Hieronimo ranks 22nd of 2,111 earlier characters',
   '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
@@ -534,12 +538,17 @@ S(6, 'Both speak of grief that outruns words',
   src=['Page image: <i>The Spanish Tragedy, or, Hieronimo is mad againe</i> (London, 1633), Boston Public Library copy on the Internet Archive. The site’s text follows an earlier edition; EarlyPrint has no open page image of one.', FF_SRC],
   live=[('Hieronimo', CH + 'A04942_HIERONIMO.html'), ('Hamlet', CH + 'A11954_32_HAMLET.html')])
 
-S(6, 'An earlier <i>Hamlet</i> play is lost',
-  source('freebury', 'lib-freebury-5.jpg', 'Freebury-Jones, “Kyd and Shakespeare”, p. 5.', 'Freebury-Jones, page 5')
-  + source('lost', 'lib-knutson-33.jpg', 'Roslyn L. Knutson, in <i>Lost Plays in Shakespeare’s England</i>, p. 33.', 'Knutson, page 33'),
-  ['There was a <i>Hamlet</i> on the stage by 1589, before Shakespeare’s. It is lost. Freebury-Jones takes it to be Kyd’s and the chief source of Shakespeare’s tragedy.',
-   'Roslyn Knutson warns against arguing from surviving plays to the lost play behind them. For this study the consequence is simple: the closest ancestor of Hamlet may be a part that cannot be compared.'],
-  src=['freebury', 'lost'], cls='twopages')
+S(6, 'Scholars dispute who wrote the <i>Hamlet</i> of 1589',
+  source('bourus', 'lib-bourus-209.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 209.', 'Bourus, page 209')
+  + source('nosac', 'lib-nosac-547.jpg', 'Taylor and Loughnane, “The Canon and Chronology of Shakespeare’s Works”, p. 547.', 'Taylor and Loughnane, page 547'),
+  ['A play about Hamlet was on the stage by 1589. Thomas Nashe mocks it in that year, Philip Henslowe records a performance in 1594, and Thomas Lodge recalls its ghost in 1596. None of the three names an author.',
+   'One account, which goes back to Edmond Malone, holds that this play is lost and was written by Thomas Kyd. Lukas Erne and Darren Freebury-Jones follow it. Freebury-Jones calls the lost play the chief source of Shakespeare’s tragedy.',
+   'Terri Bourus disputes each step. Malone’s case rested on his belief that Shakespeare wrote nothing before 1591, which no one now holds. R. B. McKerrow, W. W. Greg and E. A. J. Honigmann had already judged that Nashe’s words do not show Kyd to be the author. Bourus argues that the play of 1589 was Shakespeare’s own first version, that it survives as the quarto of 1603, and that he revised it about 1602. Gary Taylor and Rory Loughnane accept her case in the New Oxford Shakespeare and date the first version to late 1588 and the revision to 1602–3.',
+   'Taylor and Loughnane state what is at stake: who wrote the early play “determines whether we consider it a source for Shakespeare’s later play, or an early version of that later play” (p. 544).',
+   'For this study the two accounts have different consequences. If the early play is lost, the closest ancestor of Hamlet may be a part that cannot be compared. If Bourus is right, nothing is missing: the first Hamlet answered Hieronimo within about two years. The site compares the Folio text, which on her account is the revised play of 1602–3. The quarto of 1603 is not among the plays on the site, so her account cannot be tested there yet.'],
+  src=['bourus', 'nosac',
+       'Terri Bourus, “Enter Shakespeare’s Young Hamlet, 1589”, <i>Actes des congrès de la Société française Shakespeare</i> 34 (2016).',
+       'For the other account: Darren Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”, p. 5; Lukas Erne, <i>Beyond The Spanish Tragedy</i> (2001).'], cls='twopages')
 
 S(6, 'The site places Hamlet among the tavern railers, with the old Vices',
   shot('tab-hamlet-nearest.png', 'Hamlet’s five nearest earlier and later characters', 'His nearest earlier characters include Planet of <i>Jack Drum’s Entertainment</i>, Will Summers, the fool of Nashe’s <i>Summer’s Last Will and Testament</i>, and the Clown of <i>Orlando Furioso</i>.'),
@@ -643,7 +652,7 @@ S(8, 'Limits of the evidence',
 
 S(8, 'Address and sources',
   '<div class="closing"><p class="addr">hkim1596.github.io/early-modern-drama-character-clustering<br>github.com/hkim1596/early-modern-drama-character-clustering</p><div class="shelf">'
-  + ''.join(img(WORKS[k][0], 'Cover: ' + WORKS[k][1].split(',')[0]) for k in ('burrows', 'craig', 'doran', 'bevington', 'weimann', 'salingar', 'lost', 'wr', 'freebury', 'morgann'))
+  + ''.join(img(WORKS[k][0], 'Cover: ' + WORKS[k][1].split(',')[0]) for k in ('burrows', 'craig', 'doran', 'bevington', 'weimann', 'salingar', 'lost', 'wr', 'bourus', 'nosac', 'morgann'))
   + '</div><p class="by">Heejin Kim, Kyungpook National University</p></div>',
   ['Play texts: EEBO-TCP. Records: Wiggins and Richardson, <i>British Drama 1533–1642: A Catalogue</i>; DEEP: Database of Early English Playbooks.'],
   src=list(WORKS.keys()),
