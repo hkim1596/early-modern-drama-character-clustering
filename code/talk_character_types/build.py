@@ -9,7 +9,7 @@ The images in assets/ come from capture_site.js (screenshots of this site) and
 library_excerpts.py (covers and marked passages from printed books and articles).
 Usage: python3 code/talk_character_types/build.py
 """
-import os, html, random
+import os, html, random, re
 
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'talks', 'character-types', 'index.html')
 KO = '딥러닝으로 추적한 초기 근대 영국 희곡 인물 유형의 분포와 계보'
@@ -71,6 +71,18 @@ def source(work, page_img, where, quote_alt):
 <div class="printed"><button type="button" class="zoom" data-zoom="assets/{page_img}" aria-label="Enlarge the page">{img(page_img, quote_alt)}</button>
 <figcaption>{where}</figcaption></div>
 </figure>'''
+
+
+def facs(name, who, edition, modern='', cls=''):
+    """A passage shown as the original printed page (image taken from EarlyPrint). A click enlarges it."""
+    m = f'<p class="modern">{modern}</p>' if modern else ''
+    return (f'<figure class="facs {cls}"><button type="button" class="zoom" data-zoom="assets/{name}" '
+            f'aria-label="Enlarge the printed passage">{img(name, "Original print: " + re.sub("<[^>]+>", "", who))}</button>'
+            f'{m}<figcaption><b>{who}</b> {edition}</figcaption></figure>')
+
+
+MV_ED = 'First quarto (London: I. R. for Thomas Heyes, 1600). Harry Ransom Center copy, from EarlyPrint.'
+MV_SRC = 'Page image: <i>The most excellent Historie of the Merchant of Venice</i> (London, 1600), Harry Ransom Center, University of Texas at Austin, as shown on EarlyPrint (earlyprint.org).'
 
 
 def q(text, who, cls=''):
@@ -196,15 +208,14 @@ S(2, 'Earlier computational study of drama counted words',
   src=['burrows'], cls='pagewide')
 
 S(2, 'A speech becomes a table of counts',
-  cols(q('Three thousand ducats, well. For three months, well. Antonio shall become bound, well. Three thousand ducats for three months, and Antonio bound.',
-         'Shylock, <i>The Merchant of Venice</i> 1.3'),
+  cols(facs('facs-mv13.jpg', 'Shylock, <i>The Merchant of Venice</i> 1.3.', MV_ED),
        '<p class="kicker">Shylock’s whole part: the ten most frequent words</p>'
        + bars([('the', 125, 'b1'), ('I', 120, 'b1'), ('and', 101, 'b1'), ('a', 85, 'b1'), ('to', 80, 'b1'),
                ('you', 71, 'b2'), ('my', 69, 'b2'), ('of', 66, 'b2'), ('me', 51, 'b2'), ('in', 46, 'b2')], unit=''), cls='lean-right')
   + note('The table is all that the method keeps.'),
   ['The counts on the right were made from the text of Shylock’s part as it stands on the site. The ten commonest words are words that every speaker uses.',
    'A counting method compares such tables. Two parts are alike if their tables are alike. Nothing else about the speech enters the comparison.'],
-  src=['Counts from the text of Shylock’s part on the site (EEBO-TCP transcription, modernized spelling).'],
+  src=['Counts from the text of Shylock’s part on the site (EEBO-TCP transcription, modernized spelling).', MV_SRC],
   live=[('Shylock’s page on the site', CH + 'A68727_SHYLOCK.html')])
 
 S(2, 'Counting sets aside word order',
@@ -217,11 +228,12 @@ S(2, 'Counting sets aside word order',
   live=[('Viola’s page on the site', CH + 'A11954_13_VIOLA.html')])
 
 S(2, 'Counting treats a word as the same word wherever it stands',
-  cols(q('I’ll have my <mark>bond</mark>.', 'Shylock, <i>The Merchant of Venice</i> 3.3', 'big'),
+  cols(facs('facs-mv33.jpg', 'Shylock, <i>The Merchant of Venice</i> 3.3.', MV_ED),
        q('I love your majesty<br>According to my <mark>bond</mark>, no more nor less.', 'Cordelia, <i>King Lear</i> 1.1', 'big rose'))
   + note('One bond is a legal contract. The other is a daughter’s duty. A count records “bond” once in each.'),
   ['Shylock’s bond is the signed contract by which Antonio owes him a pound of flesh. Cordelia’s bond is the tie between child and parent. The word is the same and the meaning is not.',
-   'A reader settles the meaning from the words around it: “have my” in one case, “love”, “majesty” and “according to” in the other. A counting method does not look at those surrounding words.'])
+   'A reader settles the meaning from the words around it: “have my” in one case, “love”, “majesty” and “according to” in the other. A counting method does not look at those surrounding words.'],
+  src=[MV_SRC, 'EarlyPrint has no open page image of an early edition of <i>King Lear</i>, so Cordelia’s line is set in type.'])
 
 S(2, 'Word counts are good evidence of authorship',
   source('craig', 'lib-craig-22.jpg', 'Craig, “Authorship” (2012), p. 22.', 'Craig, Authorship, page 22')
@@ -368,13 +380,15 @@ S(5, 'Six named types are found from speech; the braggart, malcontent and parasi
   live=[('Open this case study', CS + 'rq02-stage-types.html')])
 
 S(5, 'A Vice, a clown and a braggart',
-  cols(q('Marry here was a benediction of the Devil’s good grace, body of me I was so afraid I was like to bestench the place.', 'Nichol Newfangle, the Vice, <i>Like Will to Like</i>', 'gold'),
-       q('I tell you what sir as I was going a field to serve my father’s great horse', 'Mouse, the clown, <i>Mucedorus</i>'),
-       q('I fight not with my tongue, this is my Oratrix.', 'Basilisco, a braggart, <i>Soliman and Perseda</i>', 'rose'))
+  cols(facs('facs-lwl.jpg', 'Nichol Newfangle, the Vice, <i>Like Will to Like</i>.', 'Tudor Facsimile Texts photographic facsimile (1909) of an early edition, from EarlyPrint.',
+            modern='“Marry here was a benediction of the Devil’s good grace, / Body of me I was so afraid I was like to bestench the place.”', cls='gold'),
+       facs('facs-sp.jpg', 'Basilisco, a braggart, <i>Soliman and Perseda</i>.', 'Edition of 1599 (London: Edward Allde for Edward White). Boston Public Library copy, from EarlyPrint.', cls='rose'))
+  + q('I tell you what sir as I was going a field to serve my father’s great horse', 'Mouse, the clown, <i>Mucedorus</i>', 'inline')
   + note('Vice and clown share a manner of speaking. The braggart is defined by what he does in the plot.'),
   ['In these lines the Vice and the clown both speak in prose, about the body and about things close at hand.',
    'Basilisco is a braggart in the plot: he boasts and runs away. His sentences do not resemble those of other braggarts closely enough for the type to be found from speech.'],
-  src=['Texts as on the site (EEBO-TCP transcriptions, modernized spelling).'],
+  src=['Page images as shown on EarlyPrint (earlyprint.org): <i>Like Will to Like</i>, Tudor Facsimile Texts (London: Jack, 1909), University of California copy on the Internet Archive; <i>The Tragedie of Solimon and Perseda</i> (London, 1599), Boston Public Library copy on the Internet Archive.',
+       'EarlyPrint has no open page image of <i>Mucedorus</i>, so Mouse’s line is set in type from the text on the site (EEBO-TCP transcription, modernized spelling).'],
   live=[('Newfangle', CH + 'A01353_NICHOL_NEWFANGLE.html'), ('Mouse', CH + 'A07859_MOUSE.html'), ('Basilisco', CH + 'A12578_BASILISCO.html')])
 
 S(5, 'Weimann: the clown joined the Vice and the court fool',
@@ -433,11 +447,11 @@ S(5, 'The audience knows who Cesario is',
   src=['doran'], live=[('Viola’s page', CH + 'A11954_13_VIOLA.html')], cls='pagewide')
 
 S(5, 'Moll Cutpurse is the one who sits among the men',
-  q('I please my self, and care not else who loves me.', 'Moll, <i>The Roaring Girl</i> (1611)', 'big gold')
+  facs('facs-rg.jpg', 'Moll, <i>The Roaring Girl</i>.', 'First edition (London: Nicholas Okes for Thomas Archer, 1611). Boston Public Library copy, from EarlyPrint.', cls='gold wide')
   + note('Moll wears men’s clothes openly and not as a disguise.'),
   ['One of the 32 stands apart. Moll, in Middleton and Dekker’s <i>The Roaring Girl</i>, lies among the men’s parts on the scale.',
    'Her case differs in kind. She does not pretend to be a man. She dresses and speaks as she chooses in her own person, and the play is about that choice.'],
-  src=['Site: the same case study.'],
+  src=['Site: the same case study.', 'Page image: <i>The Roaring Girle, or Moll Cut-Purse</i> (London, 1611), Boston Public Library copy on the Internet Archive, as shown on EarlyPrint (earlyprint.org).'],
   live=[('Moll’s page', CH + 'A07524_MOLL.html'), ('Open this case study', CS + 'rq29-disguised-heroines.html')])
 
 # ================================================================ 6. Genealogy
@@ -474,11 +488,11 @@ S(6, 'Gerontus is the moneylender of Robert Wilson’s <i>The Three Ladies of Lo
 
 S(6, 'Gerontus and Shylock speak of a debt and of Christian dealing',
   cols(q('But many of you Christians make no conscience to falsify your faith and break your day. I should have been paid at three months end, and now it is two year you have been away.', 'Gerontus, <i>The Three Ladies of London</i> (1581)'),
-       q('He hath disgraced me, and hindered me half a million, laughed at my losses, mocked at my gains, scorned my nation, thwarted my bargains, cooled my friends, heated mine enemies, and what’s his reason? I am a Jew.', 'Shylock, <i>The Merchant of Venice</i> 3.1 (1596)', 'rose'))
+       facs('facs-mv31.jpg', 'Shylock, <i>The Merchant of Venice</i> 3.1 (1596).', MV_ED, cls='rose'))
   + note('The two are in different groups on the site and are still the closest pair.'),
   ['Read side by side, the likeness is plain. Both speak as creditors. Both set their own dealing against the dealing of Christians. Both count: three months, two years, half a million.',
    'The ranking found the pair. It took a reading of the two speeches to see what the likeness consists of.'],
-  src=['Texts as on the site (EEBO-TCP transcriptions, modernized spelling).'],
+  src=[MV_SRC, 'EarlyPrint has no open page image of <i>The Three Ladies of London</i> (it links only to the EEBO images, which need a subscription), so Gerontus’s speech is set in type from the text on the site (EEBO-TCP transcription, modernized spelling).'],
   live=[('Gerontus', CH + 'A15519_GERONTUS.html'), ('Shylock', CH + 'A68727_SHYLOCK.html')])
 
 S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case against him',
@@ -604,7 +618,7 @@ S(7, 'What a new project needs',
 S(8, 'Distribution: the clowns. Genealogy: Gerontus and Shylock',
   cols(shot('map-clowns.png', 'The Map showing only Clowns, beggars and street sellers'),
        q('But many of you Christians make no conscience to falsify your faith and break your day.', 'Gerontus, 1581')
-       + q('He hath disgraced me, and hindered me half a million … and what’s his reason? I am a Jew.', 'Shylock, 1596', 'rose'))
+       + facs('facs-mv31.jpg', 'Shylock, 1596.', 'Quarto of 1600, Harry Ransom Center copy, from EarlyPrint.', cls='rose'))
   + note('A comparison of 6,466 parts led to one group and to two speeches. The speeches still have to be read.'),
   ['The two words of the title come down to two pictures. Distribution: one group of voices, the clowns, found across 206 plays. Genealogy: one pair of speeches, fifteen years apart.',
    'In both cases the computation did the part of the work that no reader could do, comparing every part with every other. It then handed back a short list of passages for a reader to judge.'],
