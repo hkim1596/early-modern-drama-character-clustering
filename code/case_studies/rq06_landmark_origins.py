@@ -41,6 +41,7 @@ except Exception:
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "code"))
 import config  # noqa: E402
+import hamlet_quarto_section  # noqa: E402
 
 OUT_DIR = ROOT / "docs" / "case-studies"
 RUN = "2026-07-07 run (k=25, seed 42, 6,466 clustered characters)"
@@ -505,6 +506,7 @@ here, / But in a fiction, in a dream of passion, / Could force his soul so to hi
 conceit"<cite>Hamlet, <i>Hamlet</i> 2.2 (corpus text, First Folio)</cite></blockquote>
 </div>
 
+{hamlet_quarto_section.section()}
 <h3>Tamburlaine and Goffe's Selimus</h3>
 <p>{who(t, 'A07004.1::TAMBURLAINE')}: {clus('A07004.1::TAMBURLAINE')} {tag('rec')}.
 {who(t, 'A01839::SELIMUS')} in Thomas Goffe's <i>The Raging Turk</i>:
@@ -621,7 +623,7 @@ Conventions of Elizabethan Tragedy</i> (Cambridge UP, 1935), p. 69. Madeleine Do
 Type", <i>Modern Philology</i> 3 (1906); Fredson Bowers, <i>Elizabethan Revenge Tragedy</i>
 (1940); Peter Berek, "Tamburlaine's Weak Sons", <i>Renaissance Drama</i> n.s. 13 (1982);
 Robert A. Logan, <i>Shakespeare's Marlowe</i> (2007).</li>
-</ul>
+{hamlet_quarto_section.sources_item()}</ul>
 </details>
 </div>"""
 

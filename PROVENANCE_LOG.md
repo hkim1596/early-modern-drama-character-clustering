@@ -2095,6 +2095,17 @@ At Heejin’s request, the landing page, the menu and the footer of the site wer
 
 Three earlier changes of 2026-12-10 had no entry and are recorded here: a new presentation, “The Distribution and Genealogy of Character Types in Early Modern English Drama”, was added at `docs/talks/character-types/`; the Talk item was removed from the menu; and the Hamlet presentation of Entry 029 was removed from the site with its files. The site version stayed at 1.14.0 through those changes.
 
+## Entry 031 — 2026-12-10 · The quarto of Hamlet (1603) shown as its own play, site v1.16.0
+
+At Heejin’s request the quarto of *Hamlet* printed in 1603 (EEBO-TCP A11959) is shown on the site as a play in its own right. The groups were not formed again. No group, centre, typicality or Map position of a clustered part changed; the count of 6,466 clustered parts and the figures of the case studies are unchanged.
+
+- **Placement.** `code/add_hamlet_quarto.py` (new) puts each quarto part of 150 words or more (16 of 21) in the play-adjusted space, with play centring within the quarto, and gives it the group whose centre it is nearest to. Its typicality is its cosine to that centre. Its Map position is the weighted mean position of the five members of that group nearest to it. As a check of the rule, the nearest centre is the assigned group for 96.2% of the 6,466 clustered parts and for all 19 clustered parts of the Folio *Hamlet*. The table is `data/hamlet_quarto_placement.csv`.
+- **Pages.** The Map has one more trace (red diamonds) with a note; the menus above the Map do not filter it. Each of the 16 parts has a character page that says it was placed afterwards and links to the Folio part that answers to it; 14 Folio pages link back. Fifteen cluster pages have a section “Placed afterwards: the quarto of Hamlet (1603)”. The Methods page has a paragraph on the quarto. No date of first performance is printed for the quarto, because its date is disputed.
+- **Case study RQ06.** A section sets the quarto beside the Folio: the rank of Hieronimo for eight parts in both texts, the ranks among characters earlier than 1589, the groups each Hamlet leans toward, four other short early texts as a control, and a dating test that fails. The figures are read from `docs/talks/character-types/data/hamlet_two_texts.csv` by `code/hamlet_quarto_section.py`; the case study script calls the same function.
+- **Wording.** The Hamlet note in `data/canonical_editions.json` called the quarto “the short memorial version”. That is one side of a dispute (Bourus 2014 and Taylor argue that it is Shakespeare’s early version). The note now describes the quarto as the shorter text whose origin is disputed. The choice of the Folio as the clustered text is unchanged.
+- **Limits.** A full treatment of the quarto as a clustered play would need stages 04 to 07 and all case studies to be run again with the edition rule changed, which would move other parts. That was not done. The quarto’s parts are therefore not in the filters of the Map, the member tables and profiles of the cluster pages, or the case studies other than RQ06. If stage 07 is run again, run `code/add_hamlet_quarto.py` after it.
+
+
 ---
 
 ### 7. Open items requiring explicit approval before any action

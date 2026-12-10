@@ -499,7 +499,10 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 # 1.15.0  2026-12-10  landing page redesigned (four main pages, contact); GitHub tab removed
 #                     from the menu; one footer on every page; sources and code on the
 #                     Methods page; stylesheet address carries the version (Entry 030)
-SITE_VERSION = "1.15.0"
+# 1.16.0  2026-12-10  the quarto of Hamlet (1603) shown as its own play, placed after
+#                     clustering by code/add_hamlet_quarto.py; RQ06 compares it with the
+#                     Folio text (Entry 031)
+SITE_VERSION = "1.16.0"
 SITE_VERSION_DATE = "2026-12-10"
 
 CENTER_URL = "https://www.digihumeng.org"
@@ -2116,6 +2119,33 @@ embedding space.</p>
 </body></html>"""
 
 
+def quarto_1603_note(n_parts: int | None = None) -> str:
+    """Methods paragraph on the 1603 quarto of Hamlet, whose parts are placed on the
+    site after clustering by code/add_hamlet_quarto.py (Entry 031). With no argument
+    the number of parts is read from data/hamlet_quarto_placement.csv; the paragraph
+    is empty if that file is absent."""
+    if n_parts is None:
+        f = config.DATA_DIR / "hamlet_quarto_placement.csv"
+        if not f.exists():
+            return ""
+        n_parts = len(pd.read_csv(f))
+    return f"""<!--q1603--><h3 id="quarto-1603">The quarto of Hamlet printed in 1603</h3>
+<p>One second text is shown on the site as a play in its own right: the quarto of
+<i>Hamlet</i> printed in 1603. It is about half the length of the Folio text, several of its
+parts have other names (Corambis, Gertred, Leartes, Ofelia), and scholars dispute when it was
+written and how it came to be printed. Its {n_parts} parts of {config.MIN_WORDS_CLUSTER} words
+or more were placed after the groups had been formed. Each part was put in the same adjusted
+space as the clustered parts and given the group whose centre it is nearest to (for 96 in 100
+of the clustered parts the nearest centre is the group they are in); its typicality
+is its cosine to that centre; its place on the Map is the weighted mean position of the five
+members of that group nearest to it. The groups were not formed again, so no other part moved,
+and the quarto's parts are not in the count of clustered characters or in the case studies
+unless a case study says so. They appear on the Map as red diamonds, on the pages of the groups
+that received them, and on their own character pages. The table is
+<a href="https://github.com/hkim1596/early-modern-drama-character-clustering/blob/main/data/hamlet_quarto_placement.csv">data/hamlet_quarto_placement.csv</a>;
+the script is <code>code/add_hamlet_quarto.py</code>.</p><!--/q1603-->"""
+
+
 def methods_sources_section(k: str) -> str:
     """'Sources and code' on the Methods page (Entry 030): the source paragraph that
     stood on the landing page until v1.14.0, and the links to the repository that stood
@@ -2191,6 +2221,7 @@ row are excluded from clustering, not from the data: characters speaking fewer t
 one edition is kept per work, confirmed by cast overlap, with New Oxford Shakespeare
 canonical choices for Shakespeare adopted under an explicit provenance note. That leaves
 the {n:,} clustered characters shown here.</p>
+{quarto_1603_note()}
 
 <h2>From speeches to a character space</h2>
 <p>Character and place names in the speeches are masked (<code>someone</code>,

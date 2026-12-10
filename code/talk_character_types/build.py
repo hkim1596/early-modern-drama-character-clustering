@@ -629,11 +629,11 @@ S(6, 'Taylor finds Shakespeare’s phrasing, and none of Kyd’s, in a scene onl
    'This is evidence about who wrote one scene. It is evidence of a kind the site does not have. What the site can do is compare the characters of the quarto with every earlier character, as it did for the Folio.'],
   src=['Gary Taylor, “Shakespeare’s Early Gothic Hamlet”, ' + CS31 + ', pp. 4–25. The figures are from pp. 9–13 and the Appendix, pp. 20–23.'])
 
-S(6, 'The quarto of 1603 is in the site’s data, and its Hamlet is a different part',
+S(6, 'The quarto of 1603 is on the site as its own play, and its Hamlet is a different part',
   cols(facs('facs-hamlet-q1.jpg', 'Hamlet, the quarto of 1603.', Q1_ED),
        facs('facs-hamlet.jpg', 'Hamlet, the Folio, 2.2.', FF_ED, cls='rose'))
   + note('The same soliloquy in the two texts. The quarto has 16,048 words, the Folio text 28,055.'),
-  ['The Map shows one text of each play, and for <i>Hamlet</i> it shows the Folio. The quarto of 1603 was read into the data with the other texts and then left off the Map as a second text of the same play. Its 21 parts have positions like every other part, and they were compared for this presentation.',
+  ['The groups on the site were formed from one text of each play, and for <i>Hamlet</i> that text is the Folio. The quarto of 1603 was read into the data with the other texts. Its 16 parts of 150 words or more are now on the site as a play in its own right: each was placed afterwards in the group it is nearest to, and the Map shows them as red diamonds. The quarto’s Hamlet falls in the same group as the Folio’s. The groups themselves were not formed again.',
    'Scholars who study the quarto describe different characters. Tommaso Continisio notes that Yorick’s skull has lain in the earth “this dozen year”, which makes the quarto’s Hamlet about 17, where the longer text makes him 30. The quarto’s prince goes straight at his revenge and asks his mother to help him; the Queen swears that she knew nothing of the murder and sides with her son (pp. 145–8). He calls the quarto’s Hamlet “an adolescent intensely focused on action” (p. 150).',
    'Michael M. Wagoner shows that in the nunnery scene the quarto’s Ofelia keeps breaking in on Hamlet, while the later Ophelia is talked over (pp. 47–53). The counsellor is called Corambis, not Polonius.',
    'The comparison confirms that these are the same parts and that they differ. For each main part of the quarto, the nearest part in the Folio play is its counterpart. The Ghost changes least between the two texts. The Queen, the King and Laertes change most, and Hamlet stands between.'],
@@ -677,7 +677,7 @@ S(6, 'Four other short early texts do not shift this way, and the comparison can
    'The result agrees with Bourus’s account, in which the quarto is the earlier play and the revision moved the prince away from Kyd. It does not prove that account. A text shortened for the stage, or written down from memory, could lose the reflective speeches and keep the laments. The four other short texts make a general explanation of that kind less likely. They cannot rule out a particular history for this one play.',
    'The comparison cannot date either text. I tried to date plays from the dates of the plays most like them. For plays of known date between 1580 and 1615 that method is wrong by a median of six and a half years, and it places both texts of <i>Hamlet</i> after 1605. It cannot tell 1589 from 1602.',
    'It cannot name an author. Taylor’s test of phrasing is evidence of that kind; likeness of manner between characters is not.',
-   'A part has one position for all its speeches, so the soliloquies and the mockery are averaged. And the quarto is not on the Map. To set it there as a play in its own right would be a change to the site.'],
+   'A part has one position for all its speeches, so the soliloquies and the mockery are averaged. And the quarto’s parts were placed on the site after the groups had been formed from the Folio text. To form the groups again with the quarto as one of the plays would move other parts and change the figures of every case study; that has not been done.'],
   src=[HAM_SRC, 'The short early texts: <i>Romeo and Juliet</i> (1597), <i>The Merry Wives of Windsor</i> (1602), and <i>The True Tragedy of Richard Duke of York</i> (1595), the short text of <i>3 Henry VI</i>.'], cls='lean-left')
 
 S(6, 'After <i>Hamlet</i> the revengers divide: some speak like Hieronimo, others like Hamlet',
