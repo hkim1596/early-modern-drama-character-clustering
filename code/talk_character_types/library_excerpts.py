@@ -23,6 +23,8 @@ MORG = '13 Criticism, editing and textual commentary before 1900/Morgann, Mauric
 FJ = '05 Authorship, collaboration and dating/Freebury-Jones, Darren. Kyd and Shakespeare- Authorship versus Influence [5.76].pdf'
 CRAIG = '05 Authorship, collaboration and dating/Craig, Hugh. Authorship. In The Oxford Handbook of Shakespeare, ed. Arthur F. Kinney, 2012 [5.39].pdf'
 BURR = '17 Textual criticism and bibliography, general/Burrows, John. Questions of Authorship - Attribution and Beyond [17.4].pdf'
+BOURUS = "04 Textual studies/Bourus, Terri. Young Shakespeare's Young Hamlet - Print, Piracy, and Performance [4.13].pdf"
+NOSAC = '05 Authorship, collaboration and dating/Taylor, Gary. Gabriel Egan, eds. The New Oxford Shakespeare, Authorship Companion. Oxford University Press, 2017 [5.209].pdf'
 
 # name, file, pdf page, first words of the quotation, last words, lines of context, column (None, 'L', 'R')
 SPECS = [
@@ -45,6 +47,9 @@ SPECS = [
     ('bevington-218', BEV, 229, 'The protagonist, Barabas', 'homiletic "tragedy', 2, None),
     ('freebury-5', FJ, 5, 'Finally, the chief source', 'of the same name', 2, None),
     ('freebury-erne', FJ, 5, 'Notably, Lukas Erne', 'from Kyd', 2, None),
+    ('bourus-178', BOURUS, 193, 'Fundamentally, Shakespeare substitutes', 'old, married one', 2, None),
+    ('bourus-209', BOURUS, 222, 'Shakespeare, a young writer', '13 years later', 2, None),
+    ('nosac-547', NOSAC, 582, 'We find the arguments', 'alternative explanation', 2, None),
     ('craig-22', CRAIG, 45, 'It turns out that', 'modelled statistically', 2, None),
     ('doran-138', DORAN, 157, 'The interests in psychology', 'society around him', 2, None),
     ('doran-319', DORAN, 338, 'Whatever led Shakespeare to present the case', 'tragic downfall, either', 2, None),
@@ -54,6 +59,7 @@ SPECS = [
 COVERS = [
     ('doran', DORAN, 2), ('wr', WR3, 1), ('weimann', WEIM, 1), ('lost', LOST, 1), ('salingar', SAL, 3),
     ('bevington', BEV, 1), ('morgann', MORG, 7), ('freebury', FJ, 1), ('burrows', BURR, 2), ('craig', CRAIG, 1),
+    ('bourus', BOURUS, 1), ('nosac', NOSAC, 1),
 ]
 PAGES = [
     ('morgann-title', MORG, 7, 0.0, 1.0),
