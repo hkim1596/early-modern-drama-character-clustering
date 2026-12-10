@@ -82,6 +82,11 @@ def facs(name, who, edition, modern='', cls=''):
 
 
 MV_ED = 'First quarto (London: I. R. for Thomas Heyes, 1600). Harry Ransom Center copy, from EarlyPrint.'
+FF_ED = 'First Folio (London, 1623). Boston Public Library copy, Internet Archive.'
+FF_SRC = 'Page image: <i>Mr. William Shakespeares Comedies, Histories, &amp; Tragedies</i> (London: Isaac Jaggard and Edward Blount, 1623), Boston Public Library copy on the Internet Archive (archive.org/details/mrvvilliamshakes00shak).'
+TL_ED = 'Tudor Facsimile Texts photographic facsimile (1911) of the 1584 edition, Internet Archive.'
+TL_SRC = 'Page image: <i>The Three Ladies of London</i>, Tudor Facsimile Texts (1911), a photographic facsimile of the edition of 1584, University of California copy on the Internet Archive (archive.org/details/threeladiesoflon00wilsrich). EarlyPrint has no open page image of this play.'
+MUC_SRC = 'Page image: <i>A most pleasant Comedie of Mucedorus</i> (London, 1606), microfilm of the early edition on the Internet Archive (Early English Books, 1475–1640).'
 MV_SRC = 'Page image: <i>The most excellent Historie of the Merchant of Venice</i> (London, 1600), Harry Ransom Center, University of Texas at Austin, as shown on EarlyPrint (earlyprint.org).'
 
 
@@ -222,18 +227,20 @@ S(2, 'Counting sets aside word order',
   '''<div class="order"><p><span class="tk a">I</span><span class="tk b">am</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk e">play</span></p>
 <p><span class="tk a">I</span><span class="tk e">play</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk b">am</span></p></div>
 <table class="counts"><tr><th>I</th><th>am</th><th>not</th><th>that</th><th>play</th></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>'''
+  + facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED, cls='wide slim small')
   + note('The first line is Viola’s, in <i>Twelfth Night</i>. The second rearranges the same six words. The lines say different things and give the same counts.'),
   ['Viola’s line tells Olivia that she is acting a part. The rearranged line says the opposite: that the speaker is not acting. A table of counts cannot tell the two apart.',
    'For the question of authorship this loss does not matter much, because a writer’s rates of common words hold whatever the sentence says. For the question of what kind of part a speech belongs to, it matters a great deal.'],
+  src=[FF_SRC],
   live=[('Viola’s page on the site', CH + 'A11954_13_VIOLA.html')])
 
 S(2, 'Counting treats a word as the same word wherever it stands',
   cols(facs('facs-mv33.jpg', 'Shylock, <i>The Merchant of Venice</i> 3.3.', MV_ED),
-       q('I love your majesty<br>According to my <mark>bond</mark>, no more nor less.', 'Cordelia, <i>King Lear</i> 1.1', 'big rose'))
+       facs('facs-cordelia.jpg', 'Cordelia, <i>King Lear</i> 1.1.', FF_ED, cls='rose'))
   + note('One bond is a legal contract. The other is a daughter’s duty. A count records “bond” once in each.'),
   ['Shylock’s bond is the signed contract by which Antonio owes him a pound of flesh. Cordelia’s bond is the tie between child and parent. The word is the same and the meaning is not.',
    'A reader settles the meaning from the words around it: “have my” in one case, “love”, “majesty” and “according to” in the other. A counting method does not look at those surrounding words.'],
-  src=[MV_SRC, 'EarlyPrint has no open page image of an early edition of <i>King Lear</i>, so Cordelia’s line is set in type.'])
+  src=[MV_SRC, FF_SRC])
 
 S(2, 'Word counts are good evidence of authorship',
   source('craig', 'lib-craig-22.jpg', 'Craig, “Authorship” (2012), p. 22.', 'Craig, Authorship, page 22')
@@ -251,14 +258,16 @@ S(2, 'A language model reads each word with the words around it',
 
 S(2, 'The model gives every speech a position',
   cols('''<ol class="speeches">
-<li class="c1"><q>I tell you what sir as I was going a field to serve my father’s great horse</q><span>Mouse, <i>Mucedorus</i></span></li>
-<li class="c1"><q>I think Crab my dog be the sourest natured dog that lives</q><span>Lance, <i>The Two Gentlemen of Verona</i></span></li>
-<li class="c2"><q>I hold the Fates bound fast in iron chains, / And with my hand turn Fortune’s wheel about</q><span>Tamburlaine, <i>1 Tamburlaine</i></span></li></ol>''',
+<li class="c1">''' + img('facs-muc.jpg', 'Original print: Mouse, Mucedorus') + '''<span>Mouse, <i>Mucedorus</i> (edition of 1606)</span></li>
+<li class="c1">''' + img('facs-lance.jpg', 'Original print: Lance, The Two Gentlemen of Verona') + '''<span>Lance, <i>The Two Gentlemen of Verona</i> (First Folio, 1623)</span></li>
+<li class="c2">''' + img('facs-tam.jpg', 'Original print: Tamburlaine') + '''<span>Tamburlaine, <i>1 Tamburlaine</i> (edition of 1605)</span></li></ol>''',
        scatter(), cls='lean-right')
   + note('Speeches written in a similar way receive nearby positions. The drawing is a sketch; the positions on the site are computed from each character’s whole part.'),
   ['The model turns a speech into a list of numbers. The list can be treated as a position, as a pair of numbers gives a position on a map. Speeches that are alike in vocabulary, syntax, subject and manner come out near one another.',
    'On the site each character is represented by everything the character says. Names are hidden and spelling is modernized first, so that the position reflects the manner of speaking and not the names in the play.',
-   'Two clowns talking about a horse and a dog lie close together. A conqueror speaking of fate and fortune lies far from both.'],
+   'Two clowns talking about a horse and a dog lie close together. A conqueror speaking of fate and fortune lies far from both.',
+   'In modern spelling the three lines read: “I tell you what sir, as I was going a field to serve my father’s great horse”; “I think Crab my dog be the sourest natured dog that lives”; “I hold the Fates bound fast in iron chains, / And with my hand turn Fortune’s wheel about”.'],
+  src=[MUC_SRC, FF_SRC, 'Page image: <i>Tamburlaine the Greate</i> (London: Edward Allde for Edward White, 1605), Boston Public Library copy on the Internet Archive.'],
   live=[('Mouse’s page', CH + 'A07859_MOUSE.html')])
 
 S(2, 'Clustering finds where the positions gather',
@@ -383,12 +392,12 @@ S(5, 'A Vice, a clown and a braggart',
   cols(facs('facs-lwl.jpg', 'Nichol Newfangle, the Vice, <i>Like Will to Like</i>.', 'Tudor Facsimile Texts photographic facsimile (1909) of an early edition, from EarlyPrint.',
             modern='“Marry here was a benediction of the Devil’s good grace, / Body of me I was so afraid I was like to bestench the place.”', cls='gold'),
        facs('facs-sp.jpg', 'Basilisco, a braggart, <i>Soliman and Perseda</i>.', 'Edition of 1599 (London: Edward Allde for Edward White). Boston Public Library copy, from EarlyPrint.', cls='rose'))
-  + q('I tell you what sir as I was going a field to serve my father’s great horse', 'Mouse, the clown, <i>Mucedorus</i>', 'inline')
+  + facs('facs-muc.jpg', 'Mouse, the clown, <i>Mucedorus</i>.', 'Edition of 1606, microfilm of the early print, Internet Archive.', cls='wide slim')
   + note('Vice and clown share a manner of speaking. The braggart is defined by what he does in the plot.'),
   ['In these lines the Vice and the clown both speak in prose, about the body and about things close at hand.',
    'Basilisco is a braggart in the plot: he boasts and runs away. His sentences do not resemble those of other braggarts closely enough for the type to be found from speech.'],
   src=['Page images as shown on EarlyPrint (earlyprint.org): <i>Like Will to Like</i>, Tudor Facsimile Texts (London: Jack, 1909), University of California copy on the Internet Archive; <i>The Tragedie of Solimon and Perseda</i> (London, 1599), Boston Public Library copy on the Internet Archive.',
-       'EarlyPrint has no open page image of <i>Mucedorus</i>, so Mouse’s line is set in type from the text on the site (EEBO-TCP transcription, modernized spelling).'],
+       MUC_SRC],
   live=[('Newfangle', CH + 'A01353_NICHOL_NEWFANGLE.html'), ('Mouse', CH + 'A07859_MOUSE.html'), ('Basilisco', CH + 'A12578_BASILISCO.html')])
 
 S(5, 'Weimann: the clown joined the Vice and the court fool',
@@ -441,10 +450,10 @@ S(5, 'They speak like other women’s parts',
 
 S(5, 'The audience knows who Cesario is',
   source('doran', 'lib-doran-328.jpg', 'Doran, <i>Endeavors of Art</i>, p. 328.', 'Doran, page 328')
-  + q('I am not that I play.', 'Viola, <i>Twelfth Night</i> 1.5', 'inline'),
+  + facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED, cls='wide slim'),
   ['Doran explains why the result makes sense. In Shakespeare’s handling of disguise the audience knows from the start that Cesario is Viola, and the pleasure lies in dramatic irony.',
    'The disguise is in the clothes and in the plot. The dramatist keeps writing a woman’s part, and the audience is meant to hear it.'],
-  src=['doran'], live=[('Viola’s page', CH + 'A11954_13_VIOLA.html')], cls='pagewide')
+  src=['doran', FF_SRC], live=[('Viola’s page', CH + 'A11954_13_VIOLA.html')], cls='pagewide')
 
 S(5, 'Moll Cutpurse is the one who sits among the men',
   facs('facs-rg.jpg', 'Moll, <i>The Roaring Girl</i>.', 'First edition (London: Nicholas Okes for Thomas Archer, 1611). Boston Public Library copy, from EarlyPrint.', cls='gold wide')
@@ -487,12 +496,13 @@ S(6, 'Gerontus is the moneylender of Robert Wilson’s <i>The Three Ladies of Lo
   live=[('Gerontus’s page', CH + 'A15519_GERONTUS.html')])
 
 S(6, 'Gerontus and Shylock speak of a debt and of Christian dealing',
-  cols(q('But many of you Christians make no conscience to falsify your faith and break your day. I should have been paid at three months end, and now it is two year you have been away.', 'Gerontus, <i>The Three Ladies of London</i> (1581)'),
+  cols(facs('facs-ladies.jpg', 'Gerontus, <i>The Three Ladies of London</i> (1581).', TL_ED,
+            modern='“But many of you Christians make no conscience to falsify your faith and break your day. / I should have been paid at the month’s end, and now it is two year you have been away.”'),
        facs('facs-mv31.jpg', 'Shylock, <i>The Merchant of Venice</i> 3.1 (1596).', MV_ED, cls='rose'))
   + note('The two are in different groups on the site and are still the closest pair.'),
   ['Read side by side, the likeness is plain. Both speak as creditors. Both set their own dealing against the dealing of Christians. Both count: three months, two years, half a million.',
    'The ranking found the pair. It took a reading of the two speeches to see what the likeness consists of.'],
-  src=[MV_SRC, 'EarlyPrint has no open page image of <i>The Three Ladies of London</i> (it links only to the EEBO images, which need a subscription), so Gerontus’s speech is set in type from the text on the site (EEBO-TCP transcription, modernized spelling).'],
+  src=[TL_SRC, MV_SRC],
   live=[('Gerontus', CH + 'A15519_GERONTUS.html'), ('Shylock', CH + 'A68727_SHYLOCK.html')])
 
 S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case against him',
@@ -516,12 +526,12 @@ S(6, 'Hieronimo ranks 22nd of 2,111 earlier characters',
   live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
 S(6, 'Both speak of grief that outruns words',
-  cols(q('O eyes, no eyes but fountains fraught with tears,<br>O life, no life, but lively form of death:<br>O world, no world but mass of public wrongs.', 'Hieronimo, <i>The Spanish Tragedy</i> 3.2'),
-       q('O what a rogue and peasant slave am I?<br>Is it not monstrous that this player here,<br>But in a fiction, in a dream of passion,<br>Could force his soul so to his whole conceit', 'Hamlet, <i>Hamlet</i> 2.2', 'rose'))
+  cols(facs('facs-spt.jpg', 'Hieronimo, <i>The Spanish Tragedy</i> 3.2.', 'Edition of 1633 (London: Augustine Mathewes for Francis Grove). Boston Public Library copy, Internet Archive.'),
+       facs('facs-hamlet.jpg', 'Hamlet, <i>Hamlet</i> 2.2.', FF_ED, cls='rose'))
   + note('The likeness is in the soliloquy of grief. Hamlet’s part has much else in it.'),
   ['Hieronimo’s lament is formal and patterned. Hamlet’s soliloquy turns on himself and on the player. The shared ground is a speaker alone, measuring his grief against his power to act.',
    'Hamlet also jokes, riddles, mocks and talks in prose, which Hieronimo seldom does. Those parts of his speech pull him elsewhere.'],
-  src=['Texts as on the site (EEBO-TCP transcriptions, modernized spelling; <i>Hamlet</i> from the First Folio).'],
+  src=['Page image: <i>The Spanish Tragedy, or, Hieronimo is mad againe</i> (London, 1633), Boston Public Library copy on the Internet Archive. The site’s text follows an earlier edition; EarlyPrint has no open page image of one.', FF_SRC],
   live=[('Hieronimo', CH + 'A04942_HIERONIMO.html'), ('Hamlet', CH + 'A11954_32_HAMLET.html')])
 
 S(6, 'An earlier <i>Hamlet</i> play is lost',
@@ -570,11 +580,12 @@ S(6, 'The catalogue describes a knight; the site groups him with clowns',
 
 S(6, 'By speech his nearest earlier characters are clowns; by role they are old men and knights',
   cols(chips('Nearest by speech', ['Simplicity', 'Lance', 'Adam'], 'yes'), chips('Nearest by role description', ['old men', 'knights'], 'gold'))
-  + q('honour pricks me on yea, but how if honour prick me off when I come on? how then can honour set to a leg? no', 'Falstaff, <i>1 Henry IV</i> 5.1', 'inline')
+  + facs('facs-h4.jpg', 'Falstaff, <i>1 Henry IV</i> 5.1.', 'First quarto (London: P. S. for Andrew Wise, 1598), Internet Archive.', cls='wide slim')
   + note('For 82% of characters, the ten nearest by speech and the ten nearest by role description have no one in common.'),
   ['The case study compares two kinds of neighbour. One list is made from the speeches. The other is made from the catalogue’s descriptions of the roles.',
    'For Falstaff the lists differ completely: clowns by speech, old men and knights by role. That is true of most characters. For 82% of them the two lists of ten have no one in common. A genealogy has to say whether it follows voice or role.'],
-  src=['Site: Case studies, “Falstaff sounds like earlier clowns and is described like earlier knights” (tentative).'],
+  src=['Site: Case studies, “Falstaff sounds like earlier clowns and is described like earlier knights” (tentative).',
+       'Page image: <i>The History of Henrie the Fourth</i> (London, 1598), scan on the Internet Archive (archive.org/details/shakespearehenryivQ1).'],
   live=[('Open this case study', CS + 'rq08-style-vs-function.html')])
 
 S(6, 'Weimann traced Falstaff to the stage clown Tarlton',
@@ -617,7 +628,7 @@ S(7, 'What a new project needs',
 # ================================================================ 8. Close
 S(8, 'Distribution: the clowns. Genealogy: Gerontus and Shylock',
   cols(shot('map-clowns.png', 'The Map showing only Clowns, beggars and street sellers'),
-       q('But many of you Christians make no conscience to falsify your faith and break your day.', 'Gerontus, 1581')
+       facs('facs-ladies.jpg', 'Gerontus, 1581.', 'Tudor Facsimile Texts facsimile (1911) of the 1584 edition.')
        + facs('facs-mv31.jpg', 'Shylock, 1596.', 'Quarto of 1600, Harry Ransom Center copy, from EarlyPrint.', cls='rose'))
   + note('A comparison of 6,466 parts led to one group and to two speeches. The speeches still have to be read.'),
   ['The two words of the title come down to two pictures. Distribution: one group of voices, the clowns, found across 206 plays. Genealogy: one pair of speeches, fifteen years apart.',
