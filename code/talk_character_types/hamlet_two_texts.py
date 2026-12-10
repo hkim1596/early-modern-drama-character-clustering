@@ -1,8 +1,9 @@
 """Counts for the Hamlet case of the talk: the Folio text and the quarto of 1603 compared.
 
 The site clusters one text of each play. For Hamlet it keeps the Folio text (TCP A11954.32) and
-leaves out the quarto of 1603 (TCP A11959), but data/embeddings.npy holds a vector for every part
-of both texts. This script compares the two with the method of the case study
+leaves the quarto of 1603 (TCP A11959) out of the clustering, but data/embeddings.npy holds a
+vector for every part of both texts. (Since site v1.16.0 the quarto's parts are shown on the site,
+placed after clustering by code/add_hamlet_quarto.py.) This script compares the two with the method of the case study
 code/case_studies/rq06_landmark_origins.py:
 
   play-adjusted  the space the clusters are built in (stage 04: each part set against the other
