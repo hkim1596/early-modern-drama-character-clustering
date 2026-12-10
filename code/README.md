@@ -32,6 +32,23 @@ Superseded stage-1 scripts and the old multi-file bookkeeping live in
 Stages 01, 02, 04, 05, 06 are CPU-bound and fast (minutes). Stage 03 is the
 only GPU-bound step.
 
+## Menu, footer and landing page without the data table
+
+`07_generate_site.py` writes the site, and it needs `data/cluster_xy_table__<name>.csv`,
+which is not in the repository. For a change that touches only the shared parts of the
+pages (the top menu, the footer, the stylesheet, the landing page, the Case studies
+index), run instead:
+
+```bash
+python refresh_site_shell.py --check     # report what would change
+python refresh_site_shell.py             # write it into the published pages under docs/
+```
+
+It takes the menu, footer, stylesheet and landing page from the functions of
+`07_generate_site.py`, so a later full run of stages 06 and 07 gives the same result.
+The pictures on the landing page cards are taken by `capture_home_pictures.js` (see the
+head of that file).
+
 ## Outputs
 
 ```

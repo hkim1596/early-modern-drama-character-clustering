@@ -912,7 +912,8 @@ def page(slug: str, title: str, rq: str, body: str, number: int | str):
         _NOTE_CHECKS.clear()
     html_ = (f"<!doctype html><html lang='en'><head>"
              f"{s7.page_head(title, '../')}</head><body>"
-             f"{s7.masthead('../', 'cases')}{head}{body}{notes}</div></body></html>")
+             f"{s7.masthead('../', 'cases')}{head}{body}{notes}</div>"
+             f"{s7.site_footer('../')}\n</body></html>")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{slug}.html").write_text(html_, encoding="utf-8")
     print("written", OUT_DIR / f"{slug}.html")

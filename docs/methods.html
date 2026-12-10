@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Methods &amp; labels · Character Clustering</title>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=1.15.0">
 </head><body>
-<header class="masthead"><div class="in"><a class="brand" href="index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.14.0, 2026-12-09">v1.14.0</span><nav><a href="interactive_clusters__archetype.html">Map</a><a href="cluster_evidence.html">Clusters</a><a href="case-studies/index.html">Case studies</a><a class="active" href="methods.html">Methods</a><a href="https://github.com/hkim1596/early-modern-drama-character-clustering">GitHub</a></nav></div></header>
+<header class="masthead"><div class="in"><a class="brand" href="index.html">Early Modern Drama <span>· Character Archetypes</span></a><span class="ver" title="Site version 1.15.0, 2026-12-10">v1.15.0</span><nav><a href="interactive_clusters__archetype.html">Map</a><a href="cluster_evidence.html">Clusters</a><a href="case-studies/index.html">Case studies</a><a class="active" href="methods.html">Methods</a></nav></div></header>
 <div class="wrap methods">
 
 <nav class="crumbs">
@@ -129,6 +129,25 @@ the corpus, not demonstrated imitation. Membership is not essence: a low-typical
 member is evidence of blending, not misclassification. The partition is one defensible
 view of a continuous space, published with its instability measured and stated.</p>
 
+<!-- sources:start -->
+<h2 id="sources">Sources and code</h2>
+<p>Characters were extracted from <a href="https://textcreationpartnership.org/"
+target="_blank" rel="noopener">EEBO-TCP</a> drama transcriptions; play metadata is
+merged from Wiggins &amp; Richardson's <em>British Drama: A Catalogue of Plays</em> and
+from <a href="https://deep.sas.upenn.edu/" target="_blank" rel="noopener">DEEP</a>.
+Speech is typographically normalized, spelling-modernized (MorphAdorner), and proper
+nouns are masked so clusters reflect register rather than shared names. Each
+character's speech is embedded with <code>gte-Qwen2-1.5B-instruct</code> in
+~1024-token windows, mean-pooled per character; play-level
+signal is removed by leave-one-out play centering; the typology is spherical k-means
+(k=25).</p>
+<p>The site is built with Python, transformers, scikit-learn, UMAP, and Plotly. The
+code of every stage, the derived tables and the record of every decision are in the
+project's repository on GitHub.</p>
+<p class="btn-row"><a class="btn" href="https://github.com/hkim1596/early-modern-drama-character-clustering">Source on GitHub</a>
+<a class="btn ghost" href="https://github.com/hkim1596/early-modern-drama-character-clustering/blob/main/PROVENANCE_LOG.md">Provenance log</a></p>
+<!-- sources:end -->
+
 <h2>Provenance</h2>
 <p>Every data-affecting change — canonical-edition choices, approved metadata fills,
 year-basis decisions, label-rule changes — is logged with dates, approvals and commit
@@ -137,8 +156,5 @@ The full pipeline (stages 01–07) and all derived tables are in the
 <a href="https://github.com/hkim1596/early-modern-drama-character-clustering">repository</a>;
 re-running stages 04–07 regenerates this site.</p>
 
-<div class="footer">
-  Generated automatically by <code>code/07_generate_site.py</code> ·
-  <a href="cluster_evidence.html">All clusters</a>
-</div>
-</div></body></html>
+</div><footer class="site-footer"><div class="in"><div class="sf-who"><p class="sf-title">Character archetypes in early modern English drama</p><p>Heejin Kim, Associate Professor, Department of English Language and Literature, and Director, Digital Humanities Engineering Center, Kyungpook National University</p></div><nav class="sf-links" aria-label="Footer"><a href="https://www.digihumeng.org">Digital Humanities Engineering Center</a><a href="index.html#contact">Contact</a><a href="methods.html#sources">Sources and code</a></nav><p class="sf-fine">Version 1.15.0 · updated 10 December 2026</p></div></footer>
+</body></html>
