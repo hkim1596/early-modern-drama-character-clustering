@@ -512,10 +512,10 @@ S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case
   src=['doran'], cls='pagewide')
 
 S(6, 'Kyd’s Hieronimo is the ancestor critics name for Hamlet',
-  source('freebury', 'lib-freebury-erne.jpg', 'Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”, p. 5.', 'Freebury-Jones, page 5'),
-  ['The second case is Hamlet. The usual ancestor is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Darren Freebury-Jones quotes Lukas Erne: Shakespeare, more than anyone else, profited from Kyd’s works.',
+  q('Shakespeare, perhaps more than anyone else, seems to have specifically profited from Kyd’s works.', 'Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (2001), p. 5', 'big'),
+  ['The second case is Hamlet. The usual ancestor is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Lukas Erne, in his study of Kyd’s works, writes that Shakespeare, more than anyone else, profited from them.',
    'The site’s case study lists the line of revengers from Hieronimo to Hamlet to Vindice, as set out by Fredson Bowers.'],
-  src=['freebury'], live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
+  src=['Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (Manchester University Press, 2001), p. 5.'], live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
 
 S(6, 'Hieronimo ranks 22nd of 2,111 earlier characters',
   '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
