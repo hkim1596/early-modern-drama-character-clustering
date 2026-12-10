@@ -53,6 +53,9 @@ SPECS = [
     ('craig-22', CRAIG, 45, 'It turns out that', 'modelled statistically', 2, None),
     ('doran-138', DORAN, 157, 'The interests in psychology', 'society around him', 2, None),
     ('doran-319', DORAN, 338, 'Whatever led Shakespeare to present the case', 'tragic downfall, either', 2, None),
+    ('doran-307', DORAN, 326, 'Even in the first form of the play', 'leads to Hamlet', 2, None),
+    ('bourus-178b', BOURUS, 193, 'The 1603 quarto text', 'as Nashe claimed', 2, None),
+    ('bourus-133', BOURUS, 149, 'The canonical text more than doubles', 'criticism in that', 2, None),
 ]
 # whole or part pages: name, file, pdf page, fraction of the page height kept (top, bottom)
 # cover or title page of each work: name, file, pdf page
@@ -154,6 +157,10 @@ def cover(name, rel, page):
     print('ok cover', name, img.size)
 
 if __name__ == '__main__':
-    for c in COVERS: cover(*c)
-    for sp in SPECS: excerpt(*sp)
-    for pg in PAGES: whole(*pg)
+    only = set(sys.argv[2:])   # optional: names of single excerpts to make again
+    for c in COVERS:
+        if not only: cover(*c)
+    for sp in SPECS:
+        if not only or sp[0] in only: excerpt(*sp)
+    for pg in PAGES:
+        if not only or pg[0] in only: whole(*pg)

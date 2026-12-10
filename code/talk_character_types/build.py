@@ -119,6 +119,27 @@ def bars(rows, unit='%', top=None, mark=None, mark_label=''):
     return ''.join(out)
 
 
+def ranktable(head, rows):
+    """A small table of places in a ranking. A cell is text, or (text, class): n = a number, near = close, far = distant."""
+    def cell(c, tag='td'):
+        if isinstance(c, tuple):
+            return f'<{tag} class="{c[1]}">{c[0]}</{tag}>'
+        return f'<{tag}>{c}</{tag}>'
+    h = ''.join(f'<th{" class=n" if i else ""}>{x}</th>' for i, x in enumerate(head))
+    return '<table class="rt"><thead><tr>' + h + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(cell(c) for c in r) + '</tr>' for r in rows) + '</tbody></table>'
+
+
+def divbars(rows, top):
+    """Bars that run left for a negative value and right for a positive one. rows: (label, value)."""
+    out = ['<div class="div">']
+    for lab, v in rows:
+        w = 100 * abs(v) / top
+        out.append(f'<div class="drow"><span>{lab}</span><div class="l">' + (f'<i style="width:{w:.1f}%"></i>' if v < 0 else '')
+                   + '</div><div class="r">' + (f'<i style="width:{w:.1f}%"></i>' if v > 0 else '') + f'</div><b>{v:+.1f}</b></div>')
+    out.append('</div>')
+    return ''.join(out)
+
+
 def livemap(fallback, alt):
     """The interactive Map inside the slide. The picture shows until the Map is loaded, and in print."""
     return f'''<div class="liveframe" data-src="{MAP}">
@@ -514,41 +535,83 @@ S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case
    'Gerontus is an earlier example of the same thing on the popular stage: the moneylender allowed to argue his case. The match shows likeness of speech. It does not show that Shakespeare read or saw Wilson’s play.'],
   src=['doran'], cls='pagewide')
 
-S(6, 'Kyd’s Hieronimo is the ancestor critics name for Hamlet',
-  q('Shakespeare, perhaps more than anyone else, seems to have specifically profited from Kyd’s works.', 'Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (2001), p. 5')
-  + source('bourus', 'lib-bourus-178.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 178.', 'Bourus, page 178'),
-  ['The second case is Hamlet. The usual ancestor is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Lukas Erne, in his study of Kyd’s works, writes that Shakespeare, more than anyone else, profited from them.',
-   'Terri Bourus, who disagrees with Erne about who wrote the first <i>Hamlet</i>, agrees about this debt. She writes that all scholars agree that <i>Hamlet</i> was deeply influenced by Kyd’s play, and she states the relation in one sentence: Shakespeare substitutes a young, unmarried revenger for Kyd’s old, married one.',
-   'The site’s case study lists the line of revengers from Hieronimo to Hamlet to Vindice, as set out by Fredson Bowers.'],
-  src=['Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (Manchester University Press, 2001), p. 5.', 'bourus'], live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
+HAM_SRC = ('Counts made for this presentation from the site’s data with the method of the case study: '
+           '<a href="data/hamlet_two_texts.csv">hamlet_two_texts.csv</a>, written by code/talk_character_types/hamlet_two_texts.py. '
+           'Where two characters are almost tied, a figure can differ by one place from the case study page.')
+Q1_ED = 'First quarto (London: for Nicholas Ling and John Trundell, 1603). Copy digitised by Google, Internet Archive.'
+Q1_SRC = ('Page image: <i>The Tragicall Historie of Hamlet Prince of Denmarke</i> (London, 1603), a copy digitised by Google, on the Internet Archive '
+          '(archive.org/details/shakespeare-hamlet-first-quarto-1603). The speech runs over a page break; the line marks it.')
 
-S(6, 'Hieronimo ranks 22nd of 2,111 earlier characters',
+S(6, 'Critics trace Hamlet to Kyd’s Hieronimo',
+  q('Shakespeare, perhaps more than anyone else, seems to have specifically profited from Kyd’s works.', 'Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (2001), p. 5')
+  + source('doran', 'lib-doran-307.jpg', 'Doran, <i>Endeavors of Art</i>, p. 307, on <i>The Spanish Tragedy</i>.', 'Doran, page 307'),
+  ['The second case is Hamlet. The ancestor that critics name is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Fredson Bowers set out the line of revengers from Hieronimo to Hamlet to Vindice.',
+   'Lukas Erne writes that Shakespeare profited from Kyd’s works more than anyone else did. Madeleine Doran finds in Kyd’s play “the germ of the thing that leads to Hamlet”: revenge treated as a problem in character as well as in action.',
+   'Terri Bourus disagrees with Erne about who wrote the first <i>Hamlet</i>, and agrees about the debt. She adds that <i>Hamlet</i> takes from Kyd’s play and also turns away from it: it rejects Kyd’s long set speeches, his Latin and his formal verse (p. 178).',
+   'The case asks three questions. How near is Hamlet’s speech to Hieronimo’s? If Hieronimo does not account for it, which earlier characters do? And since two early texts of <i>Hamlet</i> survive, the quarto of 1603 and the Folio, is the answer the same for both?'],
+  src=['Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (Manchester University Press, 2001), p. 5.', 'doran', 'bourus'],
+  live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
+
+S(6, 'Hieronimo ranks 22nd and 115th of 2,111 earlier characters',
   '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
-  + note('22nd (top 1.1%) in one comparison and 115th (top 5.5%) in the other. High, and not first.'),
-  ['By the time of <i>Hamlet</i> there are 2,111 earlier characters to compare. Hieronimo is 22nd in one comparison and 115th in the other.',
-   'That is strong support for a real likeness, and it is not the closest likeness. Something else in Hamlet’s speech is nearer to other characters.'],
+  + note('115th when each part is set against the rest of its own play, 22nd when the speeches are compared as they stand. High, and not first.'),
+  ['The Hamlet on the site is the Hamlet of the Folio text. By the date the site gives the play, 1601, there are 2,111 earlier characters to compare with him.',
+   'Hieronimo is 22nd when the speeches are compared as they stand, which is within the nearest 1.1%. He is 115th when each part is first set against the other parts of its own play, which is within the nearest 5.5%. The second way is the one the Map uses.',
+   'So the likeness that critics describe is there. It is not the closest likeness. Gerontus was first for Shylock in both comparisons. Hieronimo is not first for Hamlet in either.'],
   src=['Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters” (well supported).'],
   live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
-S(6, 'Both speak of grief that outruns words',
+S(6, 'What the two share is the lament of a man alone',
   cols(facs('facs-spt.jpg', 'Hieronimo, <i>The Spanish Tragedy</i> 3.2.', 'Edition of 1633 (London: Augustine Mathewes for Francis Grove). Boston Public Library copy, Internet Archive.'),
        facs('facs-hamlet.jpg', 'Hamlet, <i>Hamlet</i> 2.2.', FF_ED, cls='rose'))
-  + note('The likeness is in the soliloquy of grief. Hamlet’s part has much else in it.'),
-  ['Hieronimo’s lament is formal and patterned. Hamlet’s soliloquy turns on himself and on the player. The shared ground is a speaker alone, measuring his grief against his power to act.',
-   'Hamlet also jokes, riddles, mocks and talks in prose, which Hieronimo seldom does. Those parts of his speech pull him elsewhere.'],
-  src=['Page image: <i>The Spanish Tragedy, or, Hieronimo is mad againe</i> (London, 1633), Boston Public Library copy on the Internet Archive. The site’s text follows an earlier edition; EarlyPrint has no open page image of one.', FF_SRC],
+  + note('Hieronimo laments in set figures. Hamlet turns the lament on himself.'),
+  ['Hieronimo’s lament is built from repetition, antithesis and exclamation. Doran takes these lines as her example of the schoolroom devices for heightening passion, and notes that the taste of a few years later laughed at them (pp. 244–5).',
+   'Hamlet’s soliloquy is also the speech of a man alone who measures his grief against his power to act. It has no such pattern. He begins by abusing himself and goes on to argue with himself.',
+   'The lament is one part of what Hamlet says. He also jokes, riddles, mocks and talks in prose, which Hieronimo seldom does.'],
+  src=['doran', 'Page image: <i>The Spanish Tragedy, or, Hieronimo is mad againe</i> (London, 1633), Boston Public Library copy on the Internet Archive. The site’s text follows the edition of 1592; EarlyPrint has no open page image of it.', FF_SRC],
   live=[('Hieronimo', CH + 'A04942_HIERONIMO.html'), ('Hamlet', CH + 'A11954_32_HAMLET.html')])
+
+S(6, 'In the Folio text Laertes and the Ghost stand nearer to Hieronimo than Hamlet does',
+  cols(ranktable(['Part in the Folio <i>Hamlet</i>', 'Place of Hieronimo'],
+                 [['Laertes', ('24th', 'n near')], ['The Ghost', ('32nd', 'n near')], ['The Queen', ('74th', 'n')], ['The King', ('112th', 'n')], ['Hamlet', ('116th', 'n')]]),
+       facs('facs-laertes.jpg', 'Laertes, <i>Hamlet</i> 4.5.', FF_ED, cls='rose'))
+  + note('The place of Hieronimo among the 2,111 earlier characters, for each part. A lower number is a closer likeness.'),
+  ['The ranking made for Hamlet can be made for every part in the play. Hieronimo is nearer to Laertes and to the Ghost than he is to the prince. The figures in the table come from the comparison that sets each part against its own play. With the speeches compared as they stand, Hieronimo is 5th for Laertes, 16th for the Ghost and 22nd for Hamlet.',
+   'Laertes is the son who hears that his father has been killed and swears revenge at once, whatever it costs him. The Ghost demands revenge. On the site the Ghost belongs to the group “Ghosts, curses and horror voices”, which is Hieronimo’s group.',
+   'So Kyd’s manner is in the play, as the critics say. In the Folio text it is strongest in the parts around the prince.'],
+  src=[HAM_SRC, FF_SRC],
+  live=[('Laertes’s page', CH + 'A11954_32_LAERTES.html'), ('The Ghost’s page', CH + 'A11954_32_GHOST.html'), ('Ghosts, curses and horror voices', SITE + 'cluster_22.html')], cls='lean-left')
+
+S(6, 'Hamlet’s own speech is nearest to fools, railers and the Vices of the old plays',
+  chips('The four nearest earlier characters', ['Planet, <i>Jack Drum</i> (1600)', 'Anaides, <i>Cynthia’s Revels</i> (1600)', 'Will Summers, a fool (1592)', 'a Clown (1591)'], '')
+  + chips('Among the six nearest before 1589', ['Rosko, a servant (1578)', 'Ill Report, a Vice (1569)', 'Simplicity (1588)', 'Nichol Newfangle, a Vice (1568)'], 'gold')
+  + chips('Among the ten nearest later characters', ['Thersites (1602)', 'Sly, <i>The Malcontent</i> (1604)', 'Iago (1604)', 'Lear’s Fool (1605)'], 'no')
+  + note('The site puts Hamlet in the group “Tosspots and tavern railers”, where most of the Vices of the interludes are.'),
+  ['When Hamlet’s part is set against the rest of his play, what is left is what he has and the others lack. That is his prose, his mockery and his wordplay, and it places him with clowns, fools and satirists.',
+   'His four nearest earlier characters are Planet of <i>Jack Drum’s Entertainment</i> and Anaides of Jonson’s <i>Cynthia’s Revels</i>, two satirical talkers from plays of 1600; Will Summers, the fool of Nashe’s <i>Summer’s Last Will and Testament</i>; and the Clown of Greene’s <i>Orlando Furioso</i>. Before 1589 the nearest include Rosko, the servant of a courtesan in <i>Promos and Cassandra</i>, the ballad-seller Simplicity of <i>The Three Lords and Three Ladies of London</i>, and two Vices of the interludes, Ill Report of <i>The Most Virtuous and Godly Susanna</i> and Nichol Newfangle of <i>Like Will to Like</i>. Of all the characters of other plays, early or late, Thersites is among the three nearest and Iago among the five.',
+   'With the speeches compared as they stand, his two nearest earlier characters are Richard III and the Bastard of <i>King John</i>. Both address the audience directly, and Weimann places both among the characters who speak from the Vice’s position on the stage.',
+   'The cluster’s name is not a description of Hamlet. Over repeated groupings he stays near the border between the railers and the clowns. The neighbours are the evidence.'],
+  src=[HAM_SRC, 'Site: the character page for Hamlet, and the case studies “Gerontus is Shylock’s closest match” and “The new character criticism”.'],
+  live=[('Hamlet’s page', CH + 'A11954_32_HAMLET.html'), ('Tosspots and tavern railers', SITE + 'cluster_11.html')])
+
+S(6, 'Weimann traced Hamlet’s wordplay to the Vice in 1978',
+  source('weimann', 'lib-weimann-130.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 130.', 'Weimann, page 130')
+  + '<figure class="source second"><div class="cover"></div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-weimann-150.jpg" aria-label="Enlarge the page">' + img('lib-weimann-150.jpg', 'Weimann, page 150') + '</button><figcaption>p. 150.</figcaption></div></figure>',
+  ['Robert Weimann reached the same result from the history of the stage. Hamlet, like the old morality Vice, sets the pace for wordplay and uses more puns than any other character in Shakespeare. Half of the proverbs in the play are his.',
+   'Weimann lists the characters who speak from the same position on the stage, close to the audience: the clowns, Richard of Gloucester, Iago, Thersites, Apemantus, the Bastard, and Hamlet in his madness (p. 224). He writes that in speech patterns Hamlet and Apemantus have much in common (p. 230). These are the names the ranking returns.',
+   'He also sets a limit. Hamlet is no Vice, and his relations with the Vice are more tenuous than Richard III’s. The ranking agrees with that too: the Vices are among Hamlet’s neighbours, and the nearest of them is not as near as Thersites or Iago.'],
+  src=['weimann'], cls='twopages')
 
 S(6, 'Scholars dispute who wrote the <i>Hamlet</i> of 1589',
   source('bourus', 'lib-bourus-209.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 209.', 'Bourus, page 209')
   + source('nosac', 'lib-nosac-547.jpg', 'Taylor and Loughnane, “The Canon and Chronology of Shakespeare’s Works”, p. 547.', 'Taylor and Loughnane, page 547'),
-  ['A play about Hamlet was on the stage by 1589. Thomas Nashe mocks it in that year, Philip Henslowe records a performance in 1594, and Thomas Lodge recalls its ghost in 1596. None of the three names an author.',
+  ['So far the Hamlet in question has been the Hamlet of the Folio. There is an earlier one. A play about Hamlet was on the stage by 1589. Thomas Nashe mocks it in that year, Philip Henslowe records a performance in 1594, and Thomas Lodge recalls its ghost in 1596. None of the three names an author.',
    'One account, which goes back to Edmond Malone, holds that this play is lost and was written by Thomas Kyd. Lukas Erne and Darren Freebury-Jones follow it. Freebury-Jones calls the lost play the chief source of Shakespeare’s tragedy.',
    'Terri Bourus disputes each step. Malone’s case rested on his belief that Shakespeare wrote nothing before 1591, which no one now holds. R. B. McKerrow, W. W. Greg and E. A. J. Honigmann had already judged that Nashe’s words do not show Kyd to be the author. Bourus argues that the play of 1589 was Shakespeare’s own first version, that it survives as the quarto of 1603, and that he revised it about 1602. Gary Taylor and Rory Loughnane accept her case in the New Oxford Shakespeare and date the first version to late 1588 and the revision to 1602–3.',
    'Taylor and Loughnane state what is at stake: who wrote the early play “determines whether we consider it a source for Shakespeare’s later play, or an early version of that later play” (p. 544).',
-   'In 2019 Bourus edited a double issue of <i>Critical Survey</i> on the quarto of 1603. In it Dennis McCarthy argues from the pamphlets of Nashe and Gabriel Harvey (1593–4) and from Ben Jonson that the play they knew was the text of the quarto, and from the title page, which says the play was acted “in the Cittie of London”, where playing stopped after the winter of 1594–5 (pp. 89–97). John V. Nance removes one obstacle to the early date: the supposed debt of the Troy speech to Marlowe and Nashe’s <i>Dido</i>, printed in 1594, rests on a change that editors made to the text of <i>Dido</i> from <i>Hamlet</i> itself (pp. 117–23).',
+   'In 2019 Bourus edited a double issue of <i>Critical Survey</i> on the quarto. In it Dennis McCarthy argues from the pamphlets of Nashe and Gabriel Harvey (1593–4), from Ben Jonson and from the title page that the play they knew was the text of the quarto (pp. 89–97). John V. Nance removes one obstacle to the early date, the supposed debt of the Troy speech to Marlowe and Nashe’s <i>Dido</i> (pp. 117–23).',
    'The issue does not speak with one voice. Douglas Bruster leaves the author of the early play open, “whether by Kyd or by Shakespeare” (p. 67), and still treats the quarto as a version of the Folio text, perhaps reported (p. 69). Rory Loughnane writes that there is “little agreement” about where the quarto comes from (p. 185). Outside the issue, Martin Wiggins’s catalogue of 2014 and Tiffany Stern’s article of 2013 keep the quarto as a later, derived text. The question is open.',
-   'For this study the two accounts have different consequences. If the early play is lost, the closest ancestor of Hamlet may be a part that cannot be compared. If Bourus is right, nothing is missing: the first Hamlet answered Hieronimo within about two years. The site compares the Folio text, which on her account is the revised play of 1602–3. The quarto of 1603 is not among the plays on the site, so her account cannot be tested there yet.'],
+   'The dispute matters to this case in a plain way. On Malone’s account the Hamlet who first followed Hieronimo is lost and cannot be compared. On Bourus’s account he survives in the quarto of 1603.'],
   src=['bourus', 'nosac',
        'Terri Bourus, “Enter Shakespeare’s Young Hamlet, 1589”, <i>Actes des congrès de la Société française Shakespeare</i> 34 (2016).',
        'Terri Bourus, ed., “Canonizing Q1 Hamlet”, special double issue, <i>Critical Survey</i> 31.1/2 (2019): Dennis McCarthy, “Harvey’s 1593 ‘To Be and Not To Be’: The Authorship and Date of the First Quarto of Hamlet”, pp. 87–100; John V. Nance, “Shakespeare, Virgil and the First Hamlet”, pp. 113–29; Douglas Bruster, “Beautified Q1 Hamlet”, pp. 58–71; Rory Loughnane, “What Doesn’t Happen in Hamlet”, pp. 168–86.',
@@ -562,46 +625,78 @@ S(6, 'Taylor finds Shakespeare’s phrasing, and none of Kyd’s, in a scene onl
          'Gary Taylor, “Shakespeare’s Early Gothic Hamlet”, ' + CS31 + ', p. 19', 'inline rose')),
   ['The quarto of 1603 has one scene that the later texts lack. In it Horatio tells the Queen that Hamlet is back in Denmark, and she takes her son’s side against the King. Gary Taylor tested its 271 words against the 346 plays in Literature Online that were first acted between 1564 and 1614, looking for runs of two, three or four words that occur in only one other play.',
    'He found 33. Twelve are in Shakespeare, four times as many as in any other playwright, and eight of the twelve are in plays of 1588 to 1595. Of Kyd he reports: “Thomas Kyd, the alleged author of the 1589 ‘Ur-Hamlet’, has no parallels at all” (p. 10). In a second test, against 15,109 books printed in the same years, Shakespeare again came first.',
-   'Taylor concludes that Shakespeare wrote the scene, and wrote it early, since it is far plainer than his writing of 1599 to 1602. He adds two arguments from the stage. The Ghost speaks to the living and frightens them, which the ghosts of Seneca and of Kyd do not do (pp. 5–7). The quarto ends like <i>Titus Andronicus</i>, with four deaths in under 200 words (pp. 14–16).',
-   'Taylor is withdrawing his own earlier view here. In 1987 he had accepted the lost play by Kyd (p. 24, note 24).',
-   'The test covers one short scene. It shows who wrote that scene; the early date of the whole quarto is argued from it and from the other evidence.'],
+   'Taylor concludes that Shakespeare wrote the scene, and wrote it early. He adds two arguments from the stage. The Ghost speaks to the living and frightens them, which the ghosts of Seneca and of Kyd do not do (pp. 5–7). The quarto ends like <i>Titus Andronicus</i>, with four deaths in under 200 words (pp. 14–16). Taylor is withdrawing his own earlier view here: in 1987 he had accepted the lost play by Kyd (p. 24, note 24).',
+   'This is evidence about who wrote one scene. It is evidence of a kind the site does not have. What the site can do is compare the characters of the quarto with every earlier character, as it did for the Folio.'],
   src=['Gary Taylor, “Shakespeare’s Early Gothic Hamlet”, ' + CS31 + ', pp. 4–25. The figures are from pp. 9–13 and the Appendix, pp. 20–23.'])
 
-S(6, 'The characters of the 1603 quarto are not those of the Folio',
-  cols(q('Q1 offers a compelling portrait of an adolescent intensely focused on action', 'Tommaso Continisio, “‘Brief Let Me Be’: Telescoped Action and Characters in Q1 and Q2 Hamlet”, ' + CS31 + ', p. 150', 'inline'),
-       q('an Ofelia who is assertive and aggressive, able to contend with the prince of Denmark not as a weepy girl but as a powerful young woman', 'Michael M. Wagoner, “Ofelia’s Interruption of Ophelia in Hamlet”, ' + CS31 + ', p. 53', 'inline rose'))
-  + note('Hamlet is about 17, not 30. The Queen swears she knew nothing of the murder and sides with her son. The counsellor is Corambis, not Polonius.'),
-  ['If the quarto of 1603 is the play of 1589, then the Hamlet who first answered Hieronimo is the Hamlet of that text, and he is a different part from the one on the site.',
-   'Tommaso Continisio compares the characters in the two versions. In the quarto Yorick’s skull has lain in the earth “this dozen year”, which makes Hamlet about 17; in the longer text he is 30. The quarto prince goes straight at his revenge and asks his mother to help him. The Queen swears that she never knew of the murder, and in the scene Taylor tested she works with Horatio against the King (pp. 145–8).',
-   'Michael M. Wagoner shows that in the nunnery scene the quarto’s Ofelia keeps breaking in on Hamlet, while the later Ophelia is talked over (pp. 47–53). Laurie Johnson counts 272 lines of the quarto with no counterpart in the later texts and finds that the word “heart” gathers in them around Corambis and his children; the name itself can be read as “two-hearted” (pp. 132–40).',
-   'The debt to Kyd stays on either account. Johnson notes a line of Leartes in the quarto that echoes Hieronimo and remarks that Shakespeare in 1589 “could, of course, have been influenced by Kyd’s then-recent play” (p. 135). The likeness between Hamlet and Hieronimo that the site measures does not depend on a lost play.',
-   'What the site cannot yet say is whether the quarto’s Hamlet stands nearer to Hieronimo than the Folio’s does. That comparison would be the test of the Bourus and Taylor account in the terms of this study.'],
+S(6, 'The quarto of 1603 is in the site’s data, and its Hamlet is a different part',
+  cols(facs('facs-hamlet-q1.jpg', 'Hamlet, the quarto of 1603.', Q1_ED),
+       facs('facs-hamlet.jpg', 'Hamlet, the Folio, 2.2.', FF_ED, cls='rose'))
+  + note('The same soliloquy in the two texts. The quarto has 16,048 words, the Folio text 28,055.'),
+  ['The Map shows one text of each play, and for <i>Hamlet</i> it shows the Folio. The quarto of 1603 was read into the data with the other texts and then left off the Map as a second text of the same play. Its 21 parts have positions like every other part, and they were compared for this presentation.',
+   'Scholars who study the quarto describe different characters. Tommaso Continisio notes that Yorick’s skull has lain in the earth “this dozen year”, which makes the quarto’s Hamlet about 17, where the longer text makes him 30. The quarto’s prince goes straight at his revenge and asks his mother to help him; the Queen swears that she knew nothing of the murder and sides with her son (pp. 145–8). He calls the quarto’s Hamlet “an adolescent intensely focused on action” (p. 150).',
+   'Michael M. Wagoner shows that in the nunnery scene the quarto’s Ofelia keeps breaking in on Hamlet, while the later Ophelia is talked over (pp. 47–53). The counsellor is called Corambis, not Polonius.',
+   'The comparison confirms that these are the same parts and that they differ. For each main part of the quarto, the nearest part in the Folio play is its counterpart. The Ghost changes least between the two texts. The Queen, the King and Laertes change most, and Hamlet stands between.'],
   src=['Tommaso Continisio, “‘Brief Let Me Be’: Telescoped Action and Characters in Q1 and Q2 Hamlet”, ' + CS31 + ', pp. 144–52.',
        'Michael M. Wagoner, “Ofelia’s Interruption of Ophelia in Hamlet”, ' + CS31 + ', pp. 43–57.',
-       'Laurie Johnson, “Unique Lines and the Ambient Heart of Q1 Hamlet”, ' + CS31 + ', pp. 130–43.'])
+       HAM_SRC, Q1_SRC, FF_SRC])
 
-S(6, 'The site places Hamlet among the tavern railers, with the old Vices',
-  shot('tab-hamlet-nearest.png', 'Hamlet’s five nearest earlier and later characters', 'His nearest earlier characters include Planet of <i>Jack Drum’s Entertainment</i>, Will Summers, the fool of Nashe’s <i>Summer’s Last Will and Testament</i>, and the Clown of <i>Orlando Furioso</i>.'),
-  ['Hamlet’s group on the site is “Tosspots and tavern railers”, the group where the Vices of the interludes are found. His nearest earlier characters are satirists, a fool and a clown.',
-   'This is the part of Hamlet that Hieronimo does not account for: the wordplay, the mockery, the antic disposition.'],
-  src=['Site: the same case study, and the character page for Hamlet.'],
-  live=[('Hamlet’s page', CH + 'A11954_32_HAMLET.html'), ('Tosspots and tavern railers', SITE + 'cluster_11.html')])
+S(6, 'The quarto’s Hamlet stands nearer to Hieronimo than the Folio’s does',
+  cols(ranktable(['Part', 'Folio text', 'Quarto of 1603'],
+                 [['Hamlet', ('116th', 'n'), ('38th', 'n near')], ['The Ghost', ('32nd', 'n near'), ('44th', 'n')], ['Laertes', ('24th', 'n near'), ('107th', 'n')],
+                  ['The King', ('112th', 'n'), ('346th', 'n far')], ['The Queen', ('74th', 'n'), ('753rd', 'n far')]]),
+       source('bourus', 'lib-bourus-178b.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 178.', 'Bourus, page 178'))
+  + note('The place of Hieronimo among the same 2,111 earlier characters. In the quarto the prince is the part nearest to him. In the Folio he is the fifth.'),
+  ['For the quarto’s Hamlet, Hieronimo is 38th of the 2,111 earlier characters, where for the Folio’s Hamlet he is 116th. With the speeches compared as they stand he is 12th for the quarto’s Hamlet and 22nd for the Folio’s. Both comparisons move the same way.',
+   'The other parts move the other way. Laertes is nearer to Hieronimo in the Folio (24th) than in the quarto (107th). So in the quarto the manner of Kyd’s revenger is strongest in the prince, and in the Folio it is strongest in Laertes and the Ghost.',
+   'Bourus writes that the quarto “does indeed imitate Kyd, as Nashe claimed”, and that at several points it stands closer to the play’s sources and to the 1580s than the later texts do (p. 178). The ranking agrees with her description of the two texts.',
+   'If the quarto is the play of 1589, the earlier characters are only those before 1589, and there are 768 of them. Among these Hieronimo is the nearest of all to the quarto’s Hamlet when the speeches are compared as they stand, and 12th in the other comparison. The Folio’s Hamlet, set against the same 768, has him 2nd and 32nd.'],
+  src=['bourus', HAM_SRC],
+  live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page (Folio text)', CH + 'A11954_32_HAMLET.html')], cls='lean-left')
 
-S(6, 'Weimann described the same kinship in 1978',
-  source('weimann', 'lib-weimann-130.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 130.', 'Weimann, page 130')
-  + '<figure class="source second"><div class="cover"></div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-weimann-150.jpg" aria-label="Enlarge the page">' + img('lib-weimann-150.jpg', 'Weimann, page 150') + '</button><figcaption>p. 150.</figcaption></div></figure>',
-  ['Weimann reached the same place by another road. Hamlet, like the old morality Vice, sets the pace for wordplay and uses more puns than any other Shakespearean character. Yet Weimann adds that Hamlet is no Vice, and that his relations with the Vice are more tenuous than Richard III’s.',
-   'A reading from the history of the stage and a result from computation agree, and both stop short of calling Hamlet a Vice.'],
-  src=['weimann'], cls='twopages')
+S(6, 'The quarto’s Hamlet is nearer to the mourners; the Folio’s is nearer to the schemers',
+  cols('<p class="lead">Groups of earlier characters: nearer to the Folio’s Hamlet (left) or to the quarto’s (right)</p>'
+       + divbars([('Mourners, mothers and doleful voices', 4.6), ('Ghosts, curses and horror voices', 3.1), ('Grieving nobles and sufferers', 2.3),
+                  ('Citizens, tradesfolk and neighbours', -3.9), ('Allegory, Nature and pageant voices', -3.9), ('Intriguers and schemers', -5.6)], top=6),
+       source('bourus', 'lib-bourus-133.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 133.', 'Bourus, page 133'))
+  + note('The three groups at each end, out of 25. Mean difference in likeness, in hundredths.'),
+  ['Every earlier character is a little nearer to one Hamlet or to the other. Taken by group, the quarto’s Hamlet is nearer to the mourners, to the ghosts and cursers, and to the grieving nobles. The Folio’s Hamlet is nearer to the intriguers and schemers.',
+   'The characters that the quarto’s Hamlet gains on most are voices of lament from Seneca in English and from the tragedies modelled on him: Dercetas in <i>Antonius</i>, Cornelia in Kyd’s <i>Cornelia</i>, Antigone in <i>Jocasta</i>, Marcella in <i>Gorboduc</i>, Hecuba in <i>Troas</i>. Nashe’s gibe of 1589 was that English Seneca would afford “whole Hamlets, I should say handfuls of tragical speeches” (quoted by Bourus, p. 159).',
+   'The characters that the Folio’s Hamlet gains on most are men who plot and argue: Worcester in <i>1 Henry IV</i>, Buckingham in <i>Richard III</i>, Ateukin in <i>James IV</i>. And the two nearest earlier characters of the Folio’s Hamlet, Planet and Anaides, are from plays of 1600 by Marston and Jonson. For the quarto’s Hamlet they are 9th and 7th, and the nearest is Lance, the clown of <i>The Two Gentlemen of Verona</i>.',
+   'This matches what scholars of the two texts report. Bourus counts 1,063 lines in the quarto between Hamlet’s self-rebuke and his revenge, and 2,364 in the longer text, which also lengthens his criticism of himself (pp. 132–3). She shows that the revision cannot have begun before late 1601, after the satirical plays of Jonson, Marston and Dekker in the quarrel of the theatres (p. 197). Continisio sets the quarto’s prince, bent on action, against the later prince, a figure, in a phrase he quotes, of “immense psychological complexity” (p. 150).'],
+  src=['bourus', 'Tommaso Continisio, “‘Brief Let Me Be’: Telescoped Action and Characters in Q1 and Q2 Hamlet”, ' + CS31 + ', pp. 144–52.', HAM_SRC], cls='lean-left')
 
-S(6, 'Hamlet is the closest earlier match for later malcontents',
-  cols(source('doran', 'lib-doran-138.jpg', 'Doran, <i>Endeavors of Art</i>, p. 138.', 'Doran, page 138'),
-       shot('fig-lineage.png', 'Lineage time line'), cls='lean-left')
-  + note('Hamlet is Malevole’s closest earlier character in one comparison, and in the top 1% for Vindice in both.'),
-  ['Looking forward from Hamlet, the line of descent holds better. Doran describes the malcontent as the favourite type in which the interests in psychology and in satire joined, “with his bitter wit exposing all the ugliness of the society around him”.',
-   'On the site Hamlet is the closest earlier character to Malevole in one comparison and within the top 1% for Vindice in both. His later neighbours include Bosola, Flamineo, Iago and Lear.'],
-  src=['doran', 'Site: the same case study.'],
-  live=[('Open this case study', CS + 'rq06-landmark-origins.html'), ('Malevole’s page', CH + 'A07074_MALEVOLE.html')])
+S(6, 'Four other short early texts do not shift this way, and the comparison cannot date the quarto',
+  cols('<p class="lead">Shift toward the mourners’ group: the short early text set against the Folio text</p>'
+       + divbars([('Hamlet, quarto of 1603', 4.6), ('Romeo, quarto of 1597', -0.3), ('Juliet, quarto of 1597', -0.4),
+                  ('Warwick, <i>3 Henry VI</i>, 1595', -0.5), ('Falstaff, <i>Merry Wives</i>, 1602', -5.3)], top=6),
+       '<div class="cards one"><div class="c2"><h3>What the comparison shows</h3><p>The quarto’s prince speaks more like Kyd’s revenger and the mourners of the older tragedy than the Folio’s prince does.</p></div>'
+       '<div class="c3"><h3>What it cannot show</h3><p>Which text came first, when either was written, or who wrote it.</p></div></div>')
+  + note('For Hamlet the mourners’ group is first of the 25 groups. For the other four parts it is 13th, 15th, 19th and 23rd.'),
+  ['A short text might differ from a long one simply because it is short. Four other plays of Shakespeare survive in a short early text and a Folio text, and their texts are in the data too. In none of them does a leading part of the short text move toward the mourners or the ghosts. The shift is particular to <i>Hamlet</i>.',
+   'The result agrees with Bourus’s account, in which the quarto is the earlier play and the revision moved the prince away from Kyd. It does not prove that account. A text shortened for the stage, or written down from memory, could lose the reflective speeches and keep the laments. The four other short texts make a general explanation of that kind less likely. They cannot rule out a particular history for this one play.',
+   'The comparison cannot date either text. I tried to date plays from the dates of the plays most like them. For plays of known date between 1580 and 1615 that method is wrong by a median of six and a half years, and it places both texts of <i>Hamlet</i> after 1605. It cannot tell 1589 from 1602.',
+   'It cannot name an author. Taylor’s test of phrasing is evidence of that kind; likeness of manner between characters is not.',
+   'A part has one position for all its speeches, so the soliloquies and the mockery are averaged. And the quarto is not on the Map. To set it there as a play in its own right would be a change to the site.'],
+  src=[HAM_SRC, 'The short early texts: <i>Romeo and Juliet</i> (1597), <i>The Merry Wives of Windsor</i> (1602), and <i>The True Tragedy of Richard Duke of York</i> (1595), the short text of <i>3 Henry VI</i>.'], cls='lean-left')
+
+S(6, 'After <i>Hamlet</i> the revengers divide: some speak like Hieronimo, others like Hamlet',
+  cols(ranktable(['Later character', 'Hieronimo', 'Hamlet'],
+                 [['Antonio, <i>Antonio’s Revenge</i> (1602)', ('5th', 'n near'), ('550th', 'n far')],
+                  ['Hoffman, <i>Hoffman</i> (1602)', ('35th', 'n near'), ('328th', 'n far')],
+                  ['Vindice, <i>The Revenger’s Tragedy</i> (1606)', ('2,124th', 'n far'), ('25th', 'n near')],
+                  ['Clermont, <i>The Revenge of Bussy</i> (1610)', ('2,123rd', 'n far'), ('79th', 'n near')],
+                  ['Iago, <i>Othello</i> (1604)', ('696th', 'n far'), ('2nd', 'n near')],
+                  ['Thersites, <i>Troilus and Cressida</i> (1602)', ('522nd', 'n far'), ('8th', 'n near')]]),
+       source('doran', 'lib-doran-138.jpg', 'Doran, <i>Endeavors of Art</i>, p. 138.', 'Doran, page 138'))
+  + note('The place of Hieronimo and of the Folio’s Hamlet among the earlier characters of each later part: 2,242 to 3,634 of them.'),
+  ['Critics draw one line of revengers. By speech there are two. Antonio and Hoffman, in plays written within a year or so of the Folio <i>Hamlet</i>, speak like Hieronimo: he is 5th of 2,242 earlier characters for Antonio and 35th for Hoffman. Titus Andronicus, before them, has Hieronimo 11th of 1,403. The Folio’s Hamlet is far from the two later ones: 550th for Antonio and 328th for Hoffman. The nearest earlier character to Antonio is the Ghost of <i>Hamlet</i>.',
+   'Vindice and Clermont, the revengers of 1606 and 1610, speak like Hamlet. For Vindice, Hamlet is 25th of 2,959 and Hieronimo 2,124th.',
+   'Hamlet’s manner also passes to parts that are not revengers. He is the 2nd nearest earlier character to Iago, after Lorenzo, the villain of <i>The Spanish Tragedy</i>, and the 8th nearest to Thersites. With the speeches compared as they stand, a comparison that favours long parts, Hamlet is among the five nearest earlier characters for all six in the table and the nearest of all for Iago and for Malevole.',
+   'Doran describes the type that follows: the malcontent, in whom the interest in psychology and the interest in satire join, “with his bitter wit exposing all the ugliness of the society around him”.',
+   'The case comes to this. The usual line from Hieronimo to Hamlet to Vindice joins two things that the comparison separates, the revenger’s task and the manner of speech. Kyd’s manner, the lament and the curse, goes on in Titus, Antonio and Hoffman, and in the Folio <i>Hamlet</i> it is in Laertes and the Ghost. The Folio prince has the revenger’s task and speaks in the manner of the fool and the Vice. That combination is what Vindice, Iago and the malcontents take up. The quarto of 1603 has a prince who stands nearer to Kyd.'],
+  src=['doran', HAM_SRC, 'Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters”.'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html'), ('Vindice’s page', CH + 'A13843_VINDICE.html'), ('Iago’s page', CH + 'A11954_34_IAGO.html')], cls='lean-left')
 
 S(6, 'Falstaff’s character has been argued over since 1777',
   cols('<figure class="source"><div class="cover big">' + img('lib-morgann-title.jpg', 'Title page of Morgann’s Essay, 1777') + '</div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-morgann-4.jpg" aria-label="Enlarge the page">' + img('lib-morgann-4.jpg', 'Morgann, page 4') + '</button><figcaption>Morgann, <i>Essay</i> (1777), title page and p. 4.</figcaption></div></figure>',
