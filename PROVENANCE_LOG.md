@@ -2082,6 +2082,19 @@ The evidence labels describe how far the comparison supports the proposed patter
 
 At Heejin’s request, the website hosts an English and Korean conference presentation on clustering, genealogy and Hamlet. Readers can enter through the homepage, the site navigation or the Hamlet section of the earlier-characters study. The talk connects the corpus and site walkthrough to Hieronimo, Planet and the later revengers. Its manuscript and slides draw on the same text. The numerical comparisons come from the published studies, and the deck identifies proposed experiments as future work.
 
+## Entry 030 — 2026-12-10 · Landing page, menu and footer, site v1.15.0
+
+At Heejin’s request, the landing page, the menu and the footer of the site were changed. This release changes presentation only. No number, table, figure or text of a cluster, character or case study page changed.
+
+- **Landing page.** The block that linked to the presentation is removed; the presentation is reached from the Case studies page. The four main pages (Map, Clusters, Case studies, Methods) are shown as four filled cards, each with a picture of the page, its number and name, the description it had before, and a button. A contact block names Heejin Kim alone, with his university address and academic page as printed on the Center’s causal inference site, and a button to the homepage of the Digital Humanities Engineering Center. The cards and the contact block follow the “Inside the site” and “Contact” sections of that site. The paragraph “Data & method in brief” moved to the Methods page.
+- **Menu.** The GitHub item is removed from the menu on every page.
+- **Footer.** Every page now ends with the same footer: the name of the site, Heejin Kim and his posts, the Center, and links to the contact block and to the sources. It replaces the earlier footers, which differed by page type and named the generating script.
+- **Methods page.** A section “Sources and code” holds the source paragraph from the landing page (EEBO-TCP, Wiggins and Richardson, DEEP, the embedding model), the list of software from the old landing footer, and buttons to the repository and to this log. The paragraph’s last sentence, which pointed to the Methods page and to this log, was dropped because the section stands on that page. No other text of the Methods page changed.
+- **Stylesheet.** Every page now links `site.css?v=<site version>`, so a browser that holds an older copy fetches the new one after each release. The styles of the presentation block on the Case studies page, which were copied into that page on 2026-12-10 for this reason, are back in the stylesheet.
+- **How the pages were written.** The data table is not in the repository, so stage 07 was not run. `code/refresh_site_shell.py` (new) wrote the stylesheet address, menu and footer into the 6,549 published pages from the functions of `code/07_generate_site.py`, and wrote the landing page, the Case studies index and the new Methods section. Checked by comparison with the previous release: with the stylesheet address, menu and footer set aside, 6,546 pages are identical; the three others are the landing page, the Case studies index and the Methods page, with the changes listed here. Stages 06 and 07 and the case study scripts carry the same changes for the next full run. The pictures on the cards are taken by `code/capture_home_pictures.js`. The screenshots of the site in the presentation were taken again; its figures and maps did not change.
+
+Three earlier changes of 2026-12-10 had no entry and are recorded here: a new presentation, “The Distribution and Genealogy of Character Types in Early Modern English Drama”, was added at `docs/talks/character-types/`; the Talk item was removed from the menu; and the Hamlet presentation of Entry 029 was removed from the site with its files. The site version stayed at 1.14.0 through those changes.
+
 ---
 
 ### 7. Open items requiring explicit approval before any action

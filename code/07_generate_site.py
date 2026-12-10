@@ -6,6 +6,8 @@ the entire browsable site into docs/ (the GitHub Pages root):
     docs/
     ├── index.html                       (landing — generated since Entry 008)
     ├── site.css                         (site-wide stylesheet, single source)
+    ├── assets/home-*.jpg                (pictures on the landing page cards; taken
+    │                                     by code/capture_home_pictures.js, not here)
     ├── interactive_clusters__*.html     (interactive maps — already exist)
     ├── cluster_evidence.html            (master index of clusters)
     ├── methods.html                     (how every on-page label is computed)
@@ -19,6 +21,9 @@ dive page with the full speech text plus all metadata.
 
 Run after stages 04 and 05:
     python code/07_generate_site.py
+
+Without the data table, code/refresh_site_shell.py writes the shared parts (menu,
+footer, stylesheet, landing page) into the pages already published.
 """
 
 from __future__ import annotations
@@ -118,7 +123,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Ne
                          font-weight: 600; }
 
 /* ---- layout & type ------------------------------------------------- */
-.wrap { max-width: var(--maxw); margin: 0 auto; padding: 34px 28px 96px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 34px 28px 64px; }
 nav.crumbs { font-size: .82rem; color: var(--faint); margin: 0 0 1.6em; }
 nav.crumbs a { color: var(--muted); text-decoration: none; }
 nav.crumbs a:hover { color: var(--accent); text-decoration: underline; }
@@ -266,40 +271,84 @@ details[open] { padding-bottom: 14px; }
 details > summary::-webkit-details-marker { display: none; }
 
 /* ---- landing ------------------------------------------------------- */
-.hero { padding: 30px 0 6px; }
+.hero { padding: 16px 0 0; }
 .hero h1 { font-size: 2.15rem; max-width: 28ch; }
-.hero .lede { font-size: 1.06rem; max-width: 62ch; margin-bottom: 1.8em; }
-.talk-feature { display: flex; flex-wrap: wrap; gap: 16px 30px; align-items: center;
-  justify-content: space-between; border: 1px solid var(--rule); border-left: 4px solid var(--accent);
-  padding: 18px 22px; margin: 1.3rem 0; background: var(--card); border-radius: 6px; }
-.talk-feature > div:first-child { flex: 1 1 350px; }
-.talk-feature .talk-label { margin: 0 0 4px; font-size: .76rem; font-weight: 700; color: var(--accent-ink); }
-.talk-feature h2 { margin: 0 0 5px; font-size: 1.2rem; color: var(--accent-ink); }
-.talk-feature p { margin: 0; color: var(--muted); line-height: 1.45; }
-.talk-links { display: grid; gap: 5px; font-size: .9rem; }
-.talk-links a:first-child { font-weight: 700; }
+.hero .lede { font-size: 1.06rem; max-width: 62ch; margin-bottom: 1.2em; }
+.hero + .facts { margin-bottom: 0; }
+h2.mp-head { margin-top: 2em; }
+/* Filled blocks (the four main pages, the contact block, the footer). Their colours are
+   fixed, the same in the light and the dark theme, like the presentation block on the
+   Case studies page. */
 .presentation-feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 34px; align-items: center;
-  margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: var(--accent); color: #fff;
-  box-shadow: 0 10px 30px rgba(60, 45, 110, .22); }
+  margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: #4b3c86; color: #fff;
+  border: 2px solid #b9aaf0; box-shadow: 0 10px 30px rgba(40, 30, 90, .35); }
 .presentation-feature .talk-label { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em;
-  text-transform: uppercase; color: #fff; opacity: .85; }
-.presentation-feature .pf-title { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; opacity: 1; }
-.presentation-feature p { margin: 0; color: #fff; opacity: .92; line-height: 1.5; max-width: 60ch; }
-.presentation-feature .talk-links { gap: 10px; text-align: center; }
+  text-transform: uppercase; color: #ffdf8a; }
+.presentation-feature .pf-title { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; }
+.presentation-feature p { margin: 0; color: #f1eefb; line-height: 1.5; max-width: 60ch; }
+.presentation-feature .talk-links { display: grid; gap: 10px; text-align: center; font-size: .9rem; }
 .presentation-feature .talk-links a { color: #fff; }
-.presentation-feature .talk-links a:first-child { background: #fff; color: #45376f; text-decoration: none; font-size: 1.05rem;
-  padding: 13px 24px; border-radius: 10px; white-space: nowrap; }
-.presentation-feature .talk-links a:first-child:hover { background: #efecf7; }
+.presentation-feature .talk-links a:first-child { background: #ffdf8a; color: #2c2157; text-decoration: none;
+  font-size: 1.08rem; font-weight: 800; padding: 14px 26px; border-radius: 10px; white-space: nowrap; }
+.presentation-feature .talk-links a:first-child:hover { background: #fff; }
 @media (max-width: 720px) { .presentation-feature { grid-template-columns: 1fr; } }
-.entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-           gap: 14px; margin: 1.4em 0 .6em; }
-.entry { display: block; background: var(--card); border: 1px solid var(--rule);
-         border-radius: 12px; padding: 18px 20px 16px; text-decoration: none;
-         color: inherit; transition: border-color .12s, box-shadow .12s; }
-.entry:hover { border-color: var(--hover-rule); box-shadow: 0 3px 14px var(--shadow); }
-.entry h3 { margin: 0 0 .3em; font-size: 1.02rem; color: var(--accent-ink); }
-.entry p { margin: 0 0 .8em; color: var(--muted); font-size: .88rem; line-height: 1.5; }
-.entry .go { font-size: .85rem; color: var(--accent); font-weight: 600; }
+
+/* The four main pages: a picture of the page, its number and name, a short account, and
+   a button in the centre. */
+.mainpages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+             margin: 1.2rem 0 1rem; }
+.mp { display: flex; flex-direction: column; text-decoration: none; color: #fff;
+      background: #4b3c86; border: 2px solid #b9aaf0; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 8px 22px rgba(40, 30, 90, .26);
+      transition: transform .12s, box-shadow .12s, border-color .12s; }
+.mp:hover, .mp:focus-visible { transform: translateY(-3px); border-color: #ffdf8a;
+      box-shadow: 0 14px 30px rgba(40, 30, 90, .4); }
+.mp img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+          object-position: top left; background: #fff; border-bottom: 2px solid #b9aaf0; }
+.mp-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 14px 16px 18px; }
+.mp-n { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+        color: #ffdf8a; }
+.mp-title { font-size: 1.14rem; font-weight: 700; line-height: 1.25; margin: 3px 0 7px; color: #fff; }
+.mp-t { font-size: .88rem; line-height: 1.5; color: #f1eefb; margin-bottom: 16px; }
+.mp-go { margin: auto auto 0; max-width: 100%; background: #ffdf8a; color: #2c2157; font-weight: 800;
+         font-size: .92rem; line-height: 1.25; padding: 10px 16px; border-radius: 10px;
+         text-align: center; }
+.mp:hover .mp-go, .mp:focus-visible .mp-go { background: #fff; }
+@media (max-width: 940px) { .mainpages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .mainpages { grid-template-columns: 1fr; } }
+
+/* Contact: the person on the left, the Center and a button to its homepage on the right. */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px;
+           align-items: center; margin: 3rem 0 0; padding: 26px 30px; border-radius: 14px;
+           background: #4b3c86; color: #fff; border: 2px solid #b9aaf0;
+           box-shadow: 0 8px 22px rgba(40, 30, 90, .26); }
+.contact h2 { margin: 0 0 8px; padding: 0; border: 0; display: block; font-size: .78rem;
+              font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffdf8a; }
+.contact h2::before { content: none; }
+.contact p { margin: 0; color: #f1eefb; line-height: 1.55; max-width: 62ch; }
+.contact strong { font-size: 1.3rem; font-weight: 700; line-height: 1.4; color: #fff; }
+.contact a { color: #ffdf8a; }
+.contact a:hover { color: #fff; }
+.contact-center { display: grid; gap: 12px; justify-items: center; text-align: center;
+                  padding-left: 40px; border-left: 1px solid rgba(255, 255, 255, .28); }
+.contact-center p { font-size: .88rem; }
+.contact-center b { color: #fff; font-size: .98rem; }
+.contact a.contact-go { background: #ffdf8a; color: #2c2157; text-decoration: none; font-weight: 800;
+              font-size: 1rem; padding: 12px 22px; border-radius: 10px; white-space: nowrap; }
+.contact a.contact-go:hover { background: #fff; color: #2c2157; }
+@media (max-width: 760px) {
+  .contact { grid-template-columns: 1fr; padding: 22px 20px; }
+  .contact-center { padding: 18px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .28); }
+}
+
+/* Buttons in running text (Methods page: sources and code). */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 1em 0; }
+.btn { display: inline-block; background: #4b3c86; color: #fff; text-decoration: none;
+       font-weight: 700; font-size: .92rem; padding: 9px 18px; border-radius: 10px;
+       border: 2px solid #4b3c86; }
+.btn:hover { background: #5d4ca3; border-color: #5d4ca3; }
+.btn.ghost { background: transparent; color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); }
 .methods h2 { margin-top: 2.6em; }
 .methods p b { color: var(--ink); }
 
@@ -375,14 +424,28 @@ table.simtab .brkrow { border-top: 3px solid var(--rule); }
 ol.route li { margin: .35em 0; max-width: 76ch; }
 .muted { color: var(--muted); }
 
-/* ---- footer -------------------------------------------------------- */
-.footer { color: var(--faint); font-size: .84rem; margin-top: 4em;
-          border-top: 1px solid var(--rule); padding-top: 1.4em; max-width: none; }
-.footer a { color: var(--muted); }
+/* ---- footer (every page) ------------------------------------------- */
+.site-footer { background: #2c2157; color: #ddd6f3; font-size: .86rem; line-height: 1.55;
+               border-top: 4px solid #ffdf8a; }
+.site-footer .in { max-width: var(--maxw); margin: 0 auto; padding: 26px 28px 22px;
+                   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 40px;
+                   align-items: start; }
+.site-footer p { margin: 0; max-width: 64ch; }
+.site-footer .sf-title { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.site-footer .sf-links { display: grid; gap: 5px; justify-items: end; text-align: right; }
+.site-footer a { color: #ffdf8a; text-decoration: none; font-weight: 600; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer .sf-fine { grid-column: 1 / -1; max-width: none; padding-top: 12px;
+                        border-top: 1px solid rgba(255, 255, 255, .18); font-size: .78rem;
+                        color: #b9aee0; }
+@media (max-width: 760px) {
+  .site-footer .in { grid-template-columns: 1fr; padding: 22px 16px 18px; }
+  .site-footer .sf-links { justify-items: start; text-align: left; }
+}
 
 /* ---- small screens ------------------------------------------------- */
 @media (max-width: 760px) {
-  .wrap { padding: 24px 16px 72px; }
+  .wrap { padding: 24px 16px 48px; }
   .masthead .in { padding: 0 16px; gap: 10px; }
   .masthead .brand span { display: none; }
   .facts { gap: 6px 22px; }
@@ -433,8 +496,16 @@ REPO_URL = "https://github.com/hkim1596/early-modern-drama-character-clustering"
 # 1.13.0  2026-12-09  GPU controls for RQ32 and RQ34–37
 # 1.13.1  2026-12-09  finding-led titles and public evidence descriptions
 # 1.14.0  2026-12-09  bilingual conference presentation on Hamlet and his theatrical genealogy
-SITE_VERSION = "1.14.0"
-SITE_VERSION_DATE = "2026-12-09"
+# 1.15.0  2026-12-10  landing page redesigned (four main pages, contact); GitHub tab removed
+#                     from the menu; one footer on every page; sources and code on the
+#                     Methods page; stylesheet address carries the version (Entry 030)
+SITE_VERSION = "1.15.0"
+SITE_VERSION_DATE = "2026-12-10"
+
+CENTER_URL = "https://www.digihumeng.org"
+CENTER_NAME = "Digital Humanities Engineering Center"
+# The address printed in the contact section of his causal inference site.
+CONTACT_EMAIL = "hkim1596@knu.ac.kr"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
 # code/case_studies/; this list only feeds the index page and the landing card.
@@ -726,12 +797,18 @@ def evidence_badge(level):
     return f'<span class="verdict {style}">{esc(EVIDENCE_LABELS[level])}</span>'
 
 
+def stylesheet_link(root: str = "") -> str:
+    """The address of site.css carries the site version, so a browser that holds an
+    older copy of the stylesheet fetches the new one after each release."""
+    return f'<link rel="stylesheet" href="{root}site.css?v={SITE_VERSION}">'
+
+
 def page_head(title: str, root: str = "") -> str:
     """Shared <head> contents; every page links the one docs/site.css."""
     return (f'<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{esc(title)} · Character Clustering</title>\n'
-            f'<link rel="stylesheet" href="{root}site.css">')
+            f'{stylesheet_link(root)}')
 
 
 def masthead(root: str = "", active: str = "") -> str:
@@ -748,8 +825,31 @@ def masthead(root: str = "", active: str = "") -> str:
             f'<a{cls("clusters")} href="{root}cluster_evidence.html">Clusters</a>'
             f'<a{cls("cases")} href="{root}case-studies/index.html">Case studies</a>'
             f'<a{cls("methods")} href="{root}methods.html">Methods</a>'
-            f'<a href="{REPO_URL}">GitHub</a>'
             f'</nav></div></header>')
+
+
+def version_date_long() -> str:
+    """SITE_VERSION_DATE as '10 December 2026'."""
+    import datetime
+    d = datetime.date.fromisoformat(SITE_VERSION_DATE)
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def site_footer(root: str = "") -> str:
+    """The one footer of every page (Entry 030). It goes after the page content,
+    immediately before </body>. code/refresh_site_shell.py writes the same footer
+    into the published pages when the data table is not at hand."""
+    return (f'<footer class="site-footer"><div class="in">'
+            f'<div class="sf-who"><p class="sf-title">Character archetypes in early modern '
+            f'English drama</p>'
+            f'<p>Heejin Kim, Associate Professor, Department of English Language and '
+            f'Literature, and Director, {CENTER_NAME}, Kyungpook National University</p></div>'
+            f'<nav class="sf-links" aria-label="Footer">'
+            f'<a href="{CENTER_URL}">{CENTER_NAME}</a>'
+            f'<a href="{root}index.html#contact">Contact</a>'
+            f'<a href="{root}methods.html#sources">Sources and code</a></nav>'
+            f'<p class="sf-fine">Version {SITE_VERSION} · updated {version_date_long()}</p>'
+            f'</div></footer>')
 
 
 def load_cluster_meta() -> dict:
@@ -1622,13 +1722,8 @@ members above — passages containing the cluster's distinguishing words (highli
 {plot_html}
 </details>
 
-<div class="footer">
-  Generated automatically from <code>cluster_xy_table__{config.CLUSTER_TABLES[0]}.csv</code> by
-  <code>code/07_generate_site.py</code>. How the labels are computed:
-  <a href="methods.html">Methods &amp; labels</a>. View the
-  <a href="https://github.com/hkim1596/early-modern-drama-character-clustering">source on GitHub</a>.
-</div>
-</div>{SORT_JS}</body></html>"""
+</div>{SORT_JS}{site_footer()}
+</body></html>"""
 
 
 def render_character_page(row: pd.Series, df: pd.DataFrame, labels: pd.DataFrame) -> str:
@@ -1743,12 +1838,8 @@ def render_character_page(row: pd.Series, df: pd.DataFrame, labels: pd.DataFrame
 
 {('<h2>Plot summary</h2>' + plot_html) if plot_html else ''}
 
-<div class="footer">
-  Generated automatically from <code>cluster_xy_table__{config.CLUSTER_TABLES[0]}.csv</code>.
-  View other characters in this group on the
-  {cluster_link} page.
-</div>
-</div></body></html>"""
+</div>{site_footer("../")}
+</body></html>"""
 
 
 def render_master_index(df: pd.DataFrame, labels: pd.DataFrame,
@@ -1856,11 +1947,8 @@ labels</a>.</p>
 
 {coverage_html}
 
-<div class="footer">
-  Generated automatically by <code>code/07_generate_site.py</code> ·
-  <a href="methods.html">Methods &amp; labels</a>.
-</div>
-</div></body></html>"""
+</div>{site_footer()}
+</body></html>"""
 
 
 def render_case_index() -> str:
@@ -1886,18 +1974,6 @@ def render_case_index() -> str:
 <h1>Findings from the plays</h1>
 <p class="lede">Clowns in different plays often sound alike. Women and men share a vocabulary of lament.
 Follow these patterns and others back to the characters and their speeches.</p>
-<style>
-/* Kept in the page so that the block is styled even when an older copy of site.css is cached. */
-.presentation-feature {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 34px; align-items: center; margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: #4b3c86; color: #fff; border: 2px solid #b9aaf0; box-shadow: 0 10px 30px rgba(40, 30, 90, .35); }}
-.presentation-feature .talk-label {{ margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffdf8a; }}
-.presentation-feature .pf-title {{ margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; }}
-.presentation-feature p {{ margin: 0; color: #f1eefb; line-height: 1.5; max-width: 60ch; }}
-.presentation-feature .talk-links {{ display: grid; gap: 10px; text-align: center; font-size: .9rem; }}
-.presentation-feature .talk-links a {{ color: #fff; }}
-.presentation-feature .talk-links a:first-child {{ background: #ffdf8a; color: #2c2157; text-decoration: none; font-size: 1.08rem; font-weight: 800; padding: 14px 26px; border-radius: 10px; white-space: nowrap; }}
-.presentation-feature .talk-links a:first-child:hover {{ background: #fff; }}
-@media (max-width: 720px) {{ .presentation-feature {{ grid-template-columns: 1fr; }} }}
-</style>
 <aside class="presentation-feature" aria-labelledby="presentation-feature-title">
   <div><p class="talk-label">Presentation of these case studies</p>
   <p class="pf-title" id="presentation-feature-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</p>
@@ -1906,7 +1982,8 @@ Follow these patterns and others back to the characters and their speeches.</p>
 </aside>
 <details class="evidence-notes"><summary>How to read the evidence labels</summary><dl>{notes}</dl></details>
 {"".join(groups)}
-</div></body></html>
+</div>{site_footer("../")}
+</body></html>
 """
 
 
@@ -1924,6 +2001,53 @@ def render_landing_page(df: pd.DataFrame, summary: dict) -> str:
     k = summary.get("k", "?")
     yrs = cl["year_roster"].dropna()
     span = f"{int(yrs.min())}–{int(yrs.max())}" if len(yrs) else "—"
+    return landing_page_html(f"{n:,}", str(n_plays), str(k), span)
+
+
+# The four main pages, shown on the landing page as picture cards (Entry 030).
+# Each picture is a screenshot of the page: docs/assets/home-<key>.jpg, taken by
+# code/capture_home_pictures.js.
+MAIN_PAGES = [
+    ("map", "interactive_clusters__archetype.html", "Map", "Interactive map",
+     "Every character as a point in archetype space. Hover for play, author, date and "
+     "role; filter by decade, genre, author, company or theater.",
+     "Open the map",
+     "The Map page: every character as a coloured point, grouped by cluster"),
+    ("clusters", "cluster_evidence.html", "Clusters", "Cluster evidence",
+     "One page per cluster: when the type emerged, its prototype candidates, "
+     "historical profile, signatures, and every member with speech excerpts.",
+     "Browse {k} clusters",
+     "The Clusters page: the list of clusters, grouped into families"),
+    ("case-studies", "case-studies/index.html", "Case studies", "Findings from the plays",
+     "Meet Shylock’s closest earlier match, compare clowns across plays, and discover "
+     "what the voices in a cast reveal about its genre.",
+     "Explore {n_cases} findings",
+     "A case study page: a figure that ranks earlier characters by closeness to Shylock"),
+    ("methods", "methods.html", "Methods", "Methods &amp; labels",
+     "How every number and badge is computed — typicality, emergence, prototypes, "
+     "year bases, signatures — and what the pages do and do not claim. Sources and "
+     "code are listed here.",
+     "Read the methods",
+     "The Methods and labels page"),
+]
+
+
+def landing_page_html(n: str, n_plays: str, k: str, span: str) -> str:
+    """The landing page from four printed figures (characters, plays, clusters, years).
+    Kept apart from render_landing_page so that code/refresh_site_shell.py can write
+    the page again from the figures already published, without the data table."""
+    cards = []
+    for i, (key, href, label, title, text, go, alt) in enumerate(MAIN_PAGES, 1):
+        go = go.format(k=k, n_cases=len(CASE_STUDIES))
+        cards.append(
+            f'  <a class="mp" href="{href}">\n'
+            f'    <img src="assets/home-{key}.jpg" alt="{esc(alt)}" width="760" height="428">\n'
+            f'    <span class="mp-body"><span class="mp-n">{i} · {label}</span>\n'
+            f'    <b class="mp-title">{title}</b>\n'
+            f'    <span class="mp-t">{text}</span>\n'
+            f'    <span class="mp-go">{go} →</span></span>\n'
+            f'  </a>')
+    cards = "\n".join(cards)
 
     return f"""<!doctype html>
 <html lang="en"><head>
@@ -1935,61 +2059,21 @@ def render_landing_page(df: pd.DataFrame, summary: dict) -> str:
 <div class="hero">
 <h1>Character archetypes in early modern English drama</h1>
 <p class="lede">A computational typology of dramatic voice, built from the complete
-speech of every speaking character in the early modern English repertoire — {n:,}
+speech of every speaking character in the early modern English repertoire — {n}
 characters from {n_plays} plays, grouped into {k} register clusters and traceable
 across a century of theatre ({span}).</p>
 </div>
 
 <div class="facts">
-  <div class="f"><b>{n:,}</b><i>characters</i></div>
+  <div class="f"><b>{n}</b><i>characters</i></div>
   <div class="f"><b>{n_plays}</b><i>plays</i></div>
   <div class="f"><b>{k}</b><i>clusters</i></div>
   <div class="f"><b>{span}</b><i>years covered</i></div>
 </div>
 
-<style>
-/* Kept in the page so that the block is styled even when an older copy of site.css is cached. */
-.presentation-feature {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 34px; align-items: center; margin: 1.5rem 0 2rem; padding: 26px 30px; border-radius: 14px; background: #4b3c86; color: #fff; border: 2px solid #b9aaf0; box-shadow: 0 10px 30px rgba(40, 30, 90, .35); }}
-.presentation-feature .talk-label {{ margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffdf8a; }}
-.presentation-feature .pf-title {{ margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #fff; }}
-.presentation-feature p {{ margin: 0; color: #f1eefb; line-height: 1.5; max-width: 60ch; }}
-.presentation-feature .talk-links {{ display: grid; gap: 10px; text-align: center; font-size: .9rem; }}
-.presentation-feature .talk-links a {{ color: #fff; }}
-.presentation-feature .talk-links a:first-child {{ background: #ffdf8a; color: #2c2157; text-decoration: none; font-size: 1.08rem; font-weight: 800; padding: 14px 26px; border-radius: 10px; white-space: nowrap; }}
-.presentation-feature .talk-links a:first-child:hover {{ background: #fff; }}
-@media (max-width: 720px) {{ .presentation-feature {{ grid-template-columns: 1fr; }} }}
-</style>
-<aside class="presentation-feature" aria-labelledby="presentation-feature-title">
-  <div><p class="talk-label">Presentation of these case studies</p>
-  <p class="pf-title" id="presentation-feature-title">The Distribution and Genealogy of Character Types in Early Modern English Drama</p>
-  <p>Sixty-one slides that go through the method, the site and the main cases: the clowns, servants and disguised heroines, then Shylock, Hamlet and Falstaff. The Map and the case studies open inside the slides.</p></div>
-  <div class="talk-links"><a href="talks/character-types/">Open the presentation →</a><a href="talks/character-types/?view=all">Read all slides on one page</a></div>
-</aside>
-
-<div class="entries">
-  <a class="entry" href="interactive_clusters__archetype.html">
-    <h3>Interactive map</h3>
-    <p>Every character as a point in archetype space. Hover for play, author, date and
-    role; filter by decade, genre, author, company or theater.</p>
-    <span class="go">Open the map →</span>
-  </a>
-  <a class="entry" href="cluster_evidence.html">
-    <h3>Cluster evidence</h3>
-    <p>One page per cluster: when the type emerged, its prototype candidates,
-    historical profile, signatures, and every member with speech excerpts.</p>
-    <span class="go">Browse the {k} clusters →</span>
-  </a>
-  <a class="entry" href="case-studies/index.html">
-    <h3>Findings from the plays</h3>
-    <p>Meet Shylock’s closest earlier match, compare clowns across plays, and discover what the voices in a cast reveal about its genre.</p>
-    <span class="go">Explore {len(CASE_STUDIES)} findings →</span>
-  </a>
-  <a class="entry" href="methods.html">
-    <h3>Methods &amp; labels</h3>
-    <p>How every number and badge is computed — typicality, emergence, prototypes,
-    year bases, signatures — and what the pages do and do not claim.</p>
-    <span class="go">Read the methods →</span>
-  </a>
+<h2 class="mp-head">Inside the site</h2>
+<div class="mainpages">
+{cards}
 </div>
 
 <h2>What the cluster pages show</h2>
@@ -2014,7 +2098,31 @@ stable stylistic signature), and only one edition of each play is included. The 
 layout is a UMAP projection for display only — cluster membership comes from the full
 embedding space.</p>
 
-<h2>Data &amp; method in brief</h2>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-who">
+    <h2 id="contact-title">Contact</h2>
+    <p><strong>Heejin Kim</strong><br>
+    Associate Professor, Department of English Language and Literature, and Director,
+    {CENTER_NAME}, Kyungpook National University<br>
+    <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> ·
+    <a href="https://knu.academia.edu/HeejinKim">academic page</a></p>
+  </div>
+  <div class="contact-center">
+    <p>A project of the<br><b>{CENTER_NAME}</b><br>Kyungpook National University</p>
+    <a class="contact-go" href="{CENTER_URL}">← Center homepage</a>
+  </div>
+</section>
+</div>{site_footer()}
+</body></html>"""
+
+
+def methods_sources_section(k: str) -> str:
+    """'Sources and code' on the Methods page (Entry 030): the source paragraph that
+    stood on the landing page until v1.14.0, and the links to the repository that stood
+    in the menu and in the old page footers. The two comment lines mark the section so
+    that code/refresh_site_shell.py can replace it in the published page."""
+    return f"""<!-- sources:start -->
+<h2 id="sources">Sources and code</h2>
 <p>Characters were extracted from <a href="https://textcreationpartnership.org/"
 target="_blank" rel="noopener">EEBO-TCP</a> drama transcriptions; play metadata is
 merged from Wiggins &amp; Richardson's <em>British Drama: A Catalogue of Plays</em> and
@@ -2024,16 +2132,13 @@ nouns are masked so clusters reflect register rather than shared names. Each
 character's speech is embedded with <code>{config.EMBED_MODEL.split("/")[-1]}</code> in
 ~{config.EMBED_CHUNK_TOKENS}-token windows, mean-pooled per character; play-level
 signal is removed by leave-one-out play centering; the typology is spherical k-means
-(k={k}). The space is a continuum with dense regions — read clusters as density peaks,
-not boxes; the <a href="methods.html">methods page</a> spells out every rule, and every
-data-affecting decision is recorded in the project's
-<a href="{REPO_URL}/blob/main/PROVENANCE_LOG.md">provenance log</a>.</p>
-
-<div class="footer">
-  Heejin Kim · built with Python, transformers, scikit-learn, UMAP, and Plotly ·
-  <a href="{REPO_URL}">source on GitHub</a> · <a href="methods.html">Methods &amp; labels</a>
-</div>
-</div></body></html>"""
+(k={k}).</p>
+<p>The site is built with Python, transformers, scikit-learn, UMAP, and Plotly. The
+code of every stage, the derived tables and the record of every decision are in the
+project's repository on GitHub.</p>
+<p class="btn-row"><a class="btn" href="{REPO_URL}">Source on GitHub</a>
+<a class="btn ghost" href="{REPO_URL}/blob/main/PROVENANCE_LOG.md">Provenance log</a></p>
+<!-- sources:end -->"""
 
 
 def render_methods_page(df: pd.DataFrame, ctx: dict, summary: dict) -> str:
@@ -2185,6 +2290,8 @@ the corpus, not demonstrated imitation. Membership is not essence: a low-typical
 member is evidence of blending, not misclassification. The partition is one defensible
 view of a continuous space, published with its instability measured and stated.</p>
 
+{methods_sources_section(str(k))}
+
 <h2>Provenance</h2>
 <p>Every data-affecting change — canonical-edition choices, approved metadata fills,
 year-basis decisions, label-rule changes — is logged with dates, approvals and commit
@@ -2193,11 +2300,8 @@ The full pipeline (stages 01–07) and all derived tables are in the
 <a href="https://github.com/hkim1596/early-modern-drama-character-clustering">repository</a>;
 re-running stages 04–07 regenerates this site.</p>
 
-<div class="footer">
-  Generated automatically by <code>code/07_generate_site.py</code> ·
-  <a href="cluster_evidence.html">All clusters</a>
-</div>
-</div></body></html>"""
+</div>{site_footer()}
+</body></html>"""
 
 
 # -------------------------------------------------------------------

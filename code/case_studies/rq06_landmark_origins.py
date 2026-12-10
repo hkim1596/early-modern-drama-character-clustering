@@ -626,7 +626,8 @@ Robert A. Logan, <i>Shakespeare's Marlowe</i> (2007).</li>
 </div>"""
 
     page = (f"<!doctype html><html lang='en'><head>{s7.page_head(title, '../')}"
-            f"</head><body>{s7.masthead('../', 'cases')}{body}</body></html>")
+            f"</head><body>{s7.masthead('../', 'cases')}{body}"
+            f"{s7.site_footer('../')}\n</body></html>")
     (OUT_DIR / "rq06-landmark-origins.html").write_text(page, encoding="utf-8")
     print("written", OUT_DIR / "rq06-landmark-origins.html")
 

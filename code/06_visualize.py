@@ -274,6 +274,7 @@ browsing only: distances on the map are approximate.</p>
 {plot}
 </div>
 {THEME_JS}
+{s7.site_footer()}
 </body></html>
 """
 
