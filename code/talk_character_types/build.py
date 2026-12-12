@@ -212,6 +212,11 @@ def chain(items, seps=None, head=''):
     return f'<div class="keyfig">{h}<div class="chain">' + ''.join(out) + '</div></div>'
 
 
+def keys(*items):
+    """Key information in boxes: a figure or a word in large type, a few words under it. items: (large, small, colour k1..k3)."""
+    return '<div class="keys">' + ''.join(f'<div class="{c}"><b>{a}</b><span>{b}</span></div>' for a, b, c in items) + '</div>'
+
+
 def pairs(head, items):
     """Small two-line cards: a word above, what goes with it below."""
     return (f'<div class="keyfig"><h3>{head}</h3><div class="pairs">'
@@ -307,7 +312,7 @@ S(1, '', f'''<div class="titlepage"><div>
 
 S(1, '6,466 speaking characters in 494 plays, 1520 to 1641',
   '''<div class="numbers"><div class="n1"><b>494</b><span>plays</span></div><div class="n2"><b>6,466</b><span>speaking characters</span></div><div class="n3"><b>25</b><span>groups of voices</span></div><div class="n4"><b>1520–1641</b><span>years covered</span></div></div>'''
-  + note('One reader can compare a few dozen characters closely. The surviving repertoire has thousands.'),
+  + keys(('a few dozen', 'characters that one reader can compare closely', 'k2'), ('6,466', 'parts in the surviving plays, set side by side', 'k1')),
   ['The site holds every speaking character with a part of 150 words or more in 494 surviving plays, from the early Tudor interludes to the closing of the theatres. That is 6,466 parts.',
    'A critic who writes about “the clown” or “the malcontent” draws on the plays that critic has read and remembers. The aim here is to place all the surviving parts side by side, so that a claim about a type can be checked against the whole repertoire.'],
   live=[('Open the site', SITE + 'index.html')])
@@ -332,7 +337,7 @@ S(2, 'A speech becomes a table of counts',
        '<p class="kicker">Shylock’s whole part: the ten most frequent words</p>'
        + bars([('the', 125, 'b1'), ('I', 120, 'b1'), ('and', 101, 'b1'), ('a', 85, 'b1'), ('to', 80, 'b1'),
                ('you', 71, 'b2'), ('my', 69, 'b2'), ('of', 66, 'b2'), ('me', 51, 'b2'), ('in', 46, 'b2')], unit=''), cls='lean-right')
-  + note('The table is all that the method keeps.'),
+  + keys(('Kept', 'how often each word occurs', 'k1'), ('Not kept', 'the order of the words, and who is spoken to', 'k3')),
   ['The counts on the right were made from the text of Shylock’s part as it stands on the site. The ten commonest words are words that every speaker uses.',
    'A counting method compares such tables. Two parts are alike if their tables are alike. Nothing else about the speech enters the comparison.'],
   src=['Counts from the text of Shylock’s part on the site (EEBO-TCP transcription, modernized spelling).', MV_SRC],
@@ -343,7 +348,7 @@ S(2, 'Counting sets aside word order',
 <p><span class="tk a">I</span><span class="tk e">play</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk b">am</span></p></div>
 <table class="counts"><tr><th>I</th><th>am</th><th>not</th><th>that</th><th>play</th></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>'''
   + facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED, cls='wide slim small')
-  + note('The first line is Viola’s, in <i>Twelfth Night</i>. The second rearranges the same six words. The lines say different things and give the same counts.'),
+  + keys(('Line 1', 'Viola, in <i>Twelfth Night</i>', 'k1'), ('Line 2', 'the same six words in another order', 'k2'), ('Result', 'a different meaning and the same counts', 'k3')),
   ['Viola’s line tells Olivia that she is acting a part. The rearranged line says the opposite: that the speaker is not acting. A table of counts cannot tell the two apart.',
    'For the question of authorship this loss does not matter much, because a writer’s rates of common words hold whatever the sentence says. For the question of what kind of part a speech belongs to, it matters a great deal.'],
   src=[FF_SRC],
@@ -352,7 +357,7 @@ S(2, 'Counting sets aside word order',
 S(2, 'Counting treats a word as the same word wherever it stands',
   cols(facs('facs-mv33.jpg', 'Shylock, <i>The Merchant of Venice</i> 3.3.', MV_ED),
        facs('facs-cordelia.jpg', 'Cordelia, <i>King Lear</i> 1.1.', FF_ED, cls='rose'))
-  + note('One bond is a legal contract. The other is a daughter’s duty. A count records “bond” once in each.'),
+  + keys(('Shylock’s bond', 'a legal contract', 'k2'), ('Cordelia’s bond', 'a daughter’s duty', 'k3'), ('The count', '“bond”, once in each', 'k1')),
   ['Shylock’s bond is the signed contract by which Antonio owes him a pound of flesh. Cordelia’s bond is the tie between child and parent. The word is the same and the meaning is not.',
    'A reader settles the meaning from the words around it: “have my” in one case, “love”, “majesty” and “according to” in the other. A counting method does not look at those surrounding words.'],
   src=[MV_SRC, FF_SRC])
@@ -367,13 +372,13 @@ S(2, 'Word counts are good evidence of authorship',
 S(2, 'A language model reads each word with the words around it',
   cols('<p class="ctx">I’ll <u>have</u> <u>my</u> <mark>bond</mark>.</p><p class="sense s1">a contract</p>',
        '<p class="ctx">I <u>love</u> your <u>majesty</u><br><u>According</u> to <u>my</u> <mark class="rose">bond</mark></p><p class="sense s2">a duty</p>')
-  + note('The model has been trained on a very large amount of text, and has learned from it which words are used together and in what order.'),
+  + keys(('Trained on', 'a very large amount of text', 'k1'), ('Learned from it', 'which words are used together, and in what order', 'k2')),
   ['A language model of the kind used here is a deep learning system. It was trained by reading a very large body of text and learning to predict words from their context.',
    'As a result it does not give “bond” one fixed value. It gives the word a value that depends on the underlined words near it. The two bonds therefore come out differently, as they do for a reader.'])
 
 S(2, 'A part becomes a list of 1,536 numbers',
   vectors()
-  + note('Each strip shows the first 120 of a part’s 1,536 numbers. Blue is above zero and red is below; a stronger colour is a larger number.'),
+  + keys(('One strip', 'the first 120 of a part’s 1,536 numbers', 'k2'), ('Blue', 'a number above zero', 'k1'), ('Red', 'a number below zero', 'k3'), ('Stronger colour', 'a larger number', 'k2')),
   ['This is what the model returns. It reads everything a character says and gives back 1,536 numbers. The list is called an embedding. No single number has a meaning that can be named. What carries meaning is the pattern of the whole list.',
    'Two parts are compared by comparing their lists, number by number. Mouse and Lance, the two clowns, point the same way in 62 of every 100 numbers. Mouse and Tamburlaine do so in 47 of every 100, which is what chance would give.',
    'The likeness of two parts is one figure made from all 1,536 comparisons. It runs from −1 to 1. For Mouse and Lance it is 0.36. For Mouse and Tamburlaine it is −0.10.',
@@ -388,7 +393,7 @@ S(2, 'The model gives every speech a position',
 <li class="c1">''' + img('facs-lance.jpg', 'Original print: Lance, The Two Gentlemen of Verona') + '''<span>Lance, <i>The Two Gentlemen of Verona</i> (First Folio, 1623)</span></li>
 <li class="c2">''' + img('facs-tam.jpg', 'Original print: Tamburlaine') + '''<span>Tamburlaine, <i>1 Tamburlaine</i> (edition of 1605)</span></li></ol>''',
        scatter(), cls='lean-right')
-  + note('Speeches written in a similar way receive nearby positions. The drawing is a sketch; the positions on the site are computed from each character’s whole part.'),
+  + keys(('Near', 'written in a similar way', 'k1'), ('Far', 'written differently', 'k3'), ('A sketch', 'on the site a position comes from the character’s whole part', 'k2')),
   ['The model turns a speech into a list of numbers. The list can be treated as a position, as a pair of numbers gives a position on a map. Speeches that are alike in vocabulary, syntax, subject and manner come out near one another.',
    'On the site each character is represented by everything the character says. Names are hidden and spelling is modernized first, so that the position reflects the manner of speaking and not the names in the play.',
    'Two clowns talking about a horse and a dog lie close together. A conqueror speaking of fate and fortune lies far from both.',
@@ -398,7 +403,7 @@ S(2, 'The model gives every speech a position',
 
 S(2, 'Clustering finds where the positions gather',
   livemap('map-all.png', 'The Map with all 25 groups')
-  + note('The 25 groups come from the speeches. No one defined them beforehand.'),
+  + keys(('25 groups', 'found from the speeches', 'k1'), ('Not defined beforehand', 'the names were given afterwards', 'k2')),
   ['Clustering is the step that finds groups among the positions. The method is told how many groups to find and nothing about what they should be. The names of the groups (for example “Clowns, beggars and street sellers”) were given afterwards, from the members and their distinctive words.',
    'A group has a centre and an edge. Characters near the centre are typical of it. Characters at the edge share features with neighbouring groups, so the groups should be read as regions of a continuous space and not as boxes.'],
   live=[('Open the Map in a larger window', MAP), ('All 25 groups', SITE + 'cluster_evidence.html')], cls='live')
@@ -406,7 +411,7 @@ S(2, 'Clustering finds where the positions gather',
 S(2, 'The two methods find different neighbours for the same character',
   '''<div class="versus"><div class="v1"><h3>Word counts</h3><dl><dt>What is compared</dt><dd>how often the 200 commonest words occur</dd><dt>A neighbour found only this way more often has</dt><dd>the same <b>author</b></dd></dl></div>
 <div class="v2"><h3>Language model</h3><dl><dt>What is compared</dt><dd>the whole part, read in order</dd><dt>A neighbour found only this way more often has</dt><dd>the same <b>gender, rank and genre</b></dd></dl></div></div>'''
-  + note('Of a character’s ten nearest neighbours, the two methods share fewer than one on average (0.2 to 0.4).'),
+  + keys(('0.2 to 0.4 of 10', 'nearest neighbours that the two methods share, on average', 'k3')),
   ['One of the case studies on the site makes this comparison directly. For each character it finds the ten nearest neighbours by word counts and the ten nearest by the language model. The two lists hardly overlap.',
    'The neighbours found only by counting more often share the character’s author. The neighbours found only by the language model more often share the character’s gender, social rank and genre. Counting is the better guide to who wrote a part. The language model is the better guide to what kind of part it is, which is the subject of this presentation.'],
   src=['Site: Case studies, “Word frequencies and embeddings find different neighbours” (well supported).'],
@@ -430,7 +435,7 @@ S(3, 'The period had its own list of types',
 
 S(3, 'Critics have traced lines of descent between characters',
   timeline()
-  + note('Each line was drawn by a critic from the plays that critic knew. Characters are placed at the year of first performance.'),
+  + keys(('Each line', 'drawn by a critic from the plays that critic knew', 'k2'), ('Each point', 'placed at the year of first performance', 'k1')),
   ['Four well-known lines of descent are shown, with the critics who proposed them: the stage Jew from Barabas to Shylock, the revenger from Hieronimo to Hamlet and Vindice, the followers of Tamburlaine, and the malcontent from Hamlet to Bosola.',
    'The case study on the site tests each of them. For the later character in each line, it ranks every earlier character by likeness of speech and reports where the proposed ancestor falls.'],
   src=['The lines and the critics are those listed in the site’s case study “Gerontus is Shylock’s closest match among 1,571 earlier characters”.'],
@@ -502,18 +507,19 @@ S(5, 'The 25 groups differ in size and in date',
   live=[('Open the list of groups', SITE + 'cluster_evidence.html')])
 
 S(5, 'Two clowns from different plays share a group 40.7% of the time',
-  '<p class="kicker">Two parts with the same role label, from different plays: how much more often they share a group than chance would give</p>'
-  + bars([('clown', 36.4, 'b1'), ('Vice', 10.2, 'b3'), ('fool', 9.2, 'b2'), ('parasite', 5.9, 'b4'), ('servant', 2.2, 'b5')], unit=' pts', top=40)
-  + note('Chance alone would put two parts in the same group 4.3% of the time. For two clowns the figure is 40.7%.'),
+  cols('<p class="kicker">Two parts with the same role label, from different plays: how much more often they share a group than chance would give</p>'
+       + bars([('clown', 36.4, 'b1'), ('Vice', 10.2, 'b3'), ('fool', 9.2, 'b2'), ('parasite', 5.9, 'b4'), ('servant', 2.2, 'b5')], unit=' pts', top=40),
+       shot('map-clown-group.png', 'Part of the Map with the clowns’ group in colour', 'Part of the Map. The clowns of different plays gather in one group.'), cls='even')
+  + keys(('4.3%', 'two parts in the same group by chance', 'k2'), ('40.7%', 'two clowns from different plays in the same group', 'k1')),
   ['The catalogue calls some characters “clown”. Take any two of them from different plays. They fall in the same group 40.7% of the time, where chance would give 4.3%. The bars show the difference from chance for five labels.',
    'The clown is the clearest case. Vices and fools also gather. Servants gather only weakly, because “servant” describes a position in a household and not a manner of speaking.'],
   src=['Site: Case studies, “Clowns in different plays often sound alike” (well supported).'],
-  live=[('Open this case study', CS + 'rq39-period-role-labels.html'), ('The clowns’ group', SITE + 'cluster_00.html')])
+  live=[('Open this case study', CS + 'rq39-period-role-labels.html'), ('The clowns’ group', SITE + 'cluster_00.html')], cls='sidepic')
 
 S(5, 'Six named types are found from speech; the braggart, malcontent and parasite are not',
   cols(chips('Found from speech', ['Vice', 'clown', 'fool or jester', 'messenger', 'pedant or schoolmaster', 'conjurer, magician or witch'], 'yes'),
        chips('Not found', ['braggart', 'malcontent', 'parasite'], 'no'), cls='lean-left')
-  + note('6 of the 14 types that could be tested, using the role names in the catalogue.'),
+  + keys(('6 of 14', 'types that could be tested are found from speech', 'k1'), ('The test', 'uses the role names in the catalogue', 'k2')),
   ['A second case study asks whether the model can tell, from speech alone, which characters the catalogue gives a particular type name. It can for six of the fourteen types that have enough examples to test.',
    'The braggart, the malcontent and the parasite are not recovered. The characters the catalogue calls braggarts do not speak alike. These types seem to be defined by what the character does in the plot, or by the attitude of others, more than by a shared way of talking.'],
   src=['Site: Case studies, “Clowns, fools and messengers each share patterns of speech” (well supported).'],
@@ -524,7 +530,7 @@ S(5, 'A Vice, a clown and a braggart',
             modern='“Marry here was a benediction of the Devil’s good grace, / Body of me I was so afraid I was like to bestench the place.”', cls='gold'),
        facs('facs-sp.jpg', 'Basilisco, a braggart, <i>Soliman and Perseda</i>.', 'Edition of 1599 (London: Edward Allde for Edward White). Boston Public Library copy, from EarlyPrint.', cls='rose'))
   + facs('facs-muc.jpg', 'Mouse, the clown, <i>Mucedorus</i>.', 'Edition of 1606, microfilm of the early print, Internet Archive.', cls='wide slim')
-  + note('Vice and clown share a manner of speaking. The braggart is defined by what he does in the plot.'),
+  + keys(('Vice and clown', 'share a manner of speaking', 'k1'), ('The braggart', 'is defined by what he does in the plot', 'k3')),
   ['In these lines the Vice and the clown both speak in prose, about the body and about things close at hand.',
    'Basilisco is a braggart in the plot: he boasts and runs away. His sentences do not resemble those of other braggarts closely enough for the type to be found from speech.'],
   src=['Page images as shown on EarlyPrint (earlyprint.org): <i>Like Will to Like</i>, Tudor Facsimile Texts (London: Jack, 1909), University of California copy on the Internet Archive; <i>The Tragedie of Solimon and Perseda</i> (London, 1599), Boston Public Library copy on the Internet Archive.',
@@ -571,17 +577,19 @@ S(5, 'In Shakespeare’s comedies the heroines take the lead through disguise',
 S(5, 'The catalogue identifies 32 such heroines in 29 plays',
   cols(source('wr', 'lib-wr-portia.jpg', 'Vol. 3, p. 342: <i>The Merchant of Venice</i>.', 'Catalogue entry for Portia'),
        '<figure class="source nocover"><div class="printed">' + img('lib-wr-julia.jpg', 'Catalogue entry for Julia') + '<figcaption>Vol. 3, p. 253: <i>The Two Gentlemen of Verona</i>.</figcaption></div></figure>', cls='lean-left')
-  + note('The 32 include Portia, Julia, Rosalind, Viola, Bellario and Lyly’s Galatea.'),
+  + pairs('Six of the 32', [('Portia', '<i>The Merchant of Venice</i>'), ('Julia', '<i>The Two Gentlemen of Verona</i>'), ('Rosalind', '<i>As You Like It</i>'), ('Viola', '<i>Twelfth Night</i>'), ('Bellario', '<i>Philaster</i>'), ('Galatea', 'Lyly, <i>Gallathea</i>')]),
   ['The heroines were found from the catalogue’s role descriptions, which record a disguise in a fixed form: Portia “poses as Balthasar, a young male lawyer”; Julia “assumes the alias Sebastian, a page”.',
    'Using the catalogue keeps the choice of cases independent of the result.'],
   src=['wr'], live=[('Open this case study', CS + 'rq29-disguised-heroines.html')])
 
 S(5, 'They speak like other women’s parts',
-  shot('fig-heroines.png', 'Positions of the heroines on the scale from men’s parts to women’s parts', 'On a scale where 0 is the average man’s part and 1 the average woman’s part, the heroines average 1.30 and comparable women’s parts 1.10.'),
+  cols(shot('fig-heroines.png', 'Positions of the heroines on the scale from men’s parts to women’s parts'),
+       shot('map-heroines.png', 'The Map with the 32 heroines marked', 'The 32 heroines on the Map. They lie in 13 of the 25 groups.'), cls='even')
+  + keys(('1.30', 'the 32 heroines, on average', 'k3'), ('1.10', 'comparable women’s parts', 'k2'), ('The scale', '0 is the average man’s part, 1 the average woman’s part', 'k1')),
   ['A scale is drawn from the average man’s part to the average woman’s part. The disguised heroines do not fall between the two. They fall on the women’s side, a little beyond comparable women’s parts.',
    'They are also spread over 13 of the 25 groups, so they do not form a type of their own by speech. The label is “tentative”: there are only 32 cases.'],
   src=['Site: Case studies, “Most heroines in male disguise sound close to other women’s parts” (tentative).'],
-  live=[('Open this case study', CS + 'rq29-disguised-heroines.html')])
+  live=[('Open this case study', CS + 'rq29-disguised-heroines.html'), ('Open the Map', MAP)], cls='sidepic')
 
 S(5, 'The audience knows who Cesario is',
   source('doran', 'lib-doran-328.jpg', 'Doran, <i>Endeavors of Art</i>, p. 328.', 'Doran, page 328')
@@ -594,7 +602,7 @@ S(5, 'Moll Cutpurse is the one who sits among the men',
   facs('facs-rg.jpg', 'Moll, <i>The Roaring Girl</i>.', 'First edition (London: Nicholas Okes for Thomas Archer, 1611). Boston Public Library copy, from EarlyPrint.', cls='gold wide slim')
   + scale(-1, 2, [(0, 'the average man’s part'), (1, 'the average woman’s part')],
           [(-0.55, 'Moll', 'e3', 0), (1.1, 'comparable women’s parts', 'e2', 1), (1.3, 'the 32 heroines', 'e1', 0)])
-  + note('Moll wears men’s clothes openly and not as a disguise.'),
+  + keys(('Moll', 'wears men’s clothes openly', 'k3'), ('Not a disguise', 'so she is not one of the 32', 'k2')),
   ['One more part was looked up by name. Moll, in Middleton and Dekker’s <i>The Roaring Girl</i>, is not one of the 32, because she is not in disguise. On the scale she stands at −0.55, below the average of the men’s parts and lower than 95% of women’s parts.',
    'Her case differs in kind. She does not pretend to be a man. She dresses and speaks as she chooses in her own person, and the play is about that choice.'],
   src=['Site: the same case study.', 'Page image: <i>The Roaring Girle, or Moll Cut-Purse</i> (London, 1611), Boston Public Library copy on the Internet Archive, as shown on EarlyPrint (earlyprint.org).'],
@@ -610,7 +618,7 @@ S(6, 'Critics name Marlowe’s Barabas as Shylock’s model',
 
 S(6, 'All 1,571 earlier characters are ranked against Shylock',
   '<div class="stack">' + shot('fig-shylock-rank-a.png', 'Rank chart for Shylock, first comparison') + shot('fig-shylock-rank-b.png', 'Rank chart for Shylock, second comparison') + '</div>'
-  + note('Each grey bar counts earlier characters at one level of likeness. The further right, the closer the speech is to Shylock’s. The coloured lines mark the named characters.'),
+  + keys(('Grey bars', 'earlier characters at each level of likeness', 'k2'), ('Further right', 'closer to Shylock’s speech', 'k1'), ('Coloured lines', 'the named characters', 'k3')),
   ['There are 1,571 characters in plays first performed before <i>The Merchant of Venice</i>. Each is compared with Shylock, and the chart shows how many fall at each level of likeness.',
    'The comparison is made in two ways. One uses the positions as they are. The other first removes what all the characters of one play have in common, so that a match is not simply a match between two plays.'],
   src=['Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters” (well supported).'],
@@ -637,7 +645,7 @@ S(6, 'Gerontus and Shylock speak of a debt and of Christian dealing',
   cols(facs('facs-ladies.jpg', 'Gerontus, <i>The Three Ladies of London</i> (1581).', TL_ED,
             modern='“But many of you Christians make no conscience to falsify your faith and break your day. / I should have been paid at the month’s end, and now it is two year you have been away.”'),
        facs('facs-mv31.jpg', 'Shylock, <i>The Merchant of Venice</i> 3.1 (1596).', MV_ED, cls='rose'))
-  + note('The two are in different groups on the site and are still the closest pair.'),
+  + keys(('Different groups', 'on the site', 'k2'), ('The closest pair', 'of 1,571 earlier characters', 'k1')),
   ['Read side by side, the likeness is plain. Both speak as creditors. Both set their own dealing against the dealing of Christians. Both count: three months, two years, half a million.',
    'The ranking found the pair. It took a reading of the two speeches to see what the likeness consists of.'],
   src=[TL_SRC, MV_SRC],
@@ -671,7 +679,7 @@ S(6, 'Critics trace Hamlet to Kyd’s Hieronimo',
 
 S(6, 'Hieronimo ranks 22nd and 115th of 2,111 earlier characters',
   '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
-  + note('115th when each part is set against the rest of its own play, 22nd when the speeches are compared as they stand. High, and not first.'),
+  + keys(('22nd', 'the speeches compared as they stand', 'k1'), ('115th', 'each part set against the rest of its own play', 'k2'), ('High, and not first', 'of 2,111 earlier characters', 'k3')),
   ['The Hamlet on the site is the Hamlet of the Folio text. By the date the site gives the play, 1601, there are 2,111 earlier characters to compare with him.',
    'Hieronimo is 22nd when the speeches are compared as they stand, which is within the nearest 1.1%. He is 115th when each part is first set against the other parts of its own play, which is within the nearest 5.5%. The second way is the one the Map uses.',
    'So the likeness that critics describe is there. It is not the closest likeness. Gerontus was first for Shylock in both comparisons. Hieronimo is not first for Hamlet in either.'],
@@ -681,7 +689,7 @@ S(6, 'Hieronimo ranks 22nd and 115th of 2,111 earlier characters',
 S(6, 'What the two share is the lament of a man alone',
   cols(facs('facs-spt.jpg', 'Hieronimo, <i>The Spanish Tragedy</i> 3.2.', 'Edition of 1633 (London: Augustine Mathewes for Francis Grove). Boston Public Library copy, Internet Archive.'),
        facs('facs-hamlet.jpg', 'Hamlet, <i>Hamlet</i> 2.2.', FF_ED, cls='rose'))
-  + note('Hieronimo laments in set figures. Hamlet turns the lament on himself.'),
+  + keys(('Hieronimo', 'laments in set figures', 'k3'), ('Hamlet', 'turns the lament on himself', 'k1')),
   ['Hieronimo’s lament is built from repetition, antithesis and exclamation. Doran takes these lines as her example of the schoolroom devices for heightening passion, and notes that the taste of a few years later laughed at them (pp. 244–5).',
    'Hamlet’s soliloquy is also the speech of a man alone who measures his grief against his power to act. It has no such pattern. He begins by abusing himself and goes on to argue with himself.',
    'The lament is one part of what Hamlet says. He also jokes, riddles, mocks and talks in prose, which Hieronimo seldom does.'],
@@ -692,7 +700,7 @@ S(6, 'In the Folio text Laertes and the Ghost stand nearer to Hieronimo than Ham
   cols(ranktable(['Part in the Folio <i>Hamlet</i>', 'Place of Hieronimo'],
                  [['Laertes', ('24th', 'n near')], ['The Ghost', ('32nd', 'n near')], ['The Queen', ('74th', 'n')], ['The King', ('112th', 'n')], ['Hamlet', ('116th', 'n')]]),
        facs('facs-laertes.jpg', 'Laertes, <i>Hamlet</i> 4.5.', FF_ED, cls='rose'))
-  + note('The place of Hieronimo among the 2,111 earlier characters, for each part. A lower number is a closer likeness.'),
+  + keys(('The figure', 'the place of Hieronimo among 2,111 earlier characters', 'k2'), ('A lower number', 'a closer likeness', 'k1')),
   ['The ranking made for Hamlet can be made for every part in the play. Hieronimo is nearer to Laertes and to the Ghost than he is to the prince. The figures in the table come from the comparison that sets each part against its own play. With the speeches compared as they stand, Hieronimo is 5th for Laertes, 16th for the Ghost and 22nd for Hamlet.',
    'Laertes is the son who hears that his father has been killed and swears revenge at once, whatever it costs him. The Ghost demands revenge. On the site the Ghost belongs to the group “Ghosts, curses and horror voices”, which is Hieronimo’s group.',
    'So Kyd’s manner is in the play, as the critics say. In the Folio text it is strongest in the parts around the prince.'],
@@ -703,7 +711,7 @@ S(6, 'Hamlet’s own speech is nearest to fools, railers and the Vices of the ol
   chips('The four nearest earlier characters', ['Planet, <i>Jack Drum</i> (1600)', 'Anaides, <i>Cynthia’s Revels</i> (1600)', 'Will Summers, a fool (1592)', 'a Clown (1591)'], '')
   + chips('Among the six nearest before 1589', ['Rosko, a servant (1578)', 'Ill Report, a Vice (1569)', 'Simplicity (1588)', 'Nichol Newfangle, a Vice (1568)'], 'gold')
   + chips('Among the ten nearest later characters', ['Thersites (1602)', 'Sly, <i>The Malcontent</i> (1604)', 'Iago (1604)', 'Lear’s Fool (1605)'], 'no')
-  + note('The site puts Hamlet in the group “Tosspots and tavern railers”, where most of the Vices of the interludes are.'),
+  + keys(('Hamlet’s group on the site', 'Tosspots and tavern railers', 'k1'), ('In the same group', 'most of the Vices of the interludes', 'k2')),
   ['When Hamlet’s part is set against the rest of his play, what is left is what he has and the others lack. That is his prose, his mockery and his wordplay, and it places him with clowns, fools and satirists.',
    'His four nearest earlier characters are Planet of <i>Jack Drum’s Entertainment</i> and Anaides of Jonson’s <i>Cynthia’s Revels</i>, two satirical talkers from plays of 1600; Will Summers, the fool of Nashe’s <i>Summer’s Last Will and Testament</i>; and the Clown of Greene’s <i>Orlando Furioso</i>. Before 1589 the nearest include Rosko, the servant of a courtesan in <i>Promos and Cassandra</i>, the ballad-seller Simplicity of <i>The Three Lords and Three Ladies of London</i>, and two Vices of the interludes, Ill Report of <i>The Most Virtuous and Godly Susanna</i> and Nichol Newfangle of <i>Like Will to Like</i>. Of all the characters of other plays, early or late, Thersites is among the three nearest and Iago among the five.',
    'With the speeches compared as they stand, his two nearest earlier characters are Richard III and the Bastard of <i>King John</i>. Both address the audience directly, and Weimann places both among the characters who speak from the Vice’s position on the stage.',
@@ -759,7 +767,7 @@ S(6, 'Scholars dispute who wrote the <i>Hamlet</i> of 1589',
 S(6, 'Taylor finds Shakespeare’s phrasing, and none of Kyd’s, in a scene only the 1603 quarto has',
   cols('<p class="lead">Phrases in the scene that occur in only one other play of 1564–1614</p>'
        + bars([('Shakespeare', 12, 'b1'), ('Jonson', 3, 'b2'), ('Chapman', 2, 'b3'), ('Kyd', 0, 'b4')], unit='', top=12)
-       + note('271 words, checked against 346 plays. 33 such phrases in all.'),
+       + keys(('271', 'words in the scene', 'k1'), ('346', 'plays checked', 'k2'), ('33', 'such phrases', 'k3')),
        q('Shakespeare did not need Thomas Kyd to teach him anything about Gothic ghosts. And we do not need a lost play by Thomas Kyd, or elaborate theories of unauthorised transmission, to explain anything in the text of Q1 <i>Hamlet</i>, or anything in the references to a play about Hamlet between 1589 and 1596.',
          'Gary Taylor, “Shakespeare’s Early Gothic Hamlet”, ' + CS31 + ', p. 19', 'inline rose')),
   ['The quarto of 1603 has one scene that the later texts lack. In it Horatio tells the Queen that Hamlet is back in Denmark, and she takes her son’s side against the King. Gary Taylor tested its 271 words against the 346 plays in Literature Online that were first acted between 1564 and 1614, looking for runs of two, three or four words that occur in only one other play.',
@@ -771,7 +779,7 @@ S(6, 'Taylor finds Shakespeare’s phrasing, and none of Kyd’s, in a scene onl
 S(6, 'The quarto of 1603 is on the site as its own play, and its Hamlet is a different part',
   cols(facs('facs-hamlet-q1.jpg', 'Hamlet, the quarto of 1603.', Q1_ED),
        facs('facs-hamlet.jpg', 'Hamlet, the Folio, 2.2.', FF_ED, cls='rose'))
-  + note('The same soliloquy in the two texts. The quarto has 16,048 words, the Folio text 28,055.'),
+  + keys(('16,048 words', 'the quarto of 1603', 'k3'), ('28,055 words', 'the Folio text', 'k1'), ('Shown', 'the same soliloquy in both', 'k2')),
   ['The groups on the site were formed from one text of each play, and for <i>Hamlet</i> that text is the Folio. The quarto of 1603 was read into the data with the other texts. Its 16 parts of 150 words or more are now on the site as a play in its own right: each was placed afterwards in the group it is nearest to, and the Map shows them as red diamonds. The quarto’s Hamlet falls in the same group as the Folio’s. The groups themselves were not formed again.',
    'Scholars who study the quarto describe different characters. Tommaso Continisio notes that Yorick’s skull has lain in the earth “this dozen year”, which makes the quarto’s Hamlet about 17, where the longer text makes him 30. The quarto’s prince goes straight at his revenge and asks his mother to help him; the Queen swears that she knew nothing of the murder and sides with her son (pp. 145–8). He calls the quarto’s Hamlet “an adolescent intensely focused on action” (p. 150).',
    'Michael M. Wagoner shows that in the nunnery scene the quarto’s Ofelia keeps breaking in on Hamlet, while the later Ophelia is talked over (pp. 47–53). The counsellor is called Corambis, not Polonius.',
@@ -785,7 +793,7 @@ S(6, 'The quarto’s Hamlet stands nearer to Hieronimo than the Folio’s does',
                  [['Hamlet', ('116th', 'n'), ('38th', 'n near')], ['The Ghost', ('32nd', 'n near'), ('44th', 'n')], ['Laertes', ('24th', 'n near'), ('107th', 'n')],
                   ['The King', ('112th', 'n'), ('346th', 'n far')], ['The Queen', ('74th', 'n'), ('753rd', 'n far')]]),
        source('bourus', 'lib-bourus-178b.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 178.', 'Bourus, page 178'))
-  + note('The place of Hieronimo among the same 2,111 earlier characters. In the quarto the prince is the part nearest to him. In the Folio he is the fifth.'),
+  + keys(('In the quarto', 'the prince is the part nearest to Hieronimo', 'k3'), ('In the Folio', 'he is the fifth', 'k1'), ('Measured against', 'the same 2,111 earlier characters', 'k2')),
   ['For the quarto’s Hamlet, Hieronimo is 38th of the 2,111 earlier characters, where for the Folio’s Hamlet he is 116th. With the speeches compared as they stand he is 12th for the quarto’s Hamlet and 22nd for the Folio’s. Both comparisons move the same way.',
    'The other parts move the other way. Laertes is nearer to Hieronimo in the Folio (24th) than in the quarto (107th). So in the quarto the manner of Kyd’s revenger is strongest in the prince, and in the Folio it is strongest in Laertes and the Ghost.',
    'Bourus writes that the quarto “does indeed imitate Kyd, as Nashe claimed”, and that at several points it stands closer to the play’s sources and to the 1580s than the later texts do (p. 178). The ranking agrees with her description of the two texts.',
@@ -798,7 +806,7 @@ S(6, 'The quarto’s Hamlet is nearer to the mourners; the Folio’s is nearer t
        + divbars([('Mourners, mothers and doleful voices', 4.6), ('Ghosts, curses and horror voices', 3.1), ('Grieving nobles and sufferers', 2.3),
                   ('Citizens, tradesfolk and neighbours', -3.9), ('Allegory, Nature and pageant voices', -3.9), ('Intriguers and schemers', -5.6)], top=6),
        source('bourus', 'lib-bourus-133.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 133.', 'Bourus, page 133'))
-  + note('The three groups at each end, out of 25. Mean difference in likeness, in hundredths.'),
+  + keys(('Shown', 'the three groups at each end, of 25', 'k2'), ('Unit', 'mean difference in likeness, in hundredths', 'k1')),
   ['Every earlier character is a little nearer to one Hamlet or to the other. Taken by group, the quarto’s Hamlet is nearer to the mourners, to the ghosts and cursers, and to the grieving nobles. The Folio’s Hamlet is nearer to the intriguers and schemers.',
    'The characters that the quarto’s Hamlet gains on most are voices of lament from Seneca in English and from the tragedies modelled on him: Dercetas in <i>Antonius</i>, Cornelia in Kyd’s <i>Cornelia</i>, Antigone in <i>Jocasta</i>, Marcella in <i>Gorboduc</i>, Hecuba in <i>Troas</i>. Nashe’s gibe of 1589 was that English Seneca would afford “whole Hamlets, I should say handfuls of tragical speeches” (quoted by Bourus, p. 159).',
    'The characters that the Folio’s Hamlet gains on most are men who plot and argue: Worcester in <i>1 Henry IV</i>, Buckingham in <i>Richard III</i>, Ateukin in <i>James IV</i>. And the two nearest earlier characters of the Folio’s Hamlet, Planet and Anaides, are from plays of 1600 by Marston and Jonson. For the quarto’s Hamlet they are 9th and 7th, and the nearest is Lance, the clown of <i>The Two Gentlemen of Verona</i>.',
@@ -809,7 +817,7 @@ S(6, 'Four other short early texts do not shift this way',
   '<p class="lead">Shift toward the mourners’ group: the short early text set against the Folio text</p>'
   + divbars([('Hamlet, quarto of 1603', 4.6), ('Romeo, quarto of 1597', -0.3), ('Juliet, quarto of 1597', -0.4),
              ('Warwick, <i>3 Henry VI</i>, 1595', -0.5), ('Falstaff, <i>Merry Wives</i>, 1602', -5.3)], top=6)
-  + note('For Hamlet the mourners’ group is first of the 25 groups. For the other four parts it is 13th, 15th, 19th and 23rd.'),
+  + keys(('Hamlet', 'the mourners’ group is 1st of 25', 'k3'), ('The other four parts', '13th, 15th, 19th and 23rd', 'k1')),
   ['A short text might differ from a long one simply because it is short. Four other plays of Shakespeare survive in a short early text and a Folio text, and their texts are in the data too. In none of them does a leading part of the short text move toward the mourners or the ghosts. The shift is particular to <i>Hamlet</i>.',
    'The result agrees with Bourus’s account, in which the quarto is the earlier play and the revision moved the prince away from Kyd. It does not prove that account. A text shortened for the stage, or written down from memory, could lose the reflective speeches and keep the laments. The four other short texts make a general explanation of that kind less likely. They cannot rule out a particular history for this one play.'],
   src=[HAM_SRC, 'The short early texts: <i>Romeo and Juliet</i> (1597), <i>The Merry Wives of Windsor</i> (1602), and <i>The True Tragedy of Richard Duke of York</i> (1595), the short text of <i>3 Henry VI</i>.'], cls='widebars')
@@ -834,15 +842,22 @@ S(6, 'After <i>Hamlet</i> the revengers divide: some speak like Hieronimo, other
                   ['Clermont, <i>The Revenge of Bussy</i> (1610)', ('2,123rd', 'n far'), ('79th', 'n near')],
                   ['Iago, <i>Othello</i> (1604)', ('696th', 'n far'), ('2nd', 'n near')],
                   ['Thersites, <i>Troilus and Cressida</i> (1602)', ('522nd', 'n far'), ('8th', 'n near')]]),
-       source('doran', 'lib-doran-138.jpg', 'Doran, <i>Endeavors of Art</i>, p. 138.', 'Doran, page 138'))
-  + note('The place of Hieronimo and of the Folio’s Hamlet among the earlier characters of each later part: 2,242 to 3,634 of them.'),
+       shot('map-revengers.png', 'The Map with Hieronimo, Antonio, Hoffman, Hamlet, Vindice, Clermont, Iago and Thersites marked', 'On the Map: Antonio and Hoffman beside Hieronimo; the others near Hamlet.'), cls='even')
+  + keys(('Shaded', 'the nearer of the two for each later part', 'k3'), ('Ranked among', '2,242 to 3,634 earlier characters', 'k2')),
   ['Critics draw one line of revengers. By speech there are two. Antonio and Hoffman, in plays written within a year or so of the Folio <i>Hamlet</i>, speak like Hieronimo: he is 5th of 2,242 earlier characters for Antonio and 35th for Hoffman. Titus Andronicus, before them, has Hieronimo 11th of 1,403. The Folio’s Hamlet is far from the two later ones: 550th for Antonio and 328th for Hoffman. The nearest earlier character to Antonio is the Ghost of <i>Hamlet</i>.',
    'Vindice and Clermont, the revengers of 1606 and 1610, speak like Hamlet. For Vindice, Hamlet is 25th of 2,959 and Hieronimo 2,124th.',
    'Hamlet’s manner also passes to parts that are not revengers. He is the 2nd nearest earlier character to Iago, after Lorenzo, the villain of <i>The Spanish Tragedy</i>, and the 8th nearest to Thersites. With the speeches compared as they stand, a comparison that favours long parts, Hamlet is among the five nearest earlier characters for all six in the table and the nearest of all for Iago and for Malevole.',
-   'Doran describes the type that follows: the malcontent, in whom the interest in psychology and the interest in satire join, “with his bitter wit exposing all the ugliness of the society around him”.',
+   'The picture is from the Map of the site. Positions on the Map are approximate; the ranks in the table are computed from the full lists of numbers.'],
+  src=[HAM_SRC, 'Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters”.'],
+  live=[('Open this case study', CS + 'rq06-landmark-origins.html'), ('Vindice’s page', CH + 'A13843_VINDICE.html'), ('Iago’s page', CH + 'A11954_34_IAGO.html'), ('Open the Map', MAP)], cls='sidepic')
+
+S(6, 'The usual line of revengers joins two things: the task and the manner of speech',
+  source('doran', 'lib-doran-138.jpg', 'Doran, <i>Endeavors of Art</i>, p. 138.', 'Doran, page 138')
+  + cols(chain([('Kyd’s manner', 'the lament and the curse', 'k3'), ('Titus, Antonio, Hoffman', 'and, in the Folio <i>Hamlet</i>, Laertes and the Ghost', 'k3')]),
+         chain([('The fool’s and the Vice’s manner', 'mockery and wordplay', 'k1'), ('The Folio’s Hamlet', 'then Vindice, Clermont, Iago, Thersites', 'k1')])),
+  ['Doran describes the type that follows <i>Hamlet</i>: the malcontent, in whom the interest in psychology and the interest in satire join, “with his bitter wit exposing all the ugliness of the society around him”.',
    'The case comes to this. The usual line from Hieronimo to Hamlet to Vindice joins two things that the comparison separates, the revenger’s task and the manner of speech. Kyd’s manner, the lament and the curse, goes on in Titus, Antonio and Hoffman, and in the Folio <i>Hamlet</i> it is in Laertes and the Ghost. The Folio prince has the revenger’s task and speaks in the manner of the fool and the Vice. That combination is what Vindice, Iago and the malcontents take up. The quarto of 1603 has a prince who stands nearer to Kyd.'],
-  src=['doran', HAM_SRC, 'Site: Case studies, “Gerontus is Shylock’s closest match among 1,571 earlier characters”.'],
-  live=[('Open this case study', CS + 'rq06-landmark-origins.html'), ('Vindice’s page', CH + 'A13843_VINDICE.html'), ('Iago’s page', CH + 'A11954_34_IAGO.html')], cls='lean-left')
+  src=['doran', HAM_SRC], cls='pagewide withkey')
 
 S(6, 'Falstaff’s character has been argued over since 1777',
   cols('<figure class="source"><div class="cover big">' + img('lib-morgann-title.jpg', 'Title page of Morgann’s Essay, 1777') + '</div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-morgann-4.jpg" aria-label="Enlarge the page">' + img('lib-morgann-4.jpg', 'Morgann, page 4') + '</button><figcaption>Morgann, <i>Essay</i> (1777), title page and p. 4.</figcaption></div></figure>',
@@ -861,7 +876,7 @@ S(6, 'The catalogue describes a knight; the site groups him with clowns',
 S(6, 'By speech his nearest earlier characters are clowns; by role they are old men and knights',
   cols(chips('Nearest by speech', ['Simplicity', 'Lance', 'Adam'], 'yes'), chips('Nearest by role description', ['old men', 'knights'], 'gold'))
   + facs('facs-h4.jpg', 'Falstaff, <i>1 Henry IV</i> 5.1.', 'First quarto (London: P. S. for Andrew Wise, 1598), Internet Archive.', cls='wide slim')
-  + note('For 82% of characters, the ten nearest by speech and the ten nearest by role description have no one in common.'),
+  + keys(('82%', 'of characters: the ten nearest by speech and the ten nearest by role share no one', 'k3')),
   ['The case study compares two kinds of neighbour. One list is made from the speeches. The other is made from the catalogue’s descriptions of the roles.',
    'For Falstaff the lists differ completely: clowns by speech, old men and knights by role. That is true of most characters. For 82% of them the two lists of ten have no one in common. A genealogy has to say whether it follows voice or role.'],
   src=['Site: Case studies, “Falstaff sounds like earlier clowns and is described like earlier knights” (tentative).',
@@ -895,7 +910,7 @@ S(7, 'In the novel, dialogue can be gathered by character',
 
 S(7, 'Records of speech outside literature: trials, sermons, debates',
   '<div class="cards"><div class="c1"><h3>Trials</h3><p>Records name the judge, the accused and each witness.</p></div><div class="c2"><h3>Sermons</h3><p>Each sermon has a preacher, a date and a place.</p></div><div class="c3"><h3>Debates</h3><p>Parliamentary records name every speaker.</p></div></div>'
-  + note('A historian can ask whether people of the same rank, region or trade speak alike, and how a manner of speaking spreads over time.'),
+  + keys(('A first question', 'do people of the same rank, region or trade speak alike?', 'k1'), ('A second question', 'how does a manner of speaking spread over time?', 'k2')),
   ['The method needs only texts divided by speaker and some records about the speakers. Many historical sources have that form.',
    'The ranking by date that was used for Shylock and Hamlet can show, in such sources, where a manner of speaking first appears and who takes it up.'])
 
@@ -912,7 +927,7 @@ S(8, 'Distribution: the clowns. Genealogy: Gerontus and Shylock',
   cols(shot('map-clowns.png', 'The Map showing only Clowns, beggars and street sellers'),
        facs('facs-ladies.jpg', 'Gerontus, 1581.', 'Tudor Facsimile Texts facsimile (1911) of the 1584 edition.')
        + facs('facs-mv31.jpg', 'Shylock, 1596.', 'Quarto of 1600, Harry Ransom Center copy, from EarlyPrint.', cls='rose'))
-  + note('A comparison of 6,466 parts led to one group and to two speeches. The speeches still have to be read.'),
+  + keys(('6,466 parts', 'compared', 'k1'), ('One group, two speeches', 'what the comparison led to', 'k2'), ('Still to do', 'read the speeches', 'k3')),
   ['The two words of the title come down to two pictures. Distribution: one group of voices, the clowns, found across 206 plays. Genealogy: one pair of speeches, fifteen years apart.',
    'In both cases the computation did the part of the work that no reader could do, comparing every part with every other. It then handed back a short list of passages for a reader to judge.'],
   live=[('Open the Map', MAP)])

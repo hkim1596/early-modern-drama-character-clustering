@@ -28,6 +28,8 @@ const PICS = JSON.parse(fs.readFileSync('/tmp/map_labels.json', 'utf8'));
       const dots = pic.labels.filter(l => !l.plain);
       if (dots.length) await Plotly.addTraces(g, { type: 'scatter', mode: 'markers', x: dots.map(l => l.x), y: dots.map(l => l.y), hoverinfo: 'skip', showlegend: false,
         marker: { size: 15, color: dots.map(l => l.color), line: { color: '#fff', width: 2.5 } } });
+      if ((pic.marks || []).length) await Plotly.addTraces(g, { type: 'scatter', mode: 'markers', x: pic.marks.map(m => m.x), y: pic.marks.map(m => m.y), hoverinfo: 'skip', showlegend: false,
+        marker: { size: 12, color: pic.marks.map(m => m.color), line: { color: '#fff', width: 2 } } });
       const xs = pic.labels.map(l => l.x), ys = pic.labels.map(l => l.y);
       const lay = { updatemenus: [], showlegend: false, height: 460, width: 620, margin: { l: 6, r: 6, t: 6, b: 6 },
         annotations: pic.labels.map(l => l.plain ? { x: l.x, y: l.y, xanchor: 'left', text: '● ' + l.text, showarrow: false, font: { size: 17, color: l.color, family: 'Georgia, serif' }, bgcolor: 'rgba(255,254,250,.92)', borderpad: 4 } : ({ x: l.x, y: l.y, text: l.text, ax: l.ax, ay: l.ay, showarrow: true, arrowcolor: l.color, arrowwidth: 2, arrowhead: 0, standoff: 10,
