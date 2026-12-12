@@ -185,6 +185,8 @@ def write_map(pl: pd.DataFrame, names: dict) -> None:
                    "line": {"color": "#ffffff", "width": 1.5}},
         "mode": "markers", "name": TRACE_NAME, "showlegend": True,
         "x": [float(v) for v in pl.x], "y": [float(v) for v in pl.y], "type": "scattergl",
+        # file name of each part's page: a double click on the point opens it (code/add_map_links.py)
+        "customdata": [page_name(r.character_id) for r in pl.itertuples()],
     }
     html = html[:end - 1] + "," + js(trace) + html[end - 1:]
     note = (f'\n<!--{MARK}--><p class="lede" style="font-size:.92rem">The red diamonds are the '
