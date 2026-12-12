@@ -67,10 +67,10 @@ def img(name, alt, cls=''):
     return f'<img{c} src="assets/{name}" alt="{html.escape(alt)}" loading="lazy">'
 
 
-def shot(name, alt, cap=''):
+def shot(name, alt, cap='', cls=''):
     """A picture of the site or one of its charts. A click enlarges it."""
     c = f'<figcaption>{cap}</figcaption>' if cap else ''
-    return f'<figure class="shot"><button type="button" class="zoom" data-zoom="assets/{name}" aria-label="Enlarge: {html.escape(alt)}">{img(name, alt)}</button>{c}</figure>'
+    return f'<figure class="shot {cls}"><button type="button" class="zoom" data-zoom="assets/{name}" aria-label="Enlarge: {html.escape(alt)}">{img(name, alt)}</button>{c}</figure>'
 
 
 def source(work, page_img, where, quote_alt):
@@ -350,10 +350,10 @@ S(2, 'A speech becomes a table of counts',
   live=[('Shylock’s page on the site', CH + 'A68727_SHYLOCK.html')])
 
 S(2, 'Counting sets aside word order',
-  '''<div class="order"><p><span class="tk a">I</span><span class="tk b">am</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk e">play</span></p>
+  cols('''<div class="order"><p><span class="tk a">I</span><span class="tk b">am</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk e">play</span></p>
 <p><span class="tk a">I</span><span class="tk e">play</span><span class="tk c">not</span><span class="tk d">that</span><span class="tk a">I</span><span class="tk b">am</span></p></div>
-<table class="counts"><tr><th>I</th><th>am</th><th>not</th><th>that</th><th>play</th></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>'''
-  + facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED, cls='wide slim small')
+<table class="counts"><tr><th>I</th><th>am</th><th>not</th><th>that</th><th>play</th></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>''',
+       facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED), cls='even')
   + keys(('Line 1', 'Viola, in <i>Twelfth Night</i>', 'k1'), ('Line 2', 'the same six words in another order', 'k2'), ('Result', 'a different meaning and the same counts', 'k3')),
   ['Viola’s line tells Olivia that she is acting a part. The rearranged line says the opposite: that the speaker is not acting. A table of counts cannot tell the two apart.',
    'For the question of authorship this loss does not matter much, because a writer’s rates of common words hold whatever the sentence says. For the question of what kind of part a speech belongs to, it matters a great deal.'],
@@ -552,21 +552,24 @@ S(5, 'Weimann: the clown joined the Vice and the court fool',
   src=['weimann'], live=[('Tosspots and tavern railers', SITE + 'cluster_11.html'), ('Clowns, beggars and street sellers', SITE + 'cluster_00.html')], cls='sidepic')
 
 S(5, 'Allegorical voices, Vices, ghosts and mourners are commoner before 1590',
-  shot('fig-period-share.png', 'Share by decade for two early and two late groups', 'Constant ladies, conjurers, tragicomic sufferers and gods are commoner from 1610.'),
+  shot('fig-period-share.png', 'Share by decade for two early and two late groups', cls='stack')
+  + keys(('Before 1590', 'allegorical voices, Vices, ghosts and mourners are commoner', 'k1'), ('From 1610', 'constant ladies, conjurers, tragicomic sufferers and gods are commoner', 'k2')),
   ['Distribution over time. Each line gives one group’s share of all characters in each decade. The groups of allegorical voices and of devils and Vices fall after the 1580s. The groups that belong to tragicomedy rise after 1610.',
    'The label on this finding is “tentative”, because the early decades have few plays.'],
   src=['Site: Case studies, “Allegorical voices cluster early and tragicomic sufferers cluster late” (tentative).'],
   live=[('Open this case study', CS + 'rq12-birthdates-and-extinctions.html')])
 
 S(5, 'No group begins or ends within the period',
-  shot('fig-period-diversity.png', 'Diversity of groups by decade', 'The spread of characters over the groups is much the same in each decade.'),
+  shot('fig-period-diversity.png', 'Diversity of groups by decade', cls='stack')
+  + keys(('The same spread', 'of characters over the groups in each decade', 'k1'), ('At least 6', 'members of every group in every decade, 1580s to 1630s', 'k2')),
   ['It would be natural to expect types to be invented and to die out. The groups do not behave that way. Every group has at least six members in every decade from the 1580s to the 1630s.',
    'What changes is the share of each group, not the list of groups. The kinds of voice were available throughout; dramatists used them in different proportions.'],
   src=['Site: the same case study.'],
   live=[('Open this case study', CS + 'rq12-birthdates-and-extinctions.html')])
 
 S(5, 'Servants speak lower on a scale of rank than their own masters in 89% of 284 pairs',
-  shot('fig-servants.png', 'Servants and their own masters on the scale of rank', 'The scale runs: servants, commoners, gentry, nobles, royal persons.'),
+  shot('fig-servants.png', 'Servants and their own masters on the scale of rank', cls='stack')
+  + keys(('89%', 'of the pairs: the servant speaks lower than the master', 'k3'), ('284 pairs', 'a servant and that servant’s own master, in one play', 'k1'), ('The scale', 'servants, commoners, gentry, nobles, royal persons', 'k2')),
   ['A scale of rank can be drawn through the positions, from the speech of servants at one end to the speech of royal persons at the other. The case study then takes 284 pairs of a servant and that servant’s own master in the same play.',
    'In 89% of the pairs the servant’s speech lies lower on the scale than the master’s. The result holds in comedies and in tragedies, early and late. Decorum of rank is observed within the household of a single play.'],
   src=['Site: Case studies, “Genre separates speakers more clearly than service rank” (well supported).'],
@@ -631,7 +634,8 @@ S(6, 'All 1,571 earlier characters are ranked against Shylock',
   live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
 S(6, 'Gerontus ranks first; Barabas ranks second and 17th',
-  shot('tab-shylock-nearest.png', 'Shylock’s five nearest earlier and later characters', 'Gerontus, in <i>The Three Ladies of London</i> (1581), is first in both comparisons.'),
+  shot('tab-shylock-nearest.png', 'Shylock’s five nearest earlier and later characters', cls='stack')
+  + keys(('Gerontus', 'first in both comparisons. <i>The Three Ladies of London</i>, 1581', 'k3'), ('Barabas', 'second in one comparison, 17th in the other', 'k2'), ('1,571', 'earlier characters ranked', 'k1')),
   ['The critics’ candidate does well. Barabas is second in one comparison and 17th in the other, out of 1,571.',
    'But the first place in both comparisons goes to a character few readers will know: Gerontus, in Robert Wilson’s <i>The Three Ladies of London</i>.'],
   src=['Site: the same case study.'],
@@ -880,8 +884,8 @@ S(6, 'The catalogue describes a knight; the site groups him with clowns',
   src=['wr'], live=[('Falstaff’s page', CH + 'A11966_FALSTAFF.html'), ('The clowns’ group', SITE + 'cluster_00.html')])
 
 S(6, 'By speech his nearest earlier characters are clowns; by role they are old men and knights',
-  cols(chips('Nearest by speech', ['Simplicity', 'Lance', 'Adam'], 'yes'), chips('Nearest by role description', ['old men', 'knights'], 'gold'))
-  + facs('facs-h4.jpg', 'Falstaff, <i>1 Henry IV</i> 5.1.', 'First quarto (London: P. S. for Andrew Wise, 1598), Internet Archive.', cls='wide slim')
+  cols(chips('Nearest by speech', ['Simplicity', 'Lance', 'Adam'], 'yes') + chips('Nearest by role description', ['old men', 'knights'], 'gold'),
+       facs('facs-h4.jpg', 'Falstaff, <i>1 Henry IV</i> 5.1.', 'First quarto (London: P. S. for Andrew Wise, 1598), Internet Archive.'), cls='even')
   + keys(('82%', 'of characters: the ten nearest by speech and the ten nearest by role share no one', 'k3')),
   ['The case study compares two kinds of neighbour. One list is made from the speeches. The other is made from the catalogue’s descriptions of the roles.',
    'For Falstaff the lists differ completely: clowns by speech, old men and knights by role. That is true of most characters. For 82% of them the two lists of ten have no one in common. A genealogy has to say whether it follows voice or role.'],
@@ -982,7 +986,7 @@ for i, s in enumerate(slides, 1):
 <section class="stage" aria-label="Slide {i} of {n}">
 <header class="stage-heading"><p class="section-heading">{seclab}</p><span class="stage-number">{i:02d} <span>/ {n}</span></span></header>
 {head}
-<div class="visual">{s['visual']}</div>
+<div class="visual"><div class="fitbox">{s['visual']}</div></div>
 {live}
 </section>
 <section class="reading" aria-label="Fuller information for slide {i}">

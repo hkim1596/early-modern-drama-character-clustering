@@ -98,8 +98,8 @@ body.all .slide { margin-bottom: 56px; }
 .zoom { padding: 0; border: 0; background: none; border-radius: 10px; min-height: 0; cursor: zoom-in; display: block; align-self: flex-start; max-width: 100%; }
 .zoom:hover { background: none !important; box-shadow: 0 0 0 3px #1e748d33; }
 .shot img { display: block; max-height: 410px; width: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.visual > .shot { flex-direction: row; align-items: center; gap: 26px; }
-.visual > .shot img { max-height: 440px; max-width: 820px; }
+.fitbox > .shot { flex-direction: row; align-items: center; gap: 26px; }
+.fitbox > .shot img { max-height: 440px; max-width: 820px; }
 .shot figcaption { font-size: 1.16rem; line-height: 1.5; color: #2f5158; }
 .k1, .k2 { display: block; font: 600 1.3rem var(--serif); margin-bottom: 2px; }
 .k1 { color: var(--blue); } .k2 { color: var(--rose); }
@@ -293,7 +293,7 @@ body.present .liveframe { height: 470px; }
   .stage { padding: 22px 20px; min-height: 0; } .slide-title { font-size: 1.6rem; }
   .source, .pagewide .source, .cols .source, .morgann .source { grid-template-columns: 90px minmax(0, 1fr); gap: 14px; }
   .cover img, .pagewide .cover img, .cover.big img, .morgann .cover.big img { width: 90px; }
-  .visual > .shot { flex-direction: column; align-items: flex-start; }
+  .fitbox > .shot { flex-direction: column; align-items: flex-start; }
   .site-links { display: none; }
 }
 
@@ -413,8 +413,8 @@ body.present .liveframe { height: 470px; }
 .keys b { font: 500 1.5rem/1.2 var(--serif); } .keys span { font-size: 1.05rem; line-height: 1.35; color: #3b5b66; margin-top: 2px; }
 .keys > div:only-child { flex: 0 1 auto; max-width: 46em; }
 .cols .keys { flex-wrap: wrap; }
-.visual > .shot figcaption, .cols > div > .shot figcaption { border: 1px solid var(--line); border-left: 7px solid var(--gold); border-radius: 12px; background: var(--warm); padding: 10px 16px; font-size: 1.05rem; line-height: 1.4; color: #2f5158; }
-.visual > .shot figcaption:empty { display: none; }
+.fitbox > .shot figcaption, .cols > div > .shot figcaption { border: 1px solid var(--line); border-left: 7px solid var(--gold); border-radius: 12px; background: var(--warm); padding: 10px 16px; font-size: 1.05rem; line-height: 1.4; color: #2f5158; }
+.fitbox > .shot figcaption:empty { display: none; }
 .sidepic .cols .shot img { max-height: 380px; }
 .keys > div { padding: 7px 16px 8px; } .keys b { font-size: 1.3rem; } .keys span { font-size: .98rem; margin-top: 0; }
 .keys > div { flex-direction: row; align-items: baseline; flex-wrap: wrap; column-gap: 10px; justify-content: flex-start; }
@@ -431,3 +431,14 @@ body.present .liveframe { height: 470px; }
 .versus dd.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .versus dd.tags .tag { display: inline-block; padding: 6px 14px; border-radius: 8px; background: #fff; border: 1px solid rgba(22,59,67,.18); border-left: 5px solid #ab4960; font-family: Georgia, serif; font-size: 1.15rem; color: #163b43; }
 .versus .v2 dd.tags .tag { border-left-color: #1e748d; }
+
+/* Content of a slide is enlarged by deck.js until it fills the height of the slide. */
+.fitbox { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+body.measure .slide { display: block; }
+
+/* a wide chart takes the full width of the slide; its key points go in boxes below */
+.fitbox > .shot.stack { flex-direction: column; align-items: stretch; gap: 10px; }
+.fitbox > .shot.stack .zoom { align-self: stretch; width: 100%; }
+.fitbox > .shot.stack img { width: 100%; max-width: none; max-height: 365px; object-fit: contain; }
+.cols > div > .chipset + .chipset { margin-top: 16px; }
+.cols > div > .order + .counts { margin-top: 14px; }
