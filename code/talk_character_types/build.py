@@ -14,6 +14,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+import hashlib
+_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'talks', 'character-types')
+# The addresses of the stylesheet and the script carry a mark of their contents, so that a browser
+# that holds an older copy fetches the new one after every change.
+ASSET_V = hashlib.md5(open(os.path.join(_dir, 'deck.css'), 'rb').read() + open(os.path.join(_dir, 'deck.js'), 'rb').read()).hexdigest()[:8]
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'talks', 'character-types', 'index.html')
 KO = '딥러닝으로 추적한 초기 근대 영국 희곡 인물 유형의 분포와 계보'
 EN = 'The Distribution and Genealogy of Character Types in Early Modern English Drama, Traced with Deep Learning'
@@ -197,7 +202,7 @@ def timeline():
 
 
 def flow(*steps):
-    return '<div class="flow">' + ''.join(f'<div class="step s{i % 4}"><span>{i + 1}</span><b>{a}</b><p>{b}</p></div>' for i, (a, b) in enumerate(steps)) + '</div>'
+    return '<div class="flow">' + ''.join(f'<div class="step s{i % 4}"><span>{i + 1}</span> <b>{a}</b> <p>{b}</p></div>' for i, (a, b) in enumerate(steps)) + '</div>'
 
 
 def chain(items, seps=None, head=''):
@@ -205,7 +210,7 @@ def chain(items, seps=None, head=''):
     seps = seps or ['→'] * (len(items) - 1)
     out = []
     for i, (a, b, c) in enumerate(items):
-        out.append(f'<div class="node {c}"><b>{a}</b>' + (f'<p>{b}</p>' if b else '') + '</div>')
+        out.append(f'<div class="node {c}"><b>{a}</b>' + (f' <p>{b}</p>' if b else '') + '</div>')
         if i < len(items) - 1:
             out.append(f'<span class="sep">{seps[i]}</span>')
     h = f'<h3>{head}</h3>' if head else ''
@@ -214,13 +219,13 @@ def chain(items, seps=None, head=''):
 
 def keys(*items):
     """Key information in boxes: a figure or a word in large type, a few words under it. items: (large, small, colour k1..k3)."""
-    return '<div class="keys">' + ''.join(f'<div class="{c}"><b>{a}</b><span>{b}</span></div>' for a, b, c in items) + '</div>'
+    return '<div class="keys">' + ''.join(f'<div class="{c}"><b>{a}</b> <span>{b}</span></div>' for a, b, c in items) + '</div>'
 
 
 def pairs(head, items):
     """Small two-line cards: a word above, what goes with it below."""
     return (f'<div class="keyfig"><h3>{head}</h3><div class="pairs">'
-            + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in items) + '</div></div>')
+            + ''.join(f'<div><b>{a}</b> <span>{b}</span></div>' for a, b in items) + '</div></div>')
 
 
 def survival():
@@ -228,9 +233,9 @@ def survival():
     total, kept, lost = 3000, 543, 744
     rest = total - kept - lost
     return ('<div class="keyfig"><h3>About 3,000 plays written for the commercial theatres</h3><div class="share">'
-            f'<div class="a" style="flex:{kept}"><b>543</b><span>survive</span></div>'
-            f'<div class="b" style="flex:{lost}"><b>744</b><span>lost, and known by a title or a record</span></div>'
-            f'<div class="c" style="flex:{rest}"><b>about 1,700</b><span>lost without a trace that can be identified</span></div></div></div>')
+            f'<div class="a" style="flex:{kept}"><b>543</b> <span>survive</span></div>'
+            f'<div class="b" style="flex:{lost}"><b>744</b> <span>lost, and known by a title or a record</span></div>'
+            f'<div class="c" style="flex:{rest}"><b>about 1,700</b> <span>lost without a trace that can be identified</span></div></div></div>')
 
 
 def vectors():
@@ -246,12 +251,12 @@ def vectors():
     nums = ', '.join(f'{v:.3f}'.replace('-', '−') for v in d['mouse']['stored'])
     like = lambda v: f'{v:.2f}'.replace('-', '−')
     return f'''<div class="vectors">
-<p class="stored"><b>Mouse’s part, as the model returns it:</b> <span>{nums}, … </span><em>1,536 numbers</em></p>
+<p class="stored"><b>Mouse’s part, as the model returns it:</b> <span>{nums}, … </span> <em>1,536 numbers</em></p>
 <div class="vrow c1"><span>Mouse</span>{strip('mouse')}</div>
 <div class="vrow c1"><span>Lance</span>{strip('lance')}</div>
 <div class="vrow c2"><span>Tamburlaine</span>{strip('tamburlaine')}</div>
-<div class="vres"><div class="c1"><b>Mouse and Lance</b><span>the same direction in {d['agree']['ml']}% of the numbers</span><em>likeness {like(d['like']['ml'])}</em></div>
-<div class="c2"><b>Mouse and Tamburlaine</b><span>the same direction in {d['agree']['mt']}% of the numbers</span><em>likeness {like(d['like']['mt'])}</em></div></div>
+<div class="vres"><div class="c1"><b>Mouse and Lance</b> <span>the same direction in {d['agree']['ml']}% of the numbers</span> <em>likeness {like(d['like']['ml'])}</em></div>
+<div class="c2"><b>Mouse and Tamburlaine</b> <span>the same direction in {d['agree']['mt']}% of the numbers</span> <em>likeness {like(d['like']['mt'])}</em></div></div>
 </div>'''
 
 
@@ -311,7 +316,7 @@ S(1, '', f'''<div class="titlepage"><div>
   live=[('Open the Map', MAP), ('Open the site', SITE + 'index.html')], cls='title')
 
 S(1, '6,466 speaking characters in 494 plays, 1520 to 1641',
-  '''<div class="numbers"><div class="n1"><b>494</b><span>plays</span></div><div class="n2"><b>6,466</b><span>speaking characters</span></div><div class="n3"><b>25</b><span>groups of voices</span></div><div class="n4"><b>1520–1641</b><span>years covered</span></div></div>'''
+  '''<div class="numbers"><div class="n1"><b>494</b> <span>plays</span></div><div class="n2"><b>6,466</b> <span>speaking characters</span></div><div class="n3"><b>25</b> <span>groups of voices</span></div><div class="n4"><b>1520–1641</b> <span>years covered</span></div></div>'''
   + keys(('a few dozen', 'characters that one reader can compare closely', 'k2'), ('6,466', 'parts in the surviving plays, set side by side', 'k1')),
   ['The site holds every speaking character with a part of 150 words or more in 494 surviving plays, from the early Tudor interludes to the closing of the theatres. That is 6,466 parts.',
    'A critic who writes about “the clown” or “the malcontent” draws on the plays that critic has read and remembers. The aim here is to place all the surviving parts side by side, so that a claim about a type can be checked against the whole repertoire.'],
@@ -721,8 +726,8 @@ S(6, 'Hamlet’s own speech is nearest to fools, railers and the Vices of the ol
 
 S(6, 'Weimann traced Hamlet’s wordplay to the Vice in 1978',
   cols(source('weimann', 'lib-weimann-130.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 130.', 'Weimann, page 130'),
-       '<div class="numbers two"><div class="n1"><b>71 of 140</b><span>proverbs in the play are spoken by the Prince (Tilley’s count)</span></div>'
-       '<div class="n3"><b>about 90</b><span>puns, more than any other character in Shakespeare (Mahood’s count)</span></div></div>', cls='lean-left')
+       '<div class="numbers two"><div class="n1"><b>71 of 140</b> <span>proverbs in the play are spoken by the Prince (Tilley’s count)</span></div>'
+       '<div class="n3"><b>about 90</b> <span>puns, more than any other character in Shakespeare (Mahood’s count)</span></div></div>', cls='lean-left')
   + chain([('The morality Vice', 'sets the pace for wordplay', 'k3'), ('Hamlet', 'does the same', 'k1')]),
   ['Robert Weimann reached the same result from the history of the stage. Hamlet, like the old morality Vice, sets the pace for wordplay and uses more puns than any other character in Shakespeare. Half of the proverbs in the play are his.',
    'The two counts are not Weimann’s own. He takes the proverbs from M. P. Tilley and the puns from M. M. Mahood.',
@@ -995,7 +1000,7 @@ doc = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{EN}</title>
 <meta name="description" content="Presentation: {EN}. Heejin Kim, Kyungpook National University.">
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="deck.css?v={ASSET_V}">
 </head><body>
 <!-- Generated by code/talk_character_types/build.py. Edit there, not here. -->
 <a class="skip-link" href="#deck">Skip to the slides</a>
@@ -1024,7 +1029,7 @@ doc = f'''<!doctype html>
 <dialog id="site-dialog" aria-labelledby="site-dialog-title"><div class="dialog-top"><div><p class="dialog-kicker">From the site</p><h2 id="site-dialog-title"></h2></div><div class="dialog-actions"><a id="site-dialog-link" target="_blank" rel="noopener">Open in a new tab ↗</a><button type="button" data-close>Close ×</button></div></div><div id="site-frame-host"></div></dialog>
 <dialog id="figure-dialog" aria-label="Enlarged picture"><div class="dialog-top"><h2>Enlarged</h2><button type="button" data-close>Close ×</button></div><div class="figure-scroll"><img id="figure-image" alt=""></div></dialog>
 <dialog id="print-dialog" aria-labelledby="print-title"><div class="dialog-top"><h2 id="print-title">Print</h2><button type="button" data-close>Close ×</button></div><p>Choose what to print. In the print window, choose “Save as PDF” to make a file.</p><div class="print-choices"><button type="button" class="primary" data-print="slides">Slides only, one per page</button><button type="button" data-print="notes">Slides with the fuller information</button></div></dialog>
-<script src="deck.js"></script>
+<script src="deck.js?v={ASSET_V}"></script>
 </body></html>
 '''
 with open(OUT, 'w', encoding='utf-8') as f:
