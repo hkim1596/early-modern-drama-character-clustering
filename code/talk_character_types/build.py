@@ -56,9 +56,17 @@ WORKS = {
 slides = []
 
 
+# Slides with much on them: boxes and gaps are set closer, so that nothing runs past the foot of the slide.
+TIGHT = ('Two things are traced', 'A part becomes a list', 'The model gives every speech', 'Clustering finds where', 'Critics have traced lines',
+         'A Vice, a clown and a braggart', 'They speak like other', 'Distribution: the clowns', 'Allegorical voices', 'Gerontus ranks first',
+         'The quarto’s Hamlet is nearer', 'After <i>Hamlet</i>')
+
+
 def S(sec, title, visual, more, src=(), live=(), cls=''):
     """sec: section number; visual: HTML shown on the stage; more: paragraphs of fuller information;
     src: keys of WORKS or plain strings; live: (label, address) pairs opened inside the presentation."""
+    if title.startswith(TIGHT):
+        cls += ' tight'
     slides.append(dict(sec=sec, title=title, visual=visual, more=more, src=src, live=live, cls=cls))
 
 
@@ -202,6 +210,12 @@ def timeline():
     return ''.join(out)
 
 
+def beside(picture, items, under=None):
+    """A picture with its key points in a column of boxes at its side, and, if wanted, a row of boxes under both."""
+    out = f'<div class="beside">{picture}<div class="keys col">' + ''.join(f'<div class="{c}"><b>{a}</b> <span>{b}</span></div>' for a, b, c in items) + '</div></div>'
+    return out + (keys(*under) if under else '')
+
+
 def flow(*steps):
     return '<div class="flow">' + ''.join(f'<div class="step s{i % 4}"><span>{i + 1}</span> <b>{a}</b> <p>{b}</p></div>' for i, (a, b) in enumerate(steps)) + '</div>'
 
@@ -317,8 +331,8 @@ S(1, '', f'''<div class="titlepage"><div>
   live=[('Open the Map', MAP), ('Open the site', SITE + 'index.html')], cls='title')
 
 S(1, '6,466 speaking characters in 494 plays, 1520 to 1641',
-  '''<div class="numbers"><div class="n1"><b>494</b> <span>plays</span></div><div class="n2"><b>6,466</b> <span>speaking characters</span></div><div class="n3"><b>25</b> <span>groups of voices</span></div><div class="n4"><b>1520–1641</b> <span>years covered</span></div></div>'''
-  + keys(('a few dozen', 'characters that one reader can compare closely', 'k2'), ('6,466', 'parts in the surviving plays, set side by side', 'k1')),
+  '''<div class="beside half"><div class="numbers grid2"><div class="n1"><b>494</b> <span>plays</span></div><div class="n2"><b>6,466</b> <span>speaking characters</span></div><div class="n3"><b>25</b> <span>groups of voices</span></div><div class="n4"><b>1520–1641</b> <span>years covered</span></div></div>'''
+  + '<div class="keys col"><div class="k2"><b>a few dozen</b> <span>characters that one reader can compare closely</span></div><div class="k1"><b>6,466</b> <span>parts in the surviving plays, set side by side</span></div></div></div>',
   ['The site holds every speaking character with a part of 150 words or more in 494 surviving plays, from the early Tudor interludes to the closing of the theatres. That is 6,466 parts.',
    'A critic who writes about “the clown” or “the malcontent” draws on the plays that critic has read and remembers. The aim here is to place all the surviving parts side by side, so that a claim about a type can be checked against the whole repertoire.'],
   live=[('Open the site', SITE + 'index.html')])
@@ -457,7 +471,8 @@ S(3, 'Most plays of the period are lost',
 
 # ================================================================ 4. The site
 S(4, 'The site',
-  shot('site-home.png', 'Home page of the site', 'hkim1596.github.io/early-modern-drama-character-clustering'),
+  beside(shot('site-home.png', 'Home page of the site'), [('The Map', 'every character as a point', 'k1'), ('Groups', 'one page for each of the 25 groups', 'k2'), ('Case studies', '53 findings, each tied to its evidence', 'k3'), ('Character pages', 'the records and the full text of every part', 'k1')],
+         under=[('The address', 'hkim1596.github.io/early-modern-drama-character-clustering', 'k2')]),
   ['The site has three main parts. The Map shows every character as a point. The Clusters pages give one page for each of the 25 groups. The Case studies report 53 findings, each tied to the characters and speeches behind it.',
    'Every character also has a page of its own, with the records of the play and the full text of the part.'],
   live=[('Open the site', SITE + 'index.html'), ('Map', MAP), ('Groups', SITE + 'cluster_evidence.html'), ('Case studies', CS + 'index.html')])
@@ -489,26 +504,26 @@ S(4, 'Pointing at a dot names the character',
   live=[('Open the Map in a larger window', MAP), ('Mouse’s page', CH + 'A07859_MOUSE.html')], cls='live')
 
 S(4, 'The character page gives the records and the full speech',
-  shot('site-mouse.png', 'Character page for Mouse', '<i>Mucedorus</i>, first performed 1590. 2,576 words. Group: Clowns, beggars and street sellers.'),
+  beside(shot('site-mouse.png', 'Character page for Mouse'), [('The play', '<i>Mucedorus</i>, first performed 1590', 'k1'), ('2,576 words', 'the whole part, given in full on the page', 'k2'), ('The group', 'Clowns, beggars and street sellers', 'k3')]),
   ['The page lists the play, author, date, genre, company, the number of words and the group, and then gives the whole part.',
    'Every number on the site leads back to a page like this one, so that a result can be checked by reading.'],
   live=[('Open Mouse’s page', CH + 'A07859_MOUSE.html')])
 
 S(4, 'The group page lists its members by date',
-  shot('site-cluster-clowns.png', 'Group page: Clowns, beggars and street sellers', '317 characters from 206 plays.'),
+  beside(shot('site-cluster-clowns.png', 'Group page: Clowns, beggars and street sellers'), [('317 characters', 'in Mouse’s group', 'k1'), ('206 plays', 'have a part in the group', 'k2'), ('By decade', 'how the members are spread over the period', 'k3'), ('Also on the page', 'distinctive words, typical members, earliest strong examples', 'k1')]),
   ['The page for a group shows how its members are spread over the decades, its distinctive words, its most typical members and its earliest strong examples.',
    'Mouse’s group, “Clowns, beggars and street sellers”, has 317 characters from 206 plays.'],
   live=[('Open this group', SITE + 'cluster_00.html'), ('All 25 groups', SITE + 'cluster_evidence.html')])
 
 S(4, '53 findings, each with a label for the strength of its evidence',
-  shot('site-case-studies.png', 'Case studies page', 'Labels: well supported, tentative, limited support, more data needed, interpretation.'),
+  beside(shot('site-case-studies.png', 'Case studies page'), [('Well supported', 'the evidence holds under the checks', 'k1'), ('Tentative', 'the evidence points one way, with reservations', 'k2'), ('Limited support', 'and “more data needed”', 'k3'), ('Interpretation', 'a reading, not a measurement', 'k2')]),
   ['Each case study states one finding in a sentence, shows the evidence, and carries a label that says how far the evidence goes. Findings that failed are listed with the rest.',
    'The cases in the rest of this presentation are taken from these pages.'],
   live=[('Open the case studies', CS + 'index.html')])
 
 # ================================================================ 5. Distribution
 S(5, 'The 25 groups differ in size and in date',
-  shot('site-clusters.png', 'Clusters page', 'Each entry gives the number of characters and plays, the range of years and the median year.'),
+  beside(shot('site-clusters.png', 'Clusters page'), [('Size', 'the number of characters and of plays', 'k1'), ('Range', 'the first and last year of the group', 'k2'), ('Median year', 'where the weight of the group lies', 'k3')]),
   ['The first way to look at distribution is the list of groups itself. Some groups are large and present throughout the period. Others are small, or weighted towards the early interludes or the late tragicomedies.'],
   live=[('Open the list of groups', SITE + 'cluster_evidence.html')])
 
@@ -602,7 +617,8 @@ S(5, 'They speak like other women’s parts',
 
 S(5, 'The audience knows who Cesario is',
   source('doran', 'lib-doran-328.jpg', 'Doran, <i>Endeavors of Art</i>, p. 328.', 'Doran, page 328')
-  + facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED, cls='wide slim'),
+  + cols(facs('facs-viola.jpg', 'Viola, <i>Twelfth Night</i> 1.5.', FF_ED),
+         '<div class="keys col"><div class="k1"><b>The audience</b> <span>knows from the start that Cesario is Viola</span></div><div class="k3"><b>The part</b> <span>is still written as a woman’s part</span></div></div>', cls='even'),
   ['Doran explains why the result makes sense. In Shakespeare’s handling of disguise the audience knows from the start that Cesario is Viola, and the pleasure lies in dramatic irony.',
    'The disguise is in the clothes and in the plot. The dramatist keeps writing a woman’s part, and the audience is meant to hear it.'],
   src=['doran', FF_SRC], live=[('Viola’s page', CH + 'A11954_13_VIOLA.html')], cls='pagewide')
@@ -626,7 +642,7 @@ S(6, 'Critics name Marlowe’s Barabas as Shylock’s model',
   src=['bevington', 'wr'], live=[('Shylock’s page', CH + 'A68727_SHYLOCK.html'), ('Barabas’s page', CH + 'A06991_BARABAS.html')], cls='pagewide withkey')
 
 S(6, 'All 1,571 earlier characters are ranked against Shylock',
-  '<div class="stack">' + shot('fig-shylock-rank-a.png', 'Rank chart for Shylock, first comparison') + shot('fig-shylock-rank-b.png', 'Rank chart for Shylock, second comparison') + '</div>'
+  cols(shot('fig-shylock-rank-a.png', 'Rank chart for Shylock, first comparison'), shot('fig-shylock-rank-b.png', 'Rank chart for Shylock, second comparison'), cls='even charts')
   + keys(('Grey bars', 'earlier characters at each level of likeness', 'k2'), ('Further right', 'closer to Shylock’s speech', 'k1'), ('Coloured lines', 'the named characters', 'k3')),
   ['There are 1,571 characters in plays first performed before <i>The Merchant of Venice</i>. Each is compared with Shylock, and the chart shows how many fall at each level of likeness.',
    'The comparison is made in two ways. One uses the positions as they are. The other first removes what all the characters of one play have in common, so that a match is not simply a match between two plays.'],
@@ -688,7 +704,7 @@ S(6, 'Critics trace Hamlet to Kyd’s Hieronimo',
   live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide withkey tight')
 
 S(6, 'Hieronimo ranks 22nd and 115th of 2,111 earlier characters',
-  '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
+  cols(shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison'), shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison'), cls='even charts')
   + keys(('22nd', 'the speeches compared as they stand', 'k1'), ('115th', 'each part set against the rest of its own play', 'k2'), ('High, and not first', 'of 2,111 earlier characters', 'k3')),
   ['The Hamlet on the site is the Hamlet of the Folio text. By the date the site gives the play, 1601, there are 2,111 earlier characters to compare with him.',
    'Hieronimo is 22nd when the speeches are compared as they stand, which is within the nearest 1.1%. He is 115th when each part is first set against the other parts of its own play, which is within the nearest 5.5%. The second way is the one the Map uses.',
@@ -919,7 +935,7 @@ S(7, 'In the novel, dialogue can be gathered by character',
    'Once it is done, the characters of a century of novels can be placed and grouped as the characters of the plays are here, and the same questions about types and descent can be asked.'])
 
 S(7, 'Records of speech outside literature: trials, sermons, debates',
-  '<div class="cards"><div class="c1"><h3>Trials</h3><p>Records name the judge, the accused and each witness.</p></div><div class="c2"><h3>Sermons</h3><p>Each sermon has a preacher, a date and a place.</p></div><div class="c3"><h3>Debates</h3><p>Parliamentary records name every speaker.</p></div></div>'
+  '<div class="cards rows"><div class="c1"><h3>Trials</h3><p>Records name the judge, the accused and each witness.</p></div><div class="c2"><h3>Sermons</h3><p>Each sermon has a preacher, a date and a place.</p></div><div class="c3"><h3>Debates</h3><p>Parliamentary records name every speaker.</p></div></div>'
   + keys(('A first question', 'do people of the same rank, region or trade speak alike?', 'k1'), ('A second question', 'how does a manner of speaking spread over time?', 'k2')),
   ['The method needs only texts divided by speaker and some records about the speakers. Many historical sources have that form.',
    'The ranking by date that was used for Shylock and Hamlet can show, in such sources, where a manner of speaking first appears and who takes it up.'])
@@ -943,7 +959,7 @@ S(8, 'Distribution: the clowns. Genealogy: Gerontus and Shylock',
   live=[('Open the Map', MAP)])
 
 S(8, 'Limits of the evidence',
-  '<div class="cards"><div class="c1"><h3>Likeness of speech</h3><p>The comparison measures how alike two parts are in language. It does not measure plot, staging or costume.</p></div><div class="c2"><h3>What survives</h3><p>It covers surviving plays, one edition of each, and parts of 150 words or more.</p></div><div class="c3"><h3>No proof of contact</h3><p>It cannot show who read or saw what.</p></div></div>',
+  '<div class="cards rows"><div class="c1"><h3>Likeness of speech</h3><p>The comparison measures how alike two parts are in language. It does not measure plot, staging or costume.</p></div><div class="c2"><h3>What survives</h3><p>It covers surviving plays, one edition of each, and parts of 150 words or more.</p></div><div class="c3"><h3>No proof of contact</h3><p>It cannot show who read or saw what.</p></div></div>',
   ['A close match between two characters shows that they speak alike. Whether one dramatist knew the other’s play is a separate question, to be settled by other evidence.',
    'The labels on the case studies (“well supported”, “tentative” and so on) are part of the result and should be quoted with it.'],
   live=[('The site’s methods page', SITE + 'methods.html')])
