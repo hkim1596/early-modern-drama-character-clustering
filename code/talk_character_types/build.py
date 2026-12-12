@@ -9,7 +9,10 @@ The images in assets/ come from capture_site.js (screenshots of this site) and
 library_excerpts.py (covers and marked passages from printed books and articles).
 Usage: python3 code/talk_character_types/build.py
 """
-import os, html, random, re
+import os, html, json, random, re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'talks', 'character-types', 'index.html')
 KO = '딥러닝으로 추적한 초기 근대 영국 희곡 인물 유형의 분포와 계보'
@@ -197,6 +200,93 @@ def flow(*steps):
     return '<div class="flow">' + ''.join(f'<div class="step s{i % 4}"><span>{i + 1}</span><b>{a}</b><p>{b}</p></div>' for i, (a, b) in enumerate(steps)) + '</div>'
 
 
+def chain(items, seps=None, head=''):
+    """A row of boxes joined by signs: a line of descent, or steps. items: (title, text, colour k1..k4)."""
+    seps = seps or ['→'] * (len(items) - 1)
+    out = []
+    for i, (a, b, c) in enumerate(items):
+        out.append(f'<div class="node {c}"><b>{a}</b>' + (f'<p>{b}</p>' if b else '') + '</div>')
+        if i < len(items) - 1:
+            out.append(f'<span class="sep">{seps[i]}</span>')
+    h = f'<h3>{head}</h3>' if head else ''
+    return f'<div class="keyfig">{h}<div class="chain">' + ''.join(out) + '</div></div>'
+
+
+def pairs(head, items):
+    """Small two-line cards: a word above, what goes with it below."""
+    return (f'<div class="keyfig"><h3>{head}</h3><div class="pairs">'
+            + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in items) + '</div></div>')
+
+
+def survival():
+    """McInnis and Steggle's three figures as one bar."""
+    total, kept, lost = 3000, 543, 744
+    rest = total - kept - lost
+    return ('<div class="keyfig"><h3>About 3,000 plays written for the commercial theatres</h3><div class="share">'
+            f'<div class="a" style="flex:{kept}"><b>543</b><span>survive</span></div>'
+            f'<div class="b" style="flex:{lost}"><b>744</b><span>lost, and known by a title or a record</span></div>'
+            f'<div class="c" style="flex:{rest}"><b>about 1,700</b><span>lost without a trace that can be identified</span></div></div></div>')
+
+
+def vectors():
+    """Three parts as rows of numbers: real values from the data (embedding_example.json)."""
+    d = json.loads((HERE / 'embedding_example.json').read_text())
+    def strip(name):
+        cells = []
+        for v in d[name]['adj']:
+            a = min(1.0, abs(v) / d['scale'])
+            col = '30,116,141' if v > 0 else '171,73,96'
+            cells.append(f'<i style="background:rgba({col},{a:.2f})"></i>')
+        return '<div class="strip">' + ''.join(cells) + '</div>'
+    nums = ', '.join(f'{v:.3f}'.replace('-', '−') for v in d['mouse']['stored'])
+    like = lambda v: f'{v:.2f}'.replace('-', '−')
+    return f'''<div class="vectors">
+<p class="stored"><b>Mouse’s part, as the model returns it:</b> <span>{nums}, … </span><em>1,536 numbers</em></p>
+<div class="vrow c1"><span>Mouse</span>{strip('mouse')}</div>
+<div class="vrow c1"><span>Lance</span>{strip('lance')}</div>
+<div class="vrow c2"><span>Tamburlaine</span>{strip('tamburlaine')}</div>
+<div class="vres"><div class="c1"><b>Mouse and Lance</b><span>the same direction in {d['agree']['ml']}% of the numbers</span><em>likeness {like(d['like']['ml'])}</em></div>
+<div class="c2"><b>Mouse and Tamburlaine</b><span>the same direction in {d['agree']['mt']}% of the numbers</span><em>likeness {like(d['like']['mt'])}</em></div></div>
+</div>'''
+
+
+def axis(y0, y1, events, bands=(), h=250, step=5):
+    """A line of years with marked events. events: (year, label, level, colour class); bands: (from, to, level, class)."""
+    x = lambda yr: 60 + (yr - y0) * 1060 / (y1 - y0)
+    base = h - 46
+    out = [f'<svg class="axis" viewBox="0 0 1180 {h}" role="img" aria-label="Years {y0} to {y1}">',
+           f'<line class="base" x1="{x(y0)}" y1="{base}" x2="{x(y1)}" y2="{base}"/>']
+    for yr in range(y0, y1 + 1, step):
+        out.append(f'<line class="tick" x1="{x(yr)}" y1="{base}" x2="{x(yr)}" y2="{base + 8}"/><text class="yr" x="{x(yr)}" y="{base + 30}">{yr}</text>')
+    for a, b, lev, c in bands:
+        out.append(f'<rect class="band {c}" x="{x(a)}" y="{base - 14}" width="{x(b) - x(a)}" height="28" rx="6"/>')
+    for ev in events:
+        yr, lab, lev, c = ev[:4]
+        ty = base - 34 - lev * 46
+        out.append(f'<line class="stem {c}" x1="{x(yr)}" y1="{base}" x2="{x(yr)}" y2="{ty + 8}"/><circle class="{c}" cx="{x(yr)}" cy="{base}" r="8"/>')
+        lines = re.sub(r'<i>(.*?)</i>', r'<tspan font-style="italic">\1</tspan>', lab).split('|')
+        anchor = ev[4] if len(ev) > 4 else ('end' if yr > y1 - (y1 - y0) * .12 else ('start' if yr < y0 + (y1 - y0) * .1 else 'middle'))
+        dx = {'end': -8, 'start': 8, 'middle': 0}[anchor]
+        for k, ln in enumerate(lines):
+            cls = 'ev b' if k == 0 else 'ev'
+            out.append(f'<text class="{cls} {c}" x="{x(yr) + dx}" y="{ty - (len(lines) - 1 - k) * 21}" style="text-anchor:{anchor}">{ln}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
+def scale(lo, hi, ticks, marks):
+    """A scale with named points. ticks: (value, label); marks: (value, label, colour class, level)."""
+    x = lambda v: 80 + (v - lo) * 1020 / (hi - lo)
+    out = ['<svg class="axis" viewBox="0 0 1180 190" role="img" aria-label="Scale">', f'<line class="base" x1="{x(lo)}" y1="120" x2="{x(hi)}" y2="120"/>']
+    for v, lab in ticks:
+        out.append(f'<line class="tick" x1="{x(v)}" y1="106" x2="{x(v)}" y2="134"/><text class="yr" x="{x(v)}" y="160">{lab}</text>')
+    for v, lab, c, lev in marks:
+        ty = 78 - lev * 34
+        out.append(f'<line class="stem {c}" x1="{x(v)}" y1="120" x2="{x(v)}" y2="{ty + 8}"/><circle class="{c}" cx="{x(v)}" cy="120" r="9"/><text class="ev b {c}" x="{x(v)}" y="{ty}" style="text-anchor:middle">{lab}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
 def chips(title, items, c):
     return f'<div class="chipset {c}"><h3>{title}</h3><p>' + ''.join(f'<span>{i}</span>' for i in items) + '</p></div>'
 
@@ -268,10 +358,10 @@ S(2, 'Counting treats a word as the same word wherever it stands',
 
 S(2, 'Word counts are good evidence of authorship',
   source('craig', 'lib-craig-22.jpg', 'Craig, “Authorship” (2012), p. 22.', 'Craig, Authorship, page 22')
-  + note('The unit is usually the whole play or a long scene. The question is who wrote it.'),
+  + chain([('A whole play', 'or a long scene', 'k1'), ('The rates of common words', 'the, and, I, you, not', 'k2'), ('Who wrote it?', 'the question that counting answers best', 'k3')]),
   ['Hugh Craig states the case for counting. Readers hear an author’s voice in a phrase or a favourite word, and the traces of that voice in the rates of single words can be measured.',
    'This presentation does not set the newer method against that result. Counting remains the better evidence of who wrote a part. The claim is narrower: a different method is needed for a different question, the question of what kind of part it is.'],
-  src=['craig'], cls='pagewide')
+  src=['craig'], cls='pagewide withkey')
 
 S(2, 'A language model reads each word with the words around it',
   cols('<p class="ctx">I’ll <u>have</u> <u>my</u> <mark>bond</mark>.</p><p class="sense s1">a contract</p>',
@@ -279,6 +369,17 @@ S(2, 'A language model reads each word with the words around it',
   + note('The model has been trained on a very large amount of text, and has learned from it which words are used together and in what order.'),
   ['A language model of the kind used here is a deep learning system. It was trained by reading a very large body of text and learning to predict words from their context.',
    'As a result it does not give “bond” one fixed value. It gives the word a value that depends on the underlined words near it. The two bonds therefore come out differently, as they do for a reader.'])
+
+S(2, 'A part becomes a list of 1,536 numbers',
+  vectors()
+  + note('Each strip shows the first 120 of a part’s 1,536 numbers. Blue is above zero and red is below; a stronger colour is a larger number.'),
+  ['This is what the model returns. It reads everything a character says and gives back 1,536 numbers. The list is called an embedding. No single number has a meaning that can be named. What carries meaning is the pattern of the whole list.',
+   'Two parts are compared by comparing their lists, number by number. Mouse and Lance, the two clowns, point the same way in 62 of every 100 numbers. Mouse and Tamburlaine do so in 47 of every 100, which is what chance would give.',
+   'The likeness of two parts is one figure made from all 1,536 comparisons. It runs from −1 to 1. For Mouse and Lance it is 0.36. For Mouse and Tamburlaine it is −0.10.',
+   'A list of 1,536 numbers is a position in a space with 1,536 directions. The Map on the site reduces that to two directions so that it can be drawn, and loses some detail in doing so. Every figure in this presentation is computed from the full lists.',
+   'The first line of the slide gives the numbers as the model returns them for Mouse. The strips show the numbers the site uses, after each part has been set against the other parts of its own play.'],
+  src=['The numbers are those of the site’s data for Mouse (<i>Mucedorus</i>), Lance (<i>The Two Gentlemen of Verona</i>) and Tamburlaine (<i>1 Tamburlaine</i>).'],
+  live=[('Mouse’s page', CH + 'A07859_MOUSE.html')], cls='vecslide')
 
 S(2, 'The model gives every speech a position',
   cols('''<ol class="speeches">
@@ -312,16 +413,19 @@ S(2, 'The two methods find different neighbours for the same character',
 
 # ================================================================ 3. Criticism
 S(3, 'Critics have sorted stage characters into types',
-  source('doran', 'lib-doran-216.jpg', 'Doran, <i>Endeavors of Art</i> (1954), p. 216.', 'Doran, Endeavors of Art, page 216'),
+  source('doran', 'lib-doran-216.jpg', 'Doran, <i>Endeavors of Art</i> (1954), p. 216.', 'Doran, Endeavors of Art, page 216')
+  + pairs('Doran’s types, each named by its examples', [('salty', 'Dolls, Cocledemoys'), ('foolish', 'Druggers, Yellowhammers'), ('bitter', 'Malevoles, Vindicis'), ('poetical', 'Lacys, Orsinos'),
+          ('pretty and resourceful', 'Luces, Rosalinds'), ('lawless', 'Vittorias, Livias'), ('gorgeous', 'Tamburlaines, Antonys')]),
   ['Madeleine Doran opens her chapter on character with a list of types, each named by examples in the plural: Dolls and Cocledemoys, Druggers and Yellowhammers, Malevoles and Vindicis.',
    'The list is built from her memory of the plays. That is how types have always been established, and it is the kind of claim the site lets a reader check: do the characters a critic places together in fact speak alike?'],
-  src=['doran'], cls='pagewide')
+  src=['doran'], cls='pagewide withkey')
 
 S(3, 'The period had its own list of types',
-  source('doran', 'lib-doran-220.jpg', 'Doran, <i>Endeavors of Art</i>, p. 220, quoting Thomas Wilson’s <i>Arte of Rhetorique</i>.', 'Doran, Endeavors of Art, page 220'),
+  source('doran', 'lib-doran-220.jpg', 'Doran, <i>Endeavors of Art</i>, p. 220, quoting Thomas Wilson’s <i>Arte of Rhetorique</i>.', 'Doran, Endeavors of Art, page 220')
+  + pairs('Wilson’s rule: the calling gives the manner of speech', [('a soldier', 'a great bragger'), ('a scholar', 'simple'), ('a russet coat', 'sad, sometimes crafty'), ('a courtier', 'flattering'), ('a citizen', 'gentle')]),
   ['Doran quotes Thomas Wilson’s rhetoric: a soldier is a great bragger, a scholar simple, a courtier flattering. Such lists were taught in the schoolroom as rules of decorum, the rule that a speaker should talk in the way proper to age, sex, rank and calling.',
    'So the idea that characters fall into types by their manner of speaking is not a modern imposition. Dramatists were trained to write that way.'],
-  src=['doran'], cls='pagewide')
+  src=['doran'], cls='pagewide withkey')
 
 S(3, 'Critics have traced lines of descent between characters',
   timeline()
@@ -332,10 +436,12 @@ S(3, 'Critics have traced lines of descent between characters',
   live=[('Open this case study', CS + 'rq06-landmark-origins.html')])
 
 S(3, 'Most plays of the period are lost',
-  source('lost', 'lib-lost-2.jpg', 'McInnis and Steggle, Introduction, <i>Lost Plays in Shakespeare’s England</i> (2014), p. 2.', 'Lost Plays in Shakespeare’s England, page 2'),
+  source('lost', 'lib-lost-2.jpg', 'McInnis and Steggle, Introduction, <i>Lost Plays in Shakespeare’s England</i> (2014), p. 2.', 'Lost Plays in Shakespeare’s England, page 2')
+  + survival(),
   ['About 543 plays survive from the commercial theatres. McInnis and Steggle point out that the lost plays that can be identified outnumber them, and that the survivors are not a fair sample: they are the plays that reached print.',
+   'The three figures are theirs (pp. 1–2). About 3,000 plays is Andrew Gurr’s estimate of all that were written for the commercial theatres. The counts of 543 surviving plays and 744 lost plays that can be identified are Martin Wiggins’s. The authors call all three approximate.',
    'Any distribution or genealogy is therefore drawn from the plays that survive. A lost play may stand between two surviving ones. This limit applies to a critic’s reading and to a computed ranking alike.'],
-  src=['lost'], cls='pagewide')
+  src=['lost'], cls='pagewide withkey')
 
 # ================================================================ 4. The site
 S(4, 'The site',
@@ -425,10 +531,12 @@ S(5, 'A Vice, a clown and a braggart',
   live=[('Newfangle', CH + 'A01353_NICHOL_NEWFANGLE.html'), ('Mouse', CH + 'A07859_MOUSE.html'), ('Basilisco', CH + 'A12578_BASILISCO.html')])
 
 S(5, 'Weimann: the clown joined the Vice and the court fool',
-  source('weimann', 'lib-weimann-187.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i> (1978), p. 187.', 'Weimann, page 187'),
+  cols(source('weimann', 'lib-weimann-187.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i> (1978), p. 187.', 'Weimann, page 187')
+       + chain([('The morality Vice', '', 'k3'), ('The court fool', '', 'k2'), ('The clown', 'Tarlton', 'k1')], seps=['+', '→']),
+       shot('map-vice-clown.png', 'The Map with the clowns’ group and the railers’ group', 'On the Map the two groups lie side by side.'), cls='even'),
   ['Robert Weimann describes the clown and fool of Renaissance drama as combining elements of the morality Vice and the court fool. His evidence is the history of the stage and of the actors, above all Richard Tarlton.',
    'The site gives some support from speech. The Vices of the interludes sit mainly in the group “Tosspots and tavern railers”, next to the clowns, and not in the group “Devils, vices and grotesques”.'],
-  src=['weimann'], live=[('Tosspots and tavern railers', SITE + 'cluster_11.html')], cls='pagewide')
+  src=['weimann'], live=[('Tosspots and tavern railers', SITE + 'cluster_11.html'), ('Clowns, beggars and street sellers', SITE + 'cluster_00.html')], cls='sidepic')
 
 S(5, 'Allegorical voices, Vices, ghosts and mourners are commoner before 1590',
   shot('fig-period-share.png', 'Share by decade for two early and two late groups', 'Constant ladies, conjurers, tragicomic sufferers and gods are commoner from 1610.'),
@@ -452,10 +560,12 @@ S(5, 'Servants speak lower on a scale of rank than their own masters in 89% of 2
   live=[('Open this case study', CS + 'rq28-service-and-genre.html')])
 
 S(5, 'In Shakespeare’s comedies the heroines take the lead through disguise',
-  source('salingar', 'lib-salingar-172.jpg', 'Salingar, <i>Shakespeare and the Traditions of Comedy</i> (1974), p. 172.', 'Salingar, page 172'),
+  source('salingar', 'lib-salingar-172.jpg', 'Salingar, <i>Shakespeare and the Traditions of Comedy</i> (1974), p. 172.', 'Salingar, page 172')
+  + cols(chain([('Classical comedy', 'the slave leads the intrigue', 'k2'), ('Shakespeare', 'the heroine leads, in disguise', 'k3')]),
+         pairs('The heroine and the name she takes', [('Julia', 'Sebastian'), ('Portia', 'Balthasar'), ('Rosalind', 'Ganymede'), ('Viola', 'Cesario')])),
   ['Leo Salingar observes that in Shakespeare’s romantic comedies the initiative in disguise and improvisation passes from the slaves of classical comedy to the heroine.',
    'That raises a question the site can test. When a heroine puts on a man’s clothes, does her speech move towards the speech of men’s parts?'],
-  src=['salingar'], cls='pagewide')
+  src=['salingar'], cls='pagewide withkey')
 
 S(5, 'The catalogue identifies 32 such heroines in 29 plays',
   cols(source('wr', 'lib-wr-portia.jpg', 'Vol. 3, p. 342: <i>The Merchant of Venice</i>.', 'Catalogue entry for Portia'),
@@ -480,19 +590,22 @@ S(5, 'The audience knows who Cesario is',
   src=['doran', FF_SRC], live=[('Viola’s page', CH + 'A11954_13_VIOLA.html')], cls='pagewide')
 
 S(5, 'Moll Cutpurse is the one who sits among the men',
-  facs('facs-rg.jpg', 'Moll, <i>The Roaring Girl</i>.', 'First edition (London: Nicholas Okes for Thomas Archer, 1611). Boston Public Library copy, from EarlyPrint.', cls='gold wide')
+  facs('facs-rg.jpg', 'Moll, <i>The Roaring Girl</i>.', 'First edition (London: Nicholas Okes for Thomas Archer, 1611). Boston Public Library copy, from EarlyPrint.', cls='gold wide slim')
+  + scale(-1, 2, [(0, 'the average man’s part'), (1, 'the average woman’s part')],
+          [(-0.55, 'Moll', 'e3', 0), (1.1, 'comparable women’s parts', 'e2', 1), (1.3, 'the 32 heroines', 'e1', 0)])
   + note('Moll wears men’s clothes openly and not as a disguise.'),
-  ['One of the 32 stands apart. Moll, in Middleton and Dekker’s <i>The Roaring Girl</i>, lies among the men’s parts on the scale.',
+  ['One more part was looked up by name. Moll, in Middleton and Dekker’s <i>The Roaring Girl</i>, is not one of the 32, because she is not in disguise. On the scale she stands at −0.55, below the average of the men’s parts and lower than 95% of women’s parts.',
    'Her case differs in kind. She does not pretend to be a man. She dresses and speaks as she chooses in her own person, and the play is about that choice.'],
   src=['Site: the same case study.', 'Page image: <i>The Roaring Girle, or Moll Cut-Purse</i> (London, 1611), Boston Public Library copy on the Internet Archive, as shown on EarlyPrint (earlyprint.org).'],
   live=[('Moll’s page', CH + 'A07524_MOLL.html'), ('Open this case study', CS + 'rq29-disguised-heroines.html')])
 
 # ================================================================ 6. Genealogy
 S(6, 'Critics name Marlowe’s Barabas as Shylock’s model',
-  source('bevington', 'lib-bevington-218.jpg', 'Bevington, <i>From Mankind to Marlowe</i> (1962), p. 218.', 'Bevington, page 218'),
+  source('bevington', 'lib-bevington-218.jpg', 'Bevington, <i>From Mankind to Marlowe</i> (1962), p. 218.', 'Bevington, page 218')
+  + chain([('Barabas', '<i>The Jew of Malta</i>, about 1589. Part merchant, part morality Vice.', 'k2'), ('Shylock', '<i>The Merchant of Venice</i>, 1596. “A rich old Jew and usurer.”', 'k1')], head='The line that critics draw'),
   ['The first case of genealogy is the best known. Shylock (1596) is regularly traced to Barabas in Marlowe’s <i>The Jew of Malta</i> (about 1589). David Bevington describes Barabas as in part a lifelike Jewish merchant and in part an embodiment of the morality Vice.',
    'The catalogue describes Shylock as “a rich old Jew and usurer; Jessica’s father”. The test is to rank every earlier character against him.'],
-  src=['bevington', 'wr'], live=[('Shylock’s page', CH + 'A68727_SHYLOCK.html'), ('Barabas’s page', CH + 'A06991_BARABAS.html')], cls='pagewide')
+  src=['bevington', 'wr'], live=[('Shylock’s page', CH + 'A68727_SHYLOCK.html'), ('Barabas’s page', CH + 'A06991_BARABAS.html')], cls='pagewide withkey')
 
 S(6, 'All 1,571 earlier characters are ranked against Shylock',
   '<div class="stack">' + shot('fig-shylock-rank-a.png', 'Rank chart for Shylock, first comparison') + shot('fig-shylock-rank-b.png', 'Rank chart for Shylock, second comparison') + '</div>'
@@ -530,10 +643,12 @@ S(6, 'Gerontus and Shylock speak of a debt and of Christian dealing',
   live=[('Gerontus', CH + 'A15519_GERONTUS.html'), ('Shylock', CH + 'A68727_SHYLOCK.html')])
 
 S(6, 'Doran: Shakespeare presents the case for Shylock as eloquently as the case against him',
-  source('doran', 'lib-doran-319.jpg', 'Doran, <i>Endeavors of Art</i>, p. 319.', 'Doran, page 319'),
+  cols(source('doran', 'lib-doran-319.jpg', 'Doran, <i>Endeavors of Art</i>, p. 319.', 'Doran, page 319')
+       + chain([('Gerontus, 1581', 'the lender argues his case', 'k3'), ('Shylock, 1596', 'the case for him and against him', 'k1')]),
+       shot('map-shylock.png', 'The Map with Gerontus, Barabas and Shylock marked', 'The three on the Map. Positions on the Map are approximate.'), cls='even'),
   ['Doran notes that Shakespeare gave Shylock an eloquent plea in his own defence, and that a disputatious age was used to hearing both sides of a case argued.',
    'Gerontus is an earlier example of the same thing on the popular stage: the moneylender allowed to argue his case. The match shows likeness of speech. It does not show that Shakespeare read or saw Wilson’s play.'],
-  src=['doran'], cls='pagewide')
+  src=['doran'], live=[('Open the Map', MAP)], cls='sidepic')
 
 HAM_SRC = ('Counts made for this presentation from the site’s data with the method of the case study: '
            '<a href="data/hamlet_two_texts.csv">hamlet_two_texts.csv</a>, written by code/talk_character_types/hamlet_two_texts.py. '
@@ -544,13 +659,14 @@ Q1_SRC = ('Page image: <i>The Tragicall Historie of Hamlet Prince of Denmarke</i
 
 S(6, 'Critics trace Hamlet to Kyd’s Hieronimo',
   q('Shakespeare, perhaps more than anyone else, seems to have specifically profited from Kyd’s works.', 'Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (2001), p. 5')
-  + source('doran', 'lib-doran-307.jpg', 'Doran, <i>Endeavors of Art</i>, p. 307, on <i>The Spanish Tragedy</i>.', 'Doran, page 307'),
+  + source('doran', 'lib-doran-307.jpg', 'Doran, <i>Endeavors of Art</i>, p. 307, on <i>The Spanish Tragedy</i>.', 'Doran, page 307')
+  + chain([('Hieronimo', '<i>The Spanish Tragedy</i>, about 1587', 'k3'), ('Hamlet', '1601', 'k1'), ('Vindice', '<i>The Revenger’s Tragedy</i>, 1606', 'k2')], head='The line of revengers (Bowers, 1940)'),
   ['The second case is Hamlet. The ancestor that critics name is Hieronimo, the grieving father and revenger of Thomas Kyd’s <i>The Spanish Tragedy</i> (about 1587). Fredson Bowers set out the line of revengers from Hieronimo to Hamlet to Vindice.',
    'Lukas Erne writes that Shakespeare profited from Kyd’s works more than anyone else did. Madeleine Doran finds in Kyd’s play “the germ of the thing that leads to Hamlet”: revenge treated as a problem in character as well as in action.',
    'Terri Bourus disagrees with Erne about who wrote the first <i>Hamlet</i>, and agrees about the debt. She adds that <i>Hamlet</i> takes from Kyd’s play and also turns away from it: it rejects Kyd’s long set speeches, his Latin and his formal verse (p. 178).',
    'The case asks three questions. How near is Hamlet’s speech to Hieronimo’s? If Hieronimo does not account for it, which earlier characters do? And since two early texts of <i>Hamlet</i> survive, the quarto of 1603 and the Folio, is the answer the same for both?'],
   src=['Lukas Erne, <i>Beyond The Spanish Tragedy: A Study of the Works of Thomas Kyd</i> (Manchester University Press, 2001), p. 5.', 'doran', 'bourus'],
-  live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide')
+  live=[('Hieronimo’s page', CH + 'A04942_HIERONIMO.html'), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='pagewide withkey tight')
 
 S(6, 'Hieronimo ranks 22nd and 115th of 2,111 earlier characters',
   '<div class="stack">' + shot('fig-hamlet-rank-a.png', 'Rank chart for Hamlet, first comparison') + shot('fig-hamlet-rank-b.png', 'Rank chart for Hamlet, second comparison') + '</div>'
@@ -595,23 +711,45 @@ S(6, 'Hamlet’s own speech is nearest to fools, railers and the Vices of the ol
   live=[('Hamlet’s page', CH + 'A11954_32_HAMLET.html'), ('Tosspots and tavern railers', SITE + 'cluster_11.html')])
 
 S(6, 'Weimann traced Hamlet’s wordplay to the Vice in 1978',
-  source('weimann', 'lib-weimann-130.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 130.', 'Weimann, page 130')
-  + '<figure class="source second"><div class="cover"></div><div class="printed"><button type="button" class="zoom" data-zoom="assets/lib-weimann-150.jpg" aria-label="Enlarge the page">' + img('lib-weimann-150.jpg', 'Weimann, page 150') + '</button><figcaption>p. 150.</figcaption></div></figure>',
+  cols(source('weimann', 'lib-weimann-130.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 130.', 'Weimann, page 130'),
+       '<div class="numbers two"><div class="n1"><b>71 of 140</b><span>proverbs in the play are spoken by the Prince (Tilley’s count)</span></div>'
+       '<div class="n3"><b>about 90</b><span>puns, more than any other character in Shakespeare (Mahood’s count)</span></div></div>', cls='lean-left')
+  + chain([('The morality Vice', 'sets the pace for wordplay', 'k3'), ('Hamlet', 'does the same', 'k1')]),
   ['Robert Weimann reached the same result from the history of the stage. Hamlet, like the old morality Vice, sets the pace for wordplay and uses more puns than any other character in Shakespeare. Half of the proverbs in the play are his.',
-   'Weimann lists the characters who speak from the same position on the stage, close to the audience: the clowns, Richard of Gloucester, Iago, Thersites, Apemantus, the Bastard, and Hamlet in his madness (p. 224). He writes that in speech patterns Hamlet and Apemantus have much in common (p. 230). These are the names the ranking returns.',
-   'He also sets a limit. Hamlet is no Vice, and his relations with the Vice are more tenuous than Richard III’s. The ranking agrees with that too: the Vices are among Hamlet’s neighbours, and the nearest of them is not as near as Thersites or Iago.'],
-  src=['weimann'], cls='twopages')
+   'The two counts are not Weimann’s own. He takes the proverbs from M. P. Tilley and the puns from M. M. Mahood.',
+   'The ranking on the site was made without any knowledge of this argument. It compares speech with speech, and it puts the Vices of the interludes among Hamlet’s nearest earlier characters.'],
+  src=['weimann'], cls='sidepic')
+
+S(6, 'Weimann also set a limit: Hamlet is no Vice',
+  cols(source('weimann', 'lib-weimann-150.jpg', 'Weimann, p. 150.', 'Weimann, page 150')
+       + chips('Weimann’s list of those who speak from the same place on the stage (p. 224). In bold: among the ten later characters nearest to Hamlet on the site',
+               ['the clowns', 'Richard of Gloucester', '<b>Iago</b>', '<b>Thersites</b>', 'Apemantus', 'the Bastard', 'Hamlet in his madness'], 'gold'),
+       shot('map-hamlet.png', 'The Map with Hamlet, Hieronimo, Iago, Thersites, Apemantus and Nichol Newfangle marked', 'Hamlet and the characters named here, on the Map. Hieronimo is far off.'), cls='even')
+  ,
+  ['Weimann lists the characters who speak from the same position on the stage, close to the audience: the clowns, Richard of Gloucester, Iago, Thersites, Apemantus, the Bastard, and Hamlet in his madness (p. 224). He writes that in speech patterns Hamlet and Apemantus have much in common (p. 230). These are the names the ranking returns.',
+   'He also sets a limit. Hamlet is no Vice, and his relations with the Vice are more tenuous than Richard III’s. The ranking agrees with that too: the Vices are among Hamlet’s neighbours, and the nearest of them is not as near as Thersites or Iago.',
+   'The picture is taken from the Map of the site. Hamlet lies beside Nichol Newfangle, the Vice of <i>Like Will to Like</i>, and near Thersites and Apemantus. Hieronimo lies at the other side of the Map. Positions on the Map are approximate; the ranks are computed from the full lists of numbers.'],
+  src=['weimann'], live=[('Open the Map', MAP), ('Hamlet’s page', CH + 'A11954_32_HAMLET.html')], cls='sidepic')
+
+S(6, 'A <i>Hamlet</i> was on the stage by 1589, and no record names its author',
+  axis(1585, 1625, [(1589, 'Nashe mocks|a <i>Hamlet</i>', 0, 'e1'), (1594, 'Henslowe records|a performance', 2, 'e1', 'end'), (1596, 'Lodge recalls|its ghost', 0, 'e1', 'start'),
+                    (1603, 'first quarto', 1, 'e3', 'end'), (1604.5, 'second quarto', 1, 'e2', 'start'), (1623, 'Folio', 0, 'e2')], h=290)
+  + '<div class="cards two"><div class="c3"><h3>A lost play by Kyd</h3><p>Malone; Erne; Freebury-Jones. The play of 1589 is lost. It was a source for Shakespeare.</p></div>'
+    '<div class="c2"><h3>Shakespeare’s own first version</h3><p>Bourus; Taylor and Loughnane. The play of 1589 survives as the quarto of 1603. Shakespeare revised it about 1602.</p></div></div>',
+  ['So far the Hamlet in question has been the Hamlet of the Folio. There is an earlier one. A play about Hamlet was on the stage by 1589. Thomas Nashe mocks it in that year, Philip Henslowe records a performance in 1594, and Thomas Lodge recalls its ghost in 1596. None of the three names an author.',
+   'Three texts of Shakespeare’s play were printed: the short quarto of 1603, the long quarto of 1604–5, and the Folio of 1623.',
+   'One account, which goes back to Edmond Malone, holds that the play of 1589 is lost and was written by Thomas Kyd. Lukas Erne and Darren Freebury-Jones follow it. Freebury-Jones calls the lost play the chief source of Shakespeare’s tragedy.',
+   'The other account is Terri Bourus’s: the play of 1589 was Shakespeare’s own first version, it survives as the quarto of 1603, and he revised it about 1602. Gary Taylor and Rory Loughnane accept her case in the New Oxford Shakespeare.',
+   'The dispute matters to this case in a plain way. On Malone’s account the Hamlet who first followed Hieronimo is lost and cannot be compared. On Bourus’s account he survives in the quarto of 1603.'],
+  src=['bourus', 'nosac', 'For the other account: Darren Freebury-Jones, “Kyd and Shakespeare: Authorship versus Influence”, p. 5; Lukas Erne, <i>Beyond The Spanish Tragedy</i> (2001).'])
 
 S(6, 'Scholars dispute who wrote the <i>Hamlet</i> of 1589',
   source('bourus', 'lib-bourus-209.jpg', 'Bourus, <i>Young Shakespeare’s Young Hamlet</i>, p. 209.', 'Bourus, page 209')
   + source('nosac', 'lib-nosac-547.jpg', 'Taylor and Loughnane, “The Canon and Chronology of Shakespeare’s Works”, p. 547.', 'Taylor and Loughnane, page 547'),
-  ['So far the Hamlet in question has been the Hamlet of the Folio. There is an earlier one. A play about Hamlet was on the stage by 1589. Thomas Nashe mocks it in that year, Philip Henslowe records a performance in 1594, and Thomas Lodge recalls its ghost in 1596. None of the three names an author.',
-   'One account, which goes back to Edmond Malone, holds that this play is lost and was written by Thomas Kyd. Lukas Erne and Darren Freebury-Jones follow it. Freebury-Jones calls the lost play the chief source of Shakespeare’s tragedy.',
-   'Terri Bourus disputes each step. Malone’s case rested on his belief that Shakespeare wrote nothing before 1591, which no one now holds. R. B. McKerrow, W. W. Greg and E. A. J. Honigmann had already judged that Nashe’s words do not show Kyd to be the author. Bourus argues that the play of 1589 was Shakespeare’s own first version, that it survives as the quarto of 1603, and that he revised it about 1602. Gary Taylor and Rory Loughnane accept her case in the New Oxford Shakespeare and date the first version to late 1588 and the revision to 1602–3.',
+  ['Terri Bourus disputes each step of the older account. Malone’s case rested on his belief that Shakespeare wrote nothing before 1591, which no one now holds. R. B. McKerrow, W. W. Greg and E. A. J. Honigmann had already judged that Nashe’s words do not show Kyd to be the author. Bourus argues that the play of 1589 was Shakespeare’s own first version, that it survives as the quarto of 1603, and that he revised it about 1602. Gary Taylor and Rory Loughnane accept her case in the New Oxford Shakespeare and date the first version to late 1588 and the revision to 1602–3.',
    'Taylor and Loughnane state what is at stake: who wrote the early play “determines whether we consider it a source for Shakespeare’s later play, or an early version of that later play” (p. 544).',
    'In 2019 Bourus edited a double issue of <i>Critical Survey</i> on the quarto. In it Dennis McCarthy argues from the pamphlets of Nashe and Gabriel Harvey (1593–4), from Ben Jonson and from the title page that the play they knew was the text of the quarto (pp. 89–97). John V. Nance removes one obstacle to the early date, the supposed debt of the Troy speech to Marlowe and Nashe’s <i>Dido</i> (pp. 117–23).',
-   'The issue does not speak with one voice. Douglas Bruster leaves the author of the early play open, “whether by Kyd or by Shakespeare” (p. 67), and still treats the quarto as a version of the Folio text, perhaps reported (p. 69). Rory Loughnane writes that there is “little agreement” about where the quarto comes from (p. 185). Outside the issue, Martin Wiggins’s catalogue of 2014 and Tiffany Stern’s article of 2013 keep the quarto as a later, derived text. The question is open.',
-   'The dispute matters to this case in a plain way. On Malone’s account the Hamlet who first followed Hieronimo is lost and cannot be compared. On Bourus’s account he survives in the quarto of 1603.'],
+   'The issue does not speak with one voice. Douglas Bruster leaves the author of the early play open, “whether by Kyd or by Shakespeare” (p. 67), and still treats the quarto as a version of the Folio text, perhaps reported (p. 69). Rory Loughnane writes that there is “little agreement” about where the quarto comes from (p. 185). Outside the issue, Martin Wiggins’s catalogue of 2014 and Tiffany Stern’s article of 2013 keep the quarto as a later, derived text. The question is open.'],
   src=['bourus', 'nosac',
        'Terri Bourus, “Enter Shakespeare’s Young Hamlet, 1589”, <i>Actes des congrès de la Société française Shakespeare</i> 34 (2016).',
        'Terri Bourus, ed., “Canonizing Q1 Hamlet”, special double issue, <i>Critical Survey</i> 31.1/2 (2019): Dennis McCarthy, “Harvey’s 1593 ‘To Be and Not To Be’: The Authorship and Date of the First Quarto of Hamlet”, pp. 87–100; John V. Nance, “Shakespeare, Virgil and the First Hamlet”, pp. 113–29; Douglas Bruster, “Beautified Q1 Hamlet”, pp. 58–71; Rory Loughnane, “What Doesn’t Happen in Hamlet”, pp. 168–86.',
@@ -666,19 +804,26 @@ S(6, 'The quarto’s Hamlet is nearer to the mourners; the Folio’s is nearer t
    'This matches what scholars of the two texts report. Bourus counts 1,063 lines in the quarto between Hamlet’s self-rebuke and his revenge, and 2,364 in the longer text, which also lengthens his criticism of himself (pp. 132–3). She shows that the revision cannot have begun before late 1601, after the satirical plays of Jonson, Marston and Dekker in the quarrel of the theatres (p. 197). Continisio sets the quarto’s prince, bent on action, against the later prince, a figure, in a phrase he quotes, of “immense psychological complexity” (p. 150).'],
   src=['bourus', 'Tommaso Continisio, “‘Brief Let Me Be’: Telescoped Action and Characters in Q1 and Q2 Hamlet”, ' + CS31 + ', pp. 144–52.', HAM_SRC], cls='lean-left')
 
-S(6, 'Four other short early texts do not shift this way, and the comparison cannot date the quarto',
-  cols('<p class="lead">Shift toward the mourners’ group: the short early text set against the Folio text</p>'
-       + divbars([('Hamlet, quarto of 1603', 4.6), ('Romeo, quarto of 1597', -0.3), ('Juliet, quarto of 1597', -0.4),
-                  ('Warwick, <i>3 Henry VI</i>, 1595', -0.5), ('Falstaff, <i>Merry Wives</i>, 1602', -5.3)], top=6),
-       '<div class="cards one"><div class="c2"><h3>What the comparison shows</h3><p>The quarto’s prince speaks more like Kyd’s revenger and the mourners of the older tragedy than the Folio’s prince does.</p></div>'
-       '<div class="c3"><h3>What it cannot show</h3><p>Which text came first, when either was written, or who wrote it.</p></div></div>')
+S(6, 'Four other short early texts do not shift this way',
+  '<p class="lead">Shift toward the mourners’ group: the short early text set against the Folio text</p>'
+  + divbars([('Hamlet, quarto of 1603', 4.6), ('Romeo, quarto of 1597', -0.3), ('Juliet, quarto of 1597', -0.4),
+             ('Warwick, <i>3 Henry VI</i>, 1595', -0.5), ('Falstaff, <i>Merry Wives</i>, 1602', -5.3)], top=6)
   + note('For Hamlet the mourners’ group is first of the 25 groups. For the other four parts it is 13th, 15th, 19th and 23rd.'),
   ['A short text might differ from a long one simply because it is short. Four other plays of Shakespeare survive in a short early text and a Folio text, and their texts are in the data too. In none of them does a leading part of the short text move toward the mourners or the ghosts. The shift is particular to <i>Hamlet</i>.',
-   'The result agrees with Bourus’s account, in which the quarto is the earlier play and the revision moved the prince away from Kyd. It does not prove that account. A text shortened for the stage, or written down from memory, could lose the reflective speeches and keep the laments. The four other short texts make a general explanation of that kind less likely. They cannot rule out a particular history for this one play.',
-   'The comparison cannot date either text. I tried to date plays from the dates of the plays most like them. For plays of known date between 1580 and 1615 that method is wrong by a median of six and a half years, and it places both texts of <i>Hamlet</i> after 1605. It cannot tell 1589 from 1602.',
+   'The result agrees with Bourus’s account, in which the quarto is the earlier play and the revision moved the prince away from Kyd. It does not prove that account. A text shortened for the stage, or written down from memory, could lose the reflective speeches and keep the laments. The four other short texts make a general explanation of that kind less likely. They cannot rule out a particular history for this one play.'],
+  src=[HAM_SRC, 'The short early texts: <i>Romeo and Juliet</i> (1597), <i>The Merry Wives of Windsor</i> (1602), and <i>The True Tragedy of Richard Duke of York</i> (1595), the short text of <i>3 Henry VI</i>.'], cls='widebars')
+
+S(6, 'The comparison cannot date the quarto or name its author',
+  '<p class="lead">A test: date a play from the ten plays most like it. The shaded bars show how far the test is usually wrong.</p>'
+  + axis(1585, 1620, [(1589, 'a <i>Hamlet</i>|on the stage', 0, 'e1'), (1602, 'the revision,|on Bourus’s account', 1, 'e1', 'end'),
+                      (1608, 'the test’s date for|the Folio text', 0, 'e3', 'end'), (1610, 'the test’s date for|the quarto', 0, 'e3', 'start')],
+         bands=[(1601.5, 1614.5, 0, 'e3'), (1603.5, 1616.5, 0, 'e3')], h=270)
+  + '<div class="cards two"><div class="c2"><h3>What the comparison shows</h3><p>The quarto’s prince speaks more like Kyd’s revenger and the mourners of the older tragedy than the Folio’s prince does.</p></div>'
+    '<div class="c3"><h3>What it cannot show</h3><p>Which text came first, when either was written, or who wrote it.</p></div></div>',
+  ['The comparison cannot date either text. I tried to date plays from the dates of the plays most like them. For plays of known date between 1580 and 1615 that method is wrong by a median of six and a half years, and it places both texts of <i>Hamlet</i> after 1605: the Folio text at 1608 and the quarto at 1610. It cannot tell 1589 from 1602.',
    'It cannot name an author. Taylor’s test of phrasing is evidence of that kind; likeness of manner between characters is not.',
    'A part has one position for all its speeches, so the soliloquies and the mockery are averaged. And the quarto’s parts were placed on the site after the groups had been formed from the Folio text. To form the groups again with the quarto as one of the plays would move other parts and change the figures of every case study; that has not been done.'],
-  src=[HAM_SRC, 'The short early texts: <i>Romeo and Juliet</i> (1597), <i>The Merry Wives of Windsor</i> (1602), and <i>The True Tragedy of Richard Duke of York</i> (1595), the short text of <i>3 Henry VI</i>.'], cls='lean-left')
+  src=[HAM_SRC])
 
 S(6, 'After <i>Hamlet</i> the revengers divide: some speak like Hieronimo, others like Hamlet',
   cols(ranktable(['Later character', 'Hieronimo', 'Hamlet'],
@@ -723,10 +868,12 @@ S(6, 'By speech his nearest earlier characters are clowns; by role they are old 
   live=[('Open this case study', CS + 'rq08-style-vs-function.html')])
 
 S(6, 'Weimann traced Falstaff to the stage clown Tarlton',
-  source('weimann', 'lib-weimann-191.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 191.', 'Weimann, page 191'),
+  cols(source('weimann', 'lib-weimann-191.jpg', 'Weimann, <i>Shakespeare and the Popular Tradition in the Theater</i>, p. 191.', 'Weimann, page 191')
+       + chain([('Tarlton', 'the clown of <i>The Famous Victories</i>', 'k2'), ('Kempe', 'probably acted Falstaff', 'k3'), ('Falstaff', '“an immortalized Tarlton”', 'k1')]),
+       shot('map-falstaff.png', 'Part of the Map: Falstaff among the clowns', 'Part of the Map. Falstaff lies among the clowns, with his three nearest earlier characters.'), cls='even'),
   ['Weimann’s account is from theatre history. Will Kempe probably acted Falstaff, as Tarlton had acted the clown’s part in <i>The Famous Victories of Henry V</i>; in that respect Falstaff was “an immortalized Tarlton”.',
    'The history of the actors and the comparison of speech point the same way: Falstaff’s voice descends from the clown.'],
-  src=['weimann'], cls='pagewide')
+  src=['weimann'], live=[('The clowns’ group', SITE + 'cluster_00.html')], cls='sidepic')
 
 # ================================================================ 7. Other fields
 S(7, 'The same method applies to any drama with speech prefixes',
