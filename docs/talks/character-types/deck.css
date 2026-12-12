@@ -405,3 +405,24 @@ body.present .liveframe { height: 470px; }
 .addrrow { display: flex; align-items: center; gap: 30px; margin-bottom: 22px; } .addrrow .addr { margin: 0; }
 .qr.big img { width: 210px; height: 210px; }
 @media print { .qr img { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* key information in boxes (in place of a sentence under the visual) */
+.keys { display: flex; gap: 12px; align-items: stretch; }
+.keys > div { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-left: 7px solid var(--blue); border-radius: 12px; padding: 10px 18px 11px; background: var(--pale); display: flex; flex-direction: column; justify-content: center; }
+.keys .k2 { border-left-color: var(--gold); background: var(--warm); } .keys .k3 { border-left-color: var(--rose); background: var(--blush); }
+.keys b { font: 500 1.5rem/1.2 var(--serif); } .keys span { font-size: 1.05rem; line-height: 1.35; color: #3b5b66; margin-top: 2px; }
+.keys > div:only-child { flex: 0 1 auto; max-width: 46em; }
+.cols .keys { flex-wrap: wrap; }
+.visual > .shot figcaption, .cols > div > .shot figcaption { border: 1px solid var(--line); border-left: 7px solid var(--gold); border-radius: 12px; background: var(--warm); padding: 10px 16px; font-size: 1.05rem; line-height: 1.4; color: #2f5158; }
+.visual > .shot figcaption:empty { display: none; }
+.sidepic .cols .shot img { max-height: 380px; }
+.keys > div { padding: 7px 16px 8px; } .keys b { font-size: 1.3rem; } .keys span { font-size: .98rem; margin-top: 0; }
+.keys > div { flex-direction: row; align-items: baseline; flex-wrap: wrap; column-gap: 10px; justify-content: flex-start; }
+.sidepic .cols .shot img { max-height: 300px; width: auto; max-width: 100%; }
+.visual { gap: 12px; }
+.keys b { font: 500 1.4rem/1.2 var(--serif); } .keys span { font: 400 1.02rem/1.35 var(--sans); color: #3b5b66; }
+.sidepic .cols .shot img { max-height: 310px; width: 100%; height: auto; object-fit: contain; }
+.keys > div { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; justify-content: center; padding: 7px 16px 8px; }
+.liveframe + .keys { margin-top: -2px; } .live .liveframe { height: 405px; }
+.facs.slim + .axis, .facs.slim ~ .axis { max-height: 150px; }
+.cols > div > .shot figcaption { padding: 7px 14px; }

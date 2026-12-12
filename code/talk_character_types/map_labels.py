@@ -26,7 +26,7 @@ def xy(cid):
     x = np.frombuffer(base64.b64decode(tr['x']['bdata']), dtype=tr['x']['dtype'])
     y = np.frombuffer(base64.b64decode(tr['y']['bdata']), dtype=tr['y']['dtype'])
     name = tr['hovertext'][row]
-    assert cid.split('::')[1].split()[0] in name.upper(), (cid, name)
+    assert cid.endswith('::NAN') or cid.split('::')[1].split()[0] in name.upper(), (cid, name)
     return float(x[row]), float(y[row]), k
 
 
@@ -61,6 +61,17 @@ PICS = {
                                ('A11954.2::LANCE', 'Lance', '#1e748d', 60, -40),
                                ('A06185::ADAM', 'Adam', '#1e748d', -60, -40)]),
     'map-vice-clown.png': ([0, 11], []),
+    'map-clown-group.png': ([0], []),
+    'map-revengers.png': ([], [('A04942::HIERONIMO', 'Hieronimo', '#ab4960', 52, -30),
+                               ('A11954.32::HAMLET', 'Hamlet', '#1e748d', -50, -40),
+                               ('A07064::ANTONIO', 'Antonio', '#ab4960', -52, -30),
+                               ('A18596::HOFFMAN', 'Hoffman', '#ab4960', -55, 30),
+                               ('A13843::VINDICE', 'Vindice', '#1e748d', -60, 30),
+                               ('A18421::CLERMONT', 'Clermont', '#1e748d', -62, -20),
+                               ('A11954.34::IAGO', 'Iago', '#1e748d', -50, -36),
+                               ('A11954.25::THERSITES', 'Thersites', '#1e748d', 58, 26)]),
+    'map-heroines.png': ([], [('A11954.13::VIOLA', 'Viola', '#ab4960', -30, -55), ('A11954.10::ROSALIND', 'Rosalind', '#ab4960', 55, -36),
+                              ('A68727::PORTIA', 'Portia', '#ab4960', -70, 8), ('A11954.2::JULIA', 'Julia', '#ab4960', 52, 36)]),
 }
 out = {}
 for name, (groups, pts) in PICS.items():
@@ -72,7 +83,14 @@ for name, (groups, pts) in PICS.items():
     if name == 'map-vice-clown.png':
         labs.append(dict(x=rng[0][0] + .04 * (rng[0][1] - rng[0][0]), y=rng[1][1] - .08 * (rng[1][1] - rng[1][0]), text='Clowns, beggars and street sellers', color='#636efa', plain=True))
         labs.append(dict(x=rng[0][0] + .04 * (rng[0][1] - rng[0][0]), y=rng[1][1] - .18 * (rng[1][1] - rng[1][0]), text='Tosspots and tavern railers: most of the Vices', color='#b47a2c', plain=True))
-    out[name] = dict(groups=groups, labels=labs, range=rng, recolour={'11': '#b47a2c'} if 11 in groups else {})
+    if name == 'map-clown-group.png':
+        labs.append(dict(x=rng[0][0] + .04 * (rng[0][1] - rng[0][0]), y=rng[1][1] - .08 * (rng[1][1] - rng[1][0]), text='Clowns, beggars and street sellers: 317 parts', color='#636efa', plain=True))
+    marks = []
+    if name == 'map-heroines.png':
+        h = pd.read_csv(ROOT / 'docs/case-studies/rq29_disguised_heroines.csv')
+        named = {p[0] for p in pts}
+        marks = [dict(x=xy(c)[0], y=xy(c)[1], color='#ab4960') for c in h.character_id if c not in named]
+    out[name] = dict(groups=groups, labels=labs, marks=marks, range=rng, recolour={'11': '#b47a2c'} if 11 in groups else {})
 Path('/tmp/map_labels.json').write_text(json.dumps(out))
 for n, v in out.items():
     print(n, [(l['text'], round(l['x'], 1), round(l['y'], 1)) for l in v['labels']])
