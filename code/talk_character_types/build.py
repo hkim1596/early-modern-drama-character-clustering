@@ -298,7 +298,8 @@ CH = SITE + 'characters/'
 S(1, '', f'''<div class="titlepage"><div>
 <h1 lang="ko">{KO}</h1>
 <p class="en-title">{EN}</p>
-<p class="by"><b>Heejin Kim</b><br>Department of English Language and Literature<br>Digital Humanities Engineering Center<br>Kyungpook National University</p>
+<div class="byrow"><p class="by"><b>Heejin Kim</b><br>Department of English Language and Literature<br>Digital Humanities Engineering Center<br>Kyungpook National University</p>
+<figure class="qr"><img src="assets/qr-site.png" alt="QR code for the site: hkim1596.github.io/early-modern-drama-character-clustering"><figcaption>The site<br><span>hkim1596.github.io/early-modern-drama-character-clustering</span></figcaption></figure></div>
 </div>{img('map-all.png', 'The Map of the site: every character as a coloured dot')}</div>''',
   ['This presentation follows two questions that the site was built to answer. Where does each type of dramatic voice occur across the plays of the period? And which earlier characters does a later character most resemble?',
    'The pages work as slides and as a reading text. Each slide has fuller information below it, with the sources. Buttons on the slides open the site’s own pages, including the interactive Map, without leaving the presentation.'],
@@ -923,7 +924,7 @@ S(8, 'Limits of the evidence',
   live=[('The site’s methods page', SITE + 'methods.html')])
 
 S(8, 'Address and sources',
-  '<div class="closing"><p class="addr">hkim1596.github.io/early-modern-drama-character-clustering<br>github.com/hkim1596/early-modern-drama-character-clustering</p><div class="shelf">'
+  '<div class="closing"><div class="addrrow"><figure class="qr big"><img src="assets/qr-site.png" alt="QR code for the site: hkim1596.github.io/early-modern-drama-character-clustering"></figure><p class="addr">hkim1596.github.io/early-modern-drama-character-clustering<br>github.com/hkim1596/early-modern-drama-character-clustering</p></div><div class="shelf">'
   + ''.join(img(WORKS[k][0], 'Cover: ' + WORKS[k][1].split(',')[0]) for k in ('burrows', 'craig', 'doran', 'bevington', 'weimann', 'salingar', 'lost', 'wr', 'bourus', 'nosac', 'morgann'))
   + '</div><p class="by">Heejin Kim, Kyungpook National University</p></div>',
   ['Play texts: EEBO-TCP. Records: Wiggins and Richardson, <i>British Drama 1533–1642: A Catalogue</i>; DEEP: Database of Early English Playbooks.'],
