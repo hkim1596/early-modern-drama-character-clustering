@@ -2105,6 +2105,14 @@ At Heejin’s request the quarto of *Hamlet* printed in 1603 (EEBO-TCP A11959) i
 - **Wording.** The Hamlet note in `data/canonical_editions.json` called the quarto “the short memorial version”. That is one side of a dispute (Bourus 2014 and Taylor argue that it is Shakespeare’s early version). The note now describes the quarto as the shorter text whose origin is disputed. The choice of the Folio as the clustered text is unchanged.
 - **Limits.** A full treatment of the quarto as a clustered play would need stages 04 to 07 and all case studies to be run again with the edition rule changed, which would move other parts. That was not done. The quarto’s parts are therefore not in the filters of the Map, the member tables and profiles of the cluster pages, or the case studies other than RQ06. If stage 07 is run again, run `code/add_hamlet_quarto.py` after it.
 
+## Entry 032 — 2026-12-12 · A double click on a Map point opens the character's page
+
+At Heejin’s request a double click on a point of the interactive Map opens that character’s page. No data, group or position was changed, and the site version stays 1.16.0 (the stylesheet did not change).
+
+- **Map page.** `code/add_map_links.py` (new) gives each of the 6,466 clustered points and the 16 points of the 1603 quarto the file name of its character page, and adds a script to the published Map. The script checks each point against the character named in its hover text and against the page file. A double click on a point opens the page in a new tab and leaves the zoom as it was; a double click on empty space still resets the zoom, and the legend works as before.
+- **Presentation.** Where the Map is shown inside the presentation, the page opens in the presentation’s own window, with a button back to the Map when the Map itself is in that window.
+- **Later runs.** Stage 06 and `code/add_hamlet_quarto.py` now write the page names with the points. The script that opens the page is added by `code/add_map_links.py`, which must be run again after stage 06 rewrites the Map. Stage 06 could not be run here, because its data table is not in the repository; that change is untested.
+
 
 ---
 

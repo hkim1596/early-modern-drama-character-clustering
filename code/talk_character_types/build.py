@@ -514,9 +514,9 @@ S(4, 'The Map limited to the 1590s',
 
 S(4, 'Pointing at a dot names the character',
   livemap('map-hover-mouse.png', 'Hover box for Mouse')
-  + keys(('The box', 'play, author, date, genre, character, group, distinctive words', 'k1'), ('Here', 'Mouse, in <i>Mucedorus</i>: Clowns, beggars and street sellers', 'k2')),
+  + keys(('The box', 'play, author, date, genre, character, group, distinctive words', 'k1'), ('Here', 'Mouse, in <i>Mucedorus</i>: Clowns, beggars and street sellers', 'k2'), ('A double click', 'on a dot opens that character’s own page', 'k3')),
   ['The box gives the play, author, date, genre, the character, the group and the group’s distinctive words. Here it is Mouse, in <i>Mucedorus</i>, in the group “Clowns, beggars and street sellers”.',
-   'The button below opens Mouse’s own page.'],
+   'A double click on a dot opens that character’s own page, in a window inside the presentation. The button below opens Mouse’s page directly.'],
   live=[('Open the Map in a larger window', MAP), ('Mouse’s page', CH + 'A07859_MOUSE.html')], cls='live')
 
 S(4, 'The character page gives the records and the full speech',
@@ -1130,7 +1130,7 @@ doc = f'''<!doctype html>
 <button type="button" id="next" class="primary">Next →</button>
 </nav>
 <dialog id="toc-dialog" aria-labelledby="toc-title"><div class="dialog-top"><h2 id="toc-title">Contents</h2><button type="button" data-close>Close ×</button></div><ol class="toc">{toc}</ol></dialog>
-<dialog id="site-dialog" aria-labelledby="site-dialog-title"><div class="dialog-top"><div><p class="dialog-kicker">From the site</p><h2 id="site-dialog-title"></h2></div><div class="dialog-actions"><a id="site-dialog-link" target="_blank" rel="noopener">Open in a new tab ↗</a><button type="button" data-close>Close ×</button></div></div><div id="site-frame-host"></div></dialog>
+<dialog id="site-dialog" aria-labelledby="site-dialog-title"><div class="dialog-top"><div><p class="dialog-kicker">From the site</p><h2 id="site-dialog-title"></h2></div><div class="dialog-actions"><button type="button" id="site-dialog-back" hidden>← Back to the Map</button><a id="site-dialog-link" target="_blank" rel="noopener">Open in a new tab ↗</a><button type="button" data-close>Close ×</button></div></div><div id="site-frame-host"></div></dialog>
 <dialog id="figure-dialog" aria-label="Enlarged picture"><div class="dialog-top"><h2>Enlarged</h2><button type="button" data-close>Close ×</button></div><div class="figure-scroll"><img id="figure-image" alt=""></div></dialog>
 <dialog id="print-dialog" aria-labelledby="print-title"><div class="dialog-top"><h2 id="print-title">Print</h2><button type="button" data-close>Close ×</button></div><p>Choose what to print. In the print window, choose “Save as PDF” to make a file.</p><div class="print-choices"><button type="button" class="primary" data-print="slides">Slides only, one per page</button><button type="button" data-print="notes">Slides with the fuller information</button></div></dialog>
 <script src="deck.js?v={ASSET_V}"></script>

@@ -28,6 +28,43 @@
     f.title = 'The interactive Map of the site'; trimMap(f); f.src = box.getAttribute('data-src');
     box.appendChild(f); box.classList.add('loaded');
   }
+  /* A page of the site in the window inside the presentation. */
+  function openInDialog(url, label) {
+    $('site-dialog-title').textContent = label;
+    $('site-dialog-link').href = url;
+    $('site-frame-host').innerHTML = ''; $('site-dialog-back').hidden = true;
+    var f = document.createElement('iframe'); f.title = label;
+    if (/interactive_clusters/.test(url)) trimMap(f);
+    f.src = url;
+    $('site-frame-host').appendChild(f);
+    if (!$('site-dialog').open) $('site-dialog').showModal();
+  }
+  /* Called by the Map when a point is double clicked: show that character's page.
+     If the Map itself is in the window, keep it underneath and offer a way back. */
+  var mapHeld = null;
+  window.openSitePage = function (url, label) {
+    if (url.indexOf(location.origin + '/') !== 0) return;
+    var host = $('site-frame-host'), first = host.querySelector('iframe');
+    if ($('site-dialog').open && first && /interactive_clusters/.test(first.src) && !mapHeld) {
+      mapHeld = { frame: first, title: $('site-dialog-title').textContent, link: $('site-dialog-link').href };
+      first.style.display = 'none';
+      var f = document.createElement('iframe'); f.title = label; f.src = url; host.appendChild(f);
+      $('site-dialog-title').textContent = label; $('site-dialog-link').href = url;
+      $('site-dialog-back').hidden = false;
+      return;
+    }
+    if (mapHeld) { backToMap(); window.openSitePage(url, label); return; }
+    openInDialog(url, label);
+  };
+  function backToMap() {
+    if (!mapHeld) return;
+    var host = $('site-frame-host');
+    Array.prototype.forEach.call(host.querySelectorAll('iframe'), function (f) { if (f !== mapHeld.frame) host.removeChild(f); });
+    mapHeld.frame.style.display = '';
+    $('site-dialog-title').textContent = mapHeld.title; $('site-dialog-link').href = mapHeld.link;
+    $('site-dialog-back').hidden = true; mapHeld = null;
+    window.dispatchEvent(new Event('resize'));
+  }
   function fit() {
     if (!body.classList.contains('present')) return;
     var z = Math.min(window.innerWidth / 1300, (window.innerHeight - 60) / 712);
@@ -84,16 +121,11 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button, a'); if (!t) return;
     if (t.hasAttribute('data-close')) { var d = t.closest('dialog'); d.close(); }
+    if (t.id === 'site-dialog-back') backToMap();
     if (t.hasAttribute('data-goto')) { $('toc-dialog').close(); show(parseInt(t.getAttribute('data-goto'), 10) - 1); }
     if (t.hasAttribute('data-open')) {
       var url = t.getAttribute('data-open');
-      $('site-dialog-title').textContent = t.getAttribute('data-label') || 'The site';
-      $('site-dialog-link').href = url;
-      $('site-frame-host').innerHTML = '';
-      var f = document.createElement('iframe'); f.title = t.getAttribute('data-label') || 'The site';
-      if (/interactive_clusters/.test(url)) trimMap(f);
-      f.src = url;
-      $('site-frame-host').appendChild(f); $('site-dialog').showModal();
+      openInDialog(url, t.getAttribute('data-label') || 'The site');
     }
     if (t.hasAttribute('data-zoom')) { $('figure-image').src = t.getAttribute('data-zoom'); $('figure-image').alt = t.getAttribute('aria-label') || ''; $('figure-dialog').showModal(); }
     if (t.classList.contains('load')) loadFrame(t.closest('.liveframe'));
@@ -103,7 +135,7 @@
       loadAllImages().then(function () { window.print(); });
     }
   });
-  $('site-dialog').addEventListener('close', function () { $('site-frame-host').innerHTML = ''; });
+  $('site-dialog').addEventListener('close', function () { $('site-frame-host').innerHTML = ''; mapHeld = null; $('site-dialog-back').hidden = true; });
   Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   });

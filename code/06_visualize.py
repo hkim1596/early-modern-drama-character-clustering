@@ -133,6 +133,9 @@ def build_figure(df: pd.DataFrame, preset_name: str) -> go.Figure:
             selected=dict(marker=dict(size=9, opacity=1.0)),
             unselected=dict(marker=dict(size=4, opacity=0.12)),
             hovertext=df.loc[rows, "_hover"], hoverinfo="text",
+            # file name of each character's page, opened by a double click on the
+            # point (the script is added to the page by code/add_map_links.py)
+            customdata=(df.loc[rows, "_page"] if "_page" in df.columns else None),
             name=lab, showlegend=True,
         ))
     n_traces = len(labels)
@@ -299,7 +302,18 @@ def main() -> None:
                 "normalized_name", "raw_names", "title", "author", "year",
                 "date_first_performance", "Date_Decade", "genre", "play_type",
                 "theater", "company", "role_description", "top_words"]
+        pages = None
+        if "character_id" in df.columns:
+            import importlib.util
+            from pathlib import Path
+            spec = importlib.util.spec_from_file_location(
+                "stage07", Path(__file__).with_name("07_generate_site.py"))
+            s7 = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(s7)
+            pages = df["character_id"].map(lambda c: s7.slugify(c) + ".html")
         df = df[[c for c in keep if c in df.columns]]
+        if pages is not None:
+            df["_page"] = pages
         if "topic_label" not in df.columns:
             print(f"⚠ {name}: topic_label missing — run 05 first")
             continue
