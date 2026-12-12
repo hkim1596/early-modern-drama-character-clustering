@@ -838,10 +838,15 @@ S(6, 'Taylor adds a second test and two arguments from the stage',
    'This is evidence about who wrote one scene. It is evidence of a kind the site does not have. What the site can do is compare the characters of the quarto with every earlier character, as it did for the Folio.'],
   src=['Gary Taylor, “Shakespeare’s Early Gothic Hamlet”, ' + CS31 + ', pp. 4–25.'])
 
-S(6, 'The quarto of 1603 is on the site as its own play',
-  cols(shot('map-quarto.png', 'The Map with the sixteen parts of the 1603 quarto marked'), shot('site-q1-hamlet.png', 'Character page for the Hamlet of the 1603 quarto'), cls='even pics')
-  + keys(('16 parts', 'of 150 words or more; red diamonds on the Map', 'k3'), ('Placed afterwards', 'each in the group it is nearest to; the groups were not formed again', 'k1'), ('The quarto’s Hamlet', 'falls in the same group as the Folio’s', 'k2')),
-  ['The groups on the site were formed from one text of each play, and for <i>Hamlet</i> that text is the Folio. The quarto of 1603 was read into the data with the other texts. Its 16 parts of 150 words or more are now on the site as a play in its own right: each was placed afterwards in the group it is nearest to, and the Map shows them as red diamonds. The quarto’s Hamlet falls in the same group as the Folio’s. The groups themselves were not formed again.'],
+S(6, 'The quarto of 1603 is on the site, and half of its parts keep the Folio’s group',
+  beside(shot('map-quarto.png', 'The Map with the parts of the 1603 quarto as red diamonds, the same parts in the Folio as blue rings, and a line joining each pair'),
+         [('16 parts', 'of the quarto, as red diamonds; blue rings are the same parts in the Folio', 'k3'),
+          ('7 of 14 pairs', 'share a group: Hamlet, the Ghost, Ofelia, Gertred, Corambis, the Gravedigger, Gilderstone', 'k2'),
+          ('7 change group', 'among them Leartes, Horatio and the King', 'k1'),
+          ('Read the group, not the length', 'each diamond was set among the five members of its group most like it; a line’s length is not a measurement', 'k3')]),
+  ['The groups on the site were formed from one text of each play, and for <i>Hamlet</i> that text is the Folio. The quarto of 1603 was read into the data with the other texts. Its 16 parts of 150 words or more are now on the site as a play in its own right: each was placed afterwards in the group it is nearest to, and the groups themselves were not formed again.',
+   'The picture sets the two texts together on the Map. A red diamond is a part of the quarto, a blue ring is the same part in the Folio, and a line joins the two. Fourteen of the quarto’s parts have a counterpart in the Folio. Seven of the fourteen fall in the same group as their counterpart: Hamlet, the Ghost, Ofelia, Gertred, Corambis, the Gravedigger and Gilderstone. Seven fall in another group, among them Leartes, Horatio and the King. Leartes falls with the romantic leads, where the Folio’s Laertes is with the grieving nobles.',
+   'The picture has a limit. The quarto’s parts were not given a position by the method that made the Map. Each diamond was set among the five members of its group that are most like it. For each of the seven pairs that share a group, the Folio part is the member most like the quarto part, so the diamond was drawn towards the ring. For the other seven, the diamond stands in the area of another group. The picture therefore shows which parts keep their group and which do not. It does not measure how far a part changed: the length of a line is not a measurement. The measured likeness of each pair is given three slides later.'],
   src=[HAM_SRC],
   live=[('The quarto’s Hamlet', CH + 'A11959_HAMLET.html'), ('Open the Map', MAP)])
 
