@@ -415,8 +415,8 @@ S(2, 'Clustering finds where the positions gather',
   live=[('Open the Map in a larger window', MAP), ('All 25 groups', SITE + 'cluster_evidence.html')], cls='live')
 
 S(2, 'The two methods find different neighbours for the same character',
-  '''<div class="versus"><div class="v1"><h3>Word counts</h3><dl><dt>What is compared</dt><dd>how often the 200 commonest words occur</dd><dt>A neighbour found only this way more often has</dt><dd>the same <b>author</b></dd></dl></div>
-<div class="v2"><h3>Language model</h3><dl><dt>What is compared</dt><dd>the whole part, read in order</dd><dt>A neighbour found only this way more often has</dt><dd>the same <b>gender, rank and genre</b></dd></dl></div></div>'''
+  '''<div class="versus"><div class="v1"><h3>Word counts</h3><dl><dt>What is compared</dt><dd>how often the 200 commonest words occur</dd><dt>A neighbour found only this way more often has</dt><dd class="tags"><span class="tag">the same author</span></dd></dl></div>
+<div class="v2"><h3>Language model</h3><dl><dt>What is compared</dt><dd>the whole part, read in order</dd><dt>A neighbour found only this way more often has</dt><dd class="tags"><span class="tag">the same gender</span><span class="tag">the same rank</span><span class="tag">the same genre</span></dd></dl></div></div>'''
   + keys(('0.2 to 0.4 of 10', 'nearest neighbours that the two methods share, on average', 'k3')),
   ['One of the case studies on the site makes this comparison directly. For each character it finds the ten nearest neighbours by word counts and the ten nearest by the language model. The two lists hardly overlap.',
    'The neighbours found only by counting more often share the character’s author. The neighbours found only by the language model more often share the character’s gender, social rank and genre. Counting is the better guide to who wrote a part. The language model is the better guide to what kind of part it is, which is the subject of this presentation.'],
@@ -464,7 +464,7 @@ S(4, 'The site',
 
 S(4, 'The texts are from EEBO-TCP; the records are from Wiggins and Richardson’s catalogue and DEEP',
   source('wr', 'lib-wr-mouse.jpg', 'Wiggins and Richardson, <i>British Drama</i>, vol. 3, p. 83: roles of <i>Mucedorus</i> (no. 884).', 'Catalogue entry for Mouse in Mucedorus')
-  + '<ul class="facts"><li>Each character is represented by everything the character says.</li><li>Parts under 150 words are left out.</li><li>Names are hidden and spelling is modernized before the model reads the speech.</li></ul>',
+  + keys(('The whole part', 'everything a character says is one text', 'k1'), ('150 words', 'shorter parts are left out', 'k2'), ('Names hidden', 'and spelling modernized before the model reads', 'k3')),
   ['The play texts are the transcriptions of the Early English Books Online Text Creation Partnership. Dates, genres, companies and the description of each role come from Wiggins and Richardson’s catalogue and from the Database of Early English Playbooks.',
    'The catalogue describes each role in a line or two: Mouse is “a young clown, later Segasto’s servant”. Those descriptions make it possible to ask whether characters the catalogue describes alike also speak alike.',
    'The tutorial that follows keeps to one character, Mouse, the clown of <i>Mucedorus</i>.'],
