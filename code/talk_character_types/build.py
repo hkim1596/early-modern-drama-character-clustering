@@ -1,3 +1,4 @@
+import re
 """Build the presentation pages for
 "The Distribution and Genealogy of Character Types in Early Modern English Drama, Traced with Deep Learning".
 
@@ -1033,5 +1034,9 @@ doc = f'''<!doctype html>
 </body></html>
 '''
 with open(OUT, 'w', encoding='utf-8') as f:
+    # A space between neighbouring inline elements, so that their words stay
+    # apart even where the stylesheet is missing or out of date.
+    _inl = r'(?:a|span|b|i|em|strong|button|li|td|th|dt|dd)'
+    doc = re.sub(r'(</' + _inl + r'>)(<' + _inl + r'\b)', r'\1 \2', doc)
     f.write(doc)
 print('slides:', n)
