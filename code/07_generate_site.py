@@ -2056,7 +2056,18 @@ def landing_page_html(n: str, n_plays: str, k: str, span: str) -> str:
     return f"""<!doctype html>
 <html lang="en"><head>
 {page_head("Early Modern Drama — Character Archetypes")}
+<style>
+.center-strip {{ background: #852c32; }}
+.center-strip a {{ display: flex; align-items: center; min-height: 36px; max-width: var(--maxw);
+  margin: auto; padding: 5px 28px; color: #fff; text-decoration: none;
+  font: 600 14px/1.4 system-ui, sans-serif; }}
+.center-strip a:hover, .center-strip a:focus-visible {{ color: #fff; text-decoration: underline; }}
+.center-strip a:focus-visible {{ outline: 2px solid #fff; outline-offset: -3px; }}
+@media (max-width: 760px) {{ .center-strip a {{ padding-inline: 16px; font-size: 13px; }} }}
+@media print {{ .center-strip {{ display: none; }} }}
+</style>
 </head><body>
+<div class="center-strip"><a href="{CENTER_URL}/">{CENTER_NAME} ↗</a></div>
 {masthead("", "")}
 <div class="wrap">
 
