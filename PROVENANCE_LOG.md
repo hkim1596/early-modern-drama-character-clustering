@@ -2114,6 +2114,11 @@ At Heejin’s request a double click on a point of the interactive Map opens tha
 - **Later runs.** Stage 06 and `code/add_hamlet_quarto.py` now write the page names with the points. The script that opens the page is added by `code/add_map_links.py`, which must be run again after stage 06 rewrites the Map. Stage 06 could not be run here, because its data table is not in the repository; that change is untested.
 
 
+## Entry 033 — 2026-12-13 · Heejin Kim’s contact link
+
+The contact section now links Heejin Kim’s name and lab to his personal website at https://www.digihumeng.org/heejinkim. The university email address, center link, and research sources are unchanged. Stage 07 generates the same links. As in Entry 032, the stylesheet and the site version (1.16.0) are unchanged.
+
+
 ---
 
 ### 7. Open items requiring explicit approval before any action

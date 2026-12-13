@@ -509,6 +509,7 @@ CENTER_URL = "https://www.digihumeng.org"
 CENTER_NAME = "Digital Humanities Engineering Center"
 # The address printed in the contact section of his causal inference site.
 CONTACT_EMAIL = "hkim1596@knu.ac.kr"
+CONTACT_WEBSITE = f"{CENTER_URL}/heejinkim"
 
 # Research case studies (docs/case-studies/). Each page is built by its own script in
 # code/case_studies/; this list only feeds the index page and the landing card.
@@ -2104,11 +2105,11 @@ embedding space.</p>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="contact-who">
     <h2 id="contact-title">Contact</h2>
-    <p><strong>Heejin Kim</strong><br>
+    <p><strong><a href="{CONTACT_WEBSITE}">Heejin Kim</a></strong><br>
     Associate Professor, Department of English Language and Literature, and Director,
     {CENTER_NAME}, Kyungpook National University<br>
     <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> ·
-    <a href="https://knu.academia.edu/HeejinKim">academic page</a></p>
+    <a href="{CONTACT_WEBSITE}">Heejin Kim Lab</a></p>
   </div>
   <div class="contact-center">
     <p>A project of the<br><b>{CENTER_NAME}</b><br>Kyungpook National University</p>
