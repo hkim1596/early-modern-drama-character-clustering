@@ -2119,6 +2119,11 @@ At Heejin’s request a double click on a point of the interactive Map opens tha
 The contact section now links Heejin Kim’s name and lab to his personal website at https://www.digihumeng.org/heejinkim. The university email address, center link, and research sources are unchanged. Stage 07 generates the same links. As in Entry 032, the stylesheet and the site version (1.16.0) are unchanged.
 
 
+## Entry 034 — 2026-12-13 · Center homepage link
+
+The landing page links to the Digital Humanities Engineering Center above the navigation. The strip scrolls with the page and leaves the sticky navigation in place. Stage 07 writes the same link and landing-page styles. The shared stylesheet and site version remain unchanged, as in Entries 032 and 033.
+
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
