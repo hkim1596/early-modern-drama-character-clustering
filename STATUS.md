@@ -10,7 +10,7 @@ The site includes the [presentation on the distribution and genealogy of charact
 
 Eight findings are labelled “Well supported”, 23 “Tentative” and 19 “Limited support”. One study is labelled “More data needed” and two are labelled “Interpretation”. The [collection](docs/case-studies/index.html) links to the evidence for each finding. The [provenance log](PROVENANCE_LOG.md) records how the analyses and their presentation have changed.
 
-Heejin decided to retain the DEEP rows for the two Jonson works. The corpus still uses the published 2026-07-07 run. The decision about correcting the stored speech texts remains open.
+Heejin decided to retain the DEEP rows for the two Jonson works. The corpus still uses the published 2026-07-07 run. On 8 December 2026 Heejin answered the question on the stored text of the parts with "After the case studies" (Entry 035 of the provenance log); the answer does not approve a corrected run. All case studies are now published, so that decision is due: on 14 December 2026 he was asked whether a plan for a corrected run should be written, and his answer is awaited.
 
 The dated handoff below preserves the original assignment, methods and publication rules. Its counts, work queue and waiting items describe the site before these releases.
 
