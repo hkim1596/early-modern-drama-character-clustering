@@ -2124,6 +2124,20 @@ The contact section now links Heejin Kim’s name and lab to his personal websit
 The landing page links to the Digital Humanities Engineering Center above the navigation. The strip scrolls with the page and leaves the sticky navigation in place. Stage 07 writes the same link and landing-page styles. The shared stylesheet and site version remain unchanged, as in Entries 032 and 033.
 
 
+## Entry 035 — 2026-12-14 · Heejin's answer of 8 December on the stored text of the parts
+
+With Entry 023, on 2026-12-08, Heejin was asked on a decision card: "Correct the stored text of the parts now, or after the case studies?" The options were "After the case studies", "Plan a corrected run now" and "Leave the corpus as it is". He chose **"After the case studies"** on 2026-12-08 at 23:39 UTC. The session that had asked was not running when he answered and resumed on 2026-12-14, so the answer did not reach this log, and `STATUS.md` has said since 9 December that the decision remained open. It is recorded here.
+
+- **What the answer covers.** The three findings of Entry 023, which are items 16 to 18 of section 7: the order of the stored text of a part, the two texts not wholly in English, and the speeches without a speech prefix.
+- **What it meant.** The remaining case studies were to be made on the present run with the same checks, and one corrected run could then take every fault found, if Heejin approves it. The answer does not approve a corrected run.
+- **What was done under it.** RQ38 to RQ53 were made on the present run (Entries 024 to 026). Checked on 2026-12-14: each of their 16 scripts calls the `samples()` function of the shared module of its strand (`role_evidence.py`, `comedy_and_stage.py`, `authorship_cases.py`). Beside the full set, that function returns the set without the parts concerned, the set without the texts concerned, and the set without the two texts not wholly in English (in `comedy_and_stage.py` the first two also leave out those two texts).
+- **State on 2026-12-14.** All 53 case studies are published (Entries 024 to 027), so the decision that the answer put off is now due. On 2026-12-14 Heejin was asked on a decision card: "Correct the stored text of the parts, now that all case studies are published?" The options are "Write a plan first", "Leave the corpus as it is" and "Decide later". His answer is awaited. Items 16 to 18 stay open.
+
+His answer on item 12 ("Keep the DEEP rows", recorded in Entry 024) was given on the same day, 2026-12-08 at 23:39 UTC.
+
+Nothing was changed in the corpus, the vectors, the groups or any page. This entry changes this log and one sentence of `STATUS.md`. The site version stays 1.16.0.
+
+
 ---
 
 ### 7. Open items requiring explicit approval before any action
@@ -2178,11 +2192,17 @@ The landing page links to the Digital Humanities Engineering Center above the na
    pages should print a part in the order of the play (a change of presentation;
    `docs/case-studies/play_order.csv` holds the order), and whether a later run should
    embed the parts in the order of the play (a new run). Nothing was changed.
+   *2026-12-14 (Entry 035): on 2026-12-08 Heejin answered the question on items 16 to 18,
+   "Correct the stored text of the parts now, or after the case studies?", with "After the
+   case studies". The case studies are complete (Entries 024 to 027). On 2026-12-14 he was
+   asked whether a plan for a corrected run should be written; his answer is awaited. No
+   corrected run is approved.*
 17. Two texts of the clustered set are not wholly in English (Entry 023, finding 2):
    *Pedantius* (A09214; a Latin comedy; 11 clustered parts) and *Hercules Furens* (A11911;
    Seneca's Latin with the English translation; 6 clustered parts). For Heejin to decide:
    whether they stay in the clustered set. To take them out would change the clustered set
    and the clusters (a new run). Nothing was changed.
+   *2026-12-14 (Entry 035): see the note at item 16.*
 18. Speeches without a speech prefix (Entry 023, finding 3). By the estimate of
    `code/case_studies/check_speech_prefixes.py`, 508 speeches are stored under a part that
    does not speak them and 511 are in no part; 461 of the 6,466 clustered parts are
@@ -2191,6 +2211,7 @@ The landing page links to the Digital Humanities Engineering Center above the na
    first prefix of a file, and read lines outside speech elements. That would change the
    texts of parts, their vectors and the clusters (a new run), and the rule would first
    have to be checked on more texts than here. Nothing was changed.
+   *2026-12-14 (Entry 035): see the note at item 16.*
 19. Reproduction to the last digit (Entry 023). The play-adjusted space is computed in
    32-bit numbers, and its seventh significant digit depends on the number of processor
    threads; a rounded value of a data file can differ in its last place from one run to
